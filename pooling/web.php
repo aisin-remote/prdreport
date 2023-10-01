@@ -16,9 +16,23 @@ if (!isset($_SESSION[LOGIN_SESSION])) {
       break;
     }
   }
-  if ($action == "logout" || $action == "home" || $action == "home_realtime" || $action == "profile" || $action == "login") {
-    $cek_auth = true;
+  $free_from_auth = [];
+  $free_from_auth[] = "logout";
+  $free_from_auth[] = "home";
+  $free_from_auth[] = "home_realtime";
+  $free_from_auth[] = "profile";
+  $free_from_auth[] = "login";
+  $free_from_auth[] = "dashboard_stock";
+  
+  foreach($free_from_auth as $ffa) {
+    if($action == $ffa) {
+      $cek_auth = true;
+      break;
+    }
   }
+  /*if ($action == "logout" || $action == "home" || $action == "home_realtime" || $action == "profile" || $action == "login" || $action == "dashboard_stock") {
+    $cek_auth = true;
+  }*/
   if ($cek_auth == false) {
     $error = "You don't have Authorization to view $action Page, please call System Administrator";
     require( TEMPLATE_PATH . "/t_error.php" );

@@ -4,3 +4,6 @@
 could not connect to server: Connection refused (0x0000274D/10061)
 	Is the server running on host "localhost" (127.0.0.1) and accepting
 	TCP/IP connections on port 5432?
+[29-Sep-2023 21:26:51 Asia/Jakarta] SQLSTATE[08006] [7] could not connect to server: No route to host (0x00002751/10065)
+	Is the server running on host "5.181.217.2" and accepting
+	TCP/IP connections on port 5432?
