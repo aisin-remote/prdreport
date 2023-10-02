@@ -504,7 +504,7 @@ and open the template in the editor.
 
       <div class="modal fade" id="mymodal02" data-backdrop="static" data-keyboard="false" tabindex="-1"
         aria-labelledby="mymodal02Label" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
           <div class="modal-content">
             <div class="modal-header">
               <h5 class="modal-title" id="mymodal02Label">Not Good Visualization</h5>
@@ -546,8 +546,8 @@ and open the template in the editor.
                     ?>
                   </select>
                 </div>
-                <div class="col-sm-1">
-                  <button type="button" class="btn btn-primary" onclick="showImage()"><i
+                <div class="col-sm-2">
+                  <button type="button" class="btn btn-primary btn-block" onclick="showImage()"><i
                       class="material-icons">image</i></button>
                 </div>
               </div>

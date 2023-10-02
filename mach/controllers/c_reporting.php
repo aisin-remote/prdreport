@@ -728,7 +728,7 @@ if ($action == "r_ng_rol") {
     $template["group"] = "Report";
     $template["menu"] = "NG ROL Detail [".$_GET["line"]."]";
     $data["list"] = array();
-    $data["temp"] = $report->getReportROLDtl($date_from, $date_to, $shift, $line_id, $group_id, $model_id, $dies_no);
+    $data["temp"] = $report->getReportROLDtl($_GET["date"], $date_to, $_GET["shift"], $_GET["line"], $group_id, $model_id, $dies_no);
     $prev_dt_temp = "";
     $prev_shift_temp = "";
     $prev_line_temp = "";

@@ -56,15 +56,15 @@ and open the template in the editor.
                     <table class="table table-sm table-striped" id="data-table-x">
                       <thead>
                         <tr>
-                          <th class="text-nowrap align-middle" rowspan="2">Date</th>
-                          <th class="text-nowrap align-middle" rowspan="2">Shift</th>
-                          <th class="text-nowrap align-middle" rowspan="2">Line</th>
-                          <th class="text-nowrap align-middle" rowspan="2">Model</th>
-                          <th class="text-nowrap align-middle" rowspan="2">Dies</th>
-                          <th class="text-nowrap align-middle" rowspan="2">Hour</th>
-                          <!-- <th class="text-nowrap align-middle" rowspan="2">LOT</th> -->
-                          <th class="text-nowrap align-middle" rowspan="2">Qty NG ROL (PCS)</th>
-                          <th class="text-nowrap text-center" colspan="6">Leak General</th>
+                          <th class="text-nowrap align-middle">Date</th>
+                          <th class="text-nowrap align-middle">Shift</th>
+                          <th class="text-nowrap align-middle">Line</th>
+                          <th class="text-nowrap align-middle">Model</th>
+                          <th class="text-nowrap align-middle">Dies</th>
+                          <th class="text-nowrap align-middle">Hour</th>
+                          <!-- <th class="text-nowrap align-middle">LOT</th> -->
+                          <th class="text-nowrap align-middle">Qty NG ROL (PCS)</th>
+                          <!-- <th class="text-nowrap text-center" colspan="6">Leak General</th>
                           <th class="text-nowrap text-center" colspan="6">Leak OP</th>
                           <th class="text-nowrap text-center" colspan="6">Leak WP</th>
                           <th class="text-nowrap text-center" colspan="6">Kurokawa</th>
@@ -75,9 +75,9 @@ and open the template in the editor.
                           <th class="text-nowrap text-center" colspan="6">Trial</th>
                           <th class="text-nowrap text-center" colspan="6">Porosity</th>
                           <th class="text-nowrap align-middle" rowspan="2">Others</th>
-                          <th class="text-nowrap align-middle" rowspan="2">Keterangan</th>
+                          <th class="text-nowrap align-middle" rowspan="2">Keterangan</th> -->
                         </tr>
-                        <tr>
+                        <!-- <tr>
                           <th>NE SENSOR</th>
                           <th>H/C</th>
                           <th>OIL SEAL</th>
@@ -138,7 +138,7 @@ and open the template in the editor.
                           <th>OIL PUMP</th>
                           <th>WATER PUMP</th>
                           <th>OTHERS</th>
-                        </tr>
+                        </tr> -->
                       </thead>
                       <tbody>
                         <?php if (!empty($data["list"])) {
@@ -151,68 +151,68 @@ and open the template in the editor.
                               . "<td class='text-nowrap'>" . $list["time_start"] . " - " . $list["time_end"] . "</td>"
                               // . "<td class='text-nowrap text-center'> - </td>"
                               . "<td class='text-nowrap text-center'>" . $list["ng_rol"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["nesensor1"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["hc1"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilseal1"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilpump1"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["waterpump1"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["other1"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["nesensor2"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["hc2"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilseal2"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilpump2"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["waterpump2"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["other2"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["nesensor3"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["hc3"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilseal3"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilpump3"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["waterpump3"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["other3"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["nesensor4"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["hc4"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilseal4"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilpump4"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["waterpump4"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["other4"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["nesensor5"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["hc5"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilseal5"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilpump5"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["waterpump5"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["other5"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["nesensor6"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["hc6"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilseal6"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilpump6"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["waterpump6"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["other6"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["nesensor7"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["hc7"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilseal7"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilpump7"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["waterpump7"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["other7"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["nesensor8"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["hc8"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilseal8"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilpump8"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["waterpump8"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["other8"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["nesensor9"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["hc9"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilseal9"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilpump9"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["waterpump9"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["other9"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["nesensor10"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["hc10"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilseal10"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["oilpump10"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["waterpump10"] . "</td>"
-                              . "<td class='text-nowrap text-center'>" . $list["other10"] . "</td>"
-                              . "<td class='text-nowrap'>" . $list["desc1"] . "</td>"
-                              . "<td class='text-nowrap'>" . $list["desc1"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["nesensor1"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["hc1"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilseal1"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilpump1"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["waterpump1"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["other1"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["nesensor2"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["hc2"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilseal2"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilpump2"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["waterpump2"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["other2"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["nesensor3"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["hc3"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilseal3"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilpump3"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["waterpump3"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["other3"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["nesensor4"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["hc4"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilseal4"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilpump4"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["waterpump4"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["other4"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["nesensor5"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["hc5"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilseal5"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilpump5"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["waterpump5"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["other5"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["nesensor6"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["hc6"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilseal6"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilpump6"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["waterpump6"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["other6"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["nesensor7"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["hc7"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilseal7"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilpump7"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["waterpump7"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["other7"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["nesensor8"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["hc8"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilseal8"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilpump8"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["waterpump8"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["other8"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["nesensor9"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["hc9"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilseal9"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilpump9"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["waterpump9"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["other9"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["nesensor10"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["hc10"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilseal10"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["oilpump10"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["waterpump10"] . "</td>"
+                              // . "<td class='text-nowrap text-center'>" . $list["other10"] . "</td>"
+                              // . "<td class='text-nowrap'>" . $list["desc1"] . "</td>"
+                              // . "<td class='text-nowrap'>" . $list["desc1"] . "</td>"
                               . "</tr>";
                           }
                         }
@@ -274,7 +274,7 @@ and open the template in the editor.
               </div>
             </div>
             <div class="row my-2">
-              <div class="col-4"><label class="col-form-label">Line DC</label></div>
+              <div class="col-4"><label class="col-form-label">Line</label></div>
               <div class="col"><select name="line_id" id="line_id" class="form-control select2" style="width: 300px">
                   <option value="" selected>Pilih Line</option>
                   <?php
