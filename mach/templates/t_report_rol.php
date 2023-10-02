@@ -145,7 +145,7 @@ and open the template in the editor.
                           foreach ($data["list"] as $index => $list) {
                             echo "<tr>" . "<td class='text-nowrap'>" . $list["prd_dt"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["pval1"] . "</td>"
-                              . "<td class='text-nowrap'>" . $list["line_name"] . "</td>"
+                              . "<td class='text-nowrap'><a href='?action=r_ng_rol&line=" . $list["line_name"] . "&date=".$list["date"]."&shift=".$list["shift"]."'>" . $list["line_name"] . "</a></td>"
                               . "<td class='text-nowrap'>" . $list["group_id"] . " - " . $list["model_id"] . " - " . explode(" ", $list["dies_name"])[2] . "</td>"
                               . "<td class='text-nowrap'>" . $list["dies_no"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["time_start"] . " - " . $list["time_end"] . "</td>"
