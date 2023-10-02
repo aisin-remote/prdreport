@@ -575,70 +575,320 @@ class Reporting
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "SELECT a.line_id, a.prd_dt, a.shift, a.prd_seq, a.time_start, a.time_end, d.group_id, d.model_id, d.dies_no, d.name1 as dies_name, e.pval1, f.name1 as line_name,
+        $sql = "SELECT a.line_id, a.prd_dt, TO_CHAR(a.prd_dt, 'YYYYMMDD') as date, a.shift, a.prd_seq, a.time_start, a.time_end, d.group_id, d.model_id, d.dies_no, d.name1 as dies_name, e.pval1, f.name1 as line_name,
         (select count(*) as stop_count from mach.t_prd_daily_stop where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq),
         (select SUM(stop_time) as loss_time from mach.t_prd_daily_stop where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq),
         (select SUM(ng_qty) as ng_rol from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type LIKE 'ROL%'),
-        (select COALESCE(SUM(ng_qty), 0) as nesensor1 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL7' and loc_x = 'POS3'),
-		(select COALESCE(SUM(ng_qty), 0) as hc1 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL7' and loc_x IN('POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as oilseal1 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL7' and loc_x = 'POS2'),
-		(select COALESCE(SUM(ng_qty), 0) as oilpump1 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL7' and loc_x IN('POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48')),
-		(select COALESCE(SUM(ng_qty), 0) as waterpump1 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL7' and loc_x = 'POS1'),
-		(select COALESCE(SUM(ng_qty), 0) as other1 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL7' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as nesensor2 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL5' and loc_x = 'POS3'),
-		(select COALESCE(SUM(ng_qty), 0) as hc2 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL5' and loc_x IN('POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as oilseal2 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL5' and loc_x = 'POS2'),
-		(select COALESCE(SUM(ng_qty), 0) as oilpump2 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL5' and loc_x IN('POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48')),
-		(select COALESCE(SUM(ng_qty), 0) as waterpump2 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL5' and loc_x = 'POS1'),
-		(select COALESCE(SUM(ng_qty), 0) as other2 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL7' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as nesensor3 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL6' and loc_x = 'POS3'),
-		(select COALESCE(SUM(ng_qty), 0) as hc3 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL6' and loc_x IN('POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as oilseal3 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL6' and loc_x = 'POS2'),
-		(select COALESCE(SUM(ng_qty), 0) as oilpump3 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL6' and loc_x IN('POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48')),
-		(select COALESCE(SUM(ng_qty), 0) as waterpump3 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL6' and loc_x = 'POS1'),
-		(select COALESCE(SUM(ng_qty), 0) as other3 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL7' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as nesensor4 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL3' and loc_x = 'POS3'),
-		(select COALESCE(SUM(ng_qty), 0) as hc4 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL3' and loc_x IN('POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as oilseal4 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL3' and loc_x = 'POS2'),
-		(select COALESCE(SUM(ng_qty), 0) as oilpump4 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL3' and loc_x IN('POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48')),
-		(select COALESCE(SUM(ng_qty), 0) as waterpump4 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL3' and loc_x = 'POS1'),
-		(select COALESCE(SUM(ng_qty), 0) as other4 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL7' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as nesensor5 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL4' and loc_x = 'POS3'),
-		(select COALESCE(SUM(ng_qty), 0) as hc5 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL4' and loc_x IN('POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as oilseal5 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL4' and loc_x = 'POS2'),
-		(select COALESCE(SUM(ng_qty), 0) as oilpump5 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL4' and loc_x IN('POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48')),
-		(select COALESCE(SUM(ng_qty), 0) as waterpump5 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL4' and loc_x = 'POS1'),
-		(select COALESCE(SUM(ng_qty), 0) as other5 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL7' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as nesensor6 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL2' and loc_x = 'POS3'),
-		(select COALESCE(SUM(ng_qty), 0) as hc6 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL2' and loc_x IN('POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as oilseal6 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL2' and loc_x = 'POS2'),
-		(select COALESCE(SUM(ng_qty), 0) as oilpump6 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL2' and loc_x IN('POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48')),
-		(select COALESCE(SUM(ng_qty), 0) as waterpump6 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL2' and loc_x = 'POS1'),
-		(select COALESCE(SUM(ng_qty), 0) as other6 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL7' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as nesensor7 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL8' and loc_x = 'POS3'),
-		(select COALESCE(SUM(ng_qty), 0) as hc7 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL8' and loc_x IN('POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as oilseal7 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL8' and loc_x = 'POS2'),
-		(select COALESCE(SUM(ng_qty), 0) as oilpump7 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL8' and loc_x IN('POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48')),
-		(select COALESCE(SUM(ng_qty), 0) as waterpump7 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL8' and loc_x = 'POS1'),
-		(select COALESCE(SUM(ng_qty), 0) as other7 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL7' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as nesensor8 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL9' and loc_x = 'POS3'),
-		(select COALESCE(SUM(ng_qty), 0) as hc8 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL9' and loc_x IN('POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as oilseal8 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL9' and loc_x = 'POS2'),
-		(select COALESCE(SUM(ng_qty), 0) as oilpump8 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL9' and loc_x IN('POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48')),
-		(select COALESCE(SUM(ng_qty), 0) as waterpump8 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL9' and loc_x = 'POS1'),
-		(select COALESCE(SUM(ng_qty), 0) as other8 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL7' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as nesensor9 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL10' and loc_x = 'POS3'),
-		(select COALESCE(SUM(ng_qty), 0) as hc9 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL10' and loc_x IN('POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as oilseal9 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL10' and loc_x = 'POS2'),
-		(select COALESCE(SUM(ng_qty), 0) as oilpump9 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL10' and loc_x IN('POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48')),
-		(select COALESCE(SUM(ng_qty), 0) as waterpump9 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL10' and loc_x = 'POS1'),
-		(select COALESCE(SUM(ng_qty), 0) as other9 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL7' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as nesensor10 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL1' and loc_x = 'POS3'),
-		(select COALESCE(SUM(ng_qty), 0) as hc10 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL1' and loc_x IN('POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
-		(select COALESCE(SUM(ng_qty), 0) as oilseal10 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL1' and loc_x = 'POS2'),
-		(select COALESCE(SUM(ng_qty), 0) as oilpump10 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL1' and loc_x IN('POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48')),
-		(select COALESCE(SUM(ng_qty), 0) as waterpump10 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL1' and loc_x = 'POS1'),
-		(select COALESCE(SUM(ng_qty), 0) as other10 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL7' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40'))
+        (select COALESCE(SUM(a1.ng_qty), 0) as nesensor1 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL7' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%NE SENSOR%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as hc1 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL7' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%HEAD COVER%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilseal1 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL7' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL SEAL%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilpump1 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL7' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL PUMP%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as waterpump1 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL7' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%WATERPUMP%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as other1 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL7' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 NOT LIKE ALL(ARRAY['%NE SENSOR%','%HEAD COVER%','%OIL SEAL%','%OIL PUMP%','%WATERPUMP%'])),
+		-- (select COALESCE(SUM(ng_qty), 0) as other1 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL7' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
+        (select COALESCE(SUM(a1.ng_qty), 0) as nesensor2 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL5' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%NE SENSOR%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as hc2 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL5' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%HEAD COVER%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilseal2 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL5' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL SEAL%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilpump2 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL5' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL PUMP%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as waterpump2 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL5' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%WATERPUMP%'),
+		(select COALESCE(SUM(a1.ng_qty), 0) as other2 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL5' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 NOT LIKE ALL(ARRAY['%NE SENSOR%','%HEAD COVER%','%OIL SEAL%','%OIL PUMP%','%WATERPUMP%'])),
+        -- (select COALESCE(SUM(ng_qty), 0) as other2 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL5' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
+        (select COALESCE(SUM(a1.ng_qty), 0) as nesensor3 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL6' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%NE SENSOR%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as hc3 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL6' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%HEAD COVER%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilseal3 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL6' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL SEAL%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilpump3 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL6' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL PUMP%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as waterpump3 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL6' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%WATERPUMP%'),
+		(select COALESCE(SUM(a1.ng_qty), 0) as other3 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL6' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 NOT LIKE ALL(ARRAY['%NE SENSOR%','%HEAD COVER%','%OIL SEAL%','%OIL PUMP%','%WATERPUMP%'])),
+        -- (select COALESCE(SUM(ng_qty), 0) as other3 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL6' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
+        (select COALESCE(SUM(a1.ng_qty), 0) as nesensor4 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL3' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%NE SENSOR%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as hc4 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL3' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%HEAD COVER%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilseal4 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL3' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL SEAL%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilpump4 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL3' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL PUMP%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as waterpump4 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL3' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%WATERPUMP%'),
+		(select COALESCE(SUM(a1.ng_qty), 0) as other4 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL3' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 NOT LIKE ALL(ARRAY['%NE SENSOR%','%HEAD COVER%','%OIL SEAL%','%OIL PUMP%','%WATERPUMP%'])),
+        -- (select COALESCE(SUM(ng_qty), 0) as other4 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL3' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
+        (select COALESCE(SUM(a1.ng_qty), 0) as nesensor5 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL4' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%NE SENSOR%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as hc5 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL4' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%HEAD COVER%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilseal5 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL4' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL SEAL%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilpump5 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL4' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL PUMP%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as waterpump5 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL4' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%WATERPUMP%'),
+		(select COALESCE(SUM(a1.ng_qty), 0) as other5 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL4' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 NOT LIKE ALL(ARRAY['%NE SENSOR%','%HEAD COVER%','%OIL SEAL%','%OIL PUMP%','%WATERPUMP%'])),
+        -- (select COALESCE(SUM(ng_qty), 0) as other5 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL4' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
+        (select COALESCE(SUM(a1.ng_qty), 0) as nesensor6 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL2' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%NE SENSOR%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as hc6 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL2' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%HEAD COVER%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilseal6 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL2' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL SEAL%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilpump6 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL2' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL PUMP%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as waterpump6 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL2' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%WATERPUMP%'),
+		(select COALESCE(SUM(a1.ng_qty), 0) as other6 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL2' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 NOT LIKE ALL(ARRAY['%NE SENSOR%','%HEAD COVER%','%OIL SEAL%','%OIL PUMP%','%WATERPUMP%'])),
+        -- (select COALESCE(SUM(ng_qty), 0) as other6 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL2' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
+        (select COALESCE(SUM(a1.ng_qty), 0) as nesensor7 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL8' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%NE SENSOR%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as hc7 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL8' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%HEAD COVER%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilseal7 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL8' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL SEAL%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilpump7 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL8' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL PUMP%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as waterpump7 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL8' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%WATERPUMP%'),
+		(select COALESCE(SUM(a1.ng_qty), 0) as other7 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL8' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 NOT LIKE ALL(ARRAY['%NE SENSOR%','%HEAD COVER%','%OIL SEAL%','%OIL PUMP%','%WATERPUMP%'])),
+        -- (select COALESCE(SUM(ng_qty), 0) as other7 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL8' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
+        (select COALESCE(SUM(a1.ng_qty), 0) as nesensor8 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL9' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%NE SENSOR%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as hc8 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL9' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%HEAD COVER%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilseal8 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL9' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL SEAL%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilpump8 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL9' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL PUMP%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as waterpump8 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL9' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%WATERPUMP%'),
+		(select COALESCE(SUM(a1.ng_qty), 0) as other8 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL9' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 NOT LIKE ALL(ARRAY['%NE SENSOR%','%HEAD COVER%','%OIL SEAL%','%OIL PUMP%','%WATERPUMP%'])),
+        -- (select COALESCE(SUM(ng_qty), 0) as other8 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL9' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
+        (select COALESCE(SUM(a1.ng_qty), 0) as nesensor9 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL10' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%NE SENSOR%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as hc9 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL10' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%HEAD COVER%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilseal9 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL10' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL SEAL%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilpump9 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL10' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL PUMP%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as waterpump9 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL10' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%WATERPUMP%'),
+		(select COALESCE(SUM(a1.ng_qty), 0) as other9 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL10' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 NOT LIKE ALL(ARRAY['%NE SENSOR%','%HEAD COVER%','%OIL SEAL%','%OIL PUMP%','%WATERPUMP%'])),
+        -- (select COALESCE(SUM(ng_qty), 0) as other9 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL10' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40')),
+        (select COALESCE(SUM(a1.ng_qty), 0) as nesensor10 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL1' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%NE SENSOR%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as hc10 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL1' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%HEAD COVER%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilseal10 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL1' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL SEAL%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as oilpump10 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL1' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%OIL PUMP%'),
+        (select COALESCE(SUM(a1.ng_qty), 0) as waterpump10 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL1' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 LIKE '%WATERPUMP%'),
+		(select COALESCE(SUM(a1.ng_qty), 0) as other10 
+        from mach.t_prd_daily_ng a1
+        left join mach.m_ng_pos b1 on b1.ng_pos_id = a1.loc_x
+        where a1.line_id = a.line_id AND a1.prd_dt = a.prd_dt AND a1.shift = a.shift and a1.prd_seq = a.prd_seq 
+        and a1.ng_type = 'ROL1' and b1.group_id = d.group_id and b1.model_id = d.model_id and b1.desc1 NOT LIKE ALL(ARRAY['%NE SENSOR%','%HEAD COVER%','%OIL SEAL%','%OIL PUMP%','%WATERPUMP%']))
+        -- (select COALESCE(SUM(ng_qty), 0) as other10 from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type = 'ROL1' and loc_x NOT IN('POS3','POS1','POS27','POS28','POS29','POS30','POS31','POS32','POS33','POS48','POS2','POS34','POS35','POS36','POS37','POS38','POS39','POS40'))
         from mach.t_prd_daily_i a
         inner join mach.t_prd_daily_h b on b.prd_dt = a.prd_dt and b.shift = a.shift and b.line_id = a.line_id
         right join mach.t_prd_daily_ng c on c.prd_dt = a.prd_dt and c.shift = a.shift and c.line_id = a.line_id and c.prd_seq = a.prd_seq and ng_type LIKE 'ROL%'
@@ -667,7 +917,52 @@ class Reporting
             $sql .= " AND d.dies_id = '$dies_no' ";
         }
 
-        $sql .= " group by 1,2,3,4,5,6,7,8,9,10,11,12 ";
+        $sql .= " group by 1,2,3,4,5,6,7,8,9,10,11,12,13 ";
+
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $return[] = $row;
+            }
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
+    public function getReportROLDtl($date_from = "*", $date_to = "*", $shift = "*", $line_id = "*", $group = "*", $model = "*", $dies_no = "*")
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "select a.prd_dt, a.time_start, a.time_end, e.pval1, f.name1 as line_name, d.group_id, d.model_id, d.dies_no, d.name1 as dies_name, i.name1 as ng_type_name, h.desc1, c.ng_qty
+        from mach.t_prd_daily_i a
+        inner join mach.t_prd_daily_h b on b.prd_dt = a.prd_dt and b.shift = a.shift and b.line_id = a.line_id
+        inner join mach.t_prd_daily_ng c on c.prd_dt = a.prd_dt and c.shift = a.shift and c.line_id = a.line_id and c.prd_seq = a.prd_seq and ng_type LIKE 'ROL%'
+        inner join mach.m_dm_dies_asset d on d.dies_id = CAST(a.dies_id as bigint)
+        inner join mach.m_param e on e.pid = 'SHIFT' and e.seq = a.shift
+        inner join mach.m_prd_line f on f.line_id = a.line_id and f.line_ty = 'MCH'
+        inner join mach.m_prd_operator g on g.empid = b.jpid
+        inner join mach.m_ng_pos h on h.ng_pos_id = c.loc_x
+        inner join mach.m_prd_ng_type i on i.ng_type_id = c.ng_type
+        where 1=1 ";
+
+        if ($date_from != "*" && $date_to != "*") {
+            $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
+        }
+        if ($shift != "*") {
+            $sql .= " AND a.shift = '$shift' ";
+        }
+        if ($line_id != "*") {
+            $sql .= " AND a.line_id = '$line_id' ";
+        }
+        if ($group != "*") {
+            $sql .= " AND d.group_id = '$group' ";
+        }
+        if ($model != "*") {
+            $sql .= " AND d.model_id = '$model' ";
+        }
+        if ($dies_no != "*") {
+            $sql .= " AND d.dies_id = '$dies_no' ";
+        }
 
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {

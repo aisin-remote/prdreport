@@ -682,8 +682,7 @@ if ($action == "r_ng_ril") {
 }
 
 if ($action == "r_ng_rol") {
-  $template["group"] = "Report";
-  $template["menu"] = "NG ROL";
+
   $report = new Reporting();
   $dies = new Dies();
   $class = new Production();
@@ -725,54 +724,111 @@ if ($action == "r_ng_rol") {
 
   $line = $dies->getLineByType();
   $shiftlist = $report->getListShift();
-  $data["list"] = array();
-  $data["temp"] = $report->getReportROL($date_from, $date_to, $shift, $line_id, $group_id, $model_id, $dies_no);
-  $prev_dt_temp = "";
-  $prev_shift_temp = "";
-  $prev_line_temp = "";
+  if (isset($_GET["line"])) {
+    $template["group"] = "Report";
+    $template["menu"] = "NG ROL Detail [".$_GET["line"]."]";
+    $data["list"] = array();
+    $data["temp"] = $report->getReportROLDtl($date_from, $date_to, $shift, $line_id, $group_id, $model_id, $dies_no);
+    $prev_dt_temp = "";
+    $prev_shift_temp = "";
+    $prev_line_temp = "";
 
-  foreach ($data["temp"] as $index => $value) {
-    $dt_temp = $value["prd_dt"];
-    $shift_temp = $value["pval1"];
-    $line_temp = $value["line_name"];
+    foreach ($data["temp"] as $index => $value) {
+      $dt_temp = $value["prd_dt"];
+      $shift_temp = $value["pval1"];
+      $line_temp = $value["line_name"];
 
-    if ($index > 0 && ($dt_temp != $prev_dt_temp || $shift_temp != $prev_shift_temp || $line_temp != $prev_line_temp)) {
-      $empty_row = array(
-        "prd_dt" => "",
-        "pval1" => "",
-        "line_name" => "",
-        "group_id" => "",
-        "model_id" => "",
-        "dies_no" => "",
-        "tot_qty" => "",
-        "tot_ng" => "",
-        "ng_rol1" => "",
-        "ng_rol2" => "",
-        "ng_rol3" => "",
-        "ng_rol4" => "",
-        "ng_rol5" => "",
-        "ng_rol6" => "",
-        "ng_rol7" => "",
-        "ng_rol8" => "",
-        "ng_rol9" => "",
-        "ng_rol10" => "",
-        "ng_rol11" => "",
-        "wip" => "",
-        "eff" => "",
-        "loss%" => "",
-        "ril%" => "",
-        "rol%" => "",
-        "wip%" => "",
-        "total%" => ""
-      );
-      array_push($data["list"], $empty_row);
+      if ($index > 0 && ($dt_temp != $prev_dt_temp || $shift_temp != $prev_shift_temp || $line_temp != $prev_line_temp)) {
+        $empty_row = array(
+          "prd_dt" => "",
+          "pval1" => "",
+          "line_name" => "",
+          "group_id" => "",
+          "model_id" => "",
+          "dies_no" => "",
+          "tot_qty" => "",
+          "tot_ng" => "",
+          "ng_rol1" => "",
+          "ng_rol2" => "",
+          "ng_rol3" => "",
+          "ng_rol4" => "",
+          "ng_rol5" => "",
+          "ng_rol6" => "",
+          "ng_rol7" => "",
+          "ng_rol8" => "",
+          "ng_rol9" => "",
+          "ng_rol10" => "",
+          "ng_rol11" => "",
+          "wip" => "",
+          "eff" => "",
+          "loss%" => "",
+          "ril%" => "",
+          "rol%" => "",
+          "wip%" => "",
+          "total%" => ""
+        );
+        array_push($data["list"], $empty_row);
+      }
+
+      array_push($data["list"], $value);
+
+      $prev_dt_temp = $dt_temp;
+      $prev_shift_temp = $shift_temp;
+      $prev_line_temp = $line_temp;
     }
+    require(TEMPLATE_PATH . "/t_report_rol_dtl.php");
+  } else {
+    $template["group"] = "Report";
+    $template["menu"] = "NG ROL";
+    $data["list"] = array();
+    $data["temp"] = $report->getReportROL($date_from, $date_to, $shift, $line_id, $group_id, $model_id, $dies_no);
+    $prev_dt_temp = "";
+    $prev_shift_temp = "";
+    $prev_line_temp = "";
 
-    array_push($data["list"], $value);
+    foreach ($data["temp"] as $index => $value) {
+      $dt_temp = $value["prd_dt"];
+      $shift_temp = $value["pval1"];
+      $line_temp = $value["line_name"];
 
-    $prev_dt_temp = $dt_temp;
-    $prev_shift_temp = $shift_temp;
-    $prev_line_temp = $line_temp;
+      if ($index > 0 && ($dt_temp != $prev_dt_temp || $shift_temp != $prev_shift_temp || $line_temp != $prev_line_temp)) {
+        $empty_row = array(
+          "prd_dt" => "",
+          "pval1" => "",
+          "line_name" => "",
+          "group_id" => "",
+          "model_id" => "",
+          "dies_no" => "",
+          "tot_qty" => "",
+          "tot_ng" => "",
+          "ng_rol1" => "",
+          "ng_rol2" => "",
+          "ng_rol3" => "",
+          "ng_rol4" => "",
+          "ng_rol5" => "",
+          "ng_rol6" => "",
+          "ng_rol7" => "",
+          "ng_rol8" => "",
+          "ng_rol9" => "",
+          "ng_rol10" => "",
+          "ng_rol11" => "",
+          "wip" => "",
+          "eff" => "",
+          "loss%" => "",
+          "ril%" => "",
+          "rol%" => "",
+          "wip%" => "",
+          "total%" => ""
+        );
+        array_push($data["list"], $empty_row);
+      }
+
+      array_push($data["list"], $value);
+
+      $prev_dt_temp = $dt_temp;
+      $prev_shift_temp = $shift_temp;
+      $prev_line_temp = $line_temp;
+    }
+    require(TEMPLATE_PATH . "/t_report_rol.php");
   }
-  require(TEMPLATE_PATH . "/t_report_rol.php");
 }
