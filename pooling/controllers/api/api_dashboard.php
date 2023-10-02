@@ -58,13 +58,14 @@ if ($action == "api_dashboard_pooling") {
     . "chr_tim_syukka AS shipping_time, "
     . "CHR_COD_TOKISAKI AS customer_code, "
     . "CHR_MEI_NOUNYU AS customer_name, "
+    . "CHR_COD_UKEIRE AS recv_area, "
     . "chr_ngp_syukka+''+chr_tim_syukka AS dt_time, "
     . "int_nub_noubin AS cycle "
     . "FROM tt_gig_sykmeisai "
     . "WHERE chr_ngp_syukka+''+chr_tim_syukka BETWEEN '" . $today . $time_start . "' AND '" . $next_day . $time_end . "' "
     . "AND CHR_COD_TOKISAKI IN ('7A00016','7A00034','7A00003','7A00031','7A00035') "
     . "AND CHR_COD_UKEIRE IN ('NR-K','NR','EXP','6I','1L','AA','5B51') "
-    . "ORDER BY customer_name asc, dt_time asc";
+    . "ORDER BY customer_name asc, recv_area asc, dt_time asc";
   $stmt = $conn_sql_srv->prepare($sql);
   //$return["sql"] = $sql;
   $data_main = [];
@@ -103,6 +104,7 @@ if ($action == "api_dashboard_pooling") {
           $data_abnormal[$i]["sts"] = "1";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
+          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Delivery";
         }
 
@@ -113,6 +115,7 @@ if ($action == "api_dashboard_pooling") {
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
+          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Pulling";
         }
 
@@ -123,6 +126,7 @@ if ($action == "api_dashboard_pooling") {
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
+          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Pulling";
         }
 
@@ -133,6 +137,7 @@ if ($action == "api_dashboard_pooling") {
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
+          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Pulling";
         }
         //jika sudah delivery biru
@@ -141,6 +146,7 @@ if ($action == "api_dashboard_pooling") {
           $data_abnormal[$i]["sts"] = "0";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
+          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Normal";
         }
       } else {
@@ -152,6 +158,7 @@ if ($action == "api_dashboard_pooling") {
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
+          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Pulling";
         }
 
@@ -162,6 +169,7 @@ if ($action == "api_dashboard_pooling") {
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
+          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Pulling";
         }
 
@@ -172,30 +180,36 @@ if ($action == "api_dashboard_pooling") {
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
+          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Pulling";
         }
       }
+      $formatted_cust_name = str_replace(".", "", $row["customer_name"]);
+      $formatted_cust_name = str_replace("PT", "", $formatted_cust_name);
+      $formatted_cust_name = trim($formatted_cust_name);
+      $arr_cust_name = explode(" ", $formatted_cust_name);
+      $trimmed_cust_name = $arr_cust_name[0];
       if($i == 0) {
-        $cust_name = $row["customer_name"];
+        $cust_name = $row["customer_name"]." - ".$row["recv_area"];
         $js_time1_temp = $js_time1;
         $js_time2_temp = $js_time2;
         
         $data = [];
-        $data[0]["x"] = $row["customer_name"];
+        $data[0]["x"] = $trimmed_cust_name." - ".$row["recv_area"];
         $data[0]["y"] = [$js_time1, $js_time2];
         $data[0]["fillColor"] = $color;
         $data_main[$x]["name"] = $row["ldnum"]." / Cycle : ".$row["cycle"];
         $data_main[$x]["data"] = $data;
       } else {
-        if($cust_name == $row["customer_name"] && $js_time1_temp == $js_time1 && $js_time2_temp == $js_time2) {
+        if($cust_name == ($row["customer_name"]." - ".$row["recv_area"]) && $js_time1_temp == $js_time1 && $js_time2_temp == $js_time2) {
           $data_main[$x]["name"] .= ", ".$row["ldnum"]." / Cycle : ".$row["cycle"];
         } else {
-          $cust_name = $row["customer_name"];
+          $cust_name = $row["customer_name"]." - ".$row["recv_area"];
           $js_time1_temp = $js_time1;
           $js_time2_temp = $js_time2;
           $x++;
           $data = [];
-          $data[0]["x"] = $row["customer_name"];
+          $data[0]["x"] = $trimmed_cust_name." - ".$row["recv_area"];
           $data[0]["y"] = [$js_time1, $js_time2];
           $data[0]["fillColor"] = $color;
           $data_main[$x]["name"] = $row["ldnum"]." / Cycle : ".$row["cycle"];
@@ -225,10 +239,10 @@ if ($action == "api_dashboard_realtime") {
     }
   }
   $return["lead_time"] = $lead_time;
-  $today = date("Ymd");
-  // $today = "20230127";
-  $date_start = date("YmdHis",strtotime(date("Y-m-d H:i:s")) - (3600 * 6));
-  $date_end = date("YmdHis",strtotime(date("Y-m-d H:i:s")) + (3600 * 6));
+  $today = date("Y-m-d");
+  //$today = "2023-01-10";
+  $date_start = date("YmdHis",strtotime(date($today." H:i:s")) - (3600 * 6));
+  $date_end = date("YmdHis",strtotime(date($today." H:i:s")) + (3600 * 6));
   // $sql = "SELECT DISTINCT 
   //           chr_cod_sykmno AS ldnum,             
   //           chr_ngp_syukka AS shipping_date, 
@@ -244,13 +258,14 @@ if ($action == "api_dashboard_realtime") {
     . "chr_tim_syukka AS shipping_time, "
     . "CHR_COD_TOKISAKI AS customer_code, "
     . "CHR_MEI_NOUNYU AS customer_name, "
+    . "CHR_COD_UKEIRE AS recv_area, "
     . "chr_ngp_syukka+''+chr_tim_syukka AS dt_time, "
     . "int_nub_noubin AS cycle "
     . "FROM tt_gig_sykmeisai "
     . "WHERE chr_ngp_syukka+''+chr_tim_syukka BETWEEN '$date_start' AND '$date_end' "
     . "AND CHR_COD_TOKISAKI IN ('7A00016','7A00034','7A00003','7A00031','7A00035') "
     . "AND CHR_COD_UKEIRE IN ('NR-K','NR','EXP','6I','1L','AA','5B51') "
-    . "ORDER BY customer_name asc, dt_time asc";
+    . "ORDER BY customer_name asc, recv_area ASC, dt_time asc";
   $stmt = $conn_sql_srv->prepare($sql);
   $data_main = [];
   $i = 0;
@@ -288,6 +303,7 @@ if ($action == "api_dashboard_realtime") {
           $data_abnormal[$i]["sts"] = "1";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
+          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Delivery";
         }
 
@@ -298,6 +314,7 @@ if ($action == "api_dashboard_realtime") {
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
+          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Pulling";
         }
 
@@ -308,6 +325,7 @@ if ($action == "api_dashboard_realtime") {
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
+          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Pulling";
         }
 
@@ -318,6 +336,7 @@ if ($action == "api_dashboard_realtime") {
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
+          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Pulling";
         }
         //jika sudah delivery biru
@@ -326,6 +345,7 @@ if ($action == "api_dashboard_realtime") {
           $data_abnormal[$i]["sts"] = "0";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
+          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Normal";
         }
       } else {
@@ -337,6 +357,7 @@ if ($action == "api_dashboard_realtime") {
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
+          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Pulling";
         }
 
@@ -347,6 +368,7 @@ if ($action == "api_dashboard_realtime") {
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
+          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Pulling";
         }
 
@@ -357,6 +379,7 @@ if ($action == "api_dashboard_realtime") {
           $data_abnormal[$i]["sts"] = "0";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
+          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Normal";
         }
       }
@@ -364,28 +387,33 @@ if ($action == "api_dashboard_realtime") {
       // $data_main[$i]["y"] = [$js_time1,$js_time2];
       // $data_main[$i]["fillColor"] = $color;
       // $i++;
-      
+      $formatted_cust_name = str_replace(".", "", $row["customer_name"]);
+      $formatted_cust_name = str_replace("PT", "", $formatted_cust_name);
+      $formatted_cust_name = trim($formatted_cust_name);
+      $arr_cust_name = explode(" ", $formatted_cust_name);
+      $trimmed_cust_name = $arr_cust_name[0];
       if($i == 0) {
-        $cust_name = $row["customer_name"];
+        
+        $cust_name = $row["customer_name"]." - ".$row["recv_area"];
         $js_time1_temp = $js_time1;
         $js_time2_temp = $js_time2;
         
         $data = [];
-        $data[0]["x"] = $row["customer_name"];
+        $data[0]["x"] = $trimmed_cust_name." - ".$row["recv_area"];
         $data[0]["y"] = [$js_time1, $js_time2];
         $data[0]["fillColor"] = $color;
         $data_main[$x]["name"] = $row["ldnum"]." / Cycle : ".$row["cycle"];
         $data_main[$x]["data"] = $data;
       } else {
-        if($cust_name == $row["customer_name"] && $js_time1_temp == $js_time1 && $js_time2_temp == $js_time2) {
+        if($cust_name == ($row["customer_name"]." - ".$row["recv_area"]) && $js_time1_temp == $js_time1 && $js_time2_temp == $js_time2) {
           $data_main[$x]["name"] .= ", ".$row["ldnum"]." / Cycle : ".$row["cycle"];
         } else {
-          $cust_name = $row["customer_name"];
+          $cust_name = $row["customer_name"]." - ".$row["recv_area"];
           $js_time1_temp = $js_time1;
           $js_time2_temp = $js_time2;
           $x++;
           $data = [];
-          $data[0]["x"] = $row["customer_name"];
+          $data[0]["x"] = $trimmed_cust_name." - ".$row["recv_area"];
           $data[0]["y"] = [$js_time1, $js_time2];
           $data[0]["fillColor"] = $color;
           $data_main[$x]["name"] = $row["ldnum"]." / Cycle : ".$row["cycle"];

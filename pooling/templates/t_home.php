@@ -122,10 +122,11 @@ and open the template in the editor.
                       <table id="tbl_abnormal" class="table table-sm table-bordered table-striped">
                         <thead>
                           <tr>
-                            <th colspan="4">Abnormality</th>
+                            <th colspan="5">Abnormality</th>
                           </tr>
                           <tr>
                             <th>Customer</th>
+                            <th>Receiving Area</th>
                             <th>Loading List</th>
                             <th>Shipping DateTime</th>
                             <th>Status</th>
@@ -217,7 +218,13 @@ and open the template in the editor.
         type: 'datetime',
         labels: {
           datetimeUTC: false,
-          rotate: -45
+          /*rotate: -45,
+          rotateAlways: true,*/
+        }
+      },
+      yaxis: {
+        labels: {
+          rotate: 0
         }
       },
       stroke: {
@@ -275,8 +282,8 @@ and open the template in the editor.
     var abn_tbl = $("#tbl_abnormal").DataTable();
     
     $(document).ready(function () {
-      /*updateDashboard();*/
-      /*updateAnnotation();*/
+      updateDashboard();
+      updateAnnotation();
     });
 
     setInterval(function () {
@@ -339,7 +346,7 @@ and open the template in the editor.
             if(value.sts == "0") {
             } else {
               //append_data += "<tr><td>"+value.ldnum+"</td><td>"+value.status+"</td></tr>";
-              abn_tbl.row.add([value.customer,value.ldnum,value.dtime,value.status]);
+              abn_tbl.row.add([value.customer,value.recv_area,value.ldnum,value.dtime,value.status]);
             }
           });
           //$("#dt_abnormal").html(append_data);          
