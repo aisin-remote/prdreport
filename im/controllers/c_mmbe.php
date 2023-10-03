@@ -28,8 +28,13 @@ if($action == "mmbe") {
   if(isset($_GET["type"])) {
     $type = $_GET["type"];
   }
+  $matkl = null;
+  if(isset($_GET["matkl"])) {
+    $matkl = $_GET["matkl"];
+  }
   
-  $data["list"] = $class->getList($matnr, $werks, $lgort, $type);
+  $data["matkls"] = $cMara->getGroup();
+  $data["list"] = $class->getList($matnr, $werks, $lgort, $type, $matkl);
   require( TEMPLATE_PATH . "/t_mmbe.php" );
 }
 ?>

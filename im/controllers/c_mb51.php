@@ -36,8 +36,13 @@ if($action == "mb51") {
   if(isset($_GET["type"])) {
     $type = $_GET["type"];
   }
+  $matkl = null;
+  if(isset($_GET["matkl"])) {
+    $matkl = $_GET["matkl"];
+  }
   
   $data["list"] = $class->getList($budat_from, $budat_to, $matnr, $werks, $lgort, $type);
+  $data["matkls"] = $cMara->getGroup();
   require( TEMPLATE_PATH . "/t_mb51.php" );
   unset($data["list"]);
 }

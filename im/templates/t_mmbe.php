@@ -178,7 +178,7 @@ and open the template in the editor.
                 </div>
               </div>
               <div class="form-group row">
-                <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Type Material</label>
+                <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Material Type</label>
                 <div class="col-lg-10 col-md-9 col-sm-12">
                   <select name="type" class="form-control modal_select2" id="type">
                     <option value="">Please Select Type</option>
@@ -187,6 +187,27 @@ and open the template in the editor.
                   </select>
                 </div>
               </div>
+              
+              <div class="form-group row">
+                <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Material Group</label>
+                <div class="col-lg-10 col-md-9 col-sm-12">
+                  <select id="matkl" name="matkl" class="form-control">
+                    <option value='' selected>SELECT MATERIAL GROUP</option>
+                    <?php
+                    if (!empty($data["matkls"])) {
+                      foreach ($data["matkls"] as $grp) {
+                        if ($grp["matkl"] == $matkl) {
+                          echo "<option value='" . $grp["matkl"] . "' selected>" . $grp["matkl"] . " - " . $grp["name1"] . "</option>";
+                        } else {
+                          echo "<option value='" . $grp["matkl"] . "'>" . $grp["matkl"] . " - " . $grp["name1"] . "</option>";
+                        }
+                      }
+                    }
+                    ?>
+                  </select>
+                </div>
+              </div>
+              
               <div class="form-group row">
                 <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Material</label>
                 <div class="col-lg-10 col-md-9 col-sm-12">
@@ -269,7 +290,8 @@ and open the template in the editor.
         type: "GET",
         url: "?action=api_get_material",
         data: {
-          type: $("#type").val()
+          type: $("#type").val(),
+          matkl: $("#matkl").val()
         },
         dataType: "JSON",
         success: function (response) {
@@ -278,9 +300,27 @@ and open the template in the editor.
             $("#matnr").append("<option value='" + field.matnr + "'>" + field.matnr + " - " + field.name1 + " " + field.backno + "</option>");
           });
         }
-      })
-    })
-
+      });
+    });
+    
+    $("#matkl").change(function(){
+      $.ajax({
+        type: "GET",
+        url: "?action=api_get_material",
+        data: {
+          type: $("#type").val(),
+          matkl: $("#matkl").val()
+        },
+        dataType: "JSON",
+        success: function (response) {
+          $("#matnr").html("<option value=''>Please Select Material</option>");
+          $.each(response, function (i, field) {
+            $("#matnr").append("<option value='" + field.matnr + "'>" + field.matnr + " - " + field.name1 + " " + field.backno + "</option>");
+          });
+        }
+      });
+    });
+    
     function updateLgort() {
       $("#lgort").html("<option value=''>Please Select S.Loc</option>");
       $.getJSON("?action=api_wms_get_sloc", { werks: $("#werks").val() }, function (result) {
