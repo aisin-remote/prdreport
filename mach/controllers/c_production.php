@@ -187,6 +187,9 @@ if ($action == "daily_production_entry") {
             } else if ($usr == "SUPERVISOR") {
               $op_role = "SUPERVISOR";
               break;
+            } else if ($usr == "ADMIN") {
+              $op_role = "ADMIN";
+              break;
             }
           }
         }
