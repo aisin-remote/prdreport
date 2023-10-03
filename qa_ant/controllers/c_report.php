@@ -25,9 +25,17 @@ if ($action == "report") {
         $type = $_GET["type"];
     }
 
-    $data["list"] = $report->getList($date_from, $date_to, $shift, $type);
-    $data_type = $check->getTypeList();
-    $data_shift = $check->getShiftList();
-    require(TEMPLATE_PATH . "/t_report_list.php");
+    if (isset($_GET["date"])) {
+        $template["menu"] = "Checksheet Detail";
+        $data["list"] = $report->getListDtl($_GET["date"], $date_to, $_GET["shift"], $_GET["type"]);
+        $data_type = $check->getTypeList();
+        $data_shift = $check->getShiftList();
+        require(TEMPLATE_PATH . "/t_report_detail.php");
+    } else {
+        $data["list"] = $report->getList($date_from, $date_to, $shift, $type);
+        $data_type = $check->getTypeList();
+        $data_shift = $check->getShiftList();
+        require(TEMPLATE_PATH . "/t_report_list.php");
+    }
 }
 ?>

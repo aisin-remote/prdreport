@@ -33,18 +33,19 @@ class ChecklistGroup {
     return $return;
   }
   
-  function insert($param = []) {
+  function insert($param) {
     $return = array();
     if(empty($param)) {
       $return["status"] = false;
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
-      $sql = "INSERT INTO qas_ant.m_ckgrp (grp_id, grp_no, name1) values (:grp_id, :grp_no, :name1) ";
+      $sql = "INSERT INTO qas_ant.m_ckgrp (grp_id, grp_no, name1, img) values ('".$param["grp_id"]."', '".$param["grp_no"]."', '".$param["name1"]."', '".$param["img"]."') ";
       $stmt = $conn->prepare($sql);
-      $stmt->bindValue(":grp_id", strtoupper($param["grp_id"]), PDO::PARAM_STR);
-      $stmt->bindValue(":grp_no", $param["grp_no"], PDO::PARAM_STR);
-      $stmt->bindValue(":name1", $param["name1"], PDO::PARAM_STR);
+      // $stmt->bindValue(":grp_id", strtoupper($param["grp_id"]), PDO::PARAM_STR);
+      // $stmt->bindValue(":grp_no", $param["grp_no"], PDO::PARAM_STR);
+      // $stmt->bindValue(":name1", $param["name1"], PDO::PARAM_STR);
+      // $stmt->bindValue(":img", $param["img"], PDO::PARAM_STR);
       if($stmt->execute()) {
         $return["status"] = true;
       } else {
@@ -65,12 +66,13 @@ class ChecklistGroup {
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
-      $sql = "UPDATE qas_ant.m_ckgrp SET grp_no=:grp_no, name1=:name1 "
+      $sql = "UPDATE qas_ant.m_ckgrp SET grp_no=:grp_no, name1=:name1, img=:img "
               . "WHERE grp_id = :grp_id ";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":grp_id", strtoupper($param["grp_id"]), PDO::PARAM_STR);
       $stmt->bindValue(":grp_no", $param["grp_no"], PDO::PARAM_STR);
       $stmt->bindValue(":name1", $param["name1"], PDO::PARAM_STR);
+      $stmt->bindValue(":img", $param["img"], PDO::PARAM_STR);
       if($stmt->execute()) {
         $return["status"] = true;
       } else {

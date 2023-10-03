@@ -60,18 +60,21 @@ and open the template in the editor.
                                                     <th class="text-nowrap">Type</th>
                                                     <th class="text-nowrap">Part No.</th>
                                                     <th class="text-center text-nowrap">Created By</th>
+                                                    <th class="text-center text-nowrap">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 <?php
                                                 if (!empty($data["list"])) {
                                                     foreach ($data["list"] as $list) {
+                                                        $date = date_create($list["date1"]);
                                                         echo "<tr>"
                                                             . "<td class='text-nowrap'>" . $list["date"] . "</td>"
                                                             . "<td class='text-nowrap'>" . $list["shift_name"] . "</td>"
                                                             . "<td class='text-nowrap'>" . $list["type_name"] . "</td>"
                                                             . "<td class='text-nowrap'>" . $list["part_no"] . "</td>"
                                                             . "<td class='text-center text-nowrap'>" . $list["crtby"] . "</td>"
+                                                            . "<td class='text-center text-nowrap'><a href='?action=" . $action . "&date=" . date_format($date,"Ymd") . "&shift=" . $list["shift"] . "&type=".$list["type1"]."'><i class='material-icons'>visibility</i></a></td>"
                                                             . "</tr>";
                                                     }
                                                 }
@@ -176,7 +179,7 @@ and open the template in the editor.
                     "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
                 buttons: [{
                     extend: 'excel',
-                    title: "master_process_name",
+                    title: "report_checksheet",
                     className: 'btn btn-success btn-sm',
                     text: '<i class="material-icons">download</i>Download Excel'
                 }, {
@@ -189,7 +192,7 @@ and open the template in the editor.
                 }
                 ]
             });
-            
+
             $(".datepicker").flatpickr({
                 altInput: true,
                 altFormat: "d-m-Y",

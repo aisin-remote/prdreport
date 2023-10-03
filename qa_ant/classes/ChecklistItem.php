@@ -50,8 +50,8 @@ class ChecklistItem {
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
-      $sql = "INSERT INTO qas_ant.m_ckitm (itm_id, grp_id, mdev_id, itm_no, name1, std_min, std_max, std_uom, crt_dt, crt_by) "
-              . "values (:itm_id, :grp_id, :mdev_id, :itm_no, :name1, :std_min, :std_max, :std_uom, CURRENT_TIMESTAMP, :crt_by) ";
+      $sql = "INSERT INTO qas_ant.m_ckitm (itm_id, grp_id, mdev_id, itm_no, name1, std_min, std_max, std_uom, crt_dt, crt_by, img) "
+              . "values (:itm_id, :grp_id, :mdev_id, :itm_no, :name1, :std_min, :std_max, :std_uom, CURRENT_TIMESTAMP, :crt_by, :img) ";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":itm_id", $param["itm_id"], PDO::PARAM_STR);
       $stmt->bindValue(":grp_id", $param["grp_id"], PDO::PARAM_STR);
@@ -62,6 +62,7 @@ class ChecklistItem {
       $stmt->bindValue(":std_max", $param["std_max"], PDO::PARAM_STR);
       $stmt->bindValue(":std_uom", $param["std_uom"], PDO::PARAM_STR);
       $stmt->bindValue(":crt_by", $param["crt_by"], PDO::PARAM_STR);
+      $stmt->bindValue(":img", $param["img"], PDO::PARAM_STR);
       
       if($stmt->execute()) {
         $return["status"] = true;
@@ -83,7 +84,7 @@ class ChecklistItem {
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
-      $sql = "UPDATE qas_ant.m_ckitm SET grp_id=:grp_id, mdev_id=:mdev_id, itm_no=:itm_no, name1=:name1, std_min=:std_min, std_max=:std_max, std_uom=:std_uom, crt_by=:crt_by "
+      $sql = "UPDATE qas_ant.m_ckitm SET grp_id=:grp_id, mdev_id=:mdev_id, itm_no=:itm_no, name1=:name1, std_min=:std_min, std_max=:std_max, std_uom=:std_uom, crt_by=:crt_by, img = :img "
               . "WHERE itm_id = :itm_id ";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":itm_id", $param["itm_id"], PDO::PARAM_STR);
@@ -95,6 +96,7 @@ class ChecklistItem {
       $stmt->bindValue(":std_max", $param["std_max"], PDO::PARAM_STR);
       $stmt->bindValue(":std_uom", $param["std_uom"], PDO::PARAM_STR);
       $stmt->bindValue(":crt_by", $param["crt_by"], PDO::PARAM_STR);
+      $stmt->bindValue(":img", $param["img"], PDO::PARAM_STR);
       if($stmt->execute()) {
         $return["status"] = true;
       } else {

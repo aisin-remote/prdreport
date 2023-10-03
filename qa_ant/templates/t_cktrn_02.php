@@ -114,15 +114,17 @@ and open the template in the editor.
                           $text = "";
                         }
 
-                        echo "<tr class='" . $bg . "' id='trow_" . $itm["itm_id"] . "'>"
-                          . "<td class='align-middle " . $text . "'>" . $itm["itm_id"] . "</td>"
-                          . "<td class='align-middle " . $text . "'>" . $itm["grp_no"] . ". " . $itm["grp_name"] . "</td>"
-                          . "<td class='align-middle " . $text . "'>" . $itm["name1"] . "</td>"
-                          . "<td class='align-middle text-center " . $text . "'><span id='std_min_" . $itm["itm_id"] . "'>" . $itm["std_min"] . "</span></td>"
-                          . "<td class='align-middle text-center " . $text . "'><span id='std_max_" . $itm["itm_id"] . "'>" . $itm["std_max"] . "</span></td>"
-                          . "<td class='align-middle text-center " . $text . "'>" . $itm["std_uom"] . "</td>"
+                        echo "<tr class='' id='trow_" . $itm["itm_id"] . "'>"
+                          . "<td class='align-middle'>" . $itm["itm_id"] . "</td>"
+                          . "<td class='align-middle'>" . $itm["grp_no"] . ". " . $itm["grp_name"] . "</td>"
+                          . "<td class='align-middle'>" . $itm["name1"] . "</td>"
+                          . "<td class='align-middle text-center'><span id='std_min_" . $itm["itm_id"] . "'>" . $itm["std_min"] . "</span></td>"
+                          . "<td class='align-middle text-center'><span id='std_max_" . $itm["itm_id"] . "'>" . $itm["std_max"] . "</span></td>"
+                          . "<td class='align-middle text-center'>" . $itm["std_uom"] . "</td>"
                           . "<td class='align-middle text-center'><input onchange='judgement(\"" . $itm["itm_id"] . "\")' class='form-control form-control-sm text-center' type='number' id='actual_" . $itm["itm_id"] . "' name='actual[" . $itm["itm_id"] . "]' value='" . $value_act . "' step='any'></td>"
-                          . "<td class='align-middle text-center'><input class='form-control form-control-sm text-center' type='text' id='result1_" . $itm["itm_id"] . "' name='result1[" . $itm["itm_id"] . "]' value='" . $value_jud . "' readonly></td>"
+                          . "<td class='align-middle text-center'><input class='form-control form-control-sm text-center " . $bg . " " . $text . "' type='text' id='result1_" . $itm["itm_id"] . "' name='result1[" . $itm["itm_id"] . "]' value='" . $value_jud . "' readonly></td>"
+                          . "<td class='align-middle text-center'><button type='button' class='btn btn-primary btn-sm btn-block' onclick='showImage(\"" . $itm["img"] . "\")' tabindex='-1'><i
+                          class='material-icons'>image</i></button></td>"
                           . "</tr>";
                       }
                     }
@@ -161,6 +163,24 @@ and open the template in the editor.
           </form>
         </div>
       </main>
+      <div class="modal fade" id="visual" data-backdrop="static" data-keyboard="false" tabindex="-1"
+        aria-labelledby="visualLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="visualLabel">Image</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <center>
+                <img id='output' class='cropit-preview' width='1000' height='300' src=''>
+              </center>
+            </div>
+          </div>
+        </div>
+      </div>
       <?php include 'common/t_footer.php'; ?>
     </div>
   </div>
@@ -185,10 +205,12 @@ and open the template in the editor.
         }
       });
 
-      $('body').on('keydown', 'input, select, button', function (e) {
+      $(".cropit-preview").EZView();
+
+      $('body').on('keydown', 'input', function (e) {
         if (e.which === 13) {
           var self = $(this), form = self.parents('form:eq(0)'), focusable, next;
-          focusable = form.find('input,a,select,button,textarea').filter(':not([readonly])');
+          focusable = form.find('input').filter(':not([readonly])');
           next = focusable.eq(focusable.index(this) + 1);
           if (next.length) {
             next.focus();
@@ -197,6 +219,13 @@ and open the template in the editor.
         }
       });
     });
+
+    function showImage(img) {
+      $("#output").attr("src", "data:image/jpeg;base64," + img);
+      $('#visual').modal({
+        keyboard: false
+      });
+    }
 
     $("#shift").on("change", function () {
       $("#myform").submit();
@@ -212,12 +241,12 @@ and open the template in the editor.
       var actual = parseFloat($("#actual_" + itm_id).val());
 
       var result1 = "OK";
-      $("#trow_" + itm_id).addClass("bg-success");
-      $("#trow_" + itm_id).addClass("bg-success text-white");
+      $("#result1_" + itm_id).addClass("bg-success");
+      $("#result1_" + itm_id).addClass("bg-success text-white");
       if (actual < std_min || actual > std_max) {
         result1 = "NG";
-        $("#trow_" + itm_id).addClass("bg-danger");
-        $("#trow_" + itm_id).addClass("bg-danger text-white");
+        $("#result1_" + itm_id).addClass("bg-danger");
+        $("#result1_" + itm_id).addClass("bg-danger text-white");
       }
       $("#result1_" + itm_id).val(result1);
     }
