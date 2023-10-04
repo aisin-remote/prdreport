@@ -106,6 +106,7 @@ and open the template in the editor.
                             <th>Customer</th>
                             <th>Receiving Area</th>
                             <th>Loading List</th>
+                            <th>Cycle</th>
                             <th>Shipping DateTime</th>
                             <th>Status</th>
                           </tr>
@@ -324,7 +325,7 @@ and open the template in the editor.
             if(value.sts == "0") {
             } else {
               //append_data += "<tr><td>"+value.ldnum+"</td><td>"+value.status+"</td></tr>";
-              abn_tbl.row.add([value.customer,value.recv_area,value.ldnum,value.dtime,value.status]);
+              abn_tbl.row.add([value.customer,value.recv_area,value.ldnum,value.cycle,value.dtime,value.status]);
             }
           });
           //$("#dt_abnormal").html(append_data);          

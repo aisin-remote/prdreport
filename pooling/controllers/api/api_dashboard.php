@@ -65,7 +65,7 @@ if ($action == "api_dashboard_pooling") {
     . "WHERE chr_ngp_syukka+''+chr_tim_syukka BETWEEN '" . $today . $time_start . "' AND '" . $next_day . $time_end . "' "
     . "AND CHR_COD_TOKISAKI IN ('7A00016','7A00034','7A00003','7A00031','7A00035') "
     . "AND CHR_COD_UKEIRE IN ('NR-K','NR','EXP','6I','1L','AA','5B51') "
-    . "ORDER BY customer_name asc, recv_area asc, dt_time asc";
+    . "ORDER BY customer_name asc, recv_area asc, cycle asc, dt_time asc";
   $stmt = $conn_sql_srv->prepare($sql);
   //$return["sql"] = $sql;
   $data_main = [];
@@ -101,6 +101,7 @@ if ($action == "api_dashboard_pooling") {
         if ($cek_ldlist["stats"] == "C") {
           $color = "#00E396";
           $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "1";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
@@ -112,6 +113,7 @@ if ($action == "api_dashboard_pooling") {
         if ($cek_ldlist["stats"] == "N" && $jam_now > $js_time2) {
           $color = "#FF4560";
           $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
@@ -123,6 +125,7 @@ if ($action == "api_dashboard_pooling") {
         if ($cek_ldlist["stats"] == "N" && $jam_now < $js_time2 && $js_time2 < $jam_3p) {
           $color = "#FEB019";
           $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
@@ -134,6 +137,7 @@ if ($action == "api_dashboard_pooling") {
         if ($cek_ldlist["stats"] == "N" && $jam_now < $js_time2 && $js_time2 > $jam_3p) {
           $color = "#b5b5b5";
           $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
@@ -142,7 +146,9 @@ if ($action == "api_dashboard_pooling") {
         }
         //jika sudah delivery biru
         if ($cek_ldlist["dstat"] == "D") {
-          $color = "#03adfc";$data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $color = "#03adfc";
+          $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "0";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
@@ -155,6 +161,7 @@ if ($action == "api_dashboard_pooling") {
         if ($jam_now > $js_time2) {
           $color = "#FF4560";
           $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
@@ -166,6 +173,7 @@ if ($action == "api_dashboard_pooling") {
         if ($js_time2 > $jam_now && $js_time1 < $jam_3p) {
           $color = "#FEB019";
           $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
@@ -177,6 +185,7 @@ if ($action == "api_dashboard_pooling") {
         if ($js_time2 > $jam_now && $js_time2 > $jam_3p) {
           $color = "#b5b5b5";
           $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
@@ -240,7 +249,7 @@ if ($action == "api_dashboard_realtime") {
   }
   $return["lead_time"] = $lead_time;
   $today = date("Y-m-d");
-  //$today = "2023-01-10";
+  //$today = "2023-08-10";
   $date_start = date("YmdHis",strtotime(date($today." H:i:s")) - (3600 * 6));
   $date_end = date("YmdHis",strtotime(date($today." H:i:s")) + (3600 * 6));
   // $sql = "SELECT DISTINCT 
@@ -265,7 +274,7 @@ if ($action == "api_dashboard_realtime") {
     . "WHERE chr_ngp_syukka+''+chr_tim_syukka BETWEEN '$date_start' AND '$date_end' "
     . "AND CHR_COD_TOKISAKI IN ('7A00016','7A00034','7A00003','7A00031','7A00035') "
     . "AND CHR_COD_UKEIRE IN ('NR-K','NR','EXP','6I','1L','AA','5B51') "
-    . "ORDER BY customer_name asc, recv_area ASC, dt_time asc";
+    . "ORDER BY customer_name asc, recv_area ASC, cycle asc, dt_time asc";
   $stmt = $conn_sql_srv->prepare($sql);
   $data_main = [];
   $i = 0;
@@ -300,6 +309,7 @@ if ($action == "api_dashboard_realtime") {
         if ($cek_ldlist["stats"] == "C") {
           $color = "#00E396";
           $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "1";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
@@ -311,6 +321,7 @@ if ($action == "api_dashboard_realtime") {
         if ($cek_ldlist["stats"] == "N" && $jam_now > $js_time2) {
           $color = "#FF4560";
           $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
@@ -322,6 +333,7 @@ if ($action == "api_dashboard_realtime") {
         if ($cek_ldlist["stats"] == "N" && $jam_now < $js_time2 && $js_time2 < $jam_3p) {
           $color = "#FEB019";
           $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
@@ -333,6 +345,7 @@ if ($action == "api_dashboard_realtime") {
         if ($cek_ldlist["stats"] == "N" && $jam_now < $js_time2 && $js_time2 > $jam_3p) {
           $color = "#b5b5b5";
           $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
@@ -341,7 +354,9 @@ if ($action == "api_dashboard_realtime") {
         }
         //jika sudah delivery biru
         if ($cek_ldlist["dstat"] == "D") {
-          $color = "#03adfc";$data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $color = "#03adfc";
+          $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "0";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
@@ -354,6 +369,7 @@ if ($action == "api_dashboard_realtime") {
         if ($jam_now > $js_time2) {
           $color = "#FF4560";
           $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
@@ -365,6 +381,7 @@ if ($action == "api_dashboard_realtime") {
         if ($js_time2 > $jam_now && $js_time1 < $jam_3p) {
           $color = "#FEB019";
           $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
@@ -376,6 +393,7 @@ if ($action == "api_dashboard_realtime") {
         if ($js_time2 > $jam_now && $js_time2 > $jam_3p) {
           $color = "#b5b5b5";
           $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "0";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
@@ -402,11 +420,11 @@ if ($action == "api_dashboard_realtime") {
         $data[0]["x"] = $trimmed_cust_name." - ".$row["recv_area"];
         $data[0]["y"] = [$js_time1, $js_time2];
         $data[0]["fillColor"] = $color;
-        $data_main[$x]["name"] = $row["ldnum"]." / Cycle : ".$row["cycle"];
+        $data_main[$x]["name"] = $row["cycle"];
         $data_main[$x]["data"] = $data;
       } else {
         if($cust_name == ($row["customer_name"]." - ".$row["recv_area"]) && $js_time1_temp == $js_time1 && $js_time2_temp == $js_time2) {
-          $data_main[$x]["name"] .= ", ".$row["ldnum"]." / Cycle : ".$row["cycle"];
+          $data_main[$x]["name"] = $row["cycle"];
         } else {
           $cust_name = $row["customer_name"]." - ".$row["recv_area"];
           $js_time1_temp = $js_time1;
@@ -416,7 +434,7 @@ if ($action == "api_dashboard_realtime") {
           $data[0]["x"] = $trimmed_cust_name." - ".$row["recv_area"];
           $data[0]["y"] = [$js_time1, $js_time2];
           $data[0]["fillColor"] = $color;
-          $data_main[$x]["name"] = $row["ldnum"]." / Cycle : ".$row["cycle"];
+          $data_main[$x]["name"] = $row["cycle"];
           $data_main[$x]["data"] = $data;
         }
       }

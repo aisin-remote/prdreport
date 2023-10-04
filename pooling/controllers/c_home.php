@@ -161,7 +161,7 @@ if($action == "home_realtime") {
   }
   $today = date("Ymd");
   //$today = "20230127"; //buat testing doang
-  $sql = "SELECT DISTINCT 
+  /*$sql = "SELECT DISTINCT 
             chr_cod_sykmno AS ldnum,             
             chr_ngp_syukka AS shipping_date, 
             chr_tim_syukka AS shipping_time, 
@@ -235,6 +235,8 @@ if($action == "home_realtime") {
       $i++;
     }
   }
+   * 
+   */
     
   require( TEMPLATE_PATH . "/t_home2.php" );
 }
