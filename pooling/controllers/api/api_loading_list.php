@@ -50,15 +50,18 @@ if($action == "api_get_ldlist") {
       //cek material apakah sudah ada
       foreach($data as $row) {
         $cek_mat = $c_mara->isExist($row["i_matnr"]);
-        if($cek_mat == 0) {
-          $param_mat = [];
-          $param_mat["matnr"] = trim($row["i_matnr"]);
-          $param_mat["matn1"] = trim($row["c_matnr"]);
-          $param_mat["name1"] = trim($row["maktx"]);
-          $param_mat["crt_by"] = $crt_by;
+        $param_mat = [];
+        $param_mat["matnr"] = trim($row["i_matnr"]);
+        $param_mat["matn1"] = trim($row["c_matnr"]);
+        $param_mat["name1"] = trim($row["maktx"]);
+        $param_mat["crt_by"] = $crt_by;        
+        $param_mat["chg_by"] = $crt_by;            
+        $param_mat["back_no"] = trim($row["back_no"]);
+        if($cek_mat == 0) {          
           $c_mara->insert($param_mat);
         } else {
-          
+          //jika sudah ada update data
+          $c_mara->update($param_mat);
         }
       }
       
@@ -83,6 +86,7 @@ if($action == "api_get_ldlist") {
         $param_itm[$i]["menge"] = $ld["kanban_qty"];
         $param_itm[$i]["perpack"] = $ld["perpack_qty"];
         $param_itm[$i]["totqty"] = $ld["total_qty"];
+        $param_itm[$i]["back_no"] = $ld["back_no"];
         $i++;
       }
       $class->insertItem($ldnum, $param_itm);      
@@ -264,6 +268,8 @@ if($action == "api_save_ldlist_s") {
     $param_avc["npk"] = $data_kanban["crt_by"];
     $param_avc["access_token"] = $cAvic->getAuthToken($data_kanban["crt_by"]);
     $cAvic->insertAvicenna($param_avc);
+    
+    $cAvic->hitApiRts("PULL", $param_avc["back_number"], $loading_list[0]["perpack"], $data_kanban["crt_by"]);
   }
   //end of insert avicenna
   //insert detail

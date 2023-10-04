@@ -57,8 +57,8 @@ class Avicenna {
       curl_setopt($curl, CURLOPT_URL, $url);
       curl_setopt($curl, CURLOPT_POST, $post);
       curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-      curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 10);
-      curl_setopt($curl, CURLOPT_TIMEOUT, 10);
+      curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 30);
+      curl_setopt($curl, CURLOPT_TIMEOUT, 30);
       curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
       curl_setopt($curl, CURLOPT_POSTFIELDS, $body);
       curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
@@ -124,8 +124,8 @@ class Avicenna {
       curl_setopt($curl, CURLOPT_URL, $url);
       curl_setopt($curl, CURLOPT_POST, $post);
       curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-      curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 5);
-      curl_setopt($curl, CURLOPT_TIMEOUT, 5);
+      curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 30);
+      curl_setopt($curl, CURLOPT_TIMEOUT, 30);
       curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
       curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
       curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
@@ -189,6 +189,62 @@ class Avicenna {
     $stmt = null;
     $conn = null;
     return $status;
+  }
+  
+  public function hitApiRts($line, $back_no, $qty_per_box, $crt_by) {
+    $data = [];
+    $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
+    $sql = "SELECT * FROM m_param WHERE pid = 'AIIA_API' AND seq = '1' ";
+    $url = "";
+    $method = "";
+    $post = false;
+    $stmt = $conn->prepare($sql);
+    if($stmt->execute()) {
+      while($row = $stmt->fetch(PDO::FETCH_ASSOC)) { 
+        $url = $row["pval1"];
+        $method = $row["pval2"];
+        if($method == "POST") {
+          $post = true;
+        }
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    
+    if(!empty($url)) {
+      $url = str_replace("{line}", $line, $url);
+      $url = str_replace("{back_number}", $back_no, $url);
+      $url = str_replace("{qty_per_box}", $qty_per_box, $url);
+      $curl = curl_init();
+      
+      $headers = [
+        "Content-Type: application/json",
+        "User-Agent: PostmanRuntime/7.31.1",
+        "Accept: appication/json",
+        "Connection: keep-alive"
+      ];
+      
+      curl_setopt($curl, CURLOPT_URL, $url);
+      curl_setopt($curl, CURLOPT_POST, $post);
+      curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+      curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 30);
+      curl_setopt($curl, CURLOPT_TIMEOUT, 30);
+      curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+      curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+      curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+      
+      $result = curl_exec($curl);
+      $param_log = [];
+      $param_log["api_url"] = $url;
+      $param_log["api_body"] = "";
+      $param_log["api_response"] = $result;
+      $param_log["crt_by"] = $crt_by;
+      $this->insertApiLog($param_log);
+      
+      curl_close($curl);
+      $data = json_decode($result, 1);
+    }
+    return json_encode($data);
   }
 }
 

@@ -79,11 +79,11 @@ class LoadingList {
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
-      $sql = "INSERT INTO t_io_ldlist_i (ldnum, ldseq, matnr, matn1, menge, wmeng, stats, perpack, totqty) "
+      $sql = "INSERT INTO t_io_ldlist_i (ldnum, ldseq, matnr, matn1, menge, wmeng, stats, perpack, totqty, back_no) "
               . "values ";
       $i = 1;
       foreach($param as $row) {
-        $arr_insert[] = "('$ldnum','".$i."','".$row["matnr"]."','".$row["matn1"]."','".$row["menge"]."','0','N', '".$row["perpack"]."', '".$row["totqty"]."')";
+        $arr_insert[] = "('$ldnum','".$i."','".$row["matnr"]."','".$row["matn1"]."','".$row["menge"]."','0','N', '".$row["perpack"]."', '".$row["totqty"]."', '".$row["back_no"]."')";
         $i++;
       }
       $sql .= implode(",",$arr_insert);
@@ -189,6 +189,7 @@ class LoadingList {
             CHR_COD_TKS_NOUBAN AS pds_number, 
             CHR_NUB_HINMOKU_TOK AS c_matnr, 
             CHR_NUB_HMK_HYP AS i_matnr, 
+            CHR_COD_SEBANGOU AS back_no, 
             CHR_MEI_HINMEI AS maktx, 
             CHR_COD_SEBANGOU_TOK AS c_part_id, 
             CHR_COD_SEBANGOU AS i_part_id, 
