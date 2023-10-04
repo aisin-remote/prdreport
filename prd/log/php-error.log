@@ -149,3 +149,7 @@ LINE 1: ...id, prd_dt, shift, prd_seq, empid, app_id, stop_seq) VALUES
 [05-May-2023 14:29:14 Asia/Jakarta] ERROR:  syntax error at end of input
 LINE 1: ...id, prd_dt, shift, prd_seq, empid, app_id, stop_seq) VALUES 
                                                                        ^
+[04-Oct-2023 15:39:49 Asia/Jakarta] array_map() expects at least 2 arguments, 1 given
+[04-Oct-2023 16:13:27 Asia/Jakarta] array_map() expects at least 2 arguments, 1 given
+[04-Oct-2023 16:32:49 Asia/Jakarta] PDO::prepare(): Argument #1 ($query) cannot be empty
+[04-Oct-2023 16:33:30 Asia/Jakarta] PDO::prepare(): Argument #1 ($query) cannot be empty

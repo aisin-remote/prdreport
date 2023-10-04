@@ -85,6 +85,7 @@ and open the template in the editor.
                                                 <?php
                                                 if (!empty($data["list"])) {
                                                     foreach ($data["list"] as $list) {
+                                                      $delete_button = "<button onclick='deleteContent(\"".$list["shift_id"]."\",\"".$list["time_id"]."\",\"".$list["srna_id"]."\",\"".$list["app_id"]."\")' type='button' class='ml-2 btn btn-link text-danger'><i class='material-icons'>delete</i> del</button>";
                                                         echo "<tr>"
                                                             . "<td class='align-middle'>" . $list["shift_id"] . "</td>"
                                                             . "<td class='align-middle'>" . $list["srna_id"] . " - " . $list["srna_name"] . "</td>"
@@ -93,7 +94,8 @@ and open the template in the editor.
                                                             . "<td class='align-middle'>" . $list["end_time"] . "</td>"
                                                             . "<td class='align-middle'>" . $list["stop_time"] . "</td>"
                                                             . "<td class='text-center'>"
-                                                            . "<a href='?action=$action&id=" . $list["shift_id"] . "&id2=" . $list["time_id"] . "&id3=" . $list["srna_id"] . "' class='btn btn-outline-dark btn-xs text-center mb-1'><i class='material-icons'>edit</i> edit</a>"
+                                                            . "<a href='?action=$action&id=" . $list["shift_id"] . "&id2=" . $list["time_id"] . "&id3=" . $list["srna_id"] . "' class='btn btn-link text-center'><i class='material-icons'>edit</i> edit</a>"
+                                                            . $delete_button   
                                                             . "</td>"
                                                             . "</tr>";
                                                     }
@@ -134,9 +136,39 @@ and open the template in the editor.
                     exportOptions: {
                         columns: [0, 1, 2, 3]
                     }
-                }, ]
+                } ]
             });
         });
+        
+        function deleteContent(shift_id, time_id, srna_id, app_id) {
+          var cnf = confirm("Apakah anda yakin menghapus konten ini? ["+shift_id+","+time_id+","+srna_id+","+app_id+"]");
+          if(cnf) {
+            $.ajax({
+              type: 'POST',
+              url: '?action=api_del_shift_time',
+              data: {
+                shift_id:shift_id,
+                time_id:time_id,
+                srna_id:srna_id,
+                app_id:app_id
+              },
+              success: function (response) {
+                // handle the response here
+                if (response.status == true) {
+                  alert(response.message);
+                  location.reload();
+                } else {
+                  alert(response.message);
+                }
+              },
+              error: function (error) {
+                // handle the error here
+                console.log(error.responseText);
+              },
+              dataType: 'json'
+            });
+          }
+        }
     </script>
 </body>
 
