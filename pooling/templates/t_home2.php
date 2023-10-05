@@ -42,7 +42,7 @@ and open the template in the editor.
                       </div>
                       <div class="col-6">
                         <div id="title" class="text-ega-blue text-center">
-                          <h4 class='mb-3' style="font-weight: 700; ">DELIVERY MONITORING SYSTEM</h4>
+                          <h4 class='mb-3' style="font-weight: 700; ">DELIVERY CONTROL BOARD</h4>
                         </div>
                       </div>
                       <div class="col-3">

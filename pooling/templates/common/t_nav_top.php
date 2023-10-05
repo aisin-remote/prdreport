@@ -5,7 +5,7 @@
   <button class="btn btn-link btn-sm order-1 order-lg-0" id="sidebarToggle" href="#"><i class="material-icons text-24px text-dark-blue">menu</i></button>
   <!-- Navbar Search-->
   <div class="d-none d-md-inline-block form-inline mx-auto text-ega-blue text-center">
-    <h5 class='mb-0 text-dark-blue' style="font-weight: 700; "><?php echo PAGE_TITLE; ?></h5>
+    <h5 class='mb-0 text-dark-blue' style="font-weight: 700; ">DELIVERY MONITORING SYSTEM</h5>
   </div>
   <!-- Navbar-->
   

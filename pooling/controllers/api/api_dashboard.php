@@ -211,7 +211,7 @@ if ($action == "api_dashboard_pooling") {
         $data_main[$x]["data"] = $data;
       } else {
         if($cust_name == ($row["customer_name"]." - ".$row["recv_area"]) && $js_time1_temp == $js_time1 && $js_time2_temp == $js_time2) {
-          $data_main[$x]["name"] .= "C".$row["cycle"];
+          $data_main[$x]["name"] = "C".$row["cycle"];
         } else {
           $cust_name = $row["customer_name"]." - ".$row["recv_area"];
           $js_time1_temp = $js_time1;
