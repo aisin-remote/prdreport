@@ -100,13 +100,29 @@ if ($action == "api_dashboard_pooling") {
         //jika loading list complete, warna hijau
         if ($cek_ldlist["stats"] == "C") {
           $color = "#00E396";
-          $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          if($cek_ldlist["dstat"] != "D" && ( $js_time2 < $jam_now || $js_time2 < $jam_3p )) {
+            $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+            $data_abnormal[$i]["cycle"] = $row["cycle"];
+            $data_abnormal[$i]["sts"] = "1";
+            $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
+            $data_abnormal[$i]["customer"] = $row["customer_name"];
+            $data_abnormal[$i]["recv_area"] = $row["recv_area"];
+            $data_abnormal[$i]["status"] = "Delay Delivery";
+          }
+        }
+        
+        //jika jam ldlist > jam sekarang dan > lead time dan status loading list masih N maka abu2
+        if ($cek_ldlist["stats"] == "N" && $jam_now < $js_time2 && $js_time2 > $jam_3p) {
+          $color = "#b5b5b5";
+          /*$data_abnormal[$i]["ldnum"] = $row["ldnum"];
           $data_abnormal[$i]["cycle"] = $row["cycle"];
-          $data_abnormal[$i]["sts"] = "1";
+          $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
           $data_abnormal[$i]["recv_area"] = $row["recv_area"];
-          $data_abnormal[$i]["status"] = "Delay Delivery";
+          $data_abnormal[$i]["status"] = "Delay Pulling";
+           * 
+           */
         }
 
         //jika loading list masih N dan tanggal jam loading list lebih dari jam sekarang maka merah
@@ -132,28 +148,18 @@ if ($action == "api_dashboard_pooling") {
           $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Pulling";
         }
-
-        //jika jam ldlist > jam sekarang dan > lead time dan status loading list masih N maka abu2
-        if ($cek_ldlist["stats"] == "N" && $jam_now < $js_time2 && $js_time2 > $jam_3p) {
-          $color = "#b5b5b5";
-          $data_abnormal[$i]["ldnum"] = $row["ldnum"];
-          $data_abnormal[$i]["cycle"] = $row["cycle"];
-          $data_abnormal[$i]["sts"] = "2";
-          $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
-          $data_abnormal[$i]["customer"] = $row["customer_name"];
-          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
-          $data_abnormal[$i]["status"] = "Delay Pulling";
-        }
         //jika sudah delivery biru
         if ($cek_ldlist["dstat"] == "D") {
           $color = "#03adfc";
-          $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          /*$data_abnormal[$i]["ldnum"] = $row["ldnum"];
           $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "0";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
           $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Normal";
+           * 
+           */
         }
       } else {
         //jika belum di scan
@@ -184,13 +190,15 @@ if ($action == "api_dashboard_pooling") {
         //jika jam ldlist > jam sekarang dan > lead time maka abu2
         if ($js_time2 > $jam_now && $js_time2 > $jam_3p) {
           $color = "#b5b5b5";
-          $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          /*$data_abnormal[$i]["ldnum"] = $row["ldnum"];
           $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
           $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Pulling";
+           * 
+           */
         }
       }
       $formatted_cust_name = str_replace(".", "", $row["customer_name"]);
@@ -310,13 +318,15 @@ if ($action == "api_dashboard_realtime") {
         //jika loading list complete, warna hijau
         if ($cek_ldlist["stats"] == "C") {
           $color = "#00E396";
-          $data_abnormal[$i]["ldnum"] = $row["ldnum"];
-          $data_abnormal[$i]["cycle"] = $row["cycle"];
-          $data_abnormal[$i]["sts"] = "1";
-          $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
-          $data_abnormal[$i]["customer"] = $row["customer_name"];
-          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
-          $data_abnormal[$i]["status"] = "Delay Delivery";
+          if($cek_ldlist["dstat"] != "D" && ( $js_time2 < $jam_now || $js_time2 < $jam_3p )) {
+            $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+            $data_abnormal[$i]["cycle"] = $row["cycle"];
+            $data_abnormal[$i]["sts"] = "1";
+            $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
+            $data_abnormal[$i]["customer"] = $row["customer_name"];
+            $data_abnormal[$i]["recv_area"] = $row["recv_area"];
+            $data_abnormal[$i]["status"] = "Delay Delivery";
+          }
         }
 
         //jika loading list masih N dan tanggal jam loading list lebih dari jam sekarang maka merah
@@ -346,24 +356,28 @@ if ($action == "api_dashboard_realtime") {
         //jika jam ldlist > jam sekarang dan > lead time dan status loading list masih N maka abu2
         if ($cek_ldlist["stats"] == "N" && $jam_now < $js_time2 && $js_time2 > $jam_3p) {
           $color = "#b5b5b5";
-          $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          /*$data_abnormal[$i]["ldnum"] = $row["ldnum"];
           $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "2";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
           $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Pulling";
+           * 
+           */
         }
         //jika sudah delivery biru
         if ($cek_ldlist["dstat"] == "D") {
           $color = "#03adfc";
-          $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          /*$data_abnormal[$i]["ldnum"] = $row["ldnum"];
           $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "0";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
           $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Normal";
+           * 
+           */
         }
       } else {
         //jika belum di scan
@@ -394,13 +408,15 @@ if ($action == "api_dashboard_realtime") {
         //jika jam ldlist > jam sekarang dan > lead time maka abu2
         if ($js_time2 > $jam_now && $js_time2 > $jam_3p) {
           $color = "#b5b5b5";
-          $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+          /*$data_abnormal[$i]["ldnum"] = $row["ldnum"];
           $data_abnormal[$i]["cycle"] = $row["cycle"];
           $data_abnormal[$i]["sts"] = "0";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i",strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
           $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Normal";
+           * 
+           */
         }
       }
       // $data_main[$i]["x"] = $row["customer_name"];
