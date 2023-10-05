@@ -312,3 +312,9 @@ LINE 1: ...id, prd_dt, shift, prd_seq, empid, app_id, stop_seq) VALUES
 could not connect to server: Connection refused (0x0000274D/10061)
 	Is the server running on host "localhost" (127.0.0.1) and accepting
 	TCP/IP connections on port 5432?
+[05-Oct-2023 17:07:48 Asia/Jakarta] SQLSTATE[08006] [7] could not connect to server: Connection refused (0x0000274D/10061)
+	Is the server running on host "localhost" (::1) and accepting
+	TCP/IP connections on port 5432?
+could not connect to server: Connection refused (0x0000274D/10061)
+	Is the server running on host "localhost" (127.0.0.1) and accepting
+	TCP/IP connections on port 5432?

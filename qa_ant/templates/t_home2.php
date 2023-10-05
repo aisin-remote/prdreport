@@ -54,7 +54,7 @@ and open the template in the editor.
                 <div class='row'>
                   <!-- Filter -->
                   <div class='col-12 table-responsive mb-2' id="table-container">
-                    <table class='table table-bordered text-nowrap' id="week1">
+                    <table class='table table-bordered text-nowrap table-sm' id="week1">
                       <tr>
                         <td>Month</td>
                         <td colspan="32" class="text-center font-weight-bold h2 month">Sep-23</td>
@@ -521,7 +521,7 @@ and open the template in the editor.
                     </table>
                   </div>
                   <div class='col-12 table-responsive mb-2' id="table-container">
-                    <table class='table table-bordered text-nowrap' id="week2">
+                    <table class='table table-bordered text-nowrap table-sm' id="week2">
                       <tr>
                         <td>Month</td>
                         <td colspan="32" class="text-center font-weight-bold h2 month">Sep-23</td>
@@ -988,7 +988,7 @@ and open the template in the editor.
                     </table>
                   </div>
                   <div class='col-12 table-responsive mb-2' id="table-container">
-                    <table class='table table-bordered text-nowrap' id="week3">
+                    <table class='table table-bordered text-nowrap table-sm' id="week3">
                       <tr>
                         <td>Month</td>
                         <td colspan="32" class="text-center font-weight-bold h2 month">Sep-23</td>
@@ -1455,7 +1455,7 @@ and open the template in the editor.
                     </table>
                   </div>
                   <div class='col-12 table-responsive mb-2' id="table-container">
-                    <table class='table table-bordered text-nowrap' id="week4">
+                    <table class='table table-bordered text-nowrap table-sm' id="week4">
                       <tr>
                         <td>Month</td>
                         <td colspan="<?= ($week4_days * 5) ?>" class="text-center font-weight-bold h2 month">Sep-23</td>
