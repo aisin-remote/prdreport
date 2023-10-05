@@ -16,12 +16,12 @@ if (!isset($_SESSION[LOGIN_SESSION])) {
       break;
     }
   }
-  if ($action == "logout" || $action == "home" || $action == "profile" || $action == "login") {
+  if ($action == "logout" || $action == "home" || $action == "home2" || $action == "profile" || $action == "login") {
     $cek_auth = true;
   }
   if ($cek_auth == false) {
     $error = "You don't have Authorization to view $action Page, please call System Administrator";
-    require( TEMPLATE_PATH . "/t_error.php" );
+    require(TEMPLATE_PATH . "/t_error.php");
     die();
   }
   //check license
