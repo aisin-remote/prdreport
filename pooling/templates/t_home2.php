@@ -100,7 +100,7 @@ and open the template in the editor.
                       <table id="tbl_abnormal" class="table table-sm table-bordered table-striped">
                         <thead>
                           <tr>
-                            <th colspan="5">Abnormality</th>
+                            <th colspan="6">Abnormality</th>
                           </tr>
                           <tr>
                             <th>Customer</th>
