@@ -4,7 +4,7 @@ if ($action == "api_dashboard_pooling") {
   $cLdList = new LoadingList();
   $conn_sql_srv = new PDO(SQLSRV_DSN, SQLSRV_USERNAME, SQLSRV_PASSWORD);
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-  $sql = "SELECT pval1 FROM m_param WHERE pid = 'PL_LEADTIME' and seq = '1'";
+  $sql = "SELECT pval1, pval3 FROM m_param WHERE pid = 'PL_LEADTIME' and seq = '1'";
   $stmt = $conn->prepare($sql);
   $lead_time = 1;
   if ($stmt->execute() or die($sql)) {
@@ -207,11 +207,11 @@ if ($action == "api_dashboard_pooling") {
         $data[0]["x"] = $trimmed_cust_name." - ".$row["recv_area"];
         $data[0]["y"] = [$js_time1, $js_time2];
         $data[0]["fillColor"] = $color;
-        $data_main[$x]["name"] = $row["ldnum"]." / Cycle : ".$row["cycle"];
+        $data_main[$x]["name"] = "C".$row["cycle"];
         $data_main[$x]["data"] = $data;
       } else {
         if($cust_name == ($row["customer_name"]." - ".$row["recv_area"]) && $js_time1_temp == $js_time1 && $js_time2_temp == $js_time2) {
-          $data_main[$x]["name"] .= ", ".$row["ldnum"]." / Cycle : ".$row["cycle"];
+          $data_main[$x]["name"] .= "C".$row["cycle"];
         } else {
           $cust_name = $row["customer_name"]." - ".$row["recv_area"];
           $js_time1_temp = $js_time1;
@@ -221,7 +221,7 @@ if ($action == "api_dashboard_pooling") {
           $data[0]["x"] = $trimmed_cust_name." - ".$row["recv_area"];
           $data[0]["y"] = [$js_time1, $js_time2];
           $data[0]["fillColor"] = $color;
-          $data_main[$x]["name"] = $row["ldnum"]." / Cycle : ".$row["cycle"];
+          $data_main[$x]["name"] = "C".$row["cycle"];
           $data_main[$x]["data"] = $data;
         }
       }
@@ -239,19 +239,21 @@ if ($action == "api_dashboard_realtime") {
   $cLdList = new LoadingList();
   $conn_sql_srv = new PDO(SQLSRV_DSN, SQLSRV_USERNAME, SQLSRV_PASSWORD);
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-  $sql = "SELECT pval1 FROM m_param WHERE pid = 'PL_LEADTIME' and seq = '1'";
+  $sql = "SELECT pval1, pval3 FROM m_param WHERE pid = 'PL_LEADTIME' and seq = '1'";
   $stmt = $conn->prepare($sql);
   $lead_time = 1;
+  $pl_jam = 1;
   if ($stmt->execute() or die($sql)) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
       $lead_time = floatval($row["pval1"]);
+      $pl_jam = floatval($row["pval3"]);
     }
   }
   $return["lead_time"] = $lead_time;
   $today = date("Y-m-d");
   //$today = "2023-08-10";
-  $date_start = date("YmdHis",strtotime(date($today." H:i:s")) - (3600 * 6));
-  $date_end = date("YmdHis",strtotime(date($today." H:i:s")) + (3600 * 6));
+  $date_start = date("YmdHis",strtotime(date($today." H:i:s")) - (3600 * $pl_jam));
+  $date_end = date("YmdHis",strtotime(date($today." H:i:s")) + (3600 * $pl_jam));
   // $sql = "SELECT DISTINCT 
   //           chr_cod_sykmno AS ldnum,             
   //           chr_ngp_syukka AS shipping_date, 
@@ -420,11 +422,11 @@ if ($action == "api_dashboard_realtime") {
         $data[0]["x"] = $trimmed_cust_name." - ".$row["recv_area"];
         $data[0]["y"] = [$js_time1, $js_time2];
         $data[0]["fillColor"] = $color;
-        $data_main[$x]["name"] = $row["cycle"];
+        $data_main[$x]["name"] = "C".$row["cycle"];
         $data_main[$x]["data"] = $data;
       } else {
         if($cust_name == ($row["customer_name"]." - ".$row["recv_area"]) && $js_time1_temp == $js_time1 && $js_time2_temp == $js_time2) {
-          $data_main[$x]["name"] = $row["cycle"];
+          $data_main[$x]["name"] = "C".$row["cycle"];
         } else {
           $cust_name = $row["customer_name"]." - ".$row["recv_area"];
           $js_time1_temp = $js_time1;
@@ -434,7 +436,7 @@ if ($action == "api_dashboard_realtime") {
           $data[0]["x"] = $trimmed_cust_name." - ".$row["recv_area"];
           $data[0]["y"] = [$js_time1, $js_time2];
           $data[0]["fillColor"] = $color;
-          $data_main[$x]["name"] = $row["cycle"];
+          $data_main[$x]["name"] = "C".$row["cycle"];
           $data_main[$x]["data"] = $data;
         }
       }
