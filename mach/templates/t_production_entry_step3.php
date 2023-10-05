@@ -581,7 +581,7 @@ and open the template in the editor.
               <?php
               foreach ($model_list as $row) {
                 if ($data_item_dtl["group_id"] == $row["group_id"] && $data_item_dtl["model_id"] == $row["model_id"]) {
-                  echo "<img id='output' class='cropit-preview' width='1000' height='300' src='data:image/jpeg;base64," . $row["img"] . "'>";
+                  echo "<img id='output' class='cropit-preview' width='1000' src='data:image/jpeg;base64," . $row["img"] . "'>";
                 }
               }
               ?>
