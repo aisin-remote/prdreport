@@ -26,7 +26,8 @@ class Stop
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, b.pval2 as type1_text, c.pval2 as type2_text FROM mach.m_prd_stop_reason_action a "
       . "LEFT JOIN mach.m_param b ON b.pval1 = a.type1 AND b.pid = 'SRNA_TYPE' "
-      . "LEFT JOIN mach.m_param c ON c.pval1 = a.type2 AND c.pid = 'SRNA_TYPE2' ";
+      . "LEFT JOIN mach.m_param c ON c.pval1 = a.type2 AND c.pid = 'SRNA_TYPE2' "
+      . "WHERE 1=1 ";
     if (!empty($type)) {
       $sql .= " AND a.type1 = '$type' ";
     }

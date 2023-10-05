@@ -134,7 +134,7 @@ if ($action == "daily_production_entry") {
       }
 
       $list_stop = $stop->getList('S', null);
-      $list_action = $stop->getList('A');
+      $list_action = $stop->getList('A', null);
       //$list_person = $class->getPersonById($line, $date, $shift);
       $list_person = $member->getList(null, "A");
 
