@@ -175,7 +175,7 @@ and open the template in the editor.
             </div>
             <div class="modal-body">
               <center>
-                <img id='output' class='cropit-preview' width='1000' height='300' src=''>
+                <img id='output' class='cropit-preview' width='1000' src=''>
               </center>
             </div>
           </div>
