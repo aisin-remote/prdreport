@@ -90,122 +90,220 @@ if ($action == "home2") {
       ->setCellValue('A30', 'Result')
       ->setCellValue('A31', 'Judgement');
     $sheet1->getStyle('A1:A31')->getFont()->setBold(true);
-
+    
     $excel_data1 = $data1["list"];
 
     //Month1
     $sheet1->setCellValue('B1', "$date");
+    $sheet1->mergeCells('B1:AG1');
     //Month2
     $sheet1->setCellValue('B9', "$date");
+    $sheet1->mergeCells('B9:AG9');
     //Month3
     $sheet1->setCellValue('B17', "$date");
+    $sheet1->mergeCells('B17:AG17');
     //Month4
     $sheet1->setCellValue('B25', "$date");
+    $sheet1->mergeCells('B25:AG25');
 
     //Week1
     $sheet1->setCellValue('B2', "Weeks 1");
+    $sheet1->mergeCells('B2:AG2');
     //Week2
     $sheet1->setCellValue('B10', "Weeks 2");
+    $sheet1->mergeCells('B10:AG10');
     //Week3
     $sheet1->setCellValue('B18', "Weeks 3");
+    $sheet1->mergeCells('B18:AG18');
     //Week4
     $sheet1->setCellValue('B26', "Weeks 4");
+    $sheet1->mergeCells('B26:AG26');
 
     //Date1
     $sheet1->setCellValue('B3', "1");
-    $sheet1->setCellValue('C3', "2");
-    $sheet1->setCellValue('D3', "3");
-    $sheet1->setCellValue('E3', "4");
-    $sheet1->setCellValue('F3', "5");
-    $sheet1->setCellValue('G3', "6");
-    $sheet1->setCellValue('H3', "7");
-    $sheet1->setCellValue('I3', "8");
+    $sheet1->mergeCells('B3:E3');
+    $sheet1->setCellValue('F3', "2");
+    $sheet1->mergeCells('F3:I3');
+    $sheet1->setCellValue('J3', "3");
+    $sheet1->mergeCells('J3:M3');
+    $sheet1->setCellValue('N3', "4");
+    $sheet1->mergeCells('N3:Q3');
+    $sheet1->setCellValue('R3', "5");
+    $sheet1->mergeCells('R3:U3');
+    $sheet1->setCellValue('V3', "6");
+    $sheet1->mergeCells('V3:Y3');
+    $sheet1->setCellValue('Z3', "7");
+    $sheet1->mergeCells('Z3:AC3');
+    $sheet1->setCellValue('AD3', "8");
+    $sheet1->mergeCells('AD3:AG3');
     //Date2
     $sheet1->setCellValue('B11', "9");
-    $sheet1->setCellValue('C11', "10");
-    $sheet1->setCellValue('D11', "11");
-    $sheet1->setCellValue('E11', "12");
-    $sheet1->setCellValue('F11', "13");
-    $sheet1->setCellValue('G11', "14");
-    $sheet1->setCellValue('H11', "15");
-    $sheet1->setCellValue('I11', "16");
-    //Date3
+    $sheet1->mergeCells('B11:E11');
+    $sheet1->setCellValue('F11', "10");
+    $sheet1->mergeCells('F11:I11');
+    $sheet1->setCellValue('J11', "11");
+    $sheet1->mergeCells('J11:M11');
+    $sheet1->setCellValue('N11', "12");
+    $sheet1->mergeCells('N11:Q11');
+    $sheet1->setCellValue('R11', "13");
+    $sheet1->mergeCells('R11:U11');
+    $sheet1->setCellValue('V11', "14");
+    $sheet1->mergeCells('V11:Y11');
+    $sheet1->setCellValue('Z11', "15");
+    $sheet1->mergeCells('Z11:AC11');
+    $sheet1->setCellValue('AD11', "16");
+    $sheet1->mergeCells('AD11:AG11');    
+    //Date3    
     $sheet1->setCellValue('B19', "17");
-    $sheet1->setCellValue('C19', "18");
-    $sheet1->setCellValue('D19', "19");
-    $sheet1->setCellValue('E19', "20");
-    $sheet1->setCellValue('F19', "21");
-    $sheet1->setCellValue('G19', "22");
-    $sheet1->setCellValue('H19', "23");
-    $sheet1->setCellValue('I19', "24");
+    $sheet1->mergeCells('B19:E19');
+    $sheet1->setCellValue('F19', "18");
+    $sheet1->mergeCells('F19:I19');
+    $sheet1->setCellValue('J19', "19");
+    $sheet1->mergeCells('J19:M19');
+    $sheet1->setCellValue('N19', "20");
+    $sheet1->mergeCells('N19:Q19');
+    $sheet1->setCellValue('R19', "21");
+    $sheet1->mergeCells('R19:U19');
+    $sheet1->setCellValue('V19', "22");
+    $sheet1->mergeCells('V19:Y19');
+    $sheet1->setCellValue('Z19', "23");
+    $sheet1->mergeCells('Z19:AC19');
+    $sheet1->setCellValue('AD19', "24");
+    $sheet1->mergeCells('AD19:AG19');
+    
     //Date4
-    $x = 27;
+    $x = "27";
     $a = "B";
+    $next_a = "";
     for ($i = 0; $i <= $week4_days; $i++) {
       $sheet1->setCellValue($a . $x, $week4_start_day);
+      $next_a = $a;
+      $next_a++;
+      $next_a++;
+      $next_a++;
+      $sheet1->mergeCells($a . $x.":".$next_a . $x);
       $week4_start_day++;
       $a++;
+      $a++;
+      $a++;
+      $a++;      
     }
-
 
     //Shift1
     $sheet1->setCellValue('B4', "Pagi");
-    $sheet1->setCellValue('C4', "Malam");
-    $sheet1->setCellValue('D4', "Pagi");
-    $sheet1->setCellValue('E4', "Malam");
+    $sheet1->setCellValue('D4', "Malam");
     $sheet1->setCellValue('F4', "Pagi");
-    $sheet1->setCellValue('G4', "Malam");
-    $sheet1->setCellValue('H4', "Pagi");
-    $sheet1->setCellValue('I4', "Malam");
+    $sheet1->setCellValue('H4', "Malam");
     $sheet1->setCellValue('J4', "Pagi");
-    $sheet1->setCellValue('K4', "Malam");
-    $sheet1->setCellValue('L4', "Pagi");
-    $sheet1->setCellValue('M4', "Malam");
+    $sheet1->setCellValue('L4', "Malam");
     $sheet1->setCellValue('N4', "Pagi");
-    $sheet1->setCellValue('O4', "Malam");
-    $sheet1->setCellValue('P4', "Pagi");
-    $sheet1->setCellValue('Q4', "Malam");
+    $sheet1->setCellValue('P4', "Malam");
+    $sheet1->setCellValue('R4', "Pagi");
+    $sheet1->setCellValue('T4', "Malam");
+    $sheet1->setCellValue('V4', "Pagi");
+    $sheet1->setCellValue('X4', "Malam");
+    $sheet1->setCellValue('Z4', "Pagi");
+    $sheet1->setCellValue('AB4', "Malam");
+    $sheet1->setCellValue('AD4', "Pagi");
+    $sheet1->setCellValue('AF4', "Malam");
+    $sheet1->mergeCells('B4:C4');
+    $sheet1->mergeCells('D4:E4');
+    $sheet1->mergeCells('F4:G4');
+    $sheet1->mergeCells('H4:I4');
+    $sheet1->mergeCells('J4:K4');
+    $sheet1->mergeCells('L4:M4');
+    $sheet1->mergeCells('N4:O4');
+    $sheet1->mergeCells('P4:Q4');
+    $sheet1->mergeCells('R4:S4');
+    $sheet1->mergeCells('T4:U4');
+    $sheet1->mergeCells('V4:W4');
+    $sheet1->mergeCells('X4:Y4');
+    $sheet1->mergeCells('Z4:AA4');
+    $sheet1->mergeCells('AB4:AC4');
+    $sheet1->mergeCells('AD4:AE4');
+    $sheet1->mergeCells('AF4:AG4');
     //Shift2
     $sheet1->setCellValue('B12', "Pagi");
-    $sheet1->setCellValue('C12', "Malam");
-    $sheet1->setCellValue('D12', "Pagi");
-    $sheet1->setCellValue('E12', "Malam");
+    $sheet1->setCellValue('D12', "Malam");
     $sheet1->setCellValue('F12', "Pagi");
-    $sheet1->setCellValue('G12', "Malam");
-    $sheet1->setCellValue('H12', "Pagi");
-    $sheet1->setCellValue('I12', "Malam");
+    $sheet1->setCellValue('H12', "Malam");
     $sheet1->setCellValue('J12', "Pagi");
-    $sheet1->setCellValue('K12', "Malam");
-    $sheet1->setCellValue('L12', "Pagi");
-    $sheet1->setCellValue('M12', "Malam");
+    $sheet1->setCellValue('L12', "Malam");
     $sheet1->setCellValue('N12', "Pagi");
-    $sheet1->setCellValue('O12', "Malam");
-    $sheet1->setCellValue('P12', "Pagi");
-    $sheet1->setCellValue('Q12', "Malam");
+    $sheet1->setCellValue('P12', "Malam");
+    $sheet1->setCellValue('R12', "Pagi");
+    $sheet1->setCellValue('T12', "Malam");
+    $sheet1->setCellValue('V12', "Pagi");
+    $sheet1->setCellValue('X12', "Malam");
+    $sheet1->setCellValue('Z12', "Pagi");
+    $sheet1->setCellValue('AB12', "Malam");
+    $sheet1->setCellValue('AD12', "Pagi");
+    $sheet1->setCellValue('AF12', "Malam");
+    $sheet1->mergeCells('B12:C12');
+    $sheet1->mergeCells('D12:E12');
+    $sheet1->mergeCells('F12:G12');
+    $sheet1->mergeCells('H12:I12');
+    $sheet1->mergeCells('J12:K12');
+    $sheet1->mergeCells('L12:M12');
+    $sheet1->mergeCells('N12:O12');
+    $sheet1->mergeCells('P12:Q12');
+    $sheet1->mergeCells('R12:S12');
+    $sheet1->mergeCells('T12:U12');
+    $sheet1->mergeCells('V12:W12');
+    $sheet1->mergeCells('X12:Y12');
+    $sheet1->mergeCells('Z12:AA12');
+    $sheet1->mergeCells('AB12:AC12');
+    $sheet1->mergeCells('AD12:AE12');
+    $sheet1->mergeCells('AF12:AG12');
     //Shift3
     $sheet1->setCellValue('B20', "Pagi");
-    $sheet1->setCellValue('C20', "Malam");
-    $sheet1->setCellValue('D20', "Pagi");
-    $sheet1->setCellValue('E20', "Malam");
+    $sheet1->setCellValue('D20', "Malam");
     $sheet1->setCellValue('F20', "Pagi");
-    $sheet1->setCellValue('G20', "Malam");
-    $sheet1->setCellValue('H20', "Pagi");
-    $sheet1->setCellValue('I20', "Malam");
+    $sheet1->setCellValue('H20', "Malam");
     $sheet1->setCellValue('J20', "Pagi");
-    $sheet1->setCellValue('K20', "Malam");
-    $sheet1->setCellValue('L20', "Pagi");
-    $sheet1->setCellValue('M20', "Malam");
+    $sheet1->setCellValue('L20', "Malam");
     $sheet1->setCellValue('N20', "Pagi");
-    $sheet1->setCellValue('O20', "Malam");
-    $sheet1->setCellValue('P20', "Pagi");
-    $sheet1->setCellValue('Q20', "Malam");
+    $sheet1->setCellValue('P20', "Malam");
+    $sheet1->setCellValue('R20', "Pagi");
+    $sheet1->setCellValue('T20', "Malam");
+    $sheet1->setCellValue('V20', "Pagi");
+    $sheet1->setCellValue('X20', "Malam");
+    $sheet1->setCellValue('Z20', "Pagi");
+    $sheet1->setCellValue('AB20', "Malam");
+    $sheet1->setCellValue('AD20', "Pagi");
+    $sheet1->setCellValue('AF20', "Malam");
+    $sheet1->mergeCells('B20:C20');
+    $sheet1->mergeCells('D20:E20');
+    $sheet1->mergeCells('F20:G20');
+    $sheet1->mergeCells('H20:I20');
+    $sheet1->mergeCells('J20:K20');
+    $sheet1->mergeCells('L20:M20');
+    $sheet1->mergeCells('N20:O20');
+    $sheet1->mergeCells('P20:Q20');
+    $sheet1->mergeCells('R20:S20');
+    $sheet1->mergeCells('T20:U20');
+    $sheet1->mergeCells('V20:W20');
+    $sheet1->mergeCells('X20:Y20');
+    $sheet1->mergeCells('Z20:AA20');
+    $sheet1->mergeCells('AB20:AC20');
+    $sheet1->mergeCells('AD20:AE20');
+    $sheet1->mergeCells('AF20:AG20');
     //Shift4
     $x = 28;
     $a = "B";
+    $next_a = "";
     for ($i = 0; $i <= $week4_days; $i++) {
       $sheet1->setCellValue($a . $x, "Pagi");
+      $next_a = $a;
+      $next_a++;
+      $sheet1->mergeCells($a . $x.":".$next_a . $x);
+      $a++;
       $a++;
       $sheet1->setCellValue($a . $x, "Malam");
+      $next_a = $a;
+      $next_a++;
+      $sheet1->mergeCells($a . $x.":".$next_a . $x);
+      $a++;
       $a++;
     }
 
@@ -561,6 +659,23 @@ if ($action == "home2") {
         $sheet1->getStyle($column . $row)->getFont()->applyFromArray($styleArrayGreen);
       }
     }
+    
+    $objPHPExcel->getDefaultStyle()
+        ->getBorders()
+        ->getTop()
+            ->setBorderStyle(PHPExcel_Style_Border::BORDER_THIN);
+    $objPHPExcel->getDefaultStyle()
+        ->getBorders()
+        ->getBottom()
+            ->setBorderStyle(PHPExcel_Style_Border::BORDER_THIN);
+    $objPHPExcel->getDefaultStyle()
+        ->getBorders()
+        ->getLeft()
+            ->setBorderStyle(PHPExcel_Style_Border::BORDER_THIN);
+    $objPHPExcel->getDefaultStyle()
+        ->getBorders()
+        ->getRight()
+            ->setBorderStyle(PHPExcel_Style_Border::BORDER_THIN);
 
     // Set active sheet back to sheet1
     $objPHPExcel->setActiveSheetIndex(0);

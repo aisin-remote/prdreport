@@ -8,9 +8,9 @@ if ($action == "api_insert_daily_stop") {
   }
   $save = array();
   //recalculate stop_time agar jika ada salah parameter dari post js bisa dibetulkan di sini
-  $start_time = strtotime($param["prd_dt"]." ".$param["start_time"].":00");
-  $end_time = strtotime($param["prd_dt"]." ".$param["end_time"].":00");
-  $menit = round(abs($end_time - $start_time) / 60,2);
+  $start_time = strtotime($param["prd_dt"] . " " . $param["start_time"] . ":00");
+  $end_time = strtotime($param["prd_dt"] . " " . $param["end_time"] . ":00");
+  $menit = round(abs($end_time - $start_time) / 60, 2);
   $param["stop_time"] = $menit;
   //end of recalculate stop_time
   if (!empty($param["line_id"])) {
@@ -34,6 +34,14 @@ if ($action == "api_insert_daily_stop") {
       }
     } else {
       $save = $class->insertStop($param);
+      if ($save["status"] == true) {
+        $cek_data = $stop->getById($param["stop_id"]);
+        if ($cek_data["type3"] == "MESIN" || $cek_data["type4"] == "DANDORI") {
+          $dies_id = $stop->getDiesId($param);
+          $current_stroke = $stop->getCurrentStroke($dies_id["dies_id"]);
+          $update = $stop->updateLastProblemStroke($dies_id["dies_id"], $current_stroke["stk2k"]);
+        }
+      }
     }
   }
   echo json_encode($save);
@@ -88,7 +96,7 @@ if ($action == "api_insert_daily_ng") {
   $save = array();
   if (!empty($param["line_id"])) {
     $save = $class->insertNG($param);
-    if($save == true) {
+    if ($save == true) {
       $dies->updateStroke($prev_dies_id, $prev_dies_id, 0, $param["ng_qty"]);
     }
   }
@@ -103,12 +111,12 @@ if ($action == "api_delete_daily_ng") {
   $shift = $_REQUEST["shift"];
   $prd_seq = $_REQUEST["prd_seq"];
   $ng_seq = $_REQUEST["ng_seq"];
-  
+
   $get_prev_ng = $class->getNGByID($line_id, $prd_dt, $shift, $prd_seq, $ng_seq);
   //var_dump($get_prev_ng);die();
   $del = array();
   $del = $class->deleteNG($line_id, $prd_dt, $shift, $prd_seq, $ng_seq);
-  if($del["status"] == true) {
+  if ($del["status"] == true) {
     $dies->updateStroke($get_prev_ng["dies_id"], $get_prev_ng["dies_id"], $get_prev_ng["ng_qty"], 0);
   }
   echo json_encode($del);
@@ -168,26 +176,20 @@ if ($action == "api_get_qty") {
   // echo $prd_dt;
   // die();
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-  // $query = "select t.line_name, TO_CHAR(t.prd_dt, 'DD-MM-YYYY') as date, t.pval1 as shift, t.ok_qty,
-  // (select coalesce(sum(ng_qty),0) as ng_qty FROM t_prd_daily_ng WHERE prd_dt = t.prd_dt AND shift = t.shift AND line_id = t.line_id), 
-  // round((t.ok_qty * t.cctime / 60 / t.prd_time * 100)::numeric, 2) as eff from 
-  // (select TO_CHAR(a.prd_dt, 'YYYY') as prd_year, TO_CHAR(a.prd_dt,'MM') as prd_month, f.pval1,
-  // a.prd_dt, a.line_id, b.name1 as line_name, a.shift, d.name1 as ld_name, e.name1 as jp_name,
-  // AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty
-  // from t_prd_daily_i a 
-  // inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM'
-  // inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
-  // left join m_prd_operator d on d.empid = c.ldid
-  // left join m_prd_operator e on e.empid = c.jpid
-  // inner join m_param f on f.pid = 'SHIFT' and f.seq = a.shift
-  // where 1=1 and TO_CHAR(a.prd_dt, 'DD-MM-YYYY') = '$prd_dt'
-  // group by 1,2,3,4,5,6,7,8,9) t";
-  $query = "select line_name, date, coalesce(sum(ok_qty),0) as ok_qty, coalesce(sum(ng_qty),0) as ng_qty FROM ( 
-  select b.name1 as line_name, a.shift, a.prd_seq, TO_CHAR(a.prd_dt, 'DD-MM-YYYY') as date, a.prd_qty as ok_qty, 
-  (select sum(ng_qty) from t_prd_daily_ng where line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift and prd_seq = a.prd_seq) as ng_qty 
+  $query = "select t.line_name, TO_CHAR(t.prd_dt, 'DD-MM-YYYY') as date, t.pval1 as shift, t.ok_qty,
+  (select coalesce(sum(ng_qty),0) as ng_qty FROM t_prd_daily_ng WHERE prd_dt = t.prd_dt AND shift = t.shift AND line_id = t.line_id), 
+  round((t.ok_qty * t.cctime / 60 / t.prd_time * 100)::numeric, 2) as eff from 
+  (select TO_CHAR(a.prd_dt, 'YYYY') as prd_year, TO_CHAR(a.prd_dt,'MM') as prd_month, f.pval1,
+  a.prd_dt, a.line_id, b.name1 as line_name, a.shift, d.name1 as ld_name, e.name1 as jp_name,
+  AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty
   from t_prd_daily_i a 
-  inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM' 
-  where a.prd_dt = '$prd_dt' ORDER BY shift asc, prd_seq ASC) t group by 1,2 ";
+  inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM'
+  inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
+  left join m_prd_operator d on d.empid = c.ldid
+  left join m_prd_operator e on e.empid = c.jpid
+  inner join m_param f on f.pid = 'SHIFT' and f.seq = a.shift
+  where 1=1 and TO_CHAR(a.prd_dt, 'DD-MM-YYYY') = '$prd_dt'
+  group by 1,2,3,4,5,6,7,8,9) t";
   $stmt = $conn->prepare($query);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

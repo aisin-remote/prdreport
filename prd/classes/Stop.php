@@ -33,6 +33,7 @@ class Stop
     if (!empty($type2)) {
       $sql .= " AND a.type2 = '$type2' ";
     }
+    $sql .= "WHERE app_id = '" . APP . "' ";
     $sql .= " ORDER by a.srna_id ASC ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
@@ -177,13 +178,14 @@ class Stop
     return $return;
   }
 
-  public function insertMass($param = array()) {
+  public function insertMass($param = array())
+  {
     // print_r("<pre>" . print_r($param, true) . "</pre>");;
     // die();
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "INSERT into m_prd_stop_reason_action (srna_id, type1, type2, name1, app_id, type3)
-    values ('".$param["srna_id"]."', '".$param["type1"]."', '".$param["type2"]."', '".$param["name1"]."', '".$param["app_id"]."', '".$param["type3"]."')";
+    values ('" . $param["srna_id"] . "', '" . $param["type1"] . "', '" . $param["type2"] . "', '" . $param["name1"] . "', '" . $param["app_id"] . "', '" . $param["type3"] . "')";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       $return["status"] = true;
@@ -197,6 +199,70 @@ class Stop
     $conn = null;
     return $return;
   }
+
+  public function getDiesId($param)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT * FROM t_prd_daily_i WHERE line_id = :line_id AND prd_dt = :prd_dt AND shift = :shift AND prd_seq = :prd_seq ";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(":line_id", strtoupper($param["line_id"]), PDO::PARAM_STR);
+    $stmt->bindValue(":prd_dt", strtoupper($param["prd_dt"]), PDO::PARAM_STR);
+    $stmt->bindValue(":shift", strtoupper($param["shift"]), PDO::PARAM_STR);
+    $stmt->bindValue(":prd_seq", strtoupper($param["prd_seq"]), PDO::PARAM_STR);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
+  public function getCurrentStroke($id)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT * FROM m_dm_dies_asset WHERE dies_id = :id ";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(":id", strtoupper($id), PDO::PARAM_STR);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
+  public function updateLastProblemStroke($dies_id, $current_stroke)
+  {
+    $return = array();
+    if (empty($dies_id)) {
+      $return["status"] = false;
+      $return["message"] = "Data Empty";
+    } else {
+      $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+      $sql = "UPDATE m_dm_dies_asset SET lstk = :current_stroke WHERE dies_id = :dies_id ";
+      $stmt = $conn->prepare($sql);
+      $stmt->bindValue(":dies_id", $dies_id, PDO::PARAM_STR);
+      $stmt->bindValue(":current_stroke", $current_stroke, PDO::PARAM_STR);
+      if ($stmt->execute()) {
+        $return["status"] = true;
+      } else {
+        $error = $stmt->errorInfo();
+        $return["status"] = false;
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+        error_log($error[2]);
+      }
+      $stmt = null;
+      $conn = null;
+    }
+    return $return;
+  }
+
 }
 
 ?>
