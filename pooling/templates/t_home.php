@@ -118,7 +118,7 @@ and open the template in the editor.
                     </table>
                   </div>
                   <div class="col-12">
-                    <div class="table-responsive">
+                    <div class="table-responsive d-none">
                       <table id="tbl_abnormal" class="table table-sm table-bordered table-striped">
                         <thead>
                           <tr>

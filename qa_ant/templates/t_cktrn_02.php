@@ -98,20 +98,17 @@ and open the template in the editor.
                             if ($ditm["itm_id"] == $itm["itm_id"]) {
                               $value_act = $ditm["actual"];
                               $value_jud = $ditm["result1"];
+
+                              if ($ditm["result1"] == "NG") {
+                                $bg = "bg-danger";
+                                $text = "text-white";
+                              } else if ($ditm["result1"] == "OK") {
+                                $bg = "bg-success";
+                                $text = "text-white";
+                              }
                               break;
                             }
                           }
-                        }
-
-                        if ($value_jud == "NG") {
-                          $bg = "bg-danger";
-                          $text = "text-white";
-                        } else if ($value_jud == "OK") {
-                          $bg = "bg-success";
-                          $text = "text-white";
-                        } else {
-                          $bg = "";
-                          $text = "";
                         }
 
                         echo "<tr class='' id='trow_" . $itm["itm_id"] . "'>"
@@ -241,12 +238,12 @@ and open the template in the editor.
       var actual = parseFloat($("#actual_" + itm_id).val());
 
       var result1 = "OK";
-      $("#result1_" + itm_id).addClass("bg-success");
-      $("#result1_" + itm_id).addClass("bg-success text-white");
       if (actual < std_min || actual > std_max) {
         result1 = "NG";
-        $("#result1_" + itm_id).addClass("bg-danger");
         $("#result1_" + itm_id).addClass("bg-danger text-white");
+      } else if (actual >= std_min || actual <= std_max) {
+        $("#result1_" + itm_id).removeClass("bg-danger text-white");
+        $("#result1_" + itm_id).addClass("bg-success text-white");
       }
       $("#result1_" + itm_id).val(result1);
     }
