@@ -191,11 +191,11 @@ and open the template in the editor.
                       }
                       echo "<div class='col-12'>"
                         . "<div class='row chart-container justify-content-center'>"
-                        . "<div class='col-4 p-3'>"
+                        . "<div class='col-5 p-3'>"
                         . "<h1 class='info'>" . $dies_list[$x]["name1"] . "</h1>"
                         . "<h1 class='info'>" . $eff . "%</h1>"
                         . "</div>"
-                        . "<div class='col-8'>"
+                        . "<div class='col-7'>"
                         . "<canvas id='myChart" . $x . "' style='height: 0px; width: 0px;'></canvas>"
                         . "</div>"
                         . "</div>"
