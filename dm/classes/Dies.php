@@ -298,8 +298,8 @@ class Dies
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "INSERT INTO m_dm_dies_asset (dies_no, model_id, group_id, name1, ctsec, ewstk, img01, stktot, stkrun, stk2k, stk2k_stat, stk6k, stk6k_stat, stats, zona_id) "
-        . "values (:dies_no, :model_id, :group_id, :name1, :ctsec, :ewstk, :img01, '0', '0', '0','N','0','N', 'A', :zona) ";
+      $sql = "INSERT INTO m_dm_dies_asset (dies_no, model_id, group_id, name1, ctsec, ewstk, img01, stktot, stkrun, stk2k, stk2k_stat, stk6k, stk6k_stat, stats, zona_id, lstk) "
+        . "values (:dies_no, :model_id, :group_id, :name1, :ctsec, :ewstk, :img01, '0', '0', '0','N','0','N', 'A', :zona, :lstk) ";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":dies_no", $param["dies_no"], PDO::PARAM_STR);
       $stmt->bindValue(":model_id", $param["model_id"], PDO::PARAM_STR);
@@ -310,6 +310,7 @@ class Dies
       $stmt->bindValue(":img01", $param["img01"], PDO::PARAM_STR);
       $stmt->bindValue(":stktot", $param["stktot"], PDO::PARAM_STR);
       $stmt->bindValue(":zona", $param["zona_id"], PDO::PARAM_STR);
+      $stmt->bindValue(":lstk", $param["lstk"], PDO::PARAM_STR);
 
       if ($stmt->execute()) {
         $return["status"] = true;
@@ -333,7 +334,7 @@ class Dies
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "UPDATE m_dm_dies_asset SET dies_no = :dies_no, model_id = :model_id, group_id = :group_id, name1 = :name1, ctsec = :ctsec, ewstk = :ewstk, img01 = :img01, zona_id = :zona_id "
+      $sql = "UPDATE m_dm_dies_asset SET dies_no = :dies_no, model_id = :model_id, group_id = :group_id, name1 = :name1, ctsec = :ctsec, ewstk = :ewstk, img01 = :img01, zona_id = :zona_id, lstk = :lstk "
         . "WHERE dies_id = :dies_id AND group_id = :group_id AND model_id = :model_id ";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":dies_id", $param["dies_id"], PDO::PARAM_STR);
@@ -345,6 +346,7 @@ class Dies
       $stmt->bindValue(":ewstk", $param["ewstk"], PDO::PARAM_STR);
       $stmt->bindValue(":img01", $param["img01"], PDO::PARAM_STR);
       $stmt->bindValue(":zona_id", $param["zona_id"], PDO::PARAM_STR);
+      $stmt->bindValue(":lstk", $param["lstk"], PDO::PARAM_STR);
 
       if ($stmt->execute()) {
         $return["status"] = true;
@@ -458,8 +460,9 @@ class Dies
     $conn = null;
     return $return;
   }
-  
-  public function resetStroke2K($dies_id) {
+
+  public function resetStroke2K($dies_id)
+  {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "UPDATE m_dm_dies_asset SET stkrun = '0', stk2k = '0' WHERE dies_id = '$dies_id'";
@@ -477,8 +480,9 @@ class Dies
     $conn = null;
     return $return;
   }
-  
-  public function resetStroke6K($dies_id) {
+
+  public function resetStroke6K($dies_id)
+  {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "UPDATE m_dm_dies_asset SET stkrun = '0', stk2k = '0', stk6k = '0' WHERE dies_id = '$dies_id'";
@@ -491,6 +495,24 @@ class Dies
       $return["status"] = false;
       $return["message"] = trim(str_replace("\n", " ", $error[2]));
       error_log($error[2]);
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
+  public function getDiesList()
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT a.*, b.colour
+            FROM m_dm_dies_asset a
+            LEFT JOIN m_dm_dies_model b ON a.model_id = b.model_id AND a.group_id = b.group_id ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
     }
     $stmt = null;
     $conn = null;

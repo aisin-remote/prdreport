@@ -1,5 +1,5 @@
-<?php 
-if($action == "videotron") {
+<?php
+if ($action == "videotron") {
   $dies = new Dies();
   $class = new Home();
   $zona = new Zona();
@@ -8,17 +8,18 @@ if($action == "videotron") {
   $data_model = $class->getDiesModel();
   $dies_prod = $dies->getDiesProd1();
   $list_zona = $zona->getList();
-  
+  $dies_list = $dies->getDiesList();
+
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   $sql = "SELECT pval1 as spd FROM m_param "
-      . "WHERE pid = 'VTRONSPD' AND seq = '1'";
+    . "WHERE pid = 'VTRONSPD' AND seq = '1'";
   $vtron_spd = 3000;
   $stmt = $conn->prepare($sql);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
       $vtron_spd = intval($row["spd"]);
     }
-  }  
+  }
   $stmt = null;
   $conn = null;
 
@@ -56,6 +57,21 @@ if($action == "videotron") {
       $i++;
     }
   }
-  require(TEMPLATE_PATH . "/t_video_tron.php");  
+  require(TEMPLATE_PATH . "/t_video_tron.php");
+}
+
+if ($action == "videotron2") {
+  $dies = new Dies();
+
+  $dies_list = $dies->getDiesList();
+
+  require(TEMPLATE_PATH . "/t_video_tron2.php");
+}
+
+if ($action == "videotron3") {
+  $dies = new Dies();
+
+  $dies_list = $dies->getDiesList();
+  echo json_encode($dies_list);
 }
 ?>
