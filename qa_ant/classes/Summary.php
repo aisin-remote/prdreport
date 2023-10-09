@@ -5,7 +5,7 @@ class Summary
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "SELECT a.date1, a.shift, a.type1,
+        $sql = "SELECT a.date1, a.shift, a.type1, TO_CHAR(a.date1, 'DD') as tanggal,
                 (select count(result1) from qas_ant.t_trn_itm where result1 = 'OK' and date1 = a.date1 and shift = a.shift and type1 = a.type1) as ok_qty,
                 (select count(result1) from qas_ant.t_trn_itm where date1 = a.date1 and shift = a.shift and type1 = a.type1) as tot_qty
                 FROM qas_ant.t_trn_itm a
@@ -43,7 +43,7 @@ class Summary
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "SELECT a.date1, a.shift, a.type1,
+        $sql = "SELECT a.date1, a.shift, a.type1, TO_CHAR(a.date1, 'DD') as tanggal,
                 (select count(result1) from qas_ant.t_trn_itm where result1 = 'OK' and date1 = a.date1 and shift = a.shift and type1 = a.type1) as ok_qty,
                 (select count(result1) from qas_ant.t_trn_itm where date1 = a.date1 and shift = a.shift and type1 = a.type1) as tot_qty
                 FROM qas_ant.t_trn_itm a
@@ -81,7 +81,7 @@ class Summary
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "SELECT a.date1, a.shift, a.type1,
+        $sql = "SELECT a.date1, a.shift, a.type1, TO_CHAR(a.date1, 'DD') as tanggal,
                 (select count(result1) from qas_ant.t_trn_itm where result1 = 'OK' and date1 = a.date1 and shift = a.shift and type1 = a.type1) as ok_qty,
                 (select count(result1) from qas_ant.t_trn_itm where date1 = a.date1 and shift = a.shift and type1 = a.type1) as tot_qty
                 FROM qas_ant.t_trn_itm a
@@ -118,7 +118,7 @@ class Summary
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "SELECT a.date1, a.shift, a.type1,
+        $sql = "SELECT a.date1, a.shift, a.type1, TO_CHAR(a.date1, 'DD') as tanggal,
                 (select count(result1) from qas_ant.t_trn_itm where result1 = 'OK' and date1 = a.date1 and shift = a.shift and type1 = a.type1) as ok_qty,
                 (select count(result1) from qas_ant.t_trn_itm where date1 = a.date1 and shift = a.shift and type1 = a.type1) as tot_qty
                 FROM qas_ant.t_trn_itm a

@@ -131,391 +131,966 @@ and open the template in the editor.
                       <tr>
                         <td>Result</td>
                         <td class="text-center">
-                          <?= $data1["list"][0]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][0]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 1) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][0]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][1]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][1]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 1) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][1]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][2]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][2]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 1) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][2]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][3]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][3]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 1) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][3]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][4]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][4]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 2) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][4]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][5]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][5]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 2) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][5]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][6]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][6]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 2) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][6]["tot_qty"] ?>
+                        <td class="text-center">
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 2) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][7]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][7]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 3) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][7]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][8]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][8]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 3) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][8]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][9]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][9]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 3) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][9]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][10]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][10]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 3) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][10]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][11]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][11]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 4) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][11]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][12]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][12]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 4) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][12]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][13]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][13]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 4) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][13]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][14]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][14]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 4) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][14]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][15]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][15]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 5) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][15]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][16]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][16]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 5) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][16]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][17]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][17]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 5) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][17]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][18]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][18]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 5) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][18]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][19]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][19]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 6) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][19]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][20]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][20]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 6) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][20]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][21]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][21]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 6) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][21]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][22]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][22]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 6) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][22]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][23]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][23]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 7) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][23]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][24]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][24]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 7) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][24]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][25]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][25]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 7) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][25]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][26]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][26]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 7) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][26]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][27]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][27]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 8) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data1["list"][27]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][28]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][28]["ok_qty"])) {
-                            echo "/";
-                          } ?>
-                          <?= $data1["list"][28]["tot_qty"] ?>
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 8) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "Last") {
+                                echo $row["ok_qty"];
+                                if (!empty($row["ok_qty"])) {
+                                  echo "/";
+                                }
+                                echo $row["tot_qty"];
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][29]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][29]["ok_qty"])) {
-                            echo "/";
-                          } ?>
-                          <?= $data1["list"][29]["tot_qty"] ?>
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 8) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo $row["ok_qty"];
+                                if (!empty($row["ok_qty"])) {
+                                  echo "/";
+                                }
+                                echo $row["tot_qty"];
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <?= $data1["list"][30]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][30]["ok_qty"])) {
-                            echo "/";
-                          } ?>
-                          <?= $data1["list"][30]["tot_qty"] ?>
-                        </td>
-                        <td class="text-center">
-                          <?= $data1["list"][31]["ok_qty"] ?>
-                          <?php if (!empty($data1["list"][31]["ok_qty"])) {
-                            echo "/";
-                          } ?>
-                          <?= $data1["list"][31]["tot_qty"] ?>
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 8) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo $row["ok_qty"];
+                                if (!empty($row["ok_qty"])) {
+                                  echo "/";
+                                }
+                                echo $row["tot_qty"];
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                       </tr>
                       <tr>
                         <td>Judgement</td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data1["list"][0]["color"] ?>;">
-                            <?= $data1["list"][0]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data1["list"][1]["color"] ?>;">
-                            <?= $data1["list"][1]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data1["list"][2]["color"] ?>;">
-                            <?= $data1["list"][2]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data1["list"][3]["color"] ?>;">
-                            <?= $data1["list"][3]["icon"] ?>
-                          </span>
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 1) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data1["list"][4]["color"] ?>;">
-                            <?= $data1["list"][4]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data1["list"][5]["color"] ?>;">
-                            <?= $data1["list"][5]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data1["list"][6]["color"] ?>;">
-                            <?= $data1["list"][6]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data1["list"][7]["color"] ?>;">
-                            <?= $data1["list"][7]["icon"] ?>
-                          </span>
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 1) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data1["list"][8]["color"] ?>;">
-                            <?= $data1["list"][8]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data1["list"][9]["color"] ?>;">
-                            <?= $data1["list"][9]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data1["list"][10]["color"] ?>;">
-                            <?= $data1["list"][10]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data1["list"][11]["color"] ?>;">
-                            <?= $data1["list"][11]["icon"] ?>
-                          </span>
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 1) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data1["list"][12]["color"] ?>;">
-                            <?= $data1["list"][12]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data1["list"][13]["color"] ?>;">
-                            <?= $data1["list"][13]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data1["list"][14]["color"] ?>;">
-                            <?= $data1["list"][14]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data1["list"][15]["color"] ?>;">
-                            <?= $data1["list"][15]["icon"] ?>
-                          </span>
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 1) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data1["list"][16]["color"] ?>;">
-                            <?= $data1["list"][16]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data1["list"][17]["color"] ?>;">
-                            <?= $data1["list"][17]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data1["list"][18]["color"] ?>;">
-                            <?= $data1["list"][18]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data1["list"][19]["color"] ?>;">
-                            <?= $data1["list"][19]["icon"] ?>
-                          </span>
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 2) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data1["list"][20]["color"] ?>;">
-                            <?= $data1["list"][20]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data1["list"][21]["color"] ?>;">
-                            <?= $data1["list"][21]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data1["list"][22]["color"] ?>;">
-                            <?= $data1["list"][22]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data1["list"][23]["color"] ?>;">
-                            <?= $data1["list"][23]["icon"] ?>
-                          </span>
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 2) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data1["list"][24]["color"] ?>;">
-                            <?= $data1["list"][24]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data1["list"][25]["color"] ?>;">
-                            <?= $data1["list"][25]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data1["list"][26]["color"] ?>;">
-                            <?= $data1["list"][26]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data1["list"][27]["color"] ?>;">
-                            <?= $data1["list"][27]["icon"] ?>
-                          </span>
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 2) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data1["list"][28]["color"] ?>;">
-                            <?= $data1["list"][28]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data1["list"][29]["color"] ?>;">
-                            <?= $data1["list"][29]["icon"] ?>
-                          </span>
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 2) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data1["list"][30]["color"] ?>;">
-                            <?= $data1["list"][30]["icon"] ?>
-                          </span>
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 3) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data1["list"][31]["color"] ?>;">
-                            <?= $data1["list"][31]["icon"] ?>
-                          </span>
+                        <td class="text-center">
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 3) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 3) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 3) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 4) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 4) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 4) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 4) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 5) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 5) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 5) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 5) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 6) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 6) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 6) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 6) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 7) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 7) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 7) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 7) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 8) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                          <?php foreach ($data1["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 8) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 8) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data1["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 8) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                       </tr>
                     </table>
@@ -598,391 +1173,966 @@ and open the template in the editor.
                       <tr>
                         <td>Result</td>
                         <td class="text-center">
-                          <?= $data2["list"][0]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][0]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 9) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][0]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][1]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][1]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 9) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][1]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][2]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][2]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 9) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][2]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][3]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][3]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 9) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][3]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][4]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][4]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 10) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][4]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][5]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][5]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 10) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][5]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][6]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][6]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 10) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][6]["tot_qty"] ?>
+                        <td class="text-center">
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 10) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][7]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][7]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 11) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][7]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][8]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][8]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 11) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][8]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][9]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][9]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 11) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][9]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][10]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][10]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 11) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][10]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][11]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][11]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 12) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][11]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][12]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][12]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 12) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][12]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][13]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][13]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 12) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][13]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][14]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][14]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 12) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][14]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][15]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][15]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 13) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][15]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][16]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][16]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 13) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][16]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][17]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][17]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 13) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][17]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][18]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][18]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 13) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][18]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][19]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][19]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 14) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][19]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][20]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][20]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 14) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][20]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][21]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][21]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 14) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][21]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][22]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][22]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 14) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][22]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][23]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][23]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 15) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][23]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][24]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][24]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 15) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][24]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][25]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][25]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 15) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][25]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][26]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][26]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 15) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][26]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][27]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][27]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 16) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data2["list"][27]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][28]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][28]["ok_qty"])) {
-                            echo "/";
-                          } ?>
-                          <?= $data2["list"][28]["tot_qty"] ?>
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 16) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "Last") {
+                                echo $row["ok_qty"];
+                                if (!empty($row["ok_qty"])) {
+                                  echo "/";
+                                }
+                                echo $row["tot_qty"];
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][29]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][29]["ok_qty"])) {
-                            echo "/";
-                          } ?>
-                          <?= $data2["list"][29]["tot_qty"] ?>
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 16) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo $row["ok_qty"];
+                                if (!empty($row["ok_qty"])) {
+                                  echo "/";
+                                }
+                                echo $row["tot_qty"];
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <?= $data2["list"][30]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][30]["ok_qty"])) {
-                            echo "/";
-                          } ?>
-                          <?= $data2["list"][30]["tot_qty"] ?>
-                        </td>
-                        <td class="text-center">
-                          <?= $data2["list"][31]["ok_qty"] ?>
-                          <?php if (!empty($data2["list"][31]["ok_qty"])) {
-                            echo "/";
-                          } ?>
-                          <?= $data2["list"][31]["tot_qty"] ?>
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 16) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo $row["ok_qty"];
+                                if (!empty($row["ok_qty"])) {
+                                  echo "/";
+                                }
+                                echo $row["tot_qty"];
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                       </tr>
                       <tr>
                         <td>Judgement</td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data2["list"][0]["color"] ?>;">
-                            <?= $data2["list"][0]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data2["list"][1]["color"] ?>;">
-                            <?= $data2["list"][1]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data2["list"][2]["color"] ?>;">
-                            <?= $data2["list"][2]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data2["list"][3]["color"] ?>;">
-                            <?= $data2["list"][3]["icon"] ?>
-                          </span>
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 9) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data2["list"][4]["color"] ?>;">
-                            <?= $data2["list"][4]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data2["list"][5]["color"] ?>;">
-                            <?= $data2["list"][5]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data2["list"][6]["color"] ?>;">
-                            <?= $data2["list"][6]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data2["list"][7]["color"] ?>;">
-                            <?= $data2["list"][7]["icon"] ?>
-                          </span>
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 9) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data2["list"][8]["color"] ?>;">
-                            <?= $data2["list"][8]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data2["list"][9]["color"] ?>;">
-                            <?= $data2["list"][9]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data2["list"][10]["color"] ?>;">
-                            <?= $data2["list"][10]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data2["list"][11]["color"] ?>;">
-                            <?= $data2["list"][11]["icon"] ?>
-                          </span>
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 9) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data2["list"][12]["color"] ?>;">
-                            <?= $data2["list"][12]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data2["list"][13]["color"] ?>;">
-                            <?= $data2["list"][13]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data2["list"][14]["color"] ?>;">
-                            <?= $data2["list"][14]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data2["list"][15]["color"] ?>;">
-                            <?= $data2["list"][15]["icon"] ?>
-                          </span>
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 9) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data2["list"][16]["color"] ?>;">
-                            <?= $data2["list"][16]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data2["list"][17]["color"] ?>;">
-                            <?= $data2["list"][17]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data2["list"][18]["color"] ?>;">
-                            <?= $data2["list"][18]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data2["list"][19]["color"] ?>;">
-                            <?= $data2["list"][19]["icon"] ?>
-                          </span>
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 10) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data2["list"][20]["color"] ?>;">
-                            <?= $data2["list"][20]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data2["list"][21]["color"] ?>;">
-                            <?= $data2["list"][21]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data2["list"][22]["color"] ?>;">
-                            <?= $data2["list"][22]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data2["list"][23]["color"] ?>;">
-                            <?= $data2["list"][23]["icon"] ?>
-                          </span>
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 10) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data2["list"][24]["color"] ?>;">
-                            <?= $data2["list"][24]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data2["list"][25]["color"] ?>;">
-                            <?= $data2["list"][25]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data2["list"][26]["color"] ?>;">
-                            <?= $data2["list"][26]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data2["list"][27]["color"] ?>;">
-                            <?= $data2["list"][27]["icon"] ?>
-                          </span>
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 10) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data2["list"][28]["color"] ?>;">
-                            <?= $data2["list"][28]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data2["list"][29]["color"] ?>;">
-                            <?= $data2["list"][29]["icon"] ?>
-                          </span>
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 10) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data2["list"][30]["color"] ?>;">
-                            <?= $data2["list"][30]["icon"] ?>
-                          </span>
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 11) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data2["list"][31]["color"] ?>;">
-                            <?= $data2["list"][31]["icon"] ?>
-                          </span>
+                        <td class="text-center">
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 11) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 11) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 11) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 12) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 12) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 12) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 12) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 13) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 13) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 13) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 13) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 14) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 14) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 14) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 14) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 15) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 15) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 15) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 15) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 16) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                          <?php foreach ($data2["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 16) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 16) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data2["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 16) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                       </tr>
                     </table>
@@ -1065,391 +2215,966 @@ and open the template in the editor.
                       <tr>
                         <td>Result</td>
                         <td class="text-center">
-                          <?= $data3["list"][0]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][0]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 17) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][0]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][1]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][1]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 17) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][1]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][2]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][2]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 17) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][2]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][3]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][3]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 17) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][3]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][4]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][4]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 18) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][4]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][5]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][5]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 18) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][5]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][6]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][6]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 18) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][6]["tot_qty"] ?>
+                        <td class="text-center">
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 18) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][7]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][7]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 19) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][7]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][8]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][8]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 19) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][8]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][9]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][9]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 19) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][9]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][10]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][10]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 19) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][10]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][11]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][11]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 20) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][11]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][12]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][12]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 20) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][12]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][13]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][13]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 20) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][13]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][14]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][14]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 20) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][14]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][15]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][15]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 21) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][15]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][16]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][16]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 21) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][16]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][17]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][17]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 21) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][17]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][18]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][18]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 21) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][18]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][19]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][19]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 22) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][19]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][20]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][20]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 22) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][20]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][21]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][21]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 22) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][21]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][22]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][22]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 22) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][22]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][23]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][23]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 23) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][23]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][24]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][24]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 23) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][24]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][25]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][25]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 23) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][25]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][26]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][26]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 23) {
+                              if ($row["shift"] === "2") {
+                                if ($row["type1"] === "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][26]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][27]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][27]["ok_qty"])) {
-                            echo "/";
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 24) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                  break;
+                                }
+                              }
+                            }
                           } ?>
-                          <?= $data3["list"][27]["tot_qty"] ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][28]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][28]["ok_qty"])) {
-                            echo "/";
-                          } ?>
-                          <?= $data3["list"][28]["tot_qty"] ?>
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 24) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "Last") {
+                                echo $row["ok_qty"];
+                                if (!empty($row["ok_qty"])) {
+                                  echo "/";
+                                }
+                                echo $row["tot_qty"];
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][29]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][29]["ok_qty"])) {
-                            echo "/";
-                          } ?>
-                          <?= $data3["list"][29]["tot_qty"] ?>
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 24) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo $row["ok_qty"];
+                                if (!empty($row["ok_qty"])) {
+                                  echo "/";
+                                }
+                                echo $row["tot_qty"];
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <?= $data3["list"][30]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][30]["ok_qty"])) {
-                            echo "/";
-                          } ?>
-                          <?= $data3["list"][30]["tot_qty"] ?>
-                        </td>
-                        <td class="text-center">
-                          <?= $data3["list"][31]["ok_qty"] ?>
-                          <?php if (!empty($data3["list"][31]["ok_qty"])) {
-                            echo "/";
-                          } ?>
-                          <?= $data3["list"][31]["tot_qty"] ?>
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 24) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo $row["ok_qty"];
+                                if (!empty($row["ok_qty"])) {
+                                  echo "/";
+                                }
+                                echo $row["tot_qty"];
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                       </tr>
                       <tr>
                         <td>Judgement</td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data3["list"][0]["color"] ?>;">
-                            <?= $data3["list"][0]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data3["list"][1]["color"] ?>;">
-                            <?= $data3["list"][1]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data3["list"][2]["color"] ?>;">
-                            <?= $data3["list"][2]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data3["list"][3]["color"] ?>;">
-                            <?= $data3["list"][3]["icon"] ?>
-                          </span>
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 17) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data3["list"][4]["color"] ?>;">
-                            <?= $data3["list"][4]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data3["list"][5]["color"] ?>;">
-                            <?= $data3["list"][5]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data3["list"][6]["color"] ?>;">
-                            <?= $data3["list"][6]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data3["list"][7]["color"] ?>;">
-                            <?= $data3["list"][7]["icon"] ?>
-                          </span>
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 17) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data3["list"][8]["color"] ?>;">
-                            <?= $data3["list"][8]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data3["list"][9]["color"] ?>;">
-                            <?= $data3["list"][9]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data3["list"][10]["color"] ?>;">
-                            <?= $data3["list"][10]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data3["list"][11]["color"] ?>;">
-                            <?= $data3["list"][11]["icon"] ?>
-                          </span>
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 17) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data3["list"][12]["color"] ?>;">
-                            <?= $data3["list"][12]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data3["list"][13]["color"] ?>;">
-                            <?= $data3["list"][13]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data3["list"][14]["color"] ?>;">
-                            <?= $data3["list"][14]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data3["list"][15]["color"] ?>;">
-                            <?= $data3["list"][15]["icon"] ?>
-                          </span>
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 17) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data3["list"][16]["color"] ?>;">
-                            <?= $data3["list"][16]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data3["list"][17]["color"] ?>;">
-                            <?= $data3["list"][17]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data3["list"][18]["color"] ?>;">
-                            <?= $data3["list"][18]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data3["list"][19]["color"] ?>;">
-                            <?= $data3["list"][19]["icon"] ?>
-                          </span>
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 18) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data3["list"][20]["color"] ?>;">
-                            <?= $data3["list"][20]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data3["list"][21]["color"] ?>;">
-                            <?= $data3["list"][21]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data3["list"][22]["color"] ?>;">
-                            <?= $data3["list"][22]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data3["list"][23]["color"] ?>;">
-                            <?= $data3["list"][23]["icon"] ?>
-                          </span>
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 18) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data3["list"][24]["color"] ?>;">
-                            <?= $data3["list"][24]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data3["list"][25]["color"] ?>;">
-                            <?= $data3["list"][25]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data3["list"][26]["color"] ?>;">
-                            <?= $data3["list"][26]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data3["list"][27]["color"] ?>;">
-                            <?= $data3["list"][27]["icon"] ?>
-                          </span>
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 18) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data3["list"][28]["color"] ?>;">
-                            <?= $data3["list"][28]["icon"] ?>
-                          </span>
-                        </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data3["list"][29]["color"] ?>;">
-                            <?= $data3["list"][29]["icon"] ?>
-                          </span>
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 18) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                         <td class="text-center">
-                          <span class="material-icons" style="color: <?= $data3["list"][30]["color"] ?>;">
-                            <?= $data3["list"][30]["icon"] ?>
-                          </span>
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 19) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
-                        <td class="text-center"><span class="material-icons"
-                            style="color: <?= $data3["list"][31]["color"] ?>;">
-                            <?= $data3["list"][31]["icon"] ?>
-                          </span>
+                        <td class="text-center">
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 19) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 19) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 19) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 20) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 20) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 20) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 20) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 21) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 21) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 21) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 21) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 22) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 22) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 22) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 22) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 23) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 23) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 23) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 23) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 24) {
+                            if ($row["shift"] === "1") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                          <?php foreach ($data3["list"] as $key => $row) {
+                            if (intval($row["tanggal"]) == 24) {
+                              if ($row["shift"] === "1") {
+                                if ($row["type1"] === "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                    . $row["icon"]
+                                    . '</span>';
+                                  break;
+                                }
+                              }
+                            }
+                          } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 24) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "First") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
+                        </td>
+                        <td class="text-center">
+                        <?php foreach ($data3["list"] as $key => $row) {
+                          if (intval($row["tanggal"]) == 24) {
+                            if ($row["shift"] === "2") {
+                              if ($row["type1"] === "Last") {
+                                echo '<span class="material-icons" style="color: ' . $row["color"] . '">'
+                                  . $row["icon"]
+                                  . '</span>';
+                                break;
+                              }
+                            }
+                          }
+                        } ?>
                         </td>
                       </tr>
                     </table>
@@ -1496,66 +3221,130 @@ and open the template in the editor.
                       <tr>
                         <td>Result</td>
                         <?php
+                        $date = floatval(date("d", strtotime(date($end_date3) . '+1 day')));
                         for ($i = 0; $i <= $week4_days; $i++) {
-                          ?>
-                          <td class="text-center">
-                            <?= $data4["list"][$i]["ok_qty"] ?>
-                            <?php if (!empty($data4["list"][$i]["ok_qty"])) {
-                              echo "/";
-                            } ?>
-                            <?= $data4["list"][$i]["tot_qty"] ?>
-                          </td>
-                          <td class="text-center">
-                            <?= $data4["list"][$i]["ok_qty"] ?>
-                            <?php if (!empty($data4["list"][$i]["ok_qty"])) {
-                              echo "/";
-                            } ?>
-                            <?= $data4["list"][$i]["tot_qty"] ?>
-                          </td>
-                          <td class="text-center">
-                            <?= $data4["list"][$i]["ok_qty"] ?>
-                            <?php if (!empty($data4["list"][$i]["ok_qty"])) {
-                              echo "/";
-                            } ?>
-                            <?= $data4["list"][$i]["tot_qty"] ?>
-                          </td>
-                          <td class="text-center">
-                            <?= $data4["list"][$i]["ok_qty"] ?>
-                            <?php if (!empty($data4["list"][$i]["ok_qty"])) {
-                              echo "/";
-                            } ?>
-                            <?= $data4["list"][$i]["tot_qty"] ?>
-                          </td>
-                          <?php
+                          echo '<td class="text-center">';
+                          foreach ($data4["list"] as $key => $row) {
+                            if ($row["tanggal"] == $date) {
+                              if ($row["shift"] == "1") {
+                                if ($row["type1"] == "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                }
+                              }
+                            }
+                          }
+                          echo '</td>';
+                          echo '<td class="text-center">';
+                          foreach ($data4["list"] as $key => $row) {
+                            if ($row["tanggal"] == $date) {
+                              if ($row["shift"] == "1") {
+                                if ($row["type1"] == "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                }
+                              }
+                            }
+                          }
+                          echo '</td>';
+                          echo '<td class="text-center">';
+                          foreach ($data4["list"] as $key => $row) {
+                            if ($row["tanggal"] == $date) {
+                              if ($row["shift"] == "2") {
+                                if ($row["type1"] == "First") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                }
+                              }
+                            }
+                          }
+                          echo '</td>';
+                          echo '<td class="text-center">';
+                          foreach ($data4["list"] as $key => $row) {
+                            if ($row["tanggal"] == $date) {
+                              if ($row["shift"] == "2") {
+                                if ($row["type1"] == "Last") {
+                                  echo $row["ok_qty"];
+                                  if (!empty($row["ok_qty"])) {
+                                    echo "/";
+                                  }
+                                  echo $row["tot_qty"];
+                                }
+                              }
+                            }
+                          }
+                          echo '</td>';
+                          $date++;
                         }
                         ?>
                       </tr>
                       <tr>
                         <td>Judgement</td>
                         <?php
+                        $date = floatval(date("d", strtotime(date($end_date3) . '+1 day')));
                         for ($i = 0; $i <= $week4_days; $i++) {
-                          ?>
-                          <td class="text-center">
-                            <span class="material-icons" style="color: <?= $data3["list"][$i]["color"] ?>;">
-                              <?= $data3["list"][$i]["icon"] ?>
-                            </span>
-                          </td>
-                          <td class="text-center"><span class="material-icons"
-                              style="color: <?= $data3["list"][$i]["color"] ?>;">
-                              <?= $data3["list"][$i]["icon"] ?>
-                            </span>
-                          </td>
-                          <td class="text-center">
-                            <span class="material-icons" style="color: <?= $data3["list"][$i]["color"] ?>;">
-                              <?= $data3["list"][$i]["icon"] ?>
-                            </span>
-                          </td>
-                          <td class="text-center"><span class="material-icons"
-                              style="color: <?= $data3["list"][$i]["color"] ?>;">
-                              <?= $data3["list"][$i]["icon"] ?>
-                            </span>
-                          </td>
-                          <?php
+                          echo '<td class="text-center">';
+                          foreach ($data4["list"] as $key => $row) {
+                            if ($row["tanggal"] == $date) {
+                              if ($row["shift"] == "1") {
+                                if ($row["type1"] == "First") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . ' ">';
+                                  echo $row["icon"];
+                                  echo '</span>';
+                                }
+                              }
+                            }
+                          }
+                          echo '</td>';
+                          echo '<td class="text-center">';
+                          foreach ($data4["list"] as $key => $row) {
+                            if ($row["tanggal"] == $date) {
+                              if ($row["shift"] == "1") {
+                                if ($row["type1"] == "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . ' ">';
+                                  echo $row["icon"];
+                                  echo '</span>';
+                                }
+                              }
+                            }
+                          }
+                          echo '</td>';
+                          echo '<td class="text-center">';
+                          foreach ($data4["list"] as $key => $row) {
+                            if ($row["tanggal"] == $date) {
+                              if ($row["shift"] == "2") {
+                                if ($row["type1"] == "First") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . ' ">';
+                                  echo $row["icon"];
+                                  echo '</span>';
+                                }
+                              }
+                            }
+                          }
+                          echo '</td>';
+                          echo '<td class="text-center">';
+                          foreach ($data4["list"] as $key => $row) {
+                            if ($row["tanggal"] == $date) {
+                              if ($row["shift"] == "2") {
+                                if ($row["type1"] == "Last") {
+                                  echo '<span class="material-icons" style="color: ' . $row["color"] . ' ">';
+                                  echo $row["icon"];
+                                  echo '</span>';
+                                }
+                              }
+                            }
+                          }
+                          echo '</td>';
+                          $date++;
                         }
                         ?>
                       </tr>
@@ -1603,7 +3392,8 @@ and open the template in the editor.
     });
 
     $("#excel").click(function () {
-      window.location.href = "?action=home2&imonth=<?= $date ?>&excel=excel";
+      var imonth = $("#imonth").val();
+      window.location.href = "?action=home2&imonth="+imonth+"&excel=excel";
     });
   </script>
 </body>

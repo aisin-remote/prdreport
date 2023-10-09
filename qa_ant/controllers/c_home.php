@@ -19,6 +19,9 @@ if ($action == "home2") {
     $date = $_GET["imonth"];
   }
 
+  // echo $date;
+  // die();
+
   $start_date1 = date("Y-m-01", strtotime($date));
   $end_date1 = date("Y-m-d", strtotime(date($start_date1) . '+7 day'));
 
@@ -31,14 +34,11 @@ if ($action == "home2") {
   $start_date4 = date("Y-m-d", strtotime(date($end_date3) . '+1 day'));
   $end_date4 = date("Y-m-t", strtotime($date));
 
-  // Convert date strings to Unix timestamps
   $start_timestamp = strtotime($start_date4);
   $end_timestamp = strtotime($end_date4);
 
-  // Calculate the difference in seconds
   $seconds_diff = $end_timestamp - $start_timestamp;
 
-  // Convert seconds to days
   $week4_days = floor($seconds_diff / (60 * 60 * 24));
   $week4_start_day = floatval(date("d", strtotime(date($end_date3) . '+1 day')));
 
@@ -46,6 +46,8 @@ if ($action == "home2") {
   $data2["list"] = $class->getSummary2($start_date2, $end_date2);
   $data3["list"] = $class->getSummary3($start_date3, $end_date3);
   $data4["list"] = $class->getSummary4($start_date4, $end_date4);
+
+  $bulan = date("M-Y", strtotime($date));
 
   if (isset($_GET["excel"])) {
     require_once 'classes/PHPExcel.php';
@@ -90,20 +92,20 @@ if ($action == "home2") {
       ->setCellValue('A30', 'Result')
       ->setCellValue('A31', 'Judgement');
     $sheet1->getStyle('A1:A31')->getFont()->setBold(true);
-    
+
     $excel_data1 = $data1["list"];
 
     //Month1
-    $sheet1->setCellValue('B1', "$date");
+    $sheet1->setCellValue('B1', "$bulan");
     $sheet1->mergeCells('B1:AG1');
     //Month2
-    $sheet1->setCellValue('B9', "$date");
+    $sheet1->setCellValue('B9', "$bulan");
     $sheet1->mergeCells('B9:AG9');
     //Month3
-    $sheet1->setCellValue('B17', "$date");
+    $sheet1->setCellValue('B17', "$bulan");
     $sheet1->mergeCells('B17:AG17');
     //Month4
-    $sheet1->setCellValue('B25', "$date");
+    $sheet1->setCellValue('B25', "$bulan");
     $sheet1->mergeCells('B25:AG25');
 
     //Week1
@@ -152,7 +154,7 @@ if ($action == "home2") {
     $sheet1->setCellValue('Z11', "15");
     $sheet1->mergeCells('Z11:AC11');
     $sheet1->setCellValue('AD11', "16");
-    $sheet1->mergeCells('AD11:AG11');    
+    $sheet1->mergeCells('AD11:AG11');
     //Date3    
     $sheet1->setCellValue('B19', "17");
     $sheet1->mergeCells('B19:E19');
@@ -170,7 +172,7 @@ if ($action == "home2") {
     $sheet1->mergeCells('Z19:AC19');
     $sheet1->setCellValue('AD19', "24");
     $sheet1->mergeCells('AD19:AG19');
-    
+
     //Date4
     $x = "27";
     $a = "B";
@@ -181,12 +183,12 @@ if ($action == "home2") {
       $next_a++;
       $next_a++;
       $next_a++;
-      $sheet1->mergeCells($a . $x.":".$next_a . $x);
+      $sheet1->mergeCells($a . $x . ":" . $next_a . $x);
       $week4_start_day++;
       $a++;
       $a++;
       $a++;
-      $a++;      
+      $a++;
     }
 
     //Shift1
@@ -296,13 +298,13 @@ if ($action == "home2") {
       $sheet1->setCellValue($a . $x, "Pagi");
       $next_a = $a;
       $next_a++;
-      $sheet1->mergeCells($a . $x.":".$next_a . $x);
+      $sheet1->mergeCells($a . $x . ":" . $next_a . $x);
       $a++;
       $a++;
       $sheet1->setCellValue($a . $x, "Malam");
       $next_a = $a;
       $next_a++;
-      $sheet1->mergeCells($a . $x.":".$next_a . $x);
+      $sheet1->mergeCells($a . $x . ":" . $next_a . $x);
       $a++;
       $a++;
     }
@@ -420,218 +422,311 @@ if ($action == "home2") {
       $a++;
     }
 
+
     //Result1
-    $sheet1->setCellValue('B6', $data1["list"][0]["ok_qty"] . (!empty($data1["list"][0]["ok_qty"]) ? "/" : "") . $data1["list"][0]["tot_qty"]);
-    $sheet1->setCellValue('C6', $data1["list"][1]["ok_qty"] . (!empty($data1["list"][1]["ok_qty"]) ? "/" : "") . $data1["list"][1]["tot_qty"]);
-    $sheet1->setCellValue('D6', $data1["list"][2]["ok_qty"] . (!empty($data1["list"][2]["ok_qty"]) ? "/" : "") . $data1["list"][2]["tot_qty"]);
-    $sheet1->setCellValue('E6', $data1["list"][3]["ok_qty"] . (!empty($data1["list"][3]["ok_qty"]) ? "/" : "") . $data1["list"][3]["tot_qty"]);
-    $sheet1->setCellValue('F6', $data1["list"][4]["ok_qty"] . (!empty($data1["list"][4]["ok_qty"]) ? "/" : "") . $data1["list"][4]["tot_qty"]);
-    $sheet1->setCellValue('G6', $data1["list"][5]["ok_qty"] . (!empty($data1["list"][5]["ok_qty"]) ? "/" : "") . $data1["list"][5]["tot_qty"]);
-    $sheet1->setCellValue('H6', $data1["list"][6]["ok_qty"] . (!empty($data1["list"][6]["ok_qty"]) ? "/" : "") . $data1["list"][6]["tot_qty"]);
-    $sheet1->setCellValue('I6', $data1["list"][7]["ok_qty"] . (!empty($data1["list"][7]["ok_qty"]) ? "/" : "") . $data1["list"][7]["tot_qty"]);
-    $sheet1->setCellValue('J6', $data1["list"][8]["ok_qty"] . (!empty($data1["list"][8]["ok_qty"]) ? "/" : "") . $data1["list"][8]["tot_qty"]);
-    $sheet1->setCellValue('K6', $data1["list"][9]["ok_qty"] . (!empty($data1["list"][9]["ok_qty"]) ? "/" : "") . $data1["list"][9]["tot_qty"]);
-    $sheet1->setCellValue('L6', $data1["list"][10]["ok_qty"] . (!empty($data1["list"][10]["ok_qty"]) ? "/" : "") . $data1["list"][10]["tot_qty"]);
-    $sheet1->setCellValue('M6', $data1["list"][11]["ok_qty"] . (!empty($data1["list"][11]["ok_qty"]) ? "/" : "") . $data1["list"][11]["tot_qty"]);
-    $sheet1->setCellValue('N6', $data1["list"][12]["ok_qty"] . (!empty($data1["list"][12]["ok_qty"]) ? "/" : "") . $data1["list"][12]["tot_qty"]);
-    $sheet1->setCellValue('O6', $data1["list"][13]["ok_qty"] . (!empty($data1["list"][13]["ok_qty"]) ? "/" : "") . $data1["list"][13]["tot_qty"]);
-    $sheet1->setCellValue('P6', $data1["list"][14]["ok_qty"] . (!empty($data1["list"][14]["ok_qty"]) ? "/" : "") . $data1["list"][14]["tot_qty"]);
-    $sheet1->setCellValue('Q6', $data1["list"][15]["ok_qty"] . (!empty($data1["list"][15]["ok_qty"]) ? "/" : "") . $data1["list"][15]["tot_qty"]);
-    $sheet1->setCellValue('R6', $data1["list"][16]["ok_qty"] . (!empty($data1["list"][16]["ok_qty"]) ? "/" : "") . $data1["list"][16]["tot_qty"]);
-    $sheet1->setCellValue('S6', $data1["list"][17]["ok_qty"] . (!empty($data1["list"][17]["ok_qty"]) ? "/" : "") . $data1["list"][17]["tot_qty"]);
-    $sheet1->setCellValue('T6', $data1["list"][18]["ok_qty"] . (!empty($data1["list"][18]["ok_qty"]) ? "/" : "") . $data1["list"][18]["tot_qty"]);
-    $sheet1->setCellValue('U6', $data1["list"][19]["ok_qty"] . (!empty($data1["list"][19]["ok_qty"]) ? "/" : "") . $data1["list"][19]["tot_qty"]);
-    $sheet1->setCellValue('V6', $data1["list"][20]["ok_qty"] . (!empty($data1["list"][20]["ok_qty"]) ? "/" : "") . $data1["list"][20]["tot_qty"]);
-    $sheet1->setCellValue('W6', $data1["list"][21]["ok_qty"] . (!empty($data1["list"][21]["ok_qty"]) ? "/" : "") . $data1["list"][21]["tot_qty"]);
-    $sheet1->setCellValue('X6', $data1["list"][22]["ok_qty"] . (!empty($data1["list"][22]["ok_qty"]) ? "/" : "") . $data1["list"][22]["tot_qty"]);
-    $sheet1->setCellValue('Y6', $data1["list"][23]["ok_qty"] . (!empty($data1["list"][23]["ok_qty"]) ? "/" : "") . $data1["list"][23]["tot_qty"]);
-    $sheet1->setCellValue('Z6', $data1["list"][24]["ok_qty"] . (!empty($data1["list"][24]["ok_qty"]) ? "/" : "") . $data1["list"][24]["tot_qty"]);
-    $sheet1->setCellValue('AA6', $data1["list"][25]["ok_qty"] . (!empty($data1["list"][25]["ok_qty"]) ? "/" : "") . $data1["list"][25]["tot_qty"]);
-    $sheet1->setCellValue('AB6', $data1["list"][26]["ok_qty"] . (!empty($data1["list"][26]["ok_qty"]) ? "/" : "") . $data1["list"][26]["tot_qty"]);
-    $sheet1->setCellValue('AC6', $data1["list"][27]["ok_qty"] . (!empty($data1["list"][27]["ok_qty"]) ? "/" : "") . $data1["list"][27]["tot_qty"]);
-    $sheet1->setCellValue('AD6', $data1["list"][28]["ok_qty"] . (!empty($data1["list"][28]["ok_qty"]) ? "/" : "") . $data1["list"][28]["tot_qty"]);
-    $sheet1->setCellValue('AE6', $data1["list"][29]["ok_qty"] . (!empty($data1["list"][29]["ok_qty"]) ? "/" : "") . $data1["list"][29]["tot_qty"]);
-    $sheet1->setCellValue('AF6', $data1["list"][30]["ok_qty"] . (!empty($data1["list"][30]["ok_qty"]) ? "/" : "") . $data1["list"][30]["tot_qty"]);
-    $sheet1->setCellValue('AG6', $data1["list"][31]["ok_qty"] . (!empty($data1["list"][31]["ok_qty"]) ? "/" : "") . $data1["list"][31]["tot_qty"]);
+    for ($i = 0; $i < 32; $i++) {
+      $a = "B";
+      for ($j = 1; $j <= 8; $j++) {
+        if ($data1["list"][$i]["tanggal"] == "0" . $j) {
+          if ($data1["list"][$i]["shift"] == "1") {
+            if ($data1["list"][$i]["type1"] == "First") {
+              $sheet1->setCellValue($a . '6', $data1["list"][$i]["ok_qty"] . (!empty($data1["list"][$i]["ok_qty"]) ? "/" : "") . $data1["list"][$i]["tot_qty"]);
+            }
+          }
+        }
+        $a++;
+        if ($data1["list"][$i]["tanggal"] == "0" . $j) {
+          if ($data1["list"][$i]["shift"] == "1") {
+            if ($data1["list"][$i]["type1"] == "Last") {
+              $sheet1->setCellValue($a . '6', $data1["list"][$i]["ok_qty"] . (!empty($data1["list"][$i]["ok_qty"]) ? "/" : "") . $data1["list"][$i]["tot_qty"]);
+            }
+          }
+        }
+        $a++;
+        if ($data1["list"][$i]["tanggal"] == "0" . $j) {
+          if ($data1["list"][$i]["shift"] == "2") {
+            if ($data1["list"][$i]["type1"] == "First") {
+              $sheet1->setCellValue($a . '6', $data1["list"][$i]["ok_qty"] . (!empty($data1["list"][$i]["ok_qty"]) ? "/" : "") . $data1["list"][$i]["tot_qty"]);
+            }
+          }
+        }
+        $a++;
+        if ($data1["list"][$i]["tanggal"] == "0" . $j) {
+          if ($data1["list"][$i]["shift"] == "2") {
+            if ($data1["list"][$i]["type1"] == "Last") {
+              $sheet1->setCellValue($a . '6', $data1["list"][$i]["ok_qty"] . (!empty($data1["list"][$i]["ok_qty"]) ? "/" : "") . $data1["list"][$i]["tot_qty"]);
+            }
+          }
+        }
+        $a++;
+      }
+    }
     //Result2
-    $sheet1->setCellValue('B14', $data2["list"][0]["ok_qty"] . (!empty($data2["list"][0]["ok_qty"]) ? "/" : "") . $data2["list"][0]["tot_qty"]);
-    $sheet1->setCellValue('C14', $data2["list"][1]["ok_qty"] . (!empty($data2["list"][1]["ok_qty"]) ? "/" : "") . $data2["list"][1]["tot_qty"]);
-    $sheet1->setCellValue('D14', $data2["list"][2]["ok_qty"] . (!empty($data2["list"][2]["ok_qty"]) ? "/" : "") . $data2["list"][2]["tot_qty"]);
-    $sheet1->setCellValue('E14', $data2["list"][3]["ok_qty"] . (!empty($data2["list"][3]["ok_qty"]) ? "/" : "") . $data2["list"][3]["tot_qty"]);
-    $sheet1->setCellValue('F14', $data2["list"][4]["ok_qty"] . (!empty($data2["list"][4]["ok_qty"]) ? "/" : "") . $data2["list"][4]["tot_qty"]);
-    $sheet1->setCellValue('G14', $data2["list"][5]["ok_qty"] . (!empty($data2["list"][5]["ok_qty"]) ? "/" : "") . $data2["list"][5]["tot_qty"]);
-    $sheet1->setCellValue('H14', $data2["list"][6]["ok_qty"] . (!empty($data2["list"][6]["ok_qty"]) ? "/" : "") . $data2["list"][6]["tot_qty"]);
-    $sheet1->setCellValue('I14', $data2["list"][7]["ok_qty"] . (!empty($data2["list"][7]["ok_qty"]) ? "/" : "") . $data2["list"][7]["tot_qty"]);
-    $sheet1->setCellValue('J14', $data2["list"][8]["ok_qty"] . (!empty($data2["list"][8]["ok_qty"]) ? "/" : "") . $data2["list"][8]["tot_qty"]);
-    $sheet1->setCellValue('K14', $data2["list"][9]["ok_qty"] . (!empty($data2["list"][9]["ok_qty"]) ? "/" : "") . $data2["list"][9]["tot_qty"]);
-    $sheet1->setCellValue('L14', $data2["list"][10]["ok_qty"] . (!empty($data2["list"][10]["ok_qty"]) ? "/" : "") . $data2["list"][10]["tot_qty"]);
-    $sheet1->setCellValue('M14', $data2["list"][11]["ok_qty"] . (!empty($data2["list"][11]["ok_qty"]) ? "/" : "") . $data2["list"][11]["tot_qty"]);
-    $sheet1->setCellValue('N14', $data2["list"][12]["ok_qty"] . (!empty($data2["list"][12]["ok_qty"]) ? "/" : "") . $data2["list"][12]["tot_qty"]);
-    $sheet1->setCellValue('O14', $data2["list"][13]["ok_qty"] . (!empty($data2["list"][13]["ok_qty"]) ? "/" : "") . $data2["list"][13]["tot_qty"]);
-    $sheet1->setCellValue('P14', $data2["list"][14]["ok_qty"] . (!empty($data2["list"][14]["ok_qty"]) ? "/" : "") . $data2["list"][14]["tot_qty"]);
-    $sheet1->setCellValue('Q14', $data2["list"][15]["ok_qty"] . (!empty($data2["list"][15]["ok_qty"]) ? "/" : "") . $data2["list"][15]["tot_qty"]);
-    $sheet1->setCellValue('R14', $data2["list"][16]["ok_qty"] . (!empty($data2["list"][16]["ok_qty"]) ? "/" : "") . $data2["list"][16]["tot_qty"]);
-    $sheet1->setCellValue('S14', $data2["list"][17]["ok_qty"] . (!empty($data2["list"][17]["ok_qty"]) ? "/" : "") . $data2["list"][17]["tot_qty"]);
-    $sheet1->setCellValue('T14', $data2["list"][18]["ok_qty"] . (!empty($data2["list"][18]["ok_qty"]) ? "/" : "") . $data2["list"][18]["tot_qty"]);
-    $sheet1->setCellValue('U14', $data2["list"][19]["ok_qty"] . (!empty($data2["list"][19]["ok_qty"]) ? "/" : "") . $data2["list"][19]["tot_qty"]);
-    $sheet1->setCellValue('V14', $data2["list"][20]["ok_qty"] . (!empty($data2["list"][20]["ok_qty"]) ? "/" : "") . $data2["list"][20]["tot_qty"]);
-    $sheet1->setCellValue('W14', $data2["list"][21]["ok_qty"] . (!empty($data2["list"][21]["ok_qty"]) ? "/" : "") . $data2["list"][21]["tot_qty"]);
-    $sheet1->setCellValue('X14', $data2["list"][22]["ok_qty"] . (!empty($data2["list"][22]["ok_qty"]) ? "/" : "") . $data2["list"][22]["tot_qty"]);
-    $sheet1->setCellValue('Y14', $data2["list"][23]["ok_qty"] . (!empty($data2["list"][23]["ok_qty"]) ? "/" : "") . $data2["list"][23]["tot_qty"]);
-    $sheet1->setCellValue('Z14', $data2["list"][24]["ok_qty"] . (!empty($data2["list"][24]["ok_qty"]) ? "/" : "") . $data2["list"][24]["tot_qty"]);
-    $sheet1->setCellValue('AA14', $data2["list"][25]["ok_qty"] . (!empty($data2["list"][25]["ok_qty"]) ? "/" : "") . $data2["list"][25]["tot_qty"]);
-    $sheet1->setCellValue('AB14', $data2["list"][26]["ok_qty"] . (!empty($data2["list"][26]["ok_qty"]) ? "/" : "") . $data2["list"][26]["tot_qty"]);
-    $sheet1->setCellValue('AC14', $data2["list"][27]["ok_qty"] . (!empty($data2["list"][27]["ok_qty"]) ? "/" : "") . $data2["list"][27]["tot_qty"]);
-    $sheet1->setCellValue('AD14', $data2["list"][28]["ok_qty"] . (!empty($data2["list"][28]["ok_qty"]) ? "/" : "") . $data2["list"][28]["tot_qty"]);
-    $sheet1->setCellValue('AE14', $data2["list"][29]["ok_qty"] . (!empty($data2["list"][29]["ok_qty"]) ? "/" : "") . $data2["list"][29]["tot_qty"]);
-    $sheet1->setCellValue('AF14', $data2["list"][30]["ok_qty"] . (!empty($data2["list"][30]["ok_qty"]) ? "/" : "") . $data2["list"][30]["tot_qty"]);
-    $sheet1->setCellValue('AG14', $data2["list"][31]["ok_qty"] . (!empty($data2["list"][31]["ok_qty"]) ? "/" : "") . $data2["list"][31]["tot_qty"]);
+    for ($i = 0; $i < 32; $i++) {
+      $a = "B";
+      for ($j = 9; $j <= 16; $j++) {
+        if (intval($data2["list"][$i]["tanggal"]) == $j) {
+          if ($data2["list"][$i]["shift"] == "1") {
+            if ($data2["list"][$i]["type1"] == "First") {
+              $sheet1->setCellValue($a . '14', $data2["list"][$i]["ok_qty"] . (!empty($data2["list"][$i]["ok_qty"]) ? "/" : "") . $data2["list"][$i]["tot_qty"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data2["list"][$i]["tanggal"]) == $j) {
+          if ($data2["list"][$i]["shift"] == "1") {
+            if ($data2["list"][$i]["type1"] == "Last") {
+              $sheet1->setCellValue($a . '14', $data2["list"][$i]["ok_qty"] . (!empty($data2["list"][$i]["ok_qty"]) ? "/" : "") . $data2["list"][$i]["tot_qty"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data2["list"][$i]["tanggal"]) == $j) {
+          if ($data2["list"][$i]["shift"] == "2") {
+            if ($data2["list"][$i]["type1"] == "First") {
+              $sheet1->setCellValue($a . '14', $data2["list"][$i]["ok_qty"] . (!empty($data2["list"][$i]["ok_qty"]) ? "/" : "") . $data2["list"][$i]["tot_qty"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data2["list"][$i]["tanggal"]) == $j) {
+          if ($data2["list"][$i]["shift"] == "2") {
+            if ($data2["list"][$i]["type1"] == "Last") {
+              $sheet1->setCellValue($a . '14', $data2["list"][$i]["ok_qty"] . (!empty($data2["list"][$i]["ok_qty"]) ? "/" : "") . $data2["list"][$i]["tot_qty"]);
+            }
+          }
+        }
+        $a++;
+      }
+    }
     //Result3
-    $sheet1->setCellValue('B22', $data3["list"][0]["ok_qty"] . (!empty($data3["list"][0]["ok_qty"]) ? "/" : "") . $data3["list"][0]["tot_qty"]);
-    $sheet1->setCellValue('C22', $data3["list"][1]["ok_qty"] . (!empty($data3["list"][1]["ok_qty"]) ? "/" : "") . $data3["list"][1]["tot_qty"]);
-    $sheet1->setCellValue('D22', $data3["list"][2]["ok_qty"] . (!empty($data3["list"][2]["ok_qty"]) ? "/" : "") . $data3["list"][2]["tot_qty"]);
-    $sheet1->setCellValue('E22', $data3["list"][3]["ok_qty"] . (!empty($data3["list"][3]["ok_qty"]) ? "/" : "") . $data3["list"][3]["tot_qty"]);
-    $sheet1->setCellValue('F22', $data3["list"][4]["ok_qty"] . (!empty($data3["list"][4]["ok_qty"]) ? "/" : "") . $data3["list"][4]["tot_qty"]);
-    $sheet1->setCellValue('G22', $data3["list"][5]["ok_qty"] . (!empty($data3["list"][5]["ok_qty"]) ? "/" : "") . $data3["list"][5]["tot_qty"]);
-    $sheet1->setCellValue('H22', $data3["list"][6]["ok_qty"] . (!empty($data3["list"][6]["ok_qty"]) ? "/" : "") . $data3["list"][6]["tot_qty"]);
-    $sheet1->setCellValue('I22', $data3["list"][7]["ok_qty"] . (!empty($data3["list"][7]["ok_qty"]) ? "/" : "") . $data3["list"][7]["tot_qty"]);
-    $sheet1->setCellValue('J22', $data3["list"][8]["ok_qty"] . (!empty($data3["list"][8]["ok_qty"]) ? "/" : "") . $data3["list"][8]["tot_qty"]);
-    $sheet1->setCellValue('K22', $data3["list"][9]["ok_qty"] . (!empty($data3["list"][9]["ok_qty"]) ? "/" : "") . $data3["list"][9]["tot_qty"]);
-    $sheet1->setCellValue('L22', $data3["list"][10]["ok_qty"] . (!empty($data3["list"][10]["ok_qty"]) ? "/" : "") . $data3["list"][10]["tot_qty"]);
-    $sheet1->setCellValue('M22', $data3["list"][11]["ok_qty"] . (!empty($data3["list"][11]["ok_qty"]) ? "/" : "") . $data3["list"][11]["tot_qty"]);
-    $sheet1->setCellValue('N22', $data3["list"][12]["ok_qty"] . (!empty($data3["list"][12]["ok_qty"]) ? "/" : "") . $data3["list"][12]["tot_qty"]);
-    $sheet1->setCellValue('O22', $data3["list"][13]["ok_qty"] . (!empty($data3["list"][13]["ok_qty"]) ? "/" : "") . $data3["list"][13]["tot_qty"]);
-    $sheet1->setCellValue('P22', $data3["list"][14]["ok_qty"] . (!empty($data3["list"][14]["ok_qty"]) ? "/" : "") . $data3["list"][14]["tot_qty"]);
-    $sheet1->setCellValue('Q22', $data3["list"][15]["ok_qty"] . (!empty($data3["list"][15]["ok_qty"]) ? "/" : "") . $data3["list"][15]["tot_qty"]);
-    $sheet1->setCellValue('R22', $data3["list"][16]["ok_qty"] . (!empty($data3["list"][16]["ok_qty"]) ? "/" : "") . $data3["list"][16]["tot_qty"]);
-    $sheet1->setCellValue('S22', $data3["list"][17]["ok_qty"] . (!empty($data3["list"][17]["ok_qty"]) ? "/" : "") . $data3["list"][17]["tot_qty"]);
-    $sheet1->setCellValue('T22', $data3["list"][18]["ok_qty"] . (!empty($data3["list"][18]["ok_qty"]) ? "/" : "") . $data3["list"][18]["tot_qty"]);
-    $sheet1->setCellValue('U22', $data3["list"][19]["ok_qty"] . (!empty($data3["list"][19]["ok_qty"]) ? "/" : "") . $data3["list"][19]["tot_qty"]);
-    $sheet1->setCellValue('V22', $data3["list"][20]["ok_qty"] . (!empty($data3["list"][20]["ok_qty"]) ? "/" : "") . $data3["list"][20]["tot_qty"]);
-    $sheet1->setCellValue('W22', $data3["list"][21]["ok_qty"] . (!empty($data3["list"][21]["ok_qty"]) ? "/" : "") . $data3["list"][21]["tot_qty"]);
-    $sheet1->setCellValue('X22', $data3["list"][22]["ok_qty"] . (!empty($data3["list"][22]["ok_qty"]) ? "/" : "") . $data3["list"][22]["tot_qty"]);
-    $sheet1->setCellValue('Y22', $data3["list"][23]["ok_qty"] . (!empty($data3["list"][23]["ok_qty"]) ? "/" : "") . $data3["list"][23]["tot_qty"]);
-    $sheet1->setCellValue('Z22', $data3["list"][24]["ok_qty"] . (!empty($data3["list"][24]["ok_qty"]) ? "/" : "") . $data3["list"][24]["tot_qty"]);
-    $sheet1->setCellValue('AA22', $data3["list"][25]["ok_qty"] . (!empty($data3["list"][25]["ok_qty"]) ? "/" : "") . $data3["list"][25]["tot_qty"]);
-    $sheet1->setCellValue('AB22', $data3["list"][26]["ok_qty"] . (!empty($data3["list"][26]["ok_qty"]) ? "/" : "") . $data3["list"][26]["tot_qty"]);
-    $sheet1->setCellValue('AC22', $data3["list"][27]["ok_qty"] . (!empty($data3["list"][27]["ok_qty"]) ? "/" : "") . $data3["list"][27]["tot_qty"]);
-    $sheet1->setCellValue('AD22', $data3["list"][28]["ok_qty"] . (!empty($data3["list"][28]["ok_qty"]) ? "/" : "") . $data3["list"][28]["tot_qty"]);
-    $sheet1->setCellValue('AE22', $data3["list"][29]["ok_qty"] . (!empty($data3["list"][29]["ok_qty"]) ? "/" : "") . $data3["list"][29]["tot_qty"]);
-    $sheet1->setCellValue('AF22', $data3["list"][30]["ok_qty"] . (!empty($data3["list"][30]["ok_qty"]) ? "/" : "") . $data3["list"][30]["tot_qty"]);
-    $sheet1->setCellValue('AG22', $data3["list"][31]["ok_qty"] . (!empty($data3["list"][31]["ok_qty"]) ? "/" : "") . $data3["list"][31]["tot_qty"]);
+    for ($i = 0; $i < 32; $i++) {
+      $a = "B";
+      for ($j = 17; $j <= 24; $j++) {
+        if (intval($data3["list"][$i]["tanggal"]) == $j) {
+          if ($data3["list"][$i]["shift"] == "1") {
+            if ($data3["list"][$i]["type1"] == "First") {
+              $sheet1->setCellValue($a . '22', $data3["list"][$i]["ok_qty"] . (!empty($data3["list"][$i]["ok_qty"]) ? "/" : "") . $data3["list"][$i]["tot_qty"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data3["list"][$i]["tanggal"]) == $j) {
+          if ($data3["list"][$i]["shift"] == "1") {
+            if ($data3["list"][$i]["type1"] == "Last") {
+              $sheet1->setCellValue($a . '22', $data3["list"][$i]["ok_qty"] . (!empty($data3["list"][$i]["ok_qty"]) ? "/" : "") . $data3["list"][$i]["tot_qty"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data3["list"][$i]["tanggal"]) == $j) {
+          if ($data3["list"][$i]["shift"] == "2") {
+            if ($data3["list"][$i]["type1"] == "First") {
+              $sheet1->setCellValue($a . '22', $data3["list"][$i]["ok_qty"] . (!empty($data3["list"][$i]["ok_qty"]) ? "/" : "") . $data3["list"][$i]["tot_qty"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data3["list"][$i]["tanggal"]) == $j) {
+          if ($data3["list"][$i]["shift"] == "2") {
+            if ($data3["list"][$i]["type1"] == "Last") {
+              $sheet1->setCellValue($a . '22', $data3["list"][$i]["ok_qty"] . (!empty($data3["list"][$i]["ok_qty"]) ? "/" : "") . $data3["list"][$i]["tot_qty"]);
+            }
+          }
+        }
+        $a++;
+      }
+    }
     //Result4
-    $x = 30;
-    $a = "B";
     for ($i = 0; $i <= $week4_days; $i++) {
-      $sheet1->setCellValue($a . $x, $data4["list"][$i]["ok_qty"] . (!empty($data4["list"][$i]["ok_qty"]) ? "/" : "") . $data4["list"][$i]["tot_qty"]);
-      $a++;
+      $a = "B";
+      for ($j = 25; $j <= ($end = date("t", strtotime($end_date4))); $j++) {
+        if (intval($data4["list"][$i]["tanggal"]) == $j) {
+          if ($data4["list"][$i]["shift"] == "1") {
+            if ($data4["list"][$i]["type1"] == "First") {
+              $sheet1->setCellValue($a . '30', $data4["list"][$i]["ok_qty"] . (!empty($data4["list"][$i]["ok_qty"]) ? "/" : "") . $data4["list"][$i]["tot_qty"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data4["list"][$i]["tanggal"]) == $j) {
+          if ($data4["list"][$i]["shift"] == "1") {
+            if ($data4["list"][$i]["type1"] == "Last") {
+              $sheet1->setCellValue($a . '30', $data4["list"][$i]["ok_qty"] . (!empty($data4["list"][$i]["ok_qty"]) ? "/" : "") . $data4["list"][$i]["tot_qty"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data4["list"][$i]["tanggal"]) == $j) {
+          if ($data4["list"][$i]["shift"] == "2") {
+            if ($data4["list"][$i]["type1"] == "First") {
+              $sheet1->setCellValue($a . '30', $data4["list"][$i]["ok_qty"] . (!empty($data4["list"][$i]["ok_qty"]) ? "/" : "") . $data4["list"][$i]["tot_qty"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data4["list"][$i]["tanggal"]) == $j) {
+          if ($data4["list"][$i]["shift"] == "2") {
+            if ($data4["list"][$i]["type1"] == "Last") {
+              $sheet1->setCellValue($a . '30', $data4["list"][$i]["ok_qty"] . (!empty($data4["list"][$i]["ok_qty"]) ? "/" : "") . $data4["list"][$i]["tot_qty"]);
+            }
+          }
+        }
+        $a++;
+      }
     }
 
     //Judgement1
-    $sheet1->setCellValue('B7', $data1["list"][0]["ind"]);
-    $sheet1->setCellValue('C7', $data1["list"][1]["ind"]);
-    $sheet1->setCellValue('D7', $data1["list"][2]["ind"]);
-    $sheet1->setCellValue('E7', $data1["list"][3]["ind"]);
-    $sheet1->setCellValue('F7', $data1["list"][4]["ind"]);
-    $sheet1->setCellValue('G7', $data1["list"][5]["ind"]);
-    $sheet1->setCellValue('H7', $data1["list"][6]["ind"]);
-    $sheet1->setCellValue('I7', $data1["list"][7]["ind"]);
-    $sheet1->setCellValue('J7', $data1["list"][8]["ind"]);
-    $sheet1->setCellValue('K7', $data1["list"][9]["ind"]);
-    $sheet1->setCellValue('L7', $data1["list"][10]["ind"]);
-    $sheet1->setCellValue('M7', $data1["list"][11]["ind"]);
-    $sheet1->setCellValue('N7', $data1["list"][12]["ind"]);
-    $sheet1->setCellValue('O7', $data1["list"][13]["ind"]);
-    $sheet1->setCellValue('P7', $data1["list"][14]["ind"]);
-    $sheet1->setCellValue('Q7', $data1["list"][15]["ind"]);
-    $sheet1->setCellValue('R7', $data1["list"][16]["ind"]);
-    $sheet1->setCellValue('S7', $data1["list"][17]["ind"]);
-    $sheet1->setCellValue('T7', $data1["list"][18]["ind"]);
-    $sheet1->setCellValue('U7', $data1["list"][19]["ind"]);
-    $sheet1->setCellValue('V7', $data1["list"][20]["ind"]);
-    $sheet1->setCellValue('W7', $data1["list"][21]["ind"]);
-    $sheet1->setCellValue('X7', $data1["list"][22]["ind"]);
-    $sheet1->setCellValue('Y7', $data1["list"][23]["ind"]);
-    $sheet1->setCellValue('Z7', $data1["list"][24]["ind"]);
-    $sheet1->setCellValue('AA7', $data1["list"][25]["ind"]);
-    $sheet1->setCellValue('AB7', $data1["list"][26]["ind"]);
-    $sheet1->setCellValue('AC7', $data1["list"][27]["ind"]);
-    $sheet1->setCellValue('AD7', $data1["list"][28]["ind"]);
-    $sheet1->setCellValue('AE7', $data1["list"][29]["ind"]);
-    $sheet1->setCellValue('AF7', $data1["list"][30]["ind"]);
-    $sheet1->setCellValue('AG7', $data1["list"][31]["ind"]);
+    for ($i = 0; $i < 32; $i++) {
+      $a = "B";
+      for ($j = 1; $j <= 8; $j++) {
+        if ($data1["list"][$i]["tanggal"] == "0" . $j) {
+          if ($data1["list"][$i]["shift"] == "1") {
+            if ($data1["list"][$i]["type1"] == "First") {
+              $sheet1->setCellValue($a . '7', $data1["list"][$i]["ind"]);
+            }
+          }
+        }
+        $a++;
+        if ($data1["list"][$i]["tanggal"] == "0" . $j) {
+          if ($data1["list"][$i]["shift"] == "1") {
+            if ($data1["list"][$i]["type1"] == "Last") {
+              $sheet1->setCellValue($a . '7', $data1["list"][$i]["ind"]);
+            }
+          }
+        }
+        $a++;
+        if ($data1["list"][$i]["tanggal"] == "0" . $j) {
+          if ($data1["list"][$i]["shift"] == "2") {
+            if ($data1["list"][$i]["type1"] == "First") {
+              $sheet1->setCellValue($a . '7', $data1["list"][$i]["ind"]);
+            }
+          }
+        }
+        $a++;
+        if ($data1["list"][$i]["tanggal"] == "0" . $j) {
+          if ($data1["list"][$i]["shift"] == "2") {
+            if ($data1["list"][$i]["type1"] == "Last") {
+              $sheet1->setCellValue($a . '7', $data1["list"][$i]["ind"]);
+            }
+          }
+        }
+        $a++;
+      }
+    }
     //Judgement2
-    $sheet1->setCellValue('B15', $data2["list"][0]["ind"]);
-    $sheet1->setCellValue('C15', $data2["list"][1]["ind"]);
-    $sheet1->setCellValue('D15', $data2["list"][2]["ind"]);
-    $sheet1->setCellValue('E15', $data2["list"][3]["ind"]);
-    $sheet1->setCellValue('F15', $data2["list"][4]["ind"]);
-    $sheet1->setCellValue('G15', $data2["list"][5]["ind"]);
-    $sheet1->setCellValue('H15', $data2["list"][6]["ind"]);
-    $sheet1->setCellValue('I15', $data2["list"][5]["ind"]);
-    $sheet1->setCellValue('J15', $data2["list"][8]["ind"]);
-    $sheet1->setCellValue('K15', $data2["list"][9]["ind"]);
-    $sheet1->setCellValue('L15', $data2["list"][10]["ind"]);
-    $sheet1->setCellValue('M15', $data2["list"][11]["ind"]);
-    $sheet1->setCellValue('N15', $data2["list"][12]["ind"]);
-    $sheet1->setCellValue('O15', $data2["list"][13]["ind"]);
-    $sheet1->setCellValue('P15', $data2["list"][14]["ind"]);
-    $sheet1->setCellValue('Q15', $data2["list"][15]["ind"]);
-    $sheet1->setCellValue('R15', $data2["list"][16]["ind"]);
-    $sheet1->setCellValue('S15', $data2["list"][15]["ind"]);
-    $sheet1->setCellValue('T15', $data2["list"][18]["ind"]);
-    $sheet1->setCellValue('U15', $data2["list"][19]["ind"]);
-    $sheet1->setCellValue('V15', $data2["list"][20]["ind"]);
-    $sheet1->setCellValue('W15', $data2["list"][21]["ind"]);
-    $sheet1->setCellValue('X15', $data2["list"][22]["ind"]);
-    $sheet1->setCellValue('Y15', $data2["list"][23]["ind"]);
-    $sheet1->setCellValue('Z15', $data2["list"][24]["ind"]);
-    $sheet1->setCellValue('AA15', $data2["list"][25]["ind"]);
-    $sheet1->setCellValue('AB15', $data2["list"][26]["ind"]);
-    $sheet1->setCellValue('AC15', $data2["list"][25]["ind"]);
-    $sheet1->setCellValue('AD15', $data2["list"][28]["ind"]);
-    $sheet1->setCellValue('AE15', $data2["list"][29]["ind"]);
-    $sheet1->setCellValue('AF15', $data2["list"][30]["ind"]);
-    $sheet1->setCellValue('AG15', $data2["list"][31]["ind"]);
+    for ($i = 0; $i < 32; $i++) {
+      $a = "B";
+      for ($j = 9; $j <= 16; $j++) {
+        if (intval($data2["list"][$i]["tanggal"]) == $j) {
+          if ($data2["list"][$i]["shift"] == "1") {
+            if ($data2["list"][$i]["type1"] == "First") {
+              $sheet1->setCellValue($a . '15', $data2["list"][$i]["ind"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data2["list"][$i]["tanggal"]) == $j) {
+          if ($data2["list"][$i]["shift"] == "1") {
+            if ($data2["list"][$i]["type1"] == "Last") {
+              $sheet1->setCellValue($a . '15', $data2["list"][$i]["ind"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data2["list"][$i]["tanggal"]) == $j) {
+          if ($data2["list"][$i]["shift"] == "2") {
+            if ($data2["list"][$i]["type1"] == "First") {
+              $sheet1->setCellValue($a . '15', $data2["list"][$i]["ind"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data2["list"][$i]["tanggal"]) == $j) {
+          if ($data2["list"][$i]["shift"] == "2") {
+            if ($data2["list"][$i]["type1"] == "Last") {
+              $sheet1->setCellValue($a . '15', $data2["list"][$i]["ind"]);
+            }
+          }
+        }
+        $a++;
+      }
+    }
     //Judgement3
-    $sheet1->setCellValue('B23', $data3["list"][0]["ind"]);
-    $sheet1->setCellValue('C23', $data3["list"][1]["ind"]);
-    $sheet1->setCellValue('D23', $data3["list"][2]["ind"]);
-    $sheet1->setCellValue('E23', $data3["list"][3]["ind"]);
-    $sheet1->setCellValue('F23', $data3["list"][4]["ind"]);
-    $sheet1->setCellValue('G23', $data3["list"][5]["ind"]);
-    $sheet1->setCellValue('H23', $data3["list"][6]["ind"]);
-    $sheet1->setCellValue('I23', $data3["list"][7]["ind"]);
-    $sheet1->setCellValue('J23', $data3["list"][8]["ind"]);
-    $sheet1->setCellValue('K23', $data3["list"][9]["ind"]);
-    $sheet1->setCellValue('L23', $data3["list"][10]["ind"]);
-    $sheet1->setCellValue('M23', $data3["list"][11]["ind"]);
-    $sheet1->setCellValue('N23', $data3["list"][12]["ind"]);
-    $sheet1->setCellValue('O23', $data3["list"][13]["ind"]);
-    $sheet1->setCellValue('P23', $data3["list"][14]["ind"]);
-    $sheet1->setCellValue('Q23', $data3["list"][15]["ind"]);
-    $sheet1->setCellValue('R23', $data3["list"][16]["ind"]);
-    $sheet1->setCellValue('S23', $data3["list"][15]["ind"]);
-    $sheet1->setCellValue('T23', $data3["list"][18]["ind"]);
-    $sheet1->setCellValue('U23', $data3["list"][19]["ind"]);
-    $sheet1->setCellValue('V23', $data3["list"][20]["ind"]);
-    $sheet1->setCellValue('W23', $data3["list"][21]["ind"]);
-    $sheet1->setCellValue('X23', $data3["list"][22]["ind"]);
-    $sheet1->setCellValue('Y23', $data3["list"][23]["ind"]);
-    $sheet1->setCellValue('Z23', $data3["list"][24]["ind"]);
-    $sheet1->setCellValue('AA23', $data3["list"][25]["ind"]);
-    $sheet1->setCellValue('AB23', $data3["list"][26]["ind"]);
-    $sheet1->setCellValue('AC23', $data3["list"][27]["ind"]);
-    $sheet1->setCellValue('AD23', $data3["list"][28]["ind"]);
-    $sheet1->setCellValue('AE23', $data3["list"][29]["ind"]);
-    $sheet1->setCellValue('AF23', $data3["list"][30]["ind"]);
-    $sheet1->setCellValue('AG23', $data3["list"][31]["ind"]);
+    for ($i = 0; $i < 32; $i++) {
+      $a = "B";
+      for ($j = 17; $j <= 24; $j++) {
+        if (intval($data3["list"][$i]["tanggal"]) == $j) {
+          if ($data3["list"][$i]["shift"] == "1") {
+            if ($data3["list"][$i]["type1"] == "First") {
+              $sheet1->setCellValue($a . '23', $data3["list"][$i]["ind"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data3["list"][$i]["tanggal"]) == $j) {
+          if ($data3["list"][$i]["shift"] == "1") {
+            if ($data3["list"][$i]["type1"] == "Last") {
+              $sheet1->setCellValue($a . '23', $data3["list"][$i]["ind"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data3["list"][$i]["tanggal"]) == $j) {
+          if ($data3["list"][$i]["shift"] == "2") {
+            if ($data3["list"][$i]["type1"] == "First") {
+              $sheet1->setCellValue($a . '23', $data3["list"][$i]["ind"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data3["list"][$i]["tanggal"]) == $j) {
+          if ($data3["list"][$i]["shift"] == "2") {
+            if ($data3["list"][$i]["type1"] == "Last") {
+              $sheet1->setCellValue($a . '23', $data3["list"][$i]["ind"]);
+            }
+          }
+        }
+        $a++;
+      }
+    }
     //Result4
-    $x = 31;
-    $a = "B";
     for ($i = 0; $i <= $week4_days; $i++) {
-      $sheet1->setCellValue($a . $x, $data4["list"][$i]["ind"]);
-      $a++;
+      $a = "B";
+      for ($j = 25; $j <= ($end = date("t", strtotime($end_date4))); $j++) {
+        if (intval($data4["list"][$i]["tanggal"]) == $j) {
+          if ($data4["list"][$i]["shift"] == "1") {
+            if ($data4["list"][$i]["type1"] == "First") {
+              $sheet1->setCellValue($a . '31', $data4["list"][$i]["ind"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data4["list"][$i]["tanggal"]) == $j) {
+          if ($data4["list"][$i]["shift"] == "1") {
+            if ($data4["list"][$i]["type1"] == "Last") {
+              $sheet1->setCellValue($a . '31', $data4["list"][$i]["ind"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data4["list"][$i]["tanggal"]) == $j) {
+          if ($data4["list"][$i]["shift"] == "2") {
+            if ($data4["list"][$i]["type1"] == "First") {
+              $sheet1->setCellValue($a . '31', $data4["list"][$i]["ind"]);
+            }
+          }
+        }
+        $a++;
+        if (intval($data4["list"][$i]["tanggal"]) == $j) {
+          if ($data4["list"][$i]["shift"] == "2") {
+            if ($data4["list"][$i]["type1"] == "Last") {
+              $sheet1->setCellValue($a . '31', $data4["list"][$i]["ind"]);
+            }
+          }
+        }
+        $a++;
+      }
     }
 
     $startColumn = 'B';
@@ -659,23 +754,23 @@ if ($action == "home2") {
         $sheet1->getStyle($column . $row)->getFont()->applyFromArray($styleArrayGreen);
       }
     }
-    
+
     $objPHPExcel->getDefaultStyle()
-        ->getBorders()
-        ->getTop()
-            ->setBorderStyle(PHPExcel_Style_Border::BORDER_THIN);
+      ->getBorders()
+      ->getTop()
+      ->setBorderStyle(PHPExcel_Style_Border::BORDER_THIN);
     $objPHPExcel->getDefaultStyle()
-        ->getBorders()
-        ->getBottom()
-            ->setBorderStyle(PHPExcel_Style_Border::BORDER_THIN);
+      ->getBorders()
+      ->getBottom()
+      ->setBorderStyle(PHPExcel_Style_Border::BORDER_THIN);
     $objPHPExcel->getDefaultStyle()
-        ->getBorders()
-        ->getLeft()
-            ->setBorderStyle(PHPExcel_Style_Border::BORDER_THIN);
+      ->getBorders()
+      ->getLeft()
+      ->setBorderStyle(PHPExcel_Style_Border::BORDER_THIN);
     $objPHPExcel->getDefaultStyle()
-        ->getBorders()
-        ->getRight()
-            ->setBorderStyle(PHPExcel_Style_Border::BORDER_THIN);
+      ->getBorders()
+      ->getRight()
+      ->setBorderStyle(PHPExcel_Style_Border::BORDER_THIN);
 
     // Set active sheet back to sheet1
     $objPHPExcel->setActiveSheetIndex(0);
