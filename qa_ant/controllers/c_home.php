@@ -50,11 +50,11 @@ if ($action == "home2") {
   $bulan = date("M-Y", strtotime($date));
 
   if (isset($_GET["excel"])) {
-    require_once 'classes/PHPExcel.php';
-    require_once 'classes/PHPExcel/IOFactory.php';
+    require_once 'vendor/autoload.php';
+    $objPHPExcel = new PhpOffice\PhpSpreadsheet\Spreadsheet();
 
     $fileName = 'Report Weekly Summary';
-    $objPHPExcel = new PHPExcel();
+    // $objPHPExcel = new PHPExcel();
 
     // Sheet 1 for data from $data["list"]
     $sheet1 = $objPHPExcel->getActiveSheet();
@@ -755,32 +755,37 @@ if ($action == "home2") {
       }
     }
 
-    $objPHPExcel->getDefaultStyle()
-      ->getBorders()
-      ->getTop()
-      ->setBorderStyle(PHPExcel_Style_Border::BORDER_THIN);
-    $objPHPExcel->getDefaultStyle()
-      ->getBorders()
-      ->getBottom()
-      ->setBorderStyle(PHPExcel_Style_Border::BORDER_THIN);
-    $objPHPExcel->getDefaultStyle()
-      ->getBorders()
-      ->getLeft()
-      ->setBorderStyle(PHPExcel_Style_Border::BORDER_THIN);
-    $objPHPExcel->getDefaultStyle()
-      ->getBorders()
-      ->getRight()
-      ->setBorderStyle(PHPExcel_Style_Border::BORDER_THIN);
+    $objPHPExcel->getActiveSheet()->getStyle('A1:AG7')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $objPHPExcel->getActiveSheet()->getStyle('A9:AG15')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $objPHPExcel->getActiveSheet()->getStyle('A17:AG23')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $objPHPExcel->getActiveSheet()->getStyle('A25:AG31')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+
+    for ($i = 'A'; $i != $objPHPExcel->getActiveSheet()->getHighestColumn(); $i++) {
+      $objPHPExcel->getActiveSheet()->getColumnDimension($i)->setAutoSize(TRUE);
+    }
+
+    for ($i = 'A'; $i != $objPHPExcel->getActiveSheet()->getHighestColumn(); $i++) {
+      for ($j = 1; $j <= 31; $j++) {
+        $cellValue = $objPHPExcel->getActiveSheet()->getCell($i . $j)->getValue();
+        if ($cellValue == 'X') {
+          $objPHPExcel->getActiveSheet()->getStyle($i . $j)
+            ->getFont()->getColor()->setARGB(\PhpOffice\PhpSpreadsheet\Style\Color::COLOR_RED);
+        } else if ($cellValue == "O") {
+          $objPHPExcel->getActiveSheet()->getStyle($i . $j)
+            ->getFont()->getColor()->setARGB(\PhpOffice\PhpSpreadsheet\Style\Color::COLOR_GREEN);
+        }
+      }
+    }
 
     // Set active sheet back to sheet1
     $objPHPExcel->setActiveSheetIndex(0);
     // Output Excel file to client
-    ob_end_clean();
+    // ob_end_clean();
     header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    header('Content-Disposition: attachment;filename="' . $fileName . '.xlsx"');
+    header('Content-Disposition: attachment;filename="' . $filename . '.xlsx"');
     header('Cache-Control: max-age=0');
-    $objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');
-    $objWriter->save('php://output');
+    $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($objPHPExcel);
+    $writer->save('php://output');
     die();
   }
 

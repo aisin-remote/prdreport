@@ -53,3 +53,5 @@ LINE 1: SELECT * FROM qas_ant.t_trn_hdr WHERE date1 = '' AND shift =...
 [05-Oct-2023 17:53:24 Asia/Jakarta] Merge must be set on a range of cells.
 [05-Oct-2023 17:57:25 Asia/Jakarta] Merge must be set on a range of cells.
 [05-Oct-2023 17:57:56 Asia/Jakarta] Merge must be set on a range of cells.
+[09-Oct-2023 16:38:06 Asia/Jakarta] SQLSTATE[08006] [7] FATAL:  password authentication failed for user "postgres"
+[09-Oct-2023 17:04:59 Asia/Jakarta] Column string index can not be longer than 3 characters
