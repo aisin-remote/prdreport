@@ -259,3 +259,22 @@
     margin-top: 0px !important;
   }
 }
+
+.btn-primary {
+  color: #fff;
+  background-color: #003566 !important;
+  border-color: #003566 !important;
+}
+
+.btn-primary:hover {
+  color: #fff;
+  background-color: #001d3d !important;
+  border-color: #001d3d !important;
+}
+
+.page-item.active .page-link {
+  z-index: 3;
+  color: #fff;
+  background-color: #003566 !important;
+  border-color: #003566 !important;
+}

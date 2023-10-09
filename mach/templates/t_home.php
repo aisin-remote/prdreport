@@ -397,6 +397,15 @@ and open the template in the editor.
             if (typeof chart_line_7 !== 'undefined' && data_eff[7] !== "undefined") {
               chart_line_7.updateSeries([data_eff[7]]);
             }
+            if (typeof chart_line_8 !== 'undefined' && data_eff[8] !== "undefined") {
+              chart_line_8.updateSeries([data_eff[8]]);
+            }
+            if (typeof chart_line_9 !== 'undefined' && data_eff[9] !== "undefined") {
+              chart_line_9.updateSeries([data_eff[9]]);
+            }
+            if (typeof chart_line_10 !== 'undefined' && data_eff[10] !== "undefined") {
+              chart_line_10.updateSeries([data_eff[10]]);
+            }
           }
         }
       );

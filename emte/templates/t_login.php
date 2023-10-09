@@ -25,7 +25,7 @@
               <label for="userpw">Password</label>
               <input type="password" id="userw" name="userpw" class="mb-1 form-control" placeholder="Password" required>
             </div>
-            <button class="mt-3 btn btn btn-success px-5" type="submit" name="signin">Log In</button>
+            <button class="mt-3 btn btn btn-primary px-5" type="submit" name="signin">Log In</button>
             <?php
             if (isset($_GET["error"])) {
               echo '<p class="mt-2 mb-3 text-danger">' . $_GET["error"] . '</p>';
