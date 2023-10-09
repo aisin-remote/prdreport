@@ -150,12 +150,12 @@ and open the template in the editor.
                 <?php
               }
               ?>
-              <div class="h-100 carousel-item h-100" data-interval="<?= $vtron_spd ?>">
+              <!-- <div class="h-100 carousel-item h-100" data-interval="<?= $vtron_spd ?>">
                 <div class="d-flex justify-content-center align-items-center my-auto h-100">
                   <h1 class='disp-1'>Dies Efficiency</h1>
                 </div>
-              </div>
-              <?php
+              </div> -->
+              <!-- </?php
               $jumlah_data = count($dies_list);
               $jumlah_carousel = floor($jumlah_data / 3);
               $sisa_carousel = $jumlah_data % 3;
@@ -169,7 +169,7 @@ and open the template in the editor.
                 ?>
                 <div class="carousel-item" data-interval="<?= $vtron_spd ?>">
                   <div class="row mx-1" id="element">
-                    <?php
+                    </?php
                     while ($x < $jumlah_data) {
 
                       if ($y == 3) {
@@ -206,9 +206,9 @@ and open the template in the editor.
                     ?>
                   </div>
                 </div>
-                <?php
+                </?php
               }
-              ?>
+              ?> -->
 
             </div>
           </div>
@@ -223,11 +223,11 @@ and open the template in the editor.
   <script src="vendors/chartjs-plugin-datalabels/dist/chartjs-plugin-datalabels.min.js"></script>
   <script>
     setInterval(updateDashboardStatusDies, 5000);
-    setInterval(updateDashboard, 5000);
+    // setInterval(updateDashboard, 5000);
     $(document).ready(function () {
       // closeFullscreen();
       updateDashboardStatusDies();
-      updateDashboard();
+      // updateDashboard();
     });
 
     function updateDashboardStatusDies() {
