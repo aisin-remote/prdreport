@@ -7,9 +7,6 @@
           <a href="?action=home" class="list-group-item <?php if ($action == "home") {
             echo "active";
           } ?>"><i class="material-icons">home</i> Dashboard</a>
-          <a href="?action=home2" class="list-group-item <?php if ($action == "home2") {
-            echo "active";
-          } ?>"><i class="material-icons">summarize</i> Summary Weekly</a>
           <?php
           if (isset($_SESSION["MENUGROUP"])) {
             foreach ($_SESSION["MENUGROUP"] as $grp) {
