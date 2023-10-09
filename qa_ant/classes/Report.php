@@ -11,7 +11,7 @@ class Report
         left join m_user d on a.crt_by = d.usrid
         where 1=1 ";
         if ($date_from !== "*" && $date_to !== "*") {
-            $sql .= " AND TO_CHAR(a.crt_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
+            $sql .= " AND TO_CHAR(a.date1, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
         }
         if ($shift !== "*") {
             $sql .= " AND a.shift = '$shift' ";
@@ -46,7 +46,7 @@ class Report
         left join qas_ant.m_ckgrp g on g.grp_id = e.grp_id
         where 1=1 ";
         if ($date_from !== "*" && $date_to !== "*") {
-            $sql .= " AND TO_CHAR(a.crt_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
+            $sql .= " AND TO_CHAR(a.date1, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
         }
         if ($shift !== "*") {
             $sql .= " AND a.shift = '$shift' ";

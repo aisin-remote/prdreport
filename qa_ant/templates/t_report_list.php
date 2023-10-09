@@ -69,7 +69,7 @@ and open the template in the editor.
                                                     foreach ($data["list"] as $list) {
                                                         $date = date_create($list["date1"]);
                                                         echo "<tr>"
-                                                            . "<td class='text-nowrap'>" . $list["date"] . "</td>"
+                                                            . "<td class='text-nowrap'>" . $list["date1"] . "</td>"
                                                             . "<td class='text-nowrap'>" . $list["shift_name"] . "</td>"
                                                             . "<td class='text-nowrap'>" . $list["type_name"] . "</td>"
                                                             . "<td class='text-nowrap'>" . $list["part_no"] . "</td>"
