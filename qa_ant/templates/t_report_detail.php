@@ -73,6 +73,11 @@ and open the template in the editor.
                                                 <?php
                                                 if (!empty($data["list"])) {
                                                     foreach ($data["list"] as $list) {
+                                                        if ($list["result1"] == "OK") {
+                                                            $color = "text-success"; //green color
+                                                        } else {
+                                                            $color = "text-danger";
+                                                        }
                                                         echo "<tr>"
                                                             . "<td class='text-nowrap'>" . $list["date"] . "</td>"
                                                             . "<td class='text-nowrap'>" . $list["shift_name"] . "</td>"
@@ -85,7 +90,7 @@ and open the template in the editor.
                                                             . "<td class='text-center text-nowrap'>" . $list["std_max"] . "</td>"
                                                             . "<td class='text-center text-nowrap'>" . $list["std_uom"] . "</td>"
                                                             . "<td class='text-center text-nowrap'>" . $list["actual"] . "</td>"
-                                                            . "<td class='text-center text-nowrap'>" . $list["result1"] . "</td>"
+                                                            . "<td class='text-center text-nowrap $color'>" . $list["result1"] . "</td>"
                                                             . "</tr>";
                                                     }
                                                 }
@@ -189,21 +194,21 @@ and open the template in the editor.
                     "<'row'<'col-sm-12'tr>>" +
                     "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
                 buttons: [{
-                    extend: 'excel',
-                    title: "report_checksheet_detail",
                     className: 'btn btn-success btn-sm',
-                    text: '<i class="material-icons">download</i>Download Excel'
+                    text: '<i class="material-icons">download</i>Download Excel',
+                    action: function () {
+                        window.location.href = '?action=report&date=<?= $_GET["date"] ?>&shift=<?= $_GET["shift"] ?>&type=<?= $_GET["type"] ?>&excel=true'
+                    }
                 }, {
                     className: 'btn btn-pale-green-outlined btn-sm',
                     text: '<i class="material-icons">filter_alt</i> Filter',
                     action: function () {
                         $('#modal_filter').modal("show");
-
                     }
                 }
                 ]
             });
-            
+
             $(".datepicker").flatpickr({
                 altInput: true,
                 altFormat: "d-m-Y",
