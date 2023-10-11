@@ -125,11 +125,12 @@ class Reporting
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
         $sql = "SELECT a.line_id, a.prd_dt, a.shift, a.prd_seq, a.time_start, a.time_end, a.cctime, 
-        a.pln_qty, coalesce(a.prd_qty, 0) as prd_qty, a.prd_time, a.apr_by, b.name1 as apr_name, 
+        a.pln_qty, coalesce(a.prd_qty, 0) as prd_qty, a.prd_time, a.apr_by, b.name1 as apr_name, c.noboard, c.matnr, g.prd_time as prdtime,
         c.name1, c.mtart, c.backno, coalesce(d.ng_qty, 0) as tot_ng, coalesce(f.ng_qty, 0) as tot_ng2, coalesce(e.stop_time, 0) as loss_time, coalesce(SUM(x.ng_qty), 0) as steuchi, coalesce(a.wip, 0) as wip, a.real_dt 
         FROM t_prd_daily_i a 
         LEFT JOIN m_user b ON a.apr_by = b.usrid 
         LEFT JOIN wms.m_mara c ON a.dies_id = c.matnr
+        LEFT JOIN m_prd_shift g ON a.shift = g.shift_id and a.prd_seq = g.time_id::integer
         LEFT JOIN (
                         SELECT line_id, prd_dt, shift, prd_seq, COALESCE(SUM(ng_qty), 0) as ng_qty
                         FROM t_prd_daily_ng
@@ -161,13 +162,16 @@ class Reporting
                         GROUP BY 1,2,3,4,5
                     ) x ON a.line_id = x.line_id AND a.prd_dt = x.prd_dt AND a.shift = x.shift
                     WHERE a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' AND a.shift = '$shift'
-                    GROUP BY 1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18
+                    GROUP BY 1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18,19,20,21
                     ORDER BY a.real_dt, a.time_start asc ";
 
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             $tot_pln_qty = 0;
             $tot_prd_qty = 0;
+            $tot_ng_qty = 0;
+            $tot_eff = 0;
+            $tot_stop = 0;
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 $prd_qty = floatval($row["prd_qty"]);
                 $ng_qty = floatval($row["ng_qty"]);
@@ -181,6 +185,9 @@ class Reporting
                 $tot_prd_qty += $prd_qty;
                 $row["tot_prd_qty"] = $tot_prd_qty;
 
+                $tot_ng_qty += $ng_qty;
+                $row["tot_ng_qty"] = $tot_ng_qty;
+
                 if ($prd_time == 0) {
                     $efficiency = 0;
                 } else if ($pln_qty < 0) {
@@ -191,6 +198,9 @@ class Reporting
 
                 $roundEff = round($efficiency, 2);
                 // $totalEff = $roundEff * 100;
+
+                $tot_eff += $roundEff;
+                $row["tot_eff"] = $tot_eff;
 
                 $row["eff"] = $roundEff;
 
@@ -209,14 +219,14 @@ class Reporting
         $sql = "select t.*,  
         round((t.prd_qty * t.cctime / 60 / t.prd_time * 100)::numeric, 2) as eff from 
         (select TO_CHAR(a.prd_dt,'DD-MM-YYYY') as prd_dty, TO_CHAR(a.prd_dt,'MM') as prd_dtm, 
-        a.prd_dt, a.line_id, b.name1 as line_name, a.shift, c.mtart, c.name1, 
+        a.prd_dt, a.line_id, b.name1 as line_name, a.shift, c.mtart, c.name1,
         coalesce(AVG(a.cctime),0) as cctime, 
         coalesce(sum(a.prd_time),0) as prd_time, 
         coalesce(sum(a.pln_qty),0) as pln_qty, 
         coalesce(sum(a.prd_qty),0) as prd_qty, 
         coalesce(sum(a.wip),0) as wip,
-        sum((select coalesce(sum(stop_time),0) FROM t_prd_daily_stop s inner join m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_PRD' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'P' )) as loss_time_p,
-        sum((select coalesce(sum(stop_time),0) FROM t_prd_daily_stop s inner join m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_PRD' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'U' )) as loss_time,
+        sum((select coalesce(sum(stop_time),0) FROM t_prd_daily_stop s inner join m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_ADN' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'P' )) as loss_time_p,
+        sum((select coalesce(sum(stop_time),0) FROM t_prd_daily_stop s inner join m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_ADN' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'U' )) as loss_time,
         sum((select coalesce(sum(ng_qty),0) FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq)) as ng_tot,
         sum((select coalesce(sum(ng_qty),0) FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type like 'RIL%')) as ng_ril,
         sum((select coalesce(sum(ng_qty),0) FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type like 'ROL%')) as ng_rol,
@@ -371,7 +381,7 @@ class Reporting
         return $return;
     }
 
-    public function getReportStop($date_from = "*", $date_to = "*", $shift = null, $line_id = null, $ldid = null, $jpid = null)
+    public function getReportStop($date_from = "*", $date_to = "*", $shift = null, $line_id = null, $ldid = null, $jpid = null, $type = null)
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -406,6 +416,9 @@ class Reporting
         }
         if (!empty($jpid)) {
             $sql .= " AND a.jpid = '$jpid' ";
+        }
+        if (!empty($type)) {
+            $sql .= " AND h.type2 = '$type' ";
         }
 
         $sql .= " ORDER BY a.shift, a.prd_seq ASC ";

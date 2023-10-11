@@ -36,169 +36,288 @@ if ($action == "daily_production") {
     require_once 'vendor/autoload.php';
     $spreadsheet = new PhpOffice\PhpSpreadsheet\Spreadsheet();
 
-    $spreadsheet->getActiveSheet()->mergeCells('A1:K1');
+    $spreadsheet->getActiveSheet()->mergeCells('A1:AO1');
+    $spreadsheet->getActiveSheet()->mergeCells('A2:AO2');
+    $spreadsheet->getActiveSheet()->mergeCells('B4:C6');
+    $spreadsheet->getActiveSheet()->mergeCells('D4:E6');
+    $spreadsheet->getActiveSheet()->mergeCells('F4:F6');
+    $spreadsheet->getActiveSheet()->mergeCells('G4:G6');
+    $spreadsheet->getActiveSheet()->mergeCells('H4:I6');
+    $spreadsheet->getActiveSheet()->mergeCells('J4:J6');
+    $spreadsheet->getActiveSheet()->mergeCells('J4:J6');
+    $spreadsheet->getActiveSheet()->mergeCells('K4:K6');
+    $spreadsheet->getActiveSheet()->mergeCells('L4:L6');
+    $spreadsheet->getActiveSheet()->mergeCells('M4:M6');
+    $spreadsheet->getActiveSheet()->mergeCells('M4:M6');
+    $spreadsheet->getActiveSheet()->mergeCells('N4:Q4');
+    $spreadsheet->getActiveSheet()->mergeCells('N5:N6');
+    $spreadsheet->getActiveSheet()->mergeCells('N5:N6');
+    $spreadsheet->getActiveSheet()->mergeCells('O5:Q5');
+    $spreadsheet->getActiveSheet()->mergeCells('R4:R6');
+    $spreadsheet->getActiveSheet()->mergeCells('S4:S6');
+    $spreadsheet->getActiveSheet()->mergeCells('T4:T6');
+    $spreadsheet->getActiveSheet()->mergeCells('U4:AB6');
+    $spreadsheet->getActiveSheet()->mergeCells('AC4:AC6');
+    $spreadsheet->getActiveSheet()->mergeCells('AD4:AJ6');
+    $spreadsheet->getActiveSheet()->mergeCells('AK4:AK6');
+    $spreadsheet->getActiveSheet()->mergeCells('AL4:AL6');
+    $spreadsheet->getActiveSheet()->mergeCells('AM4:AM6');
+    $spreadsheet->getActiveSheet()->mergeCells('AN4:AN6');
+    $spreadsheet->getActiveSheet()->mergeCells('AO4:AO6');
 
+    // Column
     $spreadsheet->getActiveSheet()->setCellValue('A1', "DAILY PRODUCTION REPORT");
-    // $spreadsheet->getActiveSheet()->setCellValue('A2', date_format(new DateTime($prd_dt), 'd-m-Y'));
+    $spreadsheet->getActiveSheet()->setCellValue('A2', date_format(new DateTime($prd_dt), 'd-m-Y'));
+    $spreadsheet->getActiveSheet()->setCellValue('B4', "NO BOARD");
+    $spreadsheet->getActiveSheet()->setCellValue('D4', "MODEL");
+    $spreadsheet->getActiveSheet()->setCellValue('F4', "JML\r BOARD");
+    $spreadsheet->getActiveSheet()->setCellValue('G4', "CYCLE\r TIME");
+    $spreadsheet->getActiveSheet()->setCellValue('H4', "TIME");
+    $spreadsheet->getActiveSheet()->setCellValue('J4', "PROD\r TIME");
+    $spreadsheet->getActiveSheet()->setCellValue('K4', "NETT\r TIME");
+    $spreadsheet->getActiveSheet()->setCellValue('L4', "TARGET");
+    $spreadsheet->getActiveSheet()->setCellValue('M4', "ACTUAL");
+    $spreadsheet->getActiveSheet()->setCellValue('N4', "NG QUANTITY");
+    $spreadsheet->getActiveSheet()->setCellValue('N5', "PROCESS");
+    $spreadsheet->getActiveSheet()->setCellValue('O5', "IVS");
+    $spreadsheet->getActiveSheet()->setCellValue('O6', "MISSJUDGE");
+    $spreadsheet->getActiveSheet()->setCellValue('P6', "REPAIR");
+    $spreadsheet->getActiveSheet()->setCellValue('Q6', "NG");
+    $spreadsheet->getActiveSheet()->setCellValue('R4', "MISS\r JUDGE");
+    $spreadsheet->getActiveSheet()->setCellValue('S4', "EFF\r PER\r JAM");
+    $spreadsheet->getActiveSheet()->setCellValue('T4', "JUDGE");
+    $spreadsheet->getActiveSheet()->setCellValue('U4', "ABNORMAL CONTENT");
+    $spreadsheet->getActiveSheet()->setCellValue('AC4', "STOP\rDURATION");
+    $spreadsheet->getActiveSheet()->setCellValue('AD4', "COUNTERMEASURES");
+    $spreadsheet->getActiveSheet()->setCellValue('AK4', "PIC");
+    $spreadsheet->getActiveSheet()->setCellValue('AL4', "JUDGE");
+    $spreadsheet->getActiveSheet()->setCellValue('AM4', "JP SIGN");
+    $spreadsheet->getActiveSheet()->setCellValue('AN4', "LDR SIGN");
+    $spreadsheet->getActiveSheet()->setCellValue('AO4', "SPV SIGN");
 
-    $spreadsheet->getActiveSheet()->setCellValue('A4', "Line : " . $data_header["line_name"]);
-    $spreadsheet->getActiveSheet()->setCellValue('A6', "Shift : " . $data_header["shift_name"]);
-    $spreadsheet->getActiveSheet()->setCellValue('B4', "Cycle Time : " . $data["list"][0]["cctime"]);
-
-    $spreadsheet->getActiveSheet()->setCellValue('D4', "Leader : " . $data_header["ld_name"]);
-    $spreadsheet->getActiveSheet()->setCellValue('D5', "JP       : " . $data_header["jp_name"]);
-    $spreadsheet->getActiveSheet()->setCellValue('D6', "Pos 1 : " . $data_header["op1_name"]);
-    $spreadsheet->getActiveSheet()->setCellValue('D7', "Pos 2 : " . $data_header["op2_name"]);
-    $spreadsheet->getActiveSheet()->setCellValue('D8', "Pos 3 : " . $data_header["op3_name"]);
-    $spreadsheet->getActiveSheet()->setCellValue('E4', "Pos 4 : " . $data_header["op4_name"]);
-    $spreadsheet->getActiveSheet()->setCellValue('E5', "Pos 5 : " . $data_header["op5_name"]);
-    $spreadsheet->getActiveSheet()->setCellValue('E6', "Pos 6 : " . $data_header["op6_name"]);
-    $spreadsheet->getActiveSheet()->setCellValue('E7', "Pos 7 : " . $data_header["op7_name"]);
-    $spreadsheet->getActiveSheet()->setCellValue('E8', "Pos 8 : " . $data_header["op8_name"]);
-
-    $spreadsheet->getActiveSheet()->setCellValue('A9', "Production Date : " . date_format(new DateTime($prd_dt), 'd-m-Y'));
-
-    $spreadsheet->getActiveSheet()->setCellValue('G4', "Part Name");
-    foreach ($mats_list as $key => $value) {
-      $spreadsheet->getActiveSheet()->setCellValue('G' . ($key + 5), $value["name1"] . " (" . $value["backno"] . ") ");
-    }
-    $spreadsheet->getActiveSheet()->setCellValue('H4', "Qty Planning");
-    foreach ($mats_list as $key => $value) {
-      $spreadsheet->getActiveSheet()->setCellValue('H' . ($key + 5), $value["pln_qty"]);
-    }
-
-    $spreadsheet->getActiveSheet()->setCellValue('A11', "Material");
-    $spreadsheet->getActiveSheet()->setCellValue('B11', "Cycle Time");
-    $spreadsheet->getActiveSheet()->setCellValue('C11', "Time Start");
-    $spreadsheet->getActiveSheet()->setCellValue('D11', "Time End");
-    $spreadsheet->getActiveSheet()->setCellValue('E11', "Nett Operation");
-    $spreadsheet->getActiveSheet()->setCellValue('F11', "Target / Actual");
-    $spreadsheet->getActiveSheet()->setCellValue('G11', "Detail NG");
-    $spreadsheet->getActiveSheet()->setCellValue('H11', "NG Qty");
-    $spreadsheet->getActiveSheet()->setCellValue('I11', "Abnormal Content");
-    $spreadsheet->getActiveSheet()->setCellValue('J11', "Duration Stop");
-    $spreadsheet->getActiveSheet()->setCellValue('K11', "Countermeasures");
-    $spreadsheet->getActiveSheet()->setCellValue('L11', "PIC");
-    $spreadsheet->getActiveSheet()->setCellValue('M11', "Target (O/X)");
-    $spreadsheet->getActiveSheet()->setCellValue('N11', "Efficiency");
-    $spreadsheet->getActiveSheet()->setCellValue('O11', "JP Sign");
-    $spreadsheet->getActiveSheet()->setCellValue('P11', "Ldr Sign");
-    $spreadsheet->getActiveSheet()->setCellValue('Q11', "SPV Sign");
-
-
-    $i = 0;
+    // List Data
+    $i = 7;
+    $stop = array();
+    $stop_p = array();
+    $prdtime = array();
     foreach ($data["list"] as $head) {
-      $i++;
-      $spreadsheet->getActiveSheet()->setCellValue('A' . ($i + 11), $head["name1"] . " (" . $head["backno"] . ") ");
-      $spreadsheet->getActiveSheet()->setCellValue('B' . ($i + 11), $head["cctime"]);
-      $spreadsheet->getActiveSheet()->setCellValue('C' . ($i + 11), $head["time_start"]);
-      $spreadsheet->getActiveSheet()->setCellValue('D' . ($i + 11), $head["time_end"]);
-      $spreadsheet->getActiveSheet()->setCellValue('E' . ($i + 11), $head["prd_time"]);
-      $spreadsheet->getActiveSheet()->setCellValue('F' . ($i + 11), $head["pln_qty"] . ' / ' . $head["prd_qty"]);
-      $data_ng = $class->getNGList($line_id, $prd_dt, $shift, $head["prd_seq"]);
-      $ngs = [];
-      foreach ($data_ng as $ng) {
-        $ngs[] = $ng["name1"] . " (" . $ng["ng_qty"] . ")";
-      }
-      $spreadsheet->getActiveSheet()->setCellValue('G' . ($i + 11), implode(", ", $ngs));
-      $spreadsheet->getActiveSheet()->setCellValue('H' . ($i + 11), $head["tot_ng"]);
-      $spreadsheet->getActiveSheet()->setCellValue('N' . ($i + 11), $head["eff"] . " %");
+      $spreadsheet->getActiveSheet()->mergeCells('B' . $i . ':C' . $i);
+      $spreadsheet->getActiveSheet()->mergeCells('D' . $i . ':E' . $i);
+      $spreadsheet->getActiveSheet()->mergeCells('H' . $i . ':I' . $i);
+      $spreadsheet->getActiveSheet()->mergeCells('AD' . $i . ':AJ' . $i);
 
+      if (!empty($head["backno"])) {
+        $backno = " (" . $head["backno"] . ")";
+      } else {
+        $backno = "";
+      }
+
+      $prdtime[] = $head["prd_time"];
+
+      $spreadsheet->getActiveSheet()->setCellValue('B' . $i, $head["noboard"]);
+      $spreadsheet->getActiveSheet()->setCellValue('D' . $i, $head["matnr"] . $backno);
+      $spreadsheet->getActiveSheet()->setCellValue('G' . $i, $head["cctime"]);
+      $spreadsheet->getActiveSheet()->setCellValue('H' . $i, $head["time_start"] . " - " . $head["time_end"]);
+      $spreadsheet->getActiveSheet()->setCellValue('J' . $i, $head["prdtime"]);
+      $spreadsheet->getActiveSheet()->setCellValue('K' . $i, $head["prd_time"]);
+      $spreadsheet->getActiveSheet()->setCellValue('L' . $i, $head["pln_qty"]);
+      $spreadsheet->getActiveSheet()->setCellValue('M' . $i, $head["prd_qty"]);
+      $spreadsheet->getActiveSheet()->setCellValue('N' . $i, $head["tot_ng"]);
+      $spreadsheet->getActiveSheet()->setCellValue('Q' . $i, $head["tot_ng"]);
+      $spreadsheet->getActiveSheet()->setCellValue('S' . $i, $head["eff"] . " %");
+      $spreadsheet->getActiveSheet()->setCellValue('AM' . $i, $head["apr_by"]);
       // $seq1 = $i + 100;
       $data_stop = $class2->getStopList($line_id, $prd_dt, $shift, $head["prd_seq"]);
       $stop_exe = $class2->getStopExeReport($line_id, $prd_dt, $shift, $head["prd_seq"]);
+
       foreach ($data_stop as $detail) {
+        $spreadsheet->getActiveSheet()->mergeCells('U' . $i . ':AB' . $i);
         $exec = array();
-        $spreadsheet->getActiveSheet()->setCellValue('I' . ($i + 11), $detail["start_time"] . " - " . $detail["stop_name"]);
+        $spreadsheet->getActiveSheet()->setCellValue('U' . $i, $detail["start_time"] . " - " . $detail["stop_name"]);
+        $stop[] = intval($detail["stop_time"]);
         if ($detail["stop_type"] == "P") {
-          $spreadsheet->getActiveSheet()->setCellValue('J' . ($i + 11), "(" . $detail["stop_time"] . ")");
+          $stop_p[] = intval($detail["stop_time"]);
+          $spreadsheet->getActiveSheet()->setCellValue('AC' . $i, "(" . $detail["stop_time"] . ")");
         } else {
-          $spreadsheet->getActiveSheet()->setCellValue('J' . ($i + 11), $detail["stop_time"]);
+          $spreadsheet->getActiveSheet()->setCellValue('AC' . $i, $detail["stop_time"]);
         }
         // $spreadsheet->getActiveSheet()->setCellValue('G' . ($i + 11), $detail["stop_time"]);
-        $spreadsheet->getActiveSheet()->setCellValue('K' . ($i + 11), ($detail["action_name"] == null) ? $detail["remarks"] : $detail["action_name"]);
+        $spreadsheet->getActiveSheet()->setCellValue('AD' . $i, (!empty($detail["remarks"])) ? $detail["remarks"] : $detail["action_name"]);
         foreach ($stop_exe as $exe) {
           if ($exe["stop_seq"] == $detail["stop_seq"] && $exe["prd_seq"] == $detail["prd_seq"]) {
             $exec[] = $exe["name1"];
             // $spreadsheet->getActiveSheet()->setCellValue('J' . ($i + 11), $detail["stop_name"] . " - " . $exe["member_name"]);
           }
         }
-        $spreadsheet->getActiveSheet()->setCellValue('L' . ($i + 11), implode(", ", $exec));
+        $spreadsheet->getActiveSheet()->setCellValue('AK' . $i, implode(", ", $exec));
         $i++;
       }
+      $i++;
     }
 
-    $spreadsheet->getActiveSheet()->mergeCells("A" . ($i + 13) . ":A" . ($i + 14) . "")->setCellValue('A' . ($i + 13), "Material");
-    $spreadsheet->getActiveSheet()->mergeCells("B" . ($i + 13) . ":B" . ($i + 14) . "")->setCellValue('B' . ($i + 13), "Waktu Kerja/Shift");
-    $spreadsheet->getActiveSheet()->mergeCells("C" . ($i + 13) . ":C" . ($i + 14) . "")->setCellValue('C' . ($i + 13), "Losstime Terplanning");
-    $spreadsheet->getActiveSheet()->mergeCells("D" . ($i + 13) . ":D" . ($i + 14) . "")->setCellValue('D' . ($i + 13), "Nett Time");
-    $spreadsheet->getActiveSheet()->mergeCells("E" . ($i + 13) . ":E" . ($i + 14) . "")->setCellValue('E' . ($i + 13), "Loss Time (menit)");
-    $spreadsheet->getActiveSheet()->mergeCells("F" . ($i + 13) . ":F" . ($i + 14) . "")->setCellValue('F' . ($i + 13), "Total Qty Produksi");
-    $spreadsheet->getActiveSheet()->mergeCells("G" . ($i + 13) . ":G" . ($i + 14) . "")->setCellValue('G' . ($i + 13), "Total NG");
-    $spreadsheet->getActiveSheet()->mergeCells("H" . ($i + 13) . ":H" . ($i + 14) . "")->setCellValue('H' . ($i + 13), "Effisiensi");
-    $spreadsheet->getActiveSheet()->mergeCells("I" . ($i + 13) . ":I" . ($i + 14) . "")->setCellValue('I' . ($i + 13), "Loss Time (%)");
-    $spreadsheet->getActiveSheet()->mergeCells("J" . ($i + 13) . ":J" . ($i + 14) . "")->setCellValue('J' . ($i + 13), "RIL Ratio (%)");
+    $spreadsheet->getActiveSheet()->mergeCells('B' . $i . ':I' . $i);
+    $spreadsheet->getActiveSheet()->setCellValue('B' . $i, 'TOTAL');
+    $spreadsheet->getActiveSheet()->setCellValue('J' . $i, (array_sum($prdtime) + array_sum($stop_p)));
+    $spreadsheet->getActiveSheet()->setCellValue('K' . $i, array_sum($prdtime));
+    $spreadsheet->getActiveSheet()->setCellValue('L' . $i, $data["list"][count($data["list"]) - 1]["tot_pln_qty"]);
+    $spreadsheet->getActiveSheet()->setCellValue('M' . $i, $data["list"][count($data["list"]) - 1]["tot_prd_qty"]);
+    $spreadsheet->getActiveSheet()->setCellValue('N' . $i, $data["list"][count($data["list"]) - 1]["tot_ng_qty"]);
+    $spreadsheet->getActiveSheet()->setCellValue('Q' . $i, $data["list"][count($data["list"]) - 1]["tot_ng_qty"]);
+    $spreadsheet->getActiveSheet()->setCellValue('S' . $i, $data2["list"][0]["eff"] . " %");
+    $spreadsheet->getActiveSheet()->setCellValue('AC' . $i, array_sum($stop));
 
-    foreach ($data2["list"] as $key => $value) {
-      $spreadsheet->getActiveSheet()->setCellValue('A' . ($i + 15 + $key), $value["name1"] . " (" . $head["backno"] . ") ");
-      $spreadsheet->getActiveSheet()->setCellValue('B' . ($i + 15 + $key), $value["pln_qty"]);
-      $spreadsheet->getActiveSheet()->setCellValue('C' . ($i + 15 + $key), $value["loss_time_p"]);
-      $spreadsheet->getActiveSheet()->setCellValue('D' . ($i + 15 + $key), $value["prd_time"]);
-      $spreadsheet->getActiveSheet()->setCellValue('E' . ($i + 15 + $key), $value["loss_time"]);
-      $spreadsheet->getActiveSheet()->setCellValue('F' . ($i + 15 + $key), $value["prd_qty"]);
-      $spreadsheet->getActiveSheet()->setCellValue('G' . ($i + 15 + $key), $value["ng_ril"]);
-      $spreadsheet->getActiveSheet()->setCellValue('H' . ($i + 15 + $key), $value["total%"]);
-      $spreadsheet->getActiveSheet()->setCellValue('I' . ($i + 15 + $key), $value["loss%"]);
-      $spreadsheet->getActiveSheet()->setCellValue('J' . ($i + 15 + $key), $value["ril%"]);
+    foreach ($data2["list"] as $row) {
+      $spreadsheet->getActiveSheet()->mergeCells('C' . ($i + 2) . ':D' . ($i + 2));
+      $spreadsheet->getActiveSheet()->mergeCells('C' . ($i + 3) . ':D' . ($i + 3));
+      $spreadsheet->getActiveSheet()->mergeCells('C' . ($i + 4) . ':D' . ($i + 4));
+      $spreadsheet->getActiveSheet()->mergeCells('C' . ($i + 5) . ':D' . ($i + 7));
+      $spreadsheet->getActiveSheet()->mergeCells('C' . ($i + 8) . ':D' . ($i + 8));
+      $spreadsheet->getActiveSheet()->mergeCells('E' . ($i + 2) . ':H' . ($i + 2));
+      $spreadsheet->getActiveSheet()->mergeCells('E' . ($i + 3) . ':H' . ($i + 3));
+      $spreadsheet->getActiveSheet()->mergeCells('E' . ($i + 4) . ':H' . ($i + 4));
+      $spreadsheet->getActiveSheet()->mergeCells('E' . ($i + 5) . ':E' . ($i + 6));
+      $spreadsheet->getActiveSheet()->mergeCells('F' . ($i + 5) . ':H' . ($i + 5));
+      $spreadsheet->getActiveSheet()->mergeCells('I' . ($i + 6) . ':I' . ($i + 7));
+      $spreadsheet->getActiveSheet()->getStyle('C' . ($i + 3))->getAlignment()->setWrapText(true);
+      $spreadsheet->getActiveSheet()->getStyle('C' . ($i + 5))->getAlignment()->setWrapText(true);
+      $spreadsheet->getActiveSheet()->getStyle('C' . ($i + 8))->getAlignment()->setWrapText(true);
+      $spreadsheet->getActiveSheet()->getStyle('C' . ($i + 2) . ':H' . ($i + 7))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+      $spreadsheet->getActiveSheet()->getStyle('C' . ($i + 8) . ':E' . ($i + 8))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+      $spreadsheet->getActiveSheet()->getStyle('I' . ($i + 5) . ':I' . ($i + 7))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+
+      $spreadsheet->getActiveSheet()->setCellValue('C' . ($i + 2), "EFF");
+      $spreadsheet->getActiveSheet()->setCellValue('C' . ($i + 3), "TOTAL STOP");
+      $spreadsheet->getActiveSheet()->setCellValue('C' . ($i + 4), "CHOKOTEI");
+      $spreadsheet->getActiveSheet()->setCellValue('C' . ($i + 5), "PRESENTASE NG");
+      $spreadsheet->getActiveSheet()->setCellValue('C' . ($i + 8), "MISSJUDGEMENT");
+      $spreadsheet->getActiveSheet()->setCellValue('E' . ($i + 5), "PROCESS");
+      $spreadsheet->getActiveSheet()->setCellValue('F' . ($i + 5), "IVS");
+      $spreadsheet->getActiveSheet()->setCellValue('F' . ($i + 6), "MISS >5");
+      $spreadsheet->getActiveSheet()->setCellValue('G' . ($i + 6), "REPAIR");
+      $spreadsheet->getActiveSheet()->setCellValue('H' . ($i + 6), "NG");
+      $spreadsheet->getActiveSheet()->setCellValue('I' . ($i + 5), "TOTAL");
+
+      $spreadsheet->getActiveSheet()->setCellValue('E' . ($i + 2), $row["eff"] . " %");
+      $spreadsheet->getActiveSheet()->setCellValue('E' . ($i + 3), $row["loss%"] . " %");
+      $spreadsheet->getActiveSheet()->setCellValue('E' . ($i + 7), $row["ril%"] . " %");
+      $spreadsheet->getActiveSheet()->setCellValue('H' . ($i + 7), $row["ril%"] . " %");
+      $spreadsheet->getActiveSheet()->setCellValue('I' . ($i + 6), $row["total%"] . " %");
+
+      // Loss Detail
+      $stop_u = $class->getReportStop($prd_dt, $prd_dt, $shift, $line, null, null, "U");
+      $spreadsheet->getActiveSheet()->mergeCells('K' . ($i + 2) . ':K' . ($i + count($stop_u) + 1));
+      $spreadsheet->getActiveSheet()->getStyle('K' . ($i + 2))->getAlignment()->setTextRotation(90);
+      $spreadsheet->getActiveSheet()->getStyle('K' . ($i + 2) . ':P' . ($i + count($stop_u) + 1))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+      $spreadsheet->getActiveSheet()->setCellValue('K' . ($i + 2), "LOSS DETAIL");
+      foreach ($stop_u as $key => $sp) {
+        if ($sp["type2"] == "U") {
+          $spreadsheet->getActiveSheet()->mergeCells('L' . ($i + 2 + $key) . ':N' . ($i + 2 + $key));
+  
+          $spreadsheet->getActiveSheet()->setCellValue('L' . ($i + 2 + $key), $sp["stop"]);
+          $spreadsheet->getActiveSheet()->setCellValue('O' . ($i + 2 + $key), $sp["stop_time"] . " '");
+          $spreadsheet->getActiveSheet()->setCellValue('P' . ($i + 2 + $key), round($sp["stop_time"] / $sp["prd_time"], 2) . " %");
+        }
+      }
+      // $spreadsheet->getActiveSheet()->mergeCells('K' . ($i + 2) . ':K' . ($i + 6));
+      // $spreadsheet->getActiveSheet()->mergeCells('L' . ($i + 2) . ':N' . ($i + 2));
+      // $spreadsheet->getActiveSheet()->mergeCells('L' . ($i + 3) . ':N' . ($i + 3));
+      // $spreadsheet->getActiveSheet()->mergeCells('L' . ($i + 4) . ':N' . ($i + 4));
+      // $spreadsheet->getActiveSheet()->mergeCells('L' . ($i + 5) . ':N' . ($i + 5));
+      // $spreadsheet->getActiveSheet()->mergeCells('L' . ($i + 6) . ':N' . ($i + 6));
+      // $spreadsheet->getActiveSheet()->getStyle('K' . ($i + 2))->getAlignment()->setTextRotation(90);
+      // $spreadsheet->getActiveSheet()->getStyle('L' . ($i + 6))->getAlignment()->setWrapText(true);
+      // $spreadsheet->getActiveSheet()->getStyle('K' . ($i + 2) . ':P' . ($i + 6))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+
+      // $spreadsheet->getActiveSheet()->setCellValue('K' . ($i + 2), "LOSS DETAIL");
+      // $spreadsheet->getActiveSheet()->setCellValue('L' . ($i + 2), "CHECK M/C & SETUP");
+      // $spreadsheet->getActiveSheet()->setCellValue('L' . ($i + 3), "DANDORI");
+      // $spreadsheet->getActiveSheet()->setCellValue('L' . ($i + 4), "CHANGE TOOLS");
+      // $spreadsheet->getActiveSheet()->setCellValue('L' . ($i + 5), "QC CHECK");
+      // $spreadsheet->getActiveSheet()->setCellValue('L' . ($i + 6), "SHORTAGE\r KOMPONEN");
+
+      // On Planning
+      $stop_p = $class->getReportStop($prd_dt, $prd_dt, $shift, $line, null, null, "P");
+      $spreadsheet->getActiveSheet()->mergeCells('R' . ($i + 2) . ':R' . ($i + count($stop_p) + 1));
+      $spreadsheet->getActiveSheet()->getStyle('R' . ($i + 2))->getAlignment()->setTextRotation(90);
+      $spreadsheet->getActiveSheet()->getStyle('R' . ($i + 2) . ':W' . ($i + count($stop_p) + 1))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+      $spreadsheet->getActiveSheet()->setCellValue('R' . ($i + 2), "ON PLANNING");
+      foreach ($stop_p as $key => $sp) {
+        if ($sp["type2"] == "P") {
+          $spreadsheet->getActiveSheet()->mergeCells('S' . ($i + 2 + $key) . ':U' . ($i + 2 + $key));
+  
+          $spreadsheet->getActiveSheet()->setCellValue('S' . ($i + 2 + $key), $sp["stop"]);
+          $spreadsheet->getActiveSheet()->setCellValue('V' . ($i + 2 + $key), $sp["stop_time"] . " '");
+          $spreadsheet->getActiveSheet()->setCellValue('W' . ($i + 2 + $key), round($sp["stop_time"] / $sp["prd_time"], 2) . " %");
+        }
+      }
+      // $spreadsheet->getActiveSheet()->mergeCells('S' . ($i + 3) . ':U' . ($i + 3));
+      // $spreadsheet->getActiveSheet()->mergeCells('S' . ($i + 4) . ':U' . ($i + 4));
+      // $spreadsheet->getActiveSheet()->mergeCells('S' . ($i + 5) . ':U' . ($i + 5));
+      // $spreadsheet->getActiveSheet()->mergeCells('S' . ($i + 6) . ':U' . ($i + 6));
+      // $spreadsheet->getActiveSheet()->mergeCells('S' . ($i + 7) . ':U' . ($i + 7));
+      // $spreadsheet->getActiveSheet()->mergeCells('S' . ($i + 8) . ':U' . ($i + 8));
+      // $spreadsheet->getActiveSheet()->mergeCells('S' . ($i + 9) . ':U' . ($i + 9));
+
+
+      // $spreadsheet->getActiveSheet()->setCellValue('R' . ($i + 2), "ON PLANNING");
+      // $spreadsheet->getActiveSheet()->setCellValue('S' . ($i + 2), "NO PLAN");
+      // $spreadsheet->getActiveSheet()->setCellValue('S' . ($i + 3), "BRIEFING");
+      // $spreadsheet->getActiveSheet()->setCellValue('S' . ($i + 4), "PLAN TRIAL/PREV");
+      // $spreadsheet->getActiveSheet()->setCellValue('S' . ($i + 5), "BREAK");
+      // $spreadsheet->getActiveSheet()->setCellValue('S' . ($i + 6), "5S");
+      // $spreadsheet->getActiveSheet()->setCellValue('S' . ($i + 7), "QC ACTIVITY");
+      // $spreadsheet->getActiveSheet()->setCellValue('S' . ($i + 8), "3 PILLAR ACTIVITY");
+      // $spreadsheet->getActiveSheet()->setCellValue('S' . ($i + 9), "DLL");
     }
 
-    $spreadsheet->getActiveSheet()->getStyle('A1')->getFont()->setBold(true)->setSize(24);
-    $spreadsheet->getActiveSheet()->getStyle('A11:Q11')->getFont()->setBold(true);
+    // Style Column
     $spreadsheet->getActiveSheet()->getStyle('A1')->getAlignment()->setHorizontal('center');
     $spreadsheet->getActiveSheet()->getStyle('A2')->getAlignment()->setHorizontal('center');
-    // $spreadsheet->getActiveSheet()->getStyle('AB')->getAlignment()->setHorizontal('center');
-    $spreadsheet->getActiveSheet()->getStyle('G4:H8')->getAlignment()->setHorizontal('center');
-    // $spreadsheet->getActiveSheet()->getStyle('I' . ($i + 13))->getAlignment()->setHorizontal('center');
-    // $spreadsheet->getActiveSheet()->getStyle('I12:I' . ($i + 11))->getAlignment()->setWrapText(true);
-    $spreadsheet->getActiveSheet()->getStyle('A11:Q' . ($i + 16))->getAlignment()->setVertical('center')->setHorizontal('center');
-    $spreadsheet->getActiveSheet()->getStyle('A4:B6')->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
-    $spreadsheet->getActiveSheet()->getStyle('D4:E8')->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
-    $spreadsheet->getActiveSheet()->getStyle('A12:Q' . ($i + 11))->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
-    $spreadsheet->getActiveSheet()->getStyle('A12:Q' . ($i + 11))->getBorders()->getVertical()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
-    $spreadsheet->getActiveSheet()->getStyle('A' . ($i + 13) . ':J' . ($i + 14))->getFont()->setBold(true);
-    $spreadsheet->getActiveSheet()->getStyle('A' . ($i + 13) . ':J' . ($i + 14))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
-    $spreadsheet->getActiveSheet()->getStyle('A11:Q11')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
-    $spreadsheet->getActiveSheet()->getStyle('G4:H8')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
-    $spreadsheet->getActiveSheet()->getStyle('A12:Q' . ($i + 16))->getAlignment()->setWrapText(true);
+    $spreadsheet->getActiveSheet()->getStyle('B4:AO4')->getAlignment()->setHorizontal('center');
+    $spreadsheet->getActiveSheet()->getStyle('B4:AO4')->getAlignment()->setVertical('center');
+    $spreadsheet->getActiveSheet()->getStyle('N5:Q6')->getAlignment()->setHorizontal('center');
+    $spreadsheet->getActiveSheet()->getStyle('N5:Q6')->getAlignment()->setVertical('center');
+    $spreadsheet->getActiveSheet()->getStyle('F4')->getAlignment()->setWrapText(true);
+    $spreadsheet->getActiveSheet()->getStyle('G4')->getAlignment()->setWrapText(true);
+    $spreadsheet->getActiveSheet()->getStyle('J4')->getAlignment()->setWrapText(true);
+    $spreadsheet->getActiveSheet()->getStyle('K4')->getAlignment()->setWrapText(true);
+    $spreadsheet->getActiveSheet()->getStyle('R4')->getAlignment()->setWrapText(true);
+    $spreadsheet->getActiveSheet()->getStyle('S4')->getAlignment()->setWrapText(true);
+    $spreadsheet->getActiveSheet()->getStyle('AC4')->getAlignment()->setWrapText(true);
+    $spreadsheet->getActiveSheet()->getStyle('B4:AO6')->getFont()->setBold(true);
+    $spreadsheet->getActiveSheet()->getStyle('B4:AO6')->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setARGB('d6d6d6');
+    $spreadsheet->getActiveSheet()->getStyle('B4:AO6')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
 
-    $spreadsheet->getActiveSheet()->getColumnDimension('A')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getRowDimension(11)->setRowHeight(35);
-    $spreadsheet->getActiveSheet()->getColumnDimension('B')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('C')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('D')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('E')->setAutoSize(true);
-    // $spreadsheet->getActiveSheet()->getColumnDimension('F')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('F')->setWidth(40);
-    $spreadsheet->getActiveSheet()->getColumnDimension('G')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('H')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('I')->setWidth(25);
-    $spreadsheet->getActiveSheet()->getColumnDimension('J')->setWidth(25);
-    $spreadsheet->getActiveSheet()->getColumnDimension('M')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('D')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('H')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('N')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('O')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('P')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('Q')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('K')->setWidth(25);
-    $spreadsheet->getActiveSheet()->getColumnDimension('L')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('V')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('W')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('X')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('Y')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('Z')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('AA')->setAutoSize(true);
-    $spreadsheet->getActiveSheet()->getColumnDimension('AB')->setWidth(20);
+    // Style List Data
+    $spreadsheet->getActiveSheet()->getStyle('B7:AO' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('D7:E' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('G7:G' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('H7:I' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('J7:J' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('K7:K' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('L7:L' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('M7:M' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('N7:N' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('O7:O' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('P7:P' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('Q7:Q' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('R7:R' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('S7:S' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('T7:T' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('U7:AB' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('AC7:AC' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('AD7:AJ' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('AK7:AK' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('AL7:AL' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('AM7:AM' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('AN7:AN' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('AO7:AO' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('B' . $i . ':AO' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('B' . $i)->getAlignment()->setHorizontal('center');
+    $spreadsheet->getActiveSheet()->getStyle('B' . $i)->getFont()->setBold(true);
+    $spreadsheet->getActiveSheet()->getStyle('T' . $i . ':AB' . $i)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setARGB('000000');
+    $spreadsheet->getActiveSheet()->getStyle('AD' . $i . ':AO' . $i)->getFill()->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)->getStartColor()->setARGB('000000');
+    $spreadsheet->getActiveSheet()->getStyle('B7:AO' . $i)->getAlignment()->setHorizontal('center');
 
     header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     header('Content-Disposition: attachment;filename="DailyProductionReport_' . $prd_dt . '_' . $shift . '_' . $data_header["line_name"] . '.xlsx"');
@@ -378,7 +497,7 @@ if ($action == "report_stop") {
 
   $shiftlist = $param->getListShift();
   $line = $dies->getLineByType();
-  $data["list"] = $report->getReportStop($date_from, $date_to, $shift, $line_id, $ldid, $jpid);
+  $data["list"] = $report->getReportStop($date_from, $date_to, $shift, $line_id, $ldid, $jpid, null);
   require(TEMPLATE_PATH . "/t_report_stop.php");
 }
 
