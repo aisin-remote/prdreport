@@ -339,7 +339,7 @@ if ($action == "dashboard_line") {
       }
     }
     $ril = round((($ng_qty * ($cctime / 60)) / ($diff / 60)) * 100, 1);
-    ;
+    
     $rol = 0;
 
     $balance = $pln_qty - ($prd_qty + $ng_qty);
@@ -588,7 +588,7 @@ if ($action == "api_dashboard_adn_single") {
       }
     }
     $ril = round((($ng_qty * ($cctime / 60)) / ($diff / 60)) * 100, 1);
-    ;
+    
     $rol = 0;
 
     $balance = $pln_qty - ($prd_qty + $ng_qty);
@@ -688,7 +688,8 @@ if ($action == "api_dashboard_adn_single") {
   $return["rol"] = $rol;
   $return["date"] = $date;
   $return["time"] = $time;
-
+  $return["diff"] = $diff;
+  $return["total_pengurang"] = $total_pengurang;
   echo json_encode($return);
 }
 
