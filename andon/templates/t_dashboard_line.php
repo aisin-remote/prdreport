@@ -41,8 +41,8 @@
         </div>
       </div>
 
-      <div class="card mb-5">
-        <div class="card-body">
+      <div class="card mb-2">
+        <div class="card-body pb-0">
           <div class="container-fluid text-center">
             <div class="row">
               <div class="col text-left pl-0">
@@ -79,132 +79,143 @@
               <!-- <tr> -->
               <!-- </tr> -->
               <tr>
-                <td class="text-center h1" style="width: 60%;color: #002E94;font-size:60px">TARGET QTY</td>
+                <td class="text-center h1" style="width: 50%;color: #002E94;font-size:60px">TARGET QTY</td>
                 <td class="text-right align-middle h1 border-right-0" id="pln_qty"
-                  style="width: 25%;color: #002E94;font-size:60px">
+                  style="width: 15%;color: #002E94;font-size:60px">
                   <?= $pln_qty ?>
                 </td>
-                <td class="text-left align-middle h1 border-left-0" style="width: 15%;color: #002E94;font-size:60px">
+                <td class="text-left align-middle h1 border-left-0" style="width: 10%;color: #002E94;font-size:60px">
+                </td>
+                <td class="text-right align-middle h1 border-right-0" style="width: 15%;color: #002E94;font-size:60px">
+                                    
+                </td>
+                <td class="text-left align-middle h1 border-left-0" style="width: 10%;color: #002E94;font-size:60px">
                 </td>
               </tr>
               <tr>
-                <td class="text-center h1" style="width: 60%;color: #19A7CE;font-size:60px">ACTUAL QTY</td>
+                <td class="text-center h1" style="width: 50%;color: #19A7CE;font-size:60px">ACTUAL QTY</td>
                 <td class="text-right align-middle h1 border-right-0" id="prd_qty"
-                  style="width: 25%;color: #19A7CE;font-size:60px">
+                  style="width: 15%;color: #19A7CE;font-size:60px">
                   <?= $prd_qty ?>
                 </td>
-                <td class="text-left align-middle h1 border-left-0" style="width: 15%;color: #19A7CE;font-size:60px">
+                <td class="text-left align-middle h1 border-left-0" style="width: 10%;color: #19A7CE;font-size:60px">
+                </td>
+                <td class="text-right align-middle h1 border-right-0" style="width: 15%;color: #002E94;font-size:60px">
+                                    
+                </td>
+                <td class="text-left align-middle h1 border-left-0" style="width: 10%;color: #002E94;font-size:60px">
                 </td>
               </tr>
               <tr>
-                <td class="text-center h1" style="width: 60%;color: #002E94;font-size:60px">BALANCE</td>
+                <td class="text-center h1" style="width: 50%;color: #002E94;font-size:60px">BALANCE</td>
                 <td class="text-right align-middle h1 border-right-0" id="balance"
-                  style="width: 25%;color: #002E94;font-size:60px">
+                  style="width: 15%;color: #002E94;font-size:60px">
                   <?= $balance ?>
                 </td>
-                <td class="text-left align-middle h1 border-left-0" style="width: 15%;color: #002E94;font-size:60px">
+                <td class="text-left align-middle h1 border-left-0" style="width: 10%;color: #002E94;font-size:60px">
+                </td>
+                <td class="text-right align-middle h1 border-right-0" style="width: 15%;color: #002E94;font-size:60px">
+                                    
+                </td>
+                <td class="text-left align-middle h1 border-left-0" style="width: 10%;color: #002E94;font-size:60px">
                 </td>
               </tr>
               <tr>
-                <td class="text-center h1" style="width: 60%;color: #19A7CE;font-size:60px">ACHIEVE (%)</td>
+                <td class="text-center h1" style="width: 50%;color: #19A7CE;font-size:60px">ACHIEVE (%)</td>
                 <td class="text-right align-middle h1 border-right-0" id="achieve"
-                  style="width: 25%;color: #19A7CE;font-size:60px">
+                  style="width: 15%;color: #19A7CE;font-size:60px">
                   <?= $achieve ?>
                 </td>
-                <td class="text-left align-middle h1 border-left-0" style="width: 15%;color: #19A7CE;font-size:60px">
+                <td class="text-left align-middle h1 border-left-0" style="width: 10%;color: #19A7CE;font-size:60px">
+                  %
+                </td>
+                <td class="text-right align-middle h1 border-right-0" style="width: 15%;color: #002E94;font-size:60px">
+                                    
+                </td>
+                <td class="text-left align-middle h1 border-left-0" style="width: 10%;color: #002E94;font-size:60px">
+                </td>
+              </tr>
+              <tr>
+                <td class="text-center h1 text-nowrap" style="width: 50%;color: #002E94;font-size:60px">LOSS TIME (PART)</td>
+                <td class="text-right align-middle h1 border-right-0 " id="stopdies"
+                  style="width: 15%;color: #002E94;font-size:60px">
+                  <?= $stop_dies ?>
+                </td>
+                <td class="text-left align-middle h1 border-left-0" style="width: 10%;color: #002E94;font-size:60px">
+                  s
+                </td>
+                <td class="text-right align-middle h1 border-right-0" id="stopdies_pc" style="width: 15%;color: #002E94;font-size:60px">
+                  <?= $stop_dies_pc ?>                  
+                </td>
+                <td class="text-left align-middle h1 border-left-0" style="width: 10%;color: #002E94;font-size:60px">
                   %
                 </td>
               </tr>
               <tr>
-                <td class="text-center h1" style="width: 60%;color: #002E94;font-size:60px">LOSS TIME (PART)</td>
-                <td class="text-right align-middle h1 border-right-0 " id="stopdies"
-                  style="width: 25%;color: #002E94;font-size:60px">
-                  <?= $stop_dies ?>
-                </td>
-                <td class="text-left align-middle h1 border-left-0" style="width: 15%;color: #002E94;font-size:60px">
-                  s
-                </td>
-              </tr>
-              <tr>
-                <td class="text-center h1" style="width: 60%;color: #19A7CE;font-size:60px">LOSS TIME (M/C)</td>
+                <td class="text-center  text-nowrap" style="width: 50%;color: #19A7CE;font-size:60px">LOSS TIME (M/C)</td>
                 <td class="text-right align-middle h1 border-right-0" id="stopmesin"
-                  style="width: 25%;color: #19A7CE;font-size:60px">
+                  style="width: 15%;color: #19A7CE;font-size:60px">
                   <?= $stop_mesin ?>
                 </td>
-                <td class="text-left align-middle h1 border-left-0" style="width: 15%;color: #19A7CE;font-size:60px">
+                <td class="text-left align-middle h1 border-left-0" style="width: 10%;color: #19A7CE;font-size:60px">
                   s
+                </td>
+                <td class="text-right align-middle h1 border-right-0" id="stopmesin_pc" style="width: 15%;color: #002E94;font-size:60px">
+                  <?= $stop_mesin_pc ?>                  
+                </td>
+                <td class="text-left align-middle h1 border-left-0" style="width: 10%;color: #002E94;font-size:60px">
+                  %
                 </td>
               </tr>
               <tr>
-                <td class="text-center h1" style="width: 60%;color: #002E94;font-size:60px">LOSS TIME (QA)</td>
+                <td class="text-center h1 text-nowrap" style="width: 50%;color: #002E94;font-size:60px">LOSS TIME (QA)</td>
                 <td class="text-right align-middle h1 border-right-0" id="stopqas"
-                  style="width: 25%;color: #002E94;font-size:60px">
+                  style="width: 15%;color: #002E94;font-size:60px">
                   <?= $stop_qas ?>
                 </td>
-                <td class="text-left align-middle h1 border-left-0" style="width: 15%;color: #002E94;font-size:60px">
+                <td class="text-left align-middle h1 border-left-0" style="width: 10%;color: #002E94;font-size:60px">
                   s
+                </td>
+                <td class="text-right align-middle h1 border-right-0" id="stopqas_pc" style="width: 15%;color: #002E94;font-size:60px">
+                  <?= $stop_qas_pc ?>                  
+                </td>
+                <td class="text-left align-middle h1 border-left-0" style="width: 10%;color: #002E94;font-size:60px">
+                  %
                 </td>
               </tr>
               <tr>
-                <td class="text-center h1" style="width: 60%;color: #19A7CE;font-size:60px">DANDORI</td>
-                <td class="text-right h1 border-right-0"><span id="data_dandori"
-                    style="width: 25%;color: #19A7CE;font-size:60px">
+                <td class="text-center h1 text-nowrap" style="width: 50%;color: #19A7CE;font-size:60px">DANDORI</td>
+                <td class="text-right h1 border-right-0"><span id="dandori"
+                    style="width: 15%;color: #19A7CE;font-size:60px">
                     <?= $dandori ?>
                   </span></td>
-                <td class="text-left h1 border-left-0"><span style="width: 15%;color: #19A7CE;font-size:60px">
+                <td class="text-left h1 border-left-0"><span style="width: 10%;color: #19A7CE;font-size:60px">
                     s
-                  </span></td>
+                </span></td>
+                <td class="text-right align-middle h1 border-right-0" id="dandori_pc" style="width: 15%;color: #002E94;font-size:60px">
+                    <?= $dandori_pc ?>                
+                </td>
+                <td class="text-left align-middle h1 border-left-0" style="width: 10%;color: #002E94;font-size:60px">
+                  %
+                </td>
               </tr>
               <tr>
-                <td class="text-center h1" style="width: 60%;color: #002E94;font-size:60px">NG</td>
+                <td class="text-center h1" style="width: 50%;color: #002E94;font-size:60px">NG</td>
                 <td class="text-right h1 border-right-0"><span id="data_ril"
-                    style="width: 25%;color: #002E94;font-size:60px">
+                    style="width: 15%;color: #002E94;font-size:60px">
                     <?= $ril ?>
                   </span></td>
-                <td class="text-left h1 border-left-0"><span style="width: 15%;color: #002E94;font-size:60px">
+                <td class="text-left h1 border-left-0"><span style="width: 10%;color: #002E94;font-size:60px">
                     %
-                  </span></td>
+                </span></td>
+                <td class="text-right align-middle h1 border-right-0" style="width: 15%;color: #002E94;font-size:60px">
+                                    
+                </td>
+                <td class="text-left align-middle h1 border-left-0" style="width: 10%;color: #002E94;font-size:60px">
+                </td>
               </tr>
             </tbody>
           </table>
-          <!-- </div>
-          </div> -->
-          <!-- <div class="container-fluid">
-            <div class="table-responsive">
-              <table class="table table-bordered">
-                <tbody>
-                  <tr>
-                    <th class="text-center h3">Line</th>
-                    <th class="text-center line_name h3">
-                      <?= $line_name ?>
-                    </th>
-                  </tr>
-
-                </tbody>
-              </table>
-            </div>
-          </div> -->
-          <!-- <div class="container-fluid">
-            <form method="get" action="<?= $action ?>">
-              <div class="form-group text-center">
-                <label for="line_id" class="h3">Select Line</label>
-                <select class="form-control" id="line_id" name="line_id">
-                  <?php
-                  if (!empty($lines)) {
-                    foreach ($lines as $row) {
-                      if ($line_id == $row["line_id"]) {
-                        echo "<option value='" . $row["line_id"] . "' selected class='h3'>" . $row["name1"] . "</option>";
-                      } else {
-                        echo "<option value='" . $row["line_id"] . "' class='h3'>" . $row["name1"] . "</option>";
-                      }
-                    }
-                  }
-
-                  ?>
-                </select>
-              </div>
-            </form>
-          </div> -->
         </div>
       </div>
     </div>
@@ -276,7 +287,8 @@
       series: [<?= $eff ?>],
       chart: {
         type: 'radialBar',
-        offsetY: -20,
+        offsetY: -100,
+        offsetX: -30,
         width: '150%',
         sparkline: {
           enabled: true
@@ -339,7 +351,6 @@
         "?action=api_dashboard_adn_single",
         { line_id: $("#line_id").val() },
         function (data) {
-          console.log(typeof data.prd_qty)
           $("#date").html(data.date);
           $("#time").html(data.time);
           /*update series per line*/
@@ -351,9 +362,13 @@
           $("#balance").html(data.balance);
           $("#cctime").html(data.cctime);
           $("#stopdies").html(data.stop_dies ? data.stop_dies : 0);
+          $("#stopdies_pc").html(data.stop_dies_pc ? data.stop_dies_pc : 0);
           $("#stopmesin").html(data.stop_mesin ? data.stop_mesin : 0);
+          $("#stopmesin_pc").html(data.stop_mesin_pc ? data.stop_mesin_pc : 0);
           $("#stopqas").html(data.stop_qas ? data.stop_qas : 0);
+          $("#stopqas_pc").html(data.stop_qas_pc ? data.stop_qas_pc : 0);
           $("#dandori").html(data.dandori ? data.dandori : 0);
+          $("#dandori_pc").html(data.dandori_pc ? data.dandori_pc : 0);
           $("#achieve").html(data.achieve);
           $("#data_eff").html(data.eff);
           $("#data_ril").html(data.ril);

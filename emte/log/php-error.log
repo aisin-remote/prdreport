@@ -1,2 +1,15 @@
 
 [09-Oct-2023 13:18:44 Asia/Jakarta] Class "ChecklistGroup" not found
+[10-Oct-2023 16:02:56 Asia/Jakarta] SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "m_type1" does not exist
+LINE 1: ...me1 as sctn1_tx FROM emte.t_rpr_req a  INNER JOIN m_type1 b ...
+                                                             ^
+[10-Oct-2023 16:03:18 Asia/Jakarta] SQLSTATE[42712]: Duplicate alias: 7 ERROR:  table name "b" specified more than once
+[10-Oct-2023 16:12:00 Asia/Jakarta] SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "emte.m_sect" does not exist
+LINE 1: SELECT * FROM emte.m_sect WHERE 1 = 1 
+                      ^
+[10-Oct-2023 16:24:53 Asia/Jakarta] SQLSTATE[42703]: Undefined column: 7 ERROR:  column "role" does not exist
+LINE 1: ...rom m_prd_operator WHERE app_id = 'AISIN_ADN' AND role = 'JP...
+                                                             ^
+HINT:  Perhaps you meant to reference the column "m_prd_operator.role1".
+[10-Oct-2023 16:25:29 Asia/Jakarta] Call to undefined method ManPower::getOP()
+[10-Oct-2023 18:11:34 Asia/Jakarta] Call to undefined method OrderRepair::insert()

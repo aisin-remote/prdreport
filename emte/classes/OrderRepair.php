@@ -1,0 +1,168 @@
+<?php
+
+class OrderRepair {
+  //put your code here
+  public function getMasterType() {
+    $return = array();
+    $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
+    $sql = "SELECT * FROM emte.m_type1 WHERE 1 = 1 ORDER by ord ASC";
+    $stmt = $conn->prepare($sql);
+    if($stmt->execute()) {
+      while($row = $stmt->fetch(PDO::FETCH_ASSOC)) { 
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  
+  public function getMasterSection() {
+    $return = array();
+    $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
+    $sql = "SELECT * FROM emte.m_sctn1 WHERE 1 = 1 ORDER by ord ASC";
+    $stmt = $conn->prepare($sql);
+    if($stmt->execute()) {
+      while($row = $stmt->fetch(PDO::FETCH_ASSOC)) { 
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  
+  public function getMasterTime1() {
+    $return = array();
+    $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
+    $sql = "SELECT * FROM emte.m_time1 WHERE 1 = 1 ORDER by ord ASC";
+    $stmt = $conn->prepare($sql);
+    if($stmt->execute()) {
+      while($row = $stmt->fetch(PDO::FETCH_ASSOC)) { 
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  
+  public function getRequestList($date_from = null, $date_to = null) {
+    $return = array();
+    $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
+    $sql = "SELECT a.*, b.name1 as type1_tx, c.name1 as sctn1_tx FROM emte.t_rpr_req a "
+            . " INNER JOIN emte.m_type1 b ON b.type1 = a.type1 "
+            . " INNER JOIN emte.m_sctn1 c ON c.sctn1 = a.sctn1 "
+            . " WHERE 1 = 1 ";
+    if(!empty($date_from) && !empty($date_to)) {
+      $sql .= " AND TO_CHAR(req_dt,'YYYYMMDD') between '$date_from' AND '$date_to' ";
+    }
+    $stmt = $conn->prepare($sql);
+    if($stmt->execute()) {
+      while($row = $stmt->fetch(PDO::FETCH_ASSOC)) { 
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  
+  public function insertRequest($param = []) {
+    $return = array();
+    if(empty($param)) {
+      $return["status"] = false;
+      $return["message"] = "Data Empty";
+    } else {
+      $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
+      $sql = "INSERT INTO emte.t_rpr_req (type1, sctn1, emp_jp, emp_mp, emp_dept, prob_dt, req_dt, req_content, time1, crt_by) "
+              . "values (:type1, :sctn1, :emp_jp, :emp_mp, :emp_dept, :prob_dt, :req_dt, :req_content, :time1, :crt_by) ";
+      $stmt = $conn->prepare($sql);
+      $stmt->bindValue(":type1", $param["type1"], PDO::PARAM_STR);
+      $stmt->bindValue(":sctn1", $param["sctn1"], PDO::PARAM_STR);
+      $stmt->bindValue(":emp_jp", $param["emp_jp"], PDO::PARAM_STR);
+      $stmt->bindValue(":emp_mp", $param["emp_mp"], PDO::PARAM_STR);
+      $stmt->bindValue(":emp_dept", $param["emp_dept"], PDO::PARAM_STR);
+      $stmt->bindValue(":prob_dt", $param["prob_dt"], PDO::PARAM_STR);
+      $stmt->bindValue(":req_dt", $param["req_dt"], PDO::PARAM_STR);
+      $stmt->bindValue(":req_content", $param["req_content"], PDO::PARAM_STR);
+      $stmt->bindValue(":time1", $param["time1"], PDO::PARAM_STR);
+      $stmt->bindValue(":crt_by", $param["crt_by"], PDO::PARAM_STR);
+      if($stmt->execute()) {
+        $return["status"] = true;
+      } else {
+        $error = $stmt->errorInfo();
+        $return["status"] = false;
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+        error_log($error[2]);
+      }
+      $stmt = null;
+      $conn = null;
+    }
+    return $return;
+  }
+  
+  public function updateRequest($param = []) {
+    $return = array();
+    if(empty($param)) {
+      $return["status"] = false;
+      $return["message"] = "Data Empty";
+    } else {
+      $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
+      $sql = "UPDATE emte.t_rpr_req SET "
+              . "type1 = :type1, "
+              . "sctn1 = :sctn1, "
+              . "emp_jp = :emp_jp, "
+              . "emp_mp = :emp_mp, "
+              . "emp_dept = :emp_dept, "
+              . "prob_dt = :prob_dt, "
+              . "req_dt = :req_dt, "
+              . "req_content = :req_content, "
+              . "time1 = :time1 "
+              . "WHERE req_id = :req_id ";
+      $stmt = $conn->prepare($sql);
+      $stmt->bindValue(":type1", $param["type1"], PDO::PARAM_STR);
+      $stmt->bindValue(":sctn1", $param["sctn1"], PDO::PARAM_STR);
+      $stmt->bindValue(":emp_jp", $param["emp_jp"], PDO::PARAM_STR);
+      $stmt->bindValue(":emp_mp", $param["emp_mp"], PDO::PARAM_STR);
+      $stmt->bindValue(":emp_dept", $param["emp_dept"], PDO::PARAM_STR);
+      $stmt->bindValue(":prob_dt", $param["prob_dt"], PDO::PARAM_STR);
+      $stmt->bindValue(":req_dt", $param["req_dt"], PDO::PARAM_STR);
+      $stmt->bindValue(":req_content", $param["req_content"], PDO::PARAM_STR);
+      $stmt->bindValue(":time1", $param["time1"], PDO::PARAM_STR);
+      $stmt->bindValue(":req_id", $param["req_id"], PDO::PARAM_STR);
+      if($stmt->execute()) {
+        $return["status"] = true;
+      } else {
+        $error = $stmt->errorInfo();
+        $return["status"] = false;
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+        error_log($error[2]);
+      }
+      $stmt = null;
+      $conn = null;
+    }
+    return $return;
+  }
+  
+  public function getRequestById($id) {
+    $return = array();
+    $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
+    $sql = "SELECT a.*, TO_CHAR(prob_dt,'YYYY-MM-DD HH24:MI') as prob_dtx, TO_CHAR(req_dt,'YYYY-MM-DD HH24:MI') as req_dtx, b.name1 as type1_tx, c.name1 as sctn1_tx FROM emte.t_rpr_req a "
+            . " INNER JOIN emte.m_type1 b ON b.type1 = a.type1 "
+            . " INNER JOIN emte.m_sctn1 c ON c.sctn1 = a.sctn1 "
+            . " WHERE req_id = '$id' ";
+    
+    $stmt = $conn->prepare($sql);
+    if($stmt->execute()) {
+      while($row = $stmt->fetch(PDO::FETCH_ASSOC)) { 
+        $return = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+}
+
+?>

@@ -5,11 +5,12 @@
 
 <body class="text-center">
   <div class="form-signin">
-    <h5 class="text-white" style="font-family: 'Exo';
+    <h5 style="font-family: 'Exo';
                                     font-style: normal;
                                     font-weight: 700;
                                     font-size: 30px;
-                                    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);"><?php echo PAGE_TITLE; ?></h5>
+                                    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+                                    color:#FFD60A;"><?php echo PAGE_TITLE; ?></h5>
     <div class="card mt-3" style="border-radius: 20px;padding-top:20px;padding-bottom: 20px;">
       <div class="card-body">
         <div class="container">
@@ -25,7 +26,7 @@
               <label for="userpw">Password</label>
               <input type="password" id="userw" name="userpw" class="mb-1 form-control" placeholder="Password" required>
             </div>
-            <button class="mt-3 btn btn btn-primary px-5" type="submit" name="signin">Log In</button>
+            <button class="mt-3 btn btn btn-warning px-5" type="submit" name="signin">Log In</button>
             <?php
             if (isset($_GET["error"])) {
               echo '<p class="mt-2 mb-3 text-danger">' . $_GET["error"] . '</p>';
@@ -35,7 +36,7 @@
         </div>
       </div>
     </div>
-    <p class="mt-5 text-white"><?php echo FOOTER; ?></p>
+    <p class="mt-5" style="color:#FFD60A;"><?php echo FOOTER; ?></p>
   </div>
 
   <?php include 'common/t_js.php'; ?>

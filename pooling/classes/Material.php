@@ -76,11 +76,39 @@ class Material {
       $sql = "UPDATE m_io_mara SET name1 = :name1, matn1 = :matn1, back_no = :back_no, chg_by = :chg_by, chg_dt = CURRENT_TIMESTAMP "
               . "WHERE matnr = :matnr";
       $stmt = $conn->prepare($sql);
-      $stmt->bindValue(":matnr", strtoupper($param["matnr"]), PDO::PARAM_STR);
+      $stmt->bindValue(":matnr", strtoupper(trim($param["matnr"])), PDO::PARAM_STR);
       $stmt->bindValue(":matn1", strtoupper(trim($param["matn1"])), PDO::PARAM_STR);
       $stmt->bindValue(":name1", $param["name1"], PDO::PARAM_STR);
       $stmt->bindValue(":back_no", $param["back_no"], PDO::PARAM_STR);
       $stmt->bindValue(":chg_by", $param["chg_by"], PDO::PARAM_STR);
+      
+      if($stmt->execute()) {
+        $return["status"] = true;
+      } else {
+        $error = $stmt->errorInfo();
+        $return["status"] = false;
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+        error_log($error[2]);
+      }
+      $stmt = null;
+      $conn = null;
+    }
+    return $return;
+  }
+  
+  public function updateCustomerPartNo($matnr, $matn1, $chg_by) {
+    $return = array();
+    if(empty($matnr) || empty($matn1)) {
+      $return["status"] = false;
+      $return["message"] = "Data Empty";
+    } else {
+      $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
+      $sql = "UPDATE m_io_mara SET matn1 = :matn1, chg_by = :chg_by, chg_dt = CURRENT_TIMESTAMP "
+              . "WHERE matnr = :matnr";
+      $stmt = $conn->prepare($sql);
+      $stmt->bindValue(":matnr", strtoupper(trim($matnr)), PDO::PARAM_STR);
+      $stmt->bindValue(":matn1", strtoupper(trim($matn1)), PDO::PARAM_STR);
+      $stmt->bindValue(":chg_by", $chg_by, PDO::PARAM_STR);
       
       if($stmt->execute()) {
         $return["status"] = true;

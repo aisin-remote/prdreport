@@ -24,6 +24,8 @@ if($action == "api_get_ldlist") {
     $matnr = [];
     foreach($data_itm as $itm) {
       $matnr[] = trim($itm["matnr"]);
+      //update customer part no
+      $c_mara->updateCustomerPartNo($itm["matnr"], $itm["matn1"], $crt_by);
     }
     $filtered_matnr = array_unique($matnr);
     $master_rfid = [];//$c_rfid->getRfidList($filtered_matnr);

@@ -250,8 +250,13 @@ if ($action == "dashboard_line") {
   $balance = 0;
   $achieve = 0;
   $stop_dies = 0;
+  $stop_dies_pc = 0;
   $stop_mesin = 0;
+  $stop_mesin_pc = 0;
+  $stop_qas = 0;
+  $stop_qas_pc = 0;
   $dandori = 0;
+  $dandori_pc = 0;
   $ril = 0;
   $eff = 0;
   if (!empty($shift)) {
@@ -351,7 +356,8 @@ if ($action == "dashboard_line") {
     $stop_dies = 0;
     if ($stmt->execute() or die($stmt->errorInfo()[2] . PHP_EOL . "Full Query : " . $query)) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-        $top_dies = $row["stop_part"] * 60;
+        $stop_dies = $row["stop_part"] * 60;
+        $stop_dies_pc = round(($stop_dies / $diff * 100),  0, PHP_ROUND_HALF_UP);
       }
     }
     //get stop mesin
@@ -366,6 +372,7 @@ if ($action == "dashboard_line") {
     if ($stmt->execute() or die($stmt->errorInfo()[2] . PHP_EOL . "Full Query : " . $query)) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $stop_mesin = $row["stop_mesin"] * 60;
+        $stop_mesin_pc = round(($stop_mesin / $diff * 100),  0, PHP_ROUND_HALF_UP);
       }
     }
     //get stop quality
@@ -380,6 +387,7 @@ if ($action == "dashboard_line") {
     if ($stmt->execute() or die($stmt->errorInfo()[2] . PHP_EOL . "Full Query : " . $query)) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $stop_qas = $row["stop_qas"] * 60;
+        $stop_qas_pc = round(($stop_qas / $diff * 100),  0, PHP_ROUND_HALF_UP);        
       }
     }
     //get stop dandori
@@ -395,6 +403,7 @@ if ($action == "dashboard_line") {
     if ($stmt->execute() or die($stmt->errorInfo()[2] . PHP_EOL . "Full Query : " . $query)) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $stop_dandori = $row["stop_dandori"];
+        $stop_dandori_pc = round(($stop_dandori / $diff * 100),  0, PHP_ROUND_HALF_UP);
       }
     }
     $dandori = $stop_dandori * 60;
@@ -490,8 +499,13 @@ if ($action == "api_dashboard_adn_single") {
   $balance = 0;
   $achieve = 0;
   $stop_dies = 0;
+  $stop_dies_pc = 0;
   $stop_mesin = 0;
+  $stop_mesin_pc = 0;
+  $stop_qas = 0;
+  $stop_qas_pc = 0;
   $dandori = 0;
+  $dandori_pc = 0;
   $ril = 0;
   $eff = 0;
   if (!empty($shift)) {
@@ -591,7 +605,8 @@ if ($action == "api_dashboard_adn_single") {
     $stop_dies = 0;
     if ($stmt->execute() or die($stmt->errorInfo()[2])) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-        $top_dies = $row["stop_part"] * 60;
+        $stop_dies = $row["stop_part"] * 60;
+        $stop_dies_pc = round(($stop_dies / $diff * 100),  0, PHP_ROUND_HALF_UP);
       }
     }
     //get stop mesin
@@ -606,6 +621,7 @@ if ($action == "api_dashboard_adn_single") {
     if ($stmt->execute() or die($stmt->errorInfo()[2])) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $stop_mesin = $row["stop_mesin"] * 60;
+        $stop_mesin_pc = round(($stop_mesin / $diff * 100),  0, PHP_ROUND_HALF_UP);
       }
     }
     //get stop quality
@@ -620,6 +636,7 @@ if ($action == "api_dashboard_adn_single") {
     if ($stmt->execute() or die($stmt->errorInfo()[2])) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $stop_qas = $row["stop_qas"] * 60;
+        $stop_qas_pc = round(($stop_qas / $diff * 100),  0, PHP_ROUND_HALF_UP);
       }
     }
     //get stop dandori
@@ -638,6 +655,7 @@ if ($action == "api_dashboard_adn_single") {
       }
     }
     $dandori = $stop_dandori * 60;
+    $dandori_pc = round(($dandori / $diff * 100),  0, PHP_ROUND_HALF_UP);
     $eff = round((($prd_qty * $cctime / 60) / ($diff / 60)) * 100, 1);
   }
   $query_dt = "select TO_CHAR(current_timestamp, 'Day, DD-MM-YYYY') as date, TO_CHAR(current_timestamp, 'HH24.MI AM') as time";
@@ -659,11 +677,15 @@ if ($action == "api_dashboard_adn_single") {
   $return["stop_dies"] = number_format($stop_dies);
   $return["stop_mesin"] = number_format($stop_mesin);
   $return["stop_qas"] = number_format($stop_qas);
+  $return["dandori"] = number_format($dandori);
+  $return["stop_dies_pc"] = number_format($stop_dies_pc);
+  $return["stop_mesin_pc"] = number_format($stop_mesin_pc);
+  $return["stop_qas_pc"] = number_format($stop_qas_pc);
+  $return["dandori_pc"] = number_format($dandori_pc);
   $return["eff"] = $eff;
   $conn->exec("UPDATE m_prd_line SET eff = '$eff' WHERE line_id = '$line_id'");
   $return["ril"] = $ril;
   $return["rol"] = $rol;
-  $return["dandori"] = $dandori;
   $return["date"] = $date;
   $return["time"] = $time;
 
