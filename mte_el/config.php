@@ -11,14 +11,11 @@ define("MACHINE", gethostname());
 define("LOGIN_SESSION", "aisin-id");
 define("PAGE_TITLE", "ORDER REPAIR");
 define("FOOTER", "2023 &copy; PT. Aisin Indonesia Automotive");
-define("APP_DIR", "emte");
+define("APP_DIR", "mte_el");
 
-//$dbhost = "localhost";
-//$dbpass = "AisinBisaBanget@2023";
-//$dbname = "prd_report";
-$dbhost = "5.181.217.2";
-$dbpass = "Ega2021";
-$dbname = "db_aisin_main";
+$dbhost = "localhost";
+$dbpass = "AisinBisaBanget@2023";
+$dbname = "prd_report";
 define( "DB_DSN", "pgsql:host=$dbhost;port=5432;dbname=$dbname");
 define( "DB_USERNAME", "postgres" );
 define( "DB_PASSWORD", $dbpass );

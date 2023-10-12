@@ -11,7 +11,7 @@ define( "MACHINE", gethostname() );
 define( "LOGIN_SESSION", "aisin-id" );
 define( "PAGE_TITLE", "PULLING SYSTEM");
 define( "FOOTER", "2022 &copy; PT. Aisin Indonesia Automotive");
-define( "APP_DIR", "pooling");
+define( "APP_DIR", "pulling");
 
 $dbhost = "5.181.217.2";
 $dbpass = "Ega2021";
@@ -19,12 +19,15 @@ $dbname = "db_aisin_main";
 define("DB_DSN", "pgsql:host=$dbhost;port=5432;dbname=$dbname");
 define( "DB_USERNAME", "postgres" );
 define( "DB_PASSWORD", $dbpass );
-//10.80.27.196\\in_GIE,21433
-//guest_in
-//in_1402!asn
-define("SQLSRV_DSN", "sqlsrv:Server=5.181.217.2;Database=J922");
-define("SQLSRV_USERNAME", "SA");
-define("SQLSRV_PASSWORD", "Root@2019");
+
+//setting SQL Server AGDOCS
+$sqlsrv_host = "10.80.27.196\\in_GIE,21433";
+$sqlsrv_dbnm = "J922";
+$sqlsrv_user = "guest_in";
+$sqlsrv_pass = "in_1402!asn";
+define("SQLSRV_DSN", "sqlsrv:Server=$sqlsrv_host;Database=$sqlsrv_dbnm");
+define("SQLSRV_USERNAME", $sqlsrv_user);
+define("SQLSRV_PASSWORD", $sqlsrv_pass);
 
 define( "CLASS_PATH", "classes" );
 define( "CONTROLLER_PATH", "controllers" );

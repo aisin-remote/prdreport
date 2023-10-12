@@ -11,11 +11,12 @@ define("MACHINE", gethostname());
 define("LOGIN_SESSION", "aisin-id");
 define("PAGE_TITLE", "ELECTRIC LINE PRODUCTION");
 define("FOOTER", "2022 &copy; PT. Aisin Indonesia Automotive");
-define("APP_DIR", "andon");
+define("APP_DIR", "prd_el");
 
 $dbhost = "localhost";
 $dbpass = "AisinBisaBanget@2023";
-define("DB_DSN", "pgsql:host=$dbhost;port=5432;dbname=prd_report");
+$dbname = "prd_report";
+define("DB_DSN", "pgsql:host=$dbhost;port=5432;dbname=$dbname");
 define("DB_USERNAME", "postgres");
 define("DB_PASSWORD", $dbpass);
 //10.80.27.196\\in_GIE,21433
