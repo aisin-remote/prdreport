@@ -23,13 +23,13 @@
           <div class="card-body ">
             <div class="card-title font-weight-bold py-0"><h3>DIE CASTING</h3></div>
             <hr class="bg-secondary">
-            <a href="prd">
+            <a href="prd_dc">
               <h4 class="link"><i class="material-icons-outlined">settings</i> PRODUCTION</h4>
             </a>
-            <a href="dm">
+            <a href="mte_dc">
               <h4 class="link"><i class="material-icons-outlined">tools_wrench</i> DIES MAINTENANCE</h4>
             </a>
-            <a href="pooling">
+            <a href="pulling">
               <h4 class="link"><i class="material-icons-outlined">pallet</i> DELIVERY PULLING SYSTEM</h4>
             </a>
           </div>
@@ -40,10 +40,10 @@
           <div class="card-body ">
           <div class="card-title font-weight-bold py-0"><h3>ELECTRICAL</h3></div>
             <hr class="bg-secondary">
-            <a href="andon">
+            <a href="prd_el">
               <h4 class="link"><i class="material-icons-outlined">bolt</i> ELECTRICAL LINE</h4>
             </a>
-            <a href="im">
+            <a href="wms_el">
               <h4 class="link"><i class="material-icons-outlined">inventory</i> INVENTORY MANAGEMENT</h4>
             </a>
           </div>
@@ -54,7 +54,7 @@
           <div class="card-body ">
             <div class="card-title font-weight-bold py-0"><h3>QUALITY CONTROL</h3></div>
             <hr class="bg-secondary">
-            <a href="qa">
+            <a href="qa_dor">
               <h4 class="link"><i class="material-icons-outlined">door_sensor</i> DOOR HANDLE</h4>
             </a>
             <a href="qa_ant">
@@ -69,7 +69,7 @@
           <div class="card-body ">
             <div class="card-title font-weight-bold py-0"><h3>MACHINING</h3></div>
             <hr class="bg-secondary">
-            <a href="mach">
+            <a href="prd_ma">
               <h4 class="link"><i class="material-icons-outlined">settings</i> PRODUCTION</h4>
             </a>
             </a>

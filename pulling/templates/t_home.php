@@ -33,11 +33,11 @@ and open the template in the editor.
                   <a href="?action=home" class="btn btn-sm btn-primary mr-2">Pershift</a>
                   <a href="?action=home_realtime" class="btn btn-sm btn-primary">Realtime</a>
                 </div>
-                  <div class="row">
+                <div class="row">
                   <div class="col-12 d-none container-fluid" id="btn-exit-fullscreen">
                     <div class="row">
                       <div class="col-3">
-                        <a id="logo" class="navbar-brand mb-3" href=".."><img src="media/images/logo.svg" height="30"
+                        <a id="logo" class="navbar-brand mb-3" href="pulling"><img src="media/images/logo.svg" height="30"
                             alt="logo" /></a>
                       </div>
                       <div class="col-6">
@@ -53,6 +53,29 @@ and open the template in the editor.
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div class="col-12">
+                    <form method="get" action="#">
+                      <table class="table table-sm border-bottom py-1 ">
+                        <tr>
+                          <td><label class="col-form-label">Tanggal</label></td>
+                          <td><input type="date" class="form-control form-control-sm" name="tanggal" id="tanggal"
+                              value="<?= $tanggal ?>"></td>
+                          <td><label class="col-form-label">Shift</label></td>
+                          <td><select class="custom-select custom-select-sm" name="shift" id="shift">
+                              <?php foreach ($data_shift as $row) {
+                                $selected = "";
+                                if ($row["code"] == $shift) {
+                                  $selected = "selected";
+                                }
+                                echo "<option value='" . $row["code"] . "' $selected>" . $row["name"] . "</option>";
+                              } ?>
+                            </select></td>
+                          <td><button class="btn btn-block btn-primary btn-sm" type="button"
+                              onclick="updateDashboard()">Refresh Data</button></td>
+                        </tr>
+                      </table>
+                    </form>
                   </div>
                   <div class="col-12">
                     <div id="chart"></div>
@@ -94,7 +117,6 @@ and open the template in the editor.
                       </tr>
                     </table>
                   </div>
-                    
                   <div class="col-12">
                     <div class="table-responsive d-none">
                       <table id="tbl_abnormal" class="table table-sm table-bordered table-striped">
@@ -262,19 +284,19 @@ and open the template in the editor.
     
     $(document).ready(function () {
       updateDashboard();
-      updateAnnotation(); 
+      updateAnnotation();
     });
 
     setInterval(function () {
       updateDashboard();
-      updateAnnotation();
+      updateAnnotation();        
     }, 10000);
 
     function updateAnnotation() {
       var lead_time = parseFloat($("#lead_time").val());
       var current_time = new Date().getTime();
       var lead_date_time = new Date().getTime() + (lead_time * 60 * 1000);
-      //console.log(current_time + " - " + lead_date_time);
+      console.log(current_time + " - " + lead_date_time);
       chart.clearAnnotations();
       chart.addXaxisAnnotation(
         {
@@ -304,8 +326,8 @@ and open the template in the editor.
 
     function updateDashboard() {
       $.getJSON(
-        "?action=api_dashboard_realtime",
-        { device_id: '<?= $_SERVER["REMOTE_ADDR"] ?>' },
+        "?action=api_dashboard_pooling",
+        { device_id: '<?= $_SERVER["REMOTE_ADDR"] ?>', tanggal: $("#tanggal").val(), shift: $("#shift").val() },
         function (data) {
           //var data_per_jam = data.data_per_jam;
           $("#lead_time").val(data.lead_time);

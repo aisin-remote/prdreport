@@ -20,7 +20,7 @@ and open the template in the editor.
                 <div class="container-fluid bg-white" id="fs">
                     <div class="row mt-1">
                         <div class="col-3">
-                            <a id="logo" class="navbar-brand mb-3" href=".."><img src="media/images/logo.svg"
+                            <a id="logo" class="navbar-brand mb-3" href="mte_dc"><img src="media/images/logo.svg"
                                     height="30" alt="logo" /></a>
                         </div>
                         <div class="col-6">

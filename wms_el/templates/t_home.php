@@ -30,7 +30,7 @@ and open the template in the editor.
                   <div class="col-12 d-none container-fluid" id="btn-exit-fullscreen">
                     <div class="row">
                       <div class="col-3">
-                        <a id="logo" class="navbar-brand mb-3" href=".."><img src="media/images/logo.svg" height="30" alt="logo" /></a>
+                        <a id="logo" class="navbar-brand mb-3" href="wms_el"><img src="media/images/logo.svg" height="30" alt="logo" /></a>
                       </div>
                       <div class="col-6">
                         <div id="title" class="text-ega-blue text-center">
