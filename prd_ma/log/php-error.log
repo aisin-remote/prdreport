@@ -318,3 +318,10 @@ could not connect to server: Connection refused (0x0000274D/10061)
 could not connect to server: Connection refused (0x0000274D/10061)
 	Is the server running on host "localhost" (127.0.0.1) and accepting
 	TCP/IP connections on port 5432?
+[12-Oct-2023 15:21:35 Asia/Jakarta] array_map() expects at least 2 arguments, 1 given
+[12-Oct-2023 15:24:36 Asia/Jakarta] SQLSTATE[08006] [7] could not connect to server: Connection refused (0x0000274D/10061)
+	Is the server running on host "localhost" (::1) and accepting
+	TCP/IP connections on port 5432?
+could not connect to server: Connection refused (0x0000274D/10061)
+	Is the server running on host "localhost" (127.0.0.1) and accepting
+	TCP/IP connections on port 5432?

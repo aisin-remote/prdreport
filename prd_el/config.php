@@ -5,6 +5,8 @@ ini_set("display_errors", true);
 
 date_default_timezone_set("Asia/Jakarta");  // http://www.php.net/manual/en/timezones.php
 
+include ("../db.php");
+
 define("CLIENT", "001");
 define("APP", "AISIN_ADN");
 define("MACHINE", gethostname());
@@ -13,18 +15,9 @@ define("PAGE_TITLE", "ELECTRIC LINE PRODUCTION");
 define("FOOTER", "2022 &copy; PT. Aisin Indonesia Automotive");
 define("APP_DIR", "prd_el");
 
-$dbhost = "localhost";
-$dbpass = "AisinBisaBanget@2023";
-$dbname = "prd_report";
 define("DB_DSN", "pgsql:host=$dbhost;port=5432;dbname=$dbname");
 define("DB_USERNAME", "postgres");
 define("DB_PASSWORD", $dbpass);
-//10.80.27.196\\in_GIE,21433
-//guest_in
-//in_1402!asn
-define("SQLSRV_DSN", "sqlsrv:Server=10.80.27.196\\in_GIE,21433;Database=J922");
-define("SQLSRV_USERNAME", "guest_in");
-define("SQLSRV_PASSWORD", "in_1402!asn");
 
 define("CLASS_PATH", "classes");
 define("CONTROLLER_PATH", "controllers");

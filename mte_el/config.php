@@ -5,6 +5,8 @@ ini_set("display_errors", true);
 
 date_default_timezone_set("Asia/Jakarta");  // http://www.php.net/manual/en/timezones.php
 
+include ("../db.php");
+
 define("CLIENT", "001");
 define("APP", "AISIN_EMTE");
 define("MACHINE", gethostname());
@@ -13,17 +15,14 @@ define("PAGE_TITLE", "ORDER REPAIR");
 define("FOOTER", "2023 &copy; PT. Aisin Indonesia Automotive");
 define("APP_DIR", "mte_el");
 
-$dbhost = "localhost";
-$dbpass = "AisinBisaBanget@2023";
-$dbname = "prd_report";
 define( "DB_DSN", "pgsql:host=$dbhost;port=5432;dbname=$dbname");
 define( "DB_USERNAME", "postgres" );
 define( "DB_PASSWORD", $dbpass );
 define( "DB_SCHEMA", "emte");
 
-define("SATO_DSN", "mysql:host=localhost;dbname=sato");
-define("SATO_USERNAME", "root");
-define("SATO_PASSWORD", "root");
+define("SATO_DSN", "mysql:host=$sato_host;dbname=$sato_dbnm");
+define("SATO_USERNAME", $sato_user );
+define("SATO_PASSWORD", $sato_pass );
 
 define("CLASS_PATH", "classes");
 define("CONTROLLER_PATH", "controllers");

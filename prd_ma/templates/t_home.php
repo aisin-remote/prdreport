@@ -279,7 +279,7 @@ and open the template in the editor.
       },
       xaxis: {
         type: 'text',
-        categories: ["<?php echo implode("\",\"", array_map(null, ...$data_line_name_sum)[0]); ?>"],
+        categories: [],
       },
       legend: {
         position: 'right',
