@@ -13,9 +13,9 @@ define( "PAGE_TITLE", "PULLING SYSTEM");
 define( "FOOTER", "2022 &copy; PT. Aisin Indonesia Automotive");
 define( "APP_DIR", "pulling");
 
-$dbhost = "5.181.217.2";
-$dbpass = "Ega2021";
-$dbname = "db_aisin_main";
+$dbhost = "localhost";
+$dbpass = "AisinBisaBanget@2023";
+$dbname = "prd_report";
 define("DB_DSN", "pgsql:host=$dbhost;port=5432;dbname=$dbname");
 define( "DB_USERNAME", "postgres" );
 define( "DB_PASSWORD", $dbpass );
