@@ -57,7 +57,7 @@ if ($action == "home") {
         $data_rol[$i] = round((($row["rol_qty"] * $row["cctime"] / 60) / $row["prd_time"]) * 100, 2);
       }        
       $data_per_jam[] = $row;          
-      
+      $data_line_name[$i]["line_id"] = $row["line_id"];
       $data_line_name[$i]["line"] = $row["line_name"];
       $data_line_name[$i]["dies"] = $row["dies_name"];
       if ($row["gstat"] == 'P') {

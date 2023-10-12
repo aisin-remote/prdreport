@@ -273,17 +273,6 @@
     */
 
     var options = {
-      // series: [<?= $eff ?>, {
-      //   color: function({value}) {
-      //     if (value <= 30) {
-      //       return '#DF2E38'
-      //     } else if (value <= 70 && value >= 30) {
-      //       return '#FCE22A'
-      //     } else {
-      //       return '#03C988'
-      //     }
-      //   }
-      // }],
       series: [<?= $eff ?>],
       chart: {
         type: 'radialBar',
