@@ -99,12 +99,21 @@ and open the template in the editor.
                     <hr>
                     <h6>Departement Pelaksana</h6>
                     <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">JP</label>
+                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Leader/JP</label>
                       <div class="col-lg-3 col-md-5 col-sm-12">
                         <select name="emp_jp" class="form-control select2">
                           <?php 
                           if(!empty($list_jp)) {
                             foreach($list_jp as $grp) {
+                              if($grp["empid"] == $data["data"]["emp_jp"]) {
+                                echo "<option value='".$grp["empid"]."' selected>".$grp["name1"]."</option>";
+                              } else {
+                                echo "<option value='".$grp["empid"]."'>".$grp["name1"]."</option>";
+                              }
+                            }
+                          }
+                          if(!empty($list_ld)) {
+                            foreach($list_ld as $grp) {
                               if($grp["empid"] == $data["data"]["emp_jp"]) {
                                 echo "<option value='".$grp["empid"]."' selected>".$grp["name1"]."</option>";
                               } else {
@@ -137,19 +146,25 @@ and open the template in the editor.
                     <div class="form-group row">
                       <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Departement Request</label>
                       <div class="col-lg-3 col-md-5 col-sm-12">
-                        <select name="emp_dept" class="form-control select2">
+                        <select name="dept1" class="form-control select2">
                           <?php 
-                          if(!empty($list_ld)) {
-                            foreach($list_ld as $grp) {
-                              if($grp["empid"] == $data["data"]["emp_dept"]) {
-                                echo "<option value='".$grp["empid"]."' selected>".$grp["name1"]."</option>";
+                          if(!empty($list_dept)) {
+                            foreach($list_dept as $grp) {
+                              if($grp["dept1"] == $data["data"]["dept1"]) {
+                                echo "<option value='".$grp["dept1"]."' selected>".$grp["name1"]."</option>";
                               } else {
-                                echo "<option value='".$grp["empid"]."'>".$grp["name1"]."</option>";
+                                echo "<option value='".$grp["dept1"]."'>".$grp["name1"]."</option>";
                               }
                             }
                           }
                           ?>
                         </select>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">PIC Departement</label>
+                      <div class="col-lg-3 col-md-5 col-sm-12">
+                        <input required type="text" name="emp_dept" class="form-control" value="<?php echo $data["data"]["emp_dept"]; ?>">
                       </div>
                     </div>
                     <hr>

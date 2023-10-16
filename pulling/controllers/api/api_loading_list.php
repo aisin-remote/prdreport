@@ -187,7 +187,7 @@ if($action == "api_save_ldlist") {
         }
         //mulai insert avicenna
         $interlock = $cAvic->getInterlockAvicenna();
-          if($interlock == "1") {
+        if($interlock == "1") {
           $data_kanban = $cAvic->explodeKanbanInternal($row["kanban_i"]);
 
           $param_avc["kanban_serial"] = substr($data_kanban[10], -4);
@@ -195,7 +195,7 @@ if($action == "api_save_ldlist") {
           $param_avc["cycle"] = $data_header["cycle1"];
           $param_avc["customer"] = $data_header["lifnr"];
           $param_avc["npk"] = $row["crt_by"];
-          $param_avc["access_token"] = $class->getAuthToken($row["crt_by"]);
+          $param_avc["access_token"] = $cAvic->getAuthToken($row["crt_by"]);
           $cAvic->insertAvicenna($param_avc);
         }
         //end of insert avicenna
