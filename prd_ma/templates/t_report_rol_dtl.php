@@ -66,6 +66,7 @@ and open the template in the editor.
                                                     <th class="text-nowrap align-middle">NG Type</th>
                                                     <th class="text-nowrap align-middle">NG Position</th>
                                                     <th class="text-nowrap align-middle">Quantity</th>
+                                                    <th class="text-nowrap align-middle">Remarks</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -81,6 +82,7 @@ and open the template in the editor.
                                                             . "<td class='text-nowrap'>" . $list["ng_type_name"] . "</td>"
                                                             . "<td class='text-nowrap'>" . $list["desc1"] . "</td>"
                                                             . "<td class='text-nowrap'>" . $list["ng_qty"] . "</td>"
+                                                            . "<td class='text-nowrap'>" . $list["remarks"] . "</td>"
                                                             // . "<td class='text-nowrap text-center'> - </td>"
                                                             . "</tr>";
                                                     }

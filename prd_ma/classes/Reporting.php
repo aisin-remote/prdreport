@@ -515,7 +515,7 @@ class Reporting
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "SELECT a.line_id, a.prd_dt, a.shift, a.prd_seq, a.time_start, a.time_end, d.group_id, d.model_id, d.dies_no, d.name1 as dies_name, e.pval1, f.name1 as line_name,
+        $sql = "SELECT a.line_id, a.prd_dt, a.shift, a.prd_seq, a.time_start, a.time_end, d.group_id, d.model_id, d.dies_no, d.name1 as dies_name, e.pval1, f.name1 as line_name, c.remarks,
         (select count(*) as stop_count from mach.t_prd_daily_stop where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq),
         (select SUM(stop_time) as loss_time from mach.t_prd_daily_stop where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq),
         (select SUM(ng_qty) as ng_ril from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq and ng_type LIKE 'RIL%'),
@@ -558,7 +558,7 @@ class Reporting
             $sql .= " AND d.dies_id = '$dies_no' ";
         }
 
-        $sql .= " group by 1,2,3,4,5,6,7,8,9,10,11,12 ";
+        $sql .= " group by 1,2,3,4,5,6,7,8,9,10,11,12,13 ";
 
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
@@ -933,7 +933,7 @@ class Reporting
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "select a.prd_dt, a.time_start, a.time_end, e.pval1, f.name1 as line_name, d.group_id, d.model_id, d.dies_no, d.name1 as dies_name, i.name1 as ng_type_name, h.desc1, c.ng_qty
+        $sql = "select a.prd_dt, a.time_start, a.time_end, e.pval1, f.name1 as line_name, d.group_id, d.model_id, d.dies_no, d.name1 as dies_name, i.name1 as ng_type_name, h.desc1, c.ng_qty, c.remarks
         from mach.t_prd_daily_i a
         inner join mach.t_prd_daily_h b on b.prd_dt = a.prd_dt and b.shift = a.shift and b.line_id = a.line_id
         inner join mach.t_prd_daily_ng c on c.prd_dt = a.prd_dt and c.shift = a.shift and c.line_id = a.line_id and c.prd_seq = a.prd_seq and ng_type LIKE 'ROL%'

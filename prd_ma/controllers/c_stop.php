@@ -35,8 +35,9 @@ if ($action == "stop_reason_action") {
           $param["type1"] = $row["B"];
           $param["type2"] = $row["C"];
           $param["name1"] = $row["D"];
-          $param["app_id"] = $row["E"];
-          $param["type3"] = $row["F"];
+          $param["app_id"] = 'AISIN_MACH';
+          $param["type3"] = $row["E"];
+          $param["type4"] = $row["F"];
           $save = $class->insertMass($param);
 
           if ($save["status"] == true) {

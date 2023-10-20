@@ -89,7 +89,7 @@ and open the template in the editor.
                               . "<td class='text-nowrap'>" . $list["group_id"] . " - " . $list["model_id"] . " - " . explode(" ", $list["dies_name"])[2] . "</td>"
                               . "<td class='text-nowrap'>" . $list["dies_no"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["type2"] . "</td>"
-                              . "<td class='text-nowrap'>" . $list["cat_stop"] . "</td>"
+                              . "<td class='text-nowrap'>" . $list["cat_stop_id"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["mach_id"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["name1"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["start_time"] . "</td>"

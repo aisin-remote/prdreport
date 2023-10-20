@@ -1,4 +1,11 @@
 <?php
+if ($action == "api_get_list_stop") {
+  $type = $_REQUEST["type"];
+  $class = new Stop();
+  $data = $class->getByType4($type);
+  echo json_encode($data);
+}
+
 if ($action == "api_insert_daily_stop") {
   $class = new Production();
   $stop = new Stop();
@@ -8,9 +15,9 @@ if ($action == "api_insert_daily_stop") {
   }
   $save = array();
   //recalculate stop_time agar jika ada salah parameter dari post js bisa dibetulkan di sini
-  $start_time = strtotime($param["prd_dt"]." ".$param["start_time"].":00");
-  $end_time = strtotime($param["prd_dt"]." ".$param["end_time"].":00");
-  $menit = round(abs($end_time - $start_time) / 60,2);
+  $start_time = strtotime($param["prd_dt"] . " " . $param["start_time"] . ":00");
+  $end_time = strtotime($param["prd_dt"] . " " . $param["end_time"] . ":00");
+  $menit = round(abs($end_time - $start_time) / 60, 2);
   $param["stop_time"] = $menit;
   //end of recalculate stop_time
   if (!empty($param["line_id"])) {
@@ -88,7 +95,7 @@ if ($action == "api_insert_daily_ng") {
   $save = array();
   if (!empty($param["line_id"])) {
     $save = $class->insertNG($param);
-    if($save == true) {
+    if ($save == true) {
       // $dies->updateStroke($prev_dies_id, $prev_dies_id, 0, $param["ng_qty"]);
     }
   }
@@ -103,12 +110,12 @@ if ($action == "api_delete_daily_ng") {
   $shift = $_REQUEST["shift"];
   $prd_seq = $_REQUEST["prd_seq"];
   $ng_seq = $_REQUEST["ng_seq"];
-  
+
   $get_prev_ng = $class->getNGByID($line_id, $prd_dt, $shift, $prd_seq, $ng_seq);
   //var_dump($get_prev_ng);die();
   $del = array();
   $del = $class->deleteNG($line_id, $prd_dt, $shift, $prd_seq, $ng_seq);
-  if($del["status"] == true) {
+  if ($del["status"] == true) {
     // $dies->updateStroke($get_prev_ng["dies_id"], $get_prev_ng["dies_id"], $get_prev_ng["ng_qty"], 0);
   }
   echo json_encode($del);

@@ -96,7 +96,7 @@ and open the template in the editor.
                               . "<td class='text-nowrap text-center'>" . $list["ng_ril9"] . "</td>"
                               . "<td class='text-nowrap text-center'>" . $list["ng_ril10"] . "</td>"
                               . "<td class='text-nowrap text-center'>" . $list["ng_ril11"] . "</td>"
-                              . "<td class='text-nowrap'>" . $list["desc1"] . "</td>"
+                              . "<td class='text-nowrap'>" . $list["remarks"] . "</td>"
                               . "</tr>";
                           }
                         }

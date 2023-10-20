@@ -20,6 +20,40 @@ class Stop
     return $return;
   }
 
+  public function getByType4($type)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT a.*, b.pval2 as type2_text FROM mach.m_prd_stop_reason_action a 
+    LEFT JOIN mach.m_param b ON b.pval1 = a.type2 AND b.pid = 'SRNA_TYPE2' 
+    WHERE type4 = '$type' AND app_id = '" . APP . "' ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
+  public function getKategoriStop()
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select distinct(type4) as desc1 from mach.m_prd_stop_reason_action where type4 is not null and type4 <> '' ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
   public function getList($type = null, $type2 = null)
   {
     $return = array();
@@ -183,8 +217,8 @@ class Stop
     // die();
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "INSERT into mach.m_prd_stop_reason_action (srna_id, type1, type2, name1, app_id, type3)
-    values ('".$param["srna_id"]."', '".$param["type1"]."', '".$param["type2"]."', '".$param["name1"]."', '".$param["app_id"]."', '".$param["type3"]."')";
+    $sql = "INSERT into mach.m_prd_stop_reason_action (srna_id, type1, type2, name1, app_id, type3, type4)
+    values ('".$param["srna_id"]."', '".$param["type1"]."', '".$param["type2"]."', '".$param["name1"]."', '".$param["app_id"]."', '".$param["type3"]."', '".$param["type4"]."')";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       $return["status"] = true;

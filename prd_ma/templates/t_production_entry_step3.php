@@ -165,7 +165,8 @@ and open the template in the editor.
                             ?>
                             <option value="<?php echo $row["dies_id"]; ?>" <?php if ($row["dies_id"] == $data_item_dtl["dies_id"]) {
                                  echo "selected";
-                               } ?>><?php echo $row["group_id"] . " - " . $row["model_id"] . " - " . $row["dies_no"]; ?></option>
+                               } ?>><?php echo $row["group_id"] . " - " . $row["model_id"] . " - " . $row["dies_no"]; ?>
+                            </option>
                             <?php
                           }
                           ?>
@@ -274,6 +275,7 @@ and open the template in the editor.
                       <th>End Time</th>
                       <th class='text-center'>Stop Time(m)</th>
                       <th class='text-center'>Mesin</th>
+                      <th class='text-center'>Remarks Mesin</th>
                       <th>Kategori</th>
                       <th>Konten Stop</th>
                       <th>Konten Penanganan (Action)</th>
@@ -291,15 +293,16 @@ and open the template in the editor.
                         $button_del = "<button type='button' class='btn btn-xs btn-outline-dark' onclick='delStop(\"" . $row["line_id"] . "\",\"" . $row["prd_dt"] . "\",\"" . $row["shift"] . "\",\"" . $row["prd_seq"] . "\",\"" . $row["stop_seq"] . "\")'><i class='material-icons'>delete</i></button>";
                         //}
                         echo "<tr>"
-                          . "<td>" . $row["start_time"] . "</td>"
-                          . "<td>" . $row["end_time"] . "</td>"
+                          . "<td class='text-center text-nowrap'>" . $row["start_time"] . "</td>"
+                          . "<td class='text-center text-nowrap'>" . $row["end_time"] . "</td>"
                           . "<td class='text-center'>" . $row["stop_time"] . "</td>"
                           . "<td class='text-center'>" . $row["mach_id"] . "</td>"
-                          . "<td>" . $row["name1"] . "</td>"
-                          . "<td>" . $row["stop_name"] . "</td>"
-                          . "<td>" . $row["action_name"] . "</td>"
-                          . "<td>" . $row["remarks"] . "</td>"
-                          . "<td>";
+                          . "<td class='text-nowrap'>" . $row["remarks_m"] . "</td>"
+                          . "<td class='text-center text-nowrap'>" . $row["cat_stop_id"] . "</td>"
+                          . "<td class='text-center text-nowrap'>" . $row["stop_name"] . "</td>"
+                          . "<td class='text-center text-nowrap'>" . $row["action_name"] . "</td>"
+                          . "<td class='text-nowrap'>" . $row["remarks"] . "</td>"
+                          . "<td class='text-center text-nowrap'>";
                         foreach ($exe_stop as $exe) {
                           if ($exe["stop_seq"] == $row["stop_seq"] && $exe["prd_seq"] == $row["prd_seq"]) {
                             echo $exe["name1"] . ", ";
@@ -328,6 +331,7 @@ and open the template in the editor.
                       <th>NG Type</th>
                       <th class='text-center'>NG Position</th>
                       <th class='text-center'>Quantity</th>
+                      <th class='text-center'>Remarks</th>
                       <th>Created By</th>
                       <th class='text-center'>Action</th>
                     </tr>
@@ -343,6 +347,7 @@ and open the template in the editor.
                           . "<td>" . $row["ng_type"] . "</td>"
                           . "<td class='text-center'>" . $row["ng_pos_no"] . ". " . $row["desc1"] . "</td>"
                           . "<td class='text-center'>" . $row["ng_qty"] . "</td>"
+                          . "<td>" . $row["remarks"] . "</td>"
                           . "<td>" . $row["crt_by_name"] . "</td>"
                           . "<td class='text-center'>$button_del</td>"
                           . "</tr>";
@@ -375,15 +380,11 @@ and open the template in the editor.
                   <select id="cat_stop" class="form-control modalSelect01" data-live-search="true">
                     <option value="">Select Kategori</option>
                     <?php
-                    if (!empty($list_cat)) {
-                      foreach ($list_cat as $row) {
-                        if ($row["type1"] == "P") {
-                          $row["type1"] = "Planning";
-                        } else {
-                          $row["type1"] = "Unplanning";
-                        }
+                    if (!empty($type4)) {
+                      foreach ($type4 as $row) {
                         ?>
-                        <option value="<?php echo $row["cat_id"]; ?>"><?php echo $row["type1"] . " - " . $row["name1"]; ?>
+                        <option value="<?php echo $row["desc1"]; ?>">
+                          <?php echo $row["desc1"]; ?>
                         </option>
                         <?php
                       }
@@ -402,7 +403,8 @@ and open the template in the editor.
                     if (!empty($list_stop)) {
                       foreach ($list_stop as $row) {
                         ?>
-                        <option value="<?php echo $row["srna_id"]; ?>"><?php echo $row["type2_text"] . " - " . $row["type3"] . " - " . $row["type4"] . " - " . $row["name1"]; ?>
+                        <option value="<?php echo $row["srna_id"]; ?>">
+                          <?php echo $row["type2_text"] . " - " . $row["type4"] . " - " . $row["name1"]; ?>
                         </option>
                         <?php
                       }
@@ -420,13 +422,20 @@ and open the template in the editor.
                     if (!empty($mach_list)) {
                       foreach ($mach_list as $row) {
                         ?>
-                        <option value="<?php echo $row["mach_id"]; ?>"><?php echo $row["name1"]; ?>
+                        <option value="<?php echo $row["mach_id"]; ?>">
+                          <?php echo $row["name1"]; ?>
                         </option>
                         <?php
                       }
                     }
                     ?>
                   </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="remarks_m" class="col-sm-3 col-form-label">Remarks Mesin</label>
+                <div class="col-sm-9">
+                  <input type="text" class="form-control" id="remarks_m">
                 </div>
               </div>
               <div class="form-group row">
@@ -438,7 +447,9 @@ and open the template in the editor.
                     if (!empty($list_action)) {
                       foreach ($list_action as $row) {
                         ?>
-                        <option value="<?php echo $row["srna_id"]; ?>"><?php echo $row["name1"]; ?></option>
+                        <option value="<?php echo $row["srna_id"]; ?>">
+                          <?php echo $row["name1"]; ?>
+                        </option>
                         <?php
                       }
                     }
@@ -462,7 +473,9 @@ and open the template in the editor.
                     if (!empty($list_person)) {
                       foreach ($list_person as $row) {
                         ?>
-                        <option value="<?php echo $row["empid"]; ?>"><?php echo $row["name1"]; ?></option>
+                        <option value="<?php echo $row["empid"]; ?>">
+                          <?php echo $row["name1"]; ?>
+                        </option>
                         <?php
                       }
                     }
@@ -522,7 +535,9 @@ and open the template in the editor.
                     if (!empty($list_ng_type)) {
                       foreach ($list_ng_type as $row) {
                         ?>
-                        <option value="<?php echo $row["ng_type_id"]; ?>"><?php echo $row["ng_type_grp"] . " - " . $row["name1"]; ?></option>
+                        <option value="<?php echo $row["ng_type_id"]; ?>">
+                          <?php echo $row["ng_type_grp"] . " - " . $row["name1"]; ?>
+                        </option>
                         <?php
                       }
                     }
@@ -539,7 +554,10 @@ and open the template in the editor.
                     if (!empty($ng_pos_list)) {
                       foreach ($ng_pos_list as $row) {
                         ?>
-                        <option value="<?php echo $row["ng_pos_id"]; ?>"><?= $row["ng_pos_no"] ?>. <?php echo $row["desc1"]; ?></option>
+                        <option value="<?php echo $row["ng_pos_id"]; ?>">
+                          <?= $row["ng_pos_no"] ?>.
+                          <?php echo $row["desc1"]; ?>
+                        </option>
                         <?php
                       }
                     }
@@ -555,6 +573,12 @@ and open the template in the editor.
                 <label for="ng_qty" class="col-sm-3 col-form-label">Quantity</label>
                 <div class="col-sm-4">
                   <input type="number" class="form-control" id="ng_qty">
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="remark" class="col-sm-3 col-form-label">Remarks</label>
+                <div class="col-sm-4">
+                  <input type="text" class="form-control" id="remark">
                 </div>
               </div>
             </div>
@@ -578,13 +602,13 @@ and open the template in the editor.
             </div>
             <div class="modal-body">
               <center>
-              <?php
-              foreach ($model_list as $row) {
-                if ($data_item_dtl["group_id"] == $row["group_id"] && $data_item_dtl["model_id"] == $row["model_id"]) {
-                  echo "<img id='output' class='cropit-preview' width='1000' src='data:image/jpeg;base64," . $row["img"] . "'>";
+                <?php
+                foreach ($model_list as $row) {
+                  if ($data_item_dtl["group_id"] == $row["group_id"] && $data_item_dtl["model_id"] == $row["model_id"]) {
+                    echo "<img id='output' class='cropit-preview' width='1000' src='data:image/jpeg;base64," . $row["img"] . "'>";
+                  }
                 }
-              }
-              ?>
+                ?>
               </center>
             </div>
           </div>
@@ -705,7 +729,8 @@ and open the template in the editor.
               action_id: $("#action_id").val(),
               exe_empid: $("#exe_empid").val(),
               mach_id: $("#mesin_id").val(),
-              cat_stop: $("#cat_stop").val()
+              cat_stop: $("#cat_stop").val(),
+              remarks_m: $("#remarks_m").val()
             },
             success: function (response) {
               // handle the response here
@@ -743,6 +768,7 @@ and open the template in the editor.
 
           ng_type: $("#ng_type").val(),
           ng_qty: $("#ng_qty").val(),
+          remark: $("#remark").val(),
           loc_x: $("#loc_x").val(),
           loc_y: $("#loc_y").val(),
           crt_by: $("#crt_by").val(),
@@ -896,6 +922,27 @@ and open the template in the editor.
           alert(error);
         },
         dataType: 'json'
+      });
+    }
+
+    $("#cat_stop").change(function () {
+      getDiesList($("#cat_stop").val());
+    });
+
+    function getDiesList(type4) {
+      $.getJSON("?action=api_get_list_stop", {
+        type: type4
+      }, function (data) {
+        var items = "";
+        console.log(data)
+
+        $.each(data, function (key, val) {
+          if (val.type4 == type4) {
+            items += "<option value='" + val.srna_id + "'>" + val.type2_text + " - " + val.name1 + "</option>";
+          }
+        });
+
+        $("#stop_id").html(items);
       });
     }
 

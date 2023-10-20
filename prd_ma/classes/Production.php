@@ -481,8 +481,8 @@ class Production
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "INSERT INTO mach.t_prd_daily_stop (line_id, prd_dt, shift, prd_seq, stop_seq, start_time, end_time, stop_time, qty_stc, stop_id, remarks, action_id, exe_empid, mach_id, cat_stop_id) "
-        . "values (:line_id, :prd_dt, :shift, :prd_seq, (select coalesce(max(stop_seq),0)+1 as stop_seq FROM mach.t_prd_daily_stop where line_id = :line_id2 AND prd_dt = :prd_dt2 AND shift = :shift2 AND prd_seq = :prd_seq2), :start_time, :end_time, :stop_time, :qty_stc, :stop_id, :remarks, :action_id, :exe_empid, :mach_id, :cat_stop_id) ";
+      $sql = "INSERT INTO mach.t_prd_daily_stop (line_id, prd_dt, shift, prd_seq, stop_seq, start_time, end_time, stop_time, qty_stc, stop_id, remarks, action_id, exe_empid, mach_id, cat_stop_id, remarks_m) "
+        . "values (:line_id, :prd_dt, :shift, :prd_seq, (select coalesce(max(stop_seq),0)+1 as stop_seq FROM mach.t_prd_daily_stop where line_id = :line_id2 AND prd_dt = :prd_dt2 AND shift = :shift2 AND prd_seq = :prd_seq2), :start_time, :end_time, :stop_time, :qty_stc, :stop_id, :remarks, :action_id, :exe_empid, :mach_id, :cat_stop_id, :remarks_m) ";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":line_id", $param["line_id"], PDO::PARAM_STR);
       $stmt->bindValue(":prd_dt", $param["prd_dt"], PDO::PARAM_STR);
@@ -502,6 +502,7 @@ class Production
       $stmt->bindValue(":exe_empid", $param["exe_empid"], PDO::PARAM_STR);
       $stmt->bindValue(":mach_id", $param["mach_id"], PDO::PARAM_STR);
       $stmt->bindValue(":cat_stop_id", $param["cat_stop"], PDO::PARAM_STR);
+      $stmt->bindValue(":remarks_m", $param["remarks_m"], PDO::PARAM_STR);
 
       if ($stmt->execute()) {
         $return["status"] = true;
@@ -800,8 +801,8 @@ class Production
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "INSERT INTO mach.t_prd_daily_ng (line_id, prd_dt, shift, prd_seq, ng_seq, ng_type, ng_qty, loc_x, loc_y, crt_by) "
-        . "values (:line_id, :prd_dt, :shift, :prd_seq, (select coalesce(max(ng_seq),0)+1 as ng_seq FROM mach.t_prd_daily_ng where line_id = :line_id2 AND prd_dt = :prd_dt2 AND shift = :shift2 AND prd_seq = :prd_seq2), :ng_type, :ng_qty, :loc_x, :loc_y, :crt_by) ";
+      $sql = "INSERT INTO mach.t_prd_daily_ng (line_id, prd_dt, shift, prd_seq, ng_seq, ng_type, ng_qty, loc_x, loc_y, crt_by, remarks) "
+        . "values (:line_id, :prd_dt, :shift, :prd_seq, (select coalesce(max(ng_seq),0)+1 as ng_seq FROM mach.t_prd_daily_ng where line_id = :line_id2 AND prd_dt = :prd_dt2 AND shift = :shift2 AND prd_seq = :prd_seq2), :ng_type, :ng_qty, :loc_x, :loc_y, :crt_by, :remarks) ";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":line_id", $param["line_id"], PDO::PARAM_STR);
       $stmt->bindValue(":prd_dt", $param["prd_dt"], PDO::PARAM_STR);
@@ -817,6 +818,7 @@ class Production
       $stmt->bindValue(":loc_x", $param["loc_x"], PDO::PARAM_STR);
       $stmt->bindValue(":loc_y", $param["loc_y"], PDO::PARAM_STR);
       $stmt->bindValue(":crt_by", $param["crt_by"], PDO::PARAM_STR);
+      $stmt->bindValue(":remarks", $param["remark"], PDO::PARAM_STR);
 
       if ($stmt->execute()) {
         $return["status"] = true;

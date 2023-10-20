@@ -83,7 +83,7 @@ and open the template in the editor.
                           <th class="align-middle">Group</th>
                           <th class="align-middle">Sub Group</th>
                           <th class="align-middle">Description</th>
-                          <th class="align-middle">Shift</th>
+                          <!-- <th class="align-middle">Shift</th> -->
                           <th class="text-center align-middle">Action</th>
                         </tr>
                       </thead>
@@ -98,7 +98,7 @@ and open the template in the editor.
                               . "<td class='align-middle'>" . $list["type3"] . "</td>"
                               . "<td class='align-middle'>" . $list["type4"] . "</td>"
                               . "<td class='align-middle'>" . $list["name1"] . "</td>"
-                              . "<td class='align-middle'>" . $list["shift"] . "</td>"
+                              // . "<td class='align-middle'>" . $list["shift"] . "</td>"
                               . "<td class='text-center'>"
                               . "<a href='?action=$action&id=" . $list["srna_id"] . "' class='btn btn-outline-dark btn-xs text-center mb-1'><i class='material-icons'>edit</i> edit</a>"
                               . "</td>"
