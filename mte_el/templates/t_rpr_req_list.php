@@ -93,10 +93,10 @@ and open the template in the editor.
   </div>
   <div class="modal fade" id="modal_filter" data-backdrop="static" data-keyboard="false" tabindex="-1"
     aria-labelledby="modal_filter_label" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <form method="get" action="#">
-        <input type="hidden" name="action" value="<?= $action ?>">
-        <div class="modal-content">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <form method="get" action="#">
+          <input type="hidden" name="action" value="<?= $action ?>">
           <div class="modal-header">
             <h5 class="modal-title" id="modal_filter_label"><span class="material-icons">filter_alt</span> Filter</h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -105,16 +105,64 @@ and open the template in the editor.
           </div>
           <div class="modal-body">
             <div class="row my-2">
-              <div class="col-4"><label class="col-form-label">Start Date</label></div>
-              <div class="col"><input type="text" name="date_from" class="form-control datepicker"
+              <div class="col-3"><label class="col-form-label">Start Date</label></div>
+              <div class="col-4"><input type="text" name="date_from" class="form-control datepicker"
                   value="<?php echo $date_from; ?>"></div>
-              <label class="col-form-label px-3">to</label>
-              <div class="col"><input type="text" name="date_to" class="form-control datepicker"
+              <label class="col-form-label px-3 col-1">to</label>
+              <div class="col-4"><input type="text" name="date_to" class="form-control datepicker"
                   value="<?php echo $date_to; ?>"></div>
             </div>
+            <div class="form-group row">
+              <label for="type1" class="col-sm-3 col-form-label">Kriteria</label>
+              <div class="col-sm-9">
+                <select name="type1" class="form-control modal_select2" data-live-search="true">
+                  <option value="">All Kriteria</option>
+                  <?php
+                  if (!empty($list_type1)) {
+                    foreach ($list_type1 as $row) {
+                      if ($row["type1"] == $type1) {
+                        echo '<option value=' . $row["type1"] . ' selected>' . $row["name1"] . '</option>';
+                      } else {
+                        echo '<option value=' . $row["type1"] . '>' . $row["name1"] . '</option>';
+                      }
+                      ?>
+                      <?php
+                    }
+                  }
+                  ?>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label for="stats" class="col-sm-3 col-form-label">Status</label>
+              <div class="col-sm-9">
+                <select name="stats" class="form-control modal_select2" data-live-search="true">
+                  <option value="">All Status</option>
+                  <?php
+                  if (!empty($list_stats)) {
+                    foreach ($list_stats as $row) {
+                      if ($row["stats"] == $stats) {
+                        echo '<option value=' . $row["stats"] . ' selected>' . $row["name1"] . '</option>';
+                      } else {
+                        echo '<option value=' . $row["stats"] . '>' . $row["name1"] . '</option>';
+                      }
+                      ?>
+                      <?php
+                    }
+                  }
+                  ?>
+                </select>
+              </div>
+            </div>
           </div>
-        </div>
-      </form>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            <button type="submit" name="filter" class="btn btn-primary" disabled>Submit</button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
   <?php include 'common/t_js.php'; ?>
@@ -143,9 +191,37 @@ and open the template in the editor.
           action: function () {
             window.location.href = '?action=<?php echo $action ?>&id=0';
           }
+        },
+        {
+          className: 'btn btn-pale-green-outlined btn-sm',
+          text: '<i class="material-icons">filter_alt</i> Filter',
+          action: function () {
+            $('#modal_filter').modal("show");
+          }
         }
         ]
       });
+
+      $(".datepicker").flatpickr({
+        altInput: true,
+        altFormat: "d-m-Y",
+        dateFormat: "Ymd"
+      });
+
+      $('.modal_select2').select2({
+        dropdownParent: $('#modal_filter'),
+        theme: 'bootstrap4',
+        width: '100%'
+      });
+    });
+
+    $("#modal_filter").submit(function () {
+      $(":submit").attr("disabled", "disabled");
+      $(":submit").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+    });
+
+    $("input, select").change(function () {
+      $(":submit").removeAttr("disabled");
     });
   </script>
 </body>

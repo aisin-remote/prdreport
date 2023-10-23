@@ -406,6 +406,7 @@ and open the template in the editor.
                         <tr>
                           <th class="">Model</th>
                           <th class="text-center">Hour</th>
+                          <th class="text-right">Production Time</th>
                           <th class="text-right">Cycle Time</th>
                           <th class="text-right">Planning Qty</th>
                           <th class="text-right">Prod Qty</th>
@@ -414,7 +415,6 @@ and open the template in the editor.
                           <th class="text-right">Scan Qty(OK)</th>
                           <th class="text-right">Scan Qty(NG)</th>
                           <th class="text-right">Stop Konten</th>
-                          <th class="text-right">Production Time</th>
                           <th class="text-right">Efficiency</th>
                           <th class="text-center">Action</th>
                           <?php if ($op_role == "LEADER") {
@@ -453,6 +453,7 @@ and open the template in the editor.
                             echo "<tr class='$warna'>"
                               . "<td class=''>" . $list["dies_name"] . "</td>"
                               . "<td class='text-center'>" . $list["time_start"] . " - " . $list["time_end"] . "</td>"
+                              . "<td class='text-right'>" . $list["prd_time"] . "</td>"
                               . "<td class='text-right'>" . $list["cctime"] . "</td>"
                               . "<td class='text-right'>" . $list["pln_qty"] . "</td>"
                               . "<td class='text-right'>" . $list["prd_qty"] . "</td>"
@@ -461,7 +462,6 @@ and open the template in the editor.
                               . "<td class='text-right'>" . $list["scn_qty_ok"] . "</td>"
                               . "<td class='text-right'>" . $list["scn_qty_ng"] . "</td>"
                               . "<td class='text-right'>" . $list["stop_count"] . "</td>"
-                              . "<td class='text-right'>" . $list["prd_time"] . "</td>"
                               . "<td class='text-right'>" . $efficiency . "</td>"
                               . "<td class='text-center py-0'>"
                               . "<a data-toggle='tooltip' data-placement='top' title='Edit' href='?action=$action&line=" . $list["line_id"] . "&date=" . $list["xdate"] . "&shift=" . $list["shift"] . "&prd_seq=" . $list["prd_seq"] . "' class='btn btn-secondary btn-sm $lock'><i class='material-icons'>edit_square</i></a>"

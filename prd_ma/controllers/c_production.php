@@ -1,4 +1,5 @@
 <?php
+
 if ($action == "daily_production_entry") {
   $template["group"] = "Production Entry";
   $template["menu"] = "Daily Production Entry";
@@ -35,6 +36,12 @@ if ($action == "daily_production_entry") {
         if (empty($param["qaqcp"])) {
           $param["qaqcp"] = 0;
         }
+        if (empty($param["scn_qty_ok"])) {
+          $param["scn_qty_ok"] = 0;
+        }
+        if (empty($param["scn_qty_ng"])) {
+          $param["scn_qty_ng"] = 0;
+        }
         //update data stroke
         $prev_data = $class->getItemById($line, $date, $shift, $seq);
         $prev_dies_id = $prev_data["dies_id"];
@@ -46,6 +53,43 @@ if ($action == "daily_production_entry") {
         $save = $class->updateItem($param);
         if ($save["status"] == true) {
           // $dies->updateStroke($prev_dies_id, $param["dies_id"], $prev_prd_qty, $param["prd_qty"]);
+          // Update data item dibawahnya
+          //update data item di bawahnya
+          $data_after = $class->getItemListAfter($line, $date, $shift, $prev_data["time_end"]);
+
+          foreach ($data_after as $row) {
+            //mulai update 1 per 1
+            if (empty($row["prd_qty"])) {
+              $row["prd_qty"] = 0;
+            }
+            if (empty($row["dcqcp"])) {
+              $row["dcqcp"] = 0;
+            }
+            if (empty($row["qaqcp"])) {
+              $row["qaqcp"] = 0;
+            }
+            if (empty($row["scn_qty_ok"])) {
+              $row["scn_qty_ok"] = 0;
+            }
+            if (empty($row["scn_qty_ng"])) {
+              $row["scn_qty_ng"] = 0;
+            }
+            if (empty($row["wip"])) {
+              $row["wip"] = 0;
+            }
+
+            $param_x = $row;
+
+            $prd_time = $row["prd_time"];
+            $dies_id = $param["dies_id"];
+            $data_dies = $dies->getDiesById($dies_id);
+            $cctime = $data_dies["ctsec"];
+            $plan_qty = round($prd_time / $cctime * 60, 0, PHP_ROUND_HALF_UP);
+            $param_x["pln_qty"] = $plan_qty;
+            $param_x["dies_id"] = $dies_id;
+            $param_x["cctime"] = $cctime;
+            $class->updateItem($param_x);
+          }
           $success = "Data Saved";
           header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&prd_seq=" . $seq . "&success=" . $success);
         } else {
@@ -66,13 +110,34 @@ if ($action == "daily_production_entry") {
           //step 1
           //update item end time = dandori_time dan kalkulasikan prd_time - jumlah stop time
           $param_1 = $data_item_dtl;
+          if (empty($param_1["prd_qty"])) {
+            $param_1["prd_qty"] = 0;
+          }
+          if (empty($param_1["dcqcp"])) {
+            $param_1["dcqcp"] = 0;
+          }
+          if (empty($param_1["qaqcp"])) {
+            $param_1["qaqcp"] = 0;
+          }
+          if (empty($param_1["scn_qty_ok"])) {
+            $param_1["scn_qty_ok"] = 0;
+          }
+          if (empty($param_1["scn_qty_ng"])) {
+            $param_1["scn_qty_ng"] = 0;
+          }
+          if (empty($param_1["wip"])) {
+            $param_1["wip"] = 0;
+          }
           $param_1["time_end"] = $dandori_time;
-          $r_time_start = explode(":", $time_start);
-          $min_time_start = $r_time_start[0] * 60 + $r_time_start[1];
-
-          $r_time_dan = explode(":", $dandori_time);
-          $min_time_dan = $r_time_dan[0] * 60 + $r_time_dan[1];
-
+          //$r_time_start = explode(":", $time_start);
+          $min_time_start = strtotime(date("Y-m-d") . " " . $time_start); //$r_time_start[0] * 60 + $r_time_start[1];
+          //$r_time_dan = explode(":", $dandori_time);
+          $min_time_dan = strtotime(date("Y-m-d") . " " . $dandori_time);
+          $prd_time = ($min_time_dan - $min_time_start) / 60;
+          if ($prd_time < 0) {
+            $min_time_dan = strtotime(date("Y-m-d") . " " . $dandori_time . " +1 day");
+            $prd_time = ($min_time_dan - $min_time_start) / 60;
+          }
           $stop_time = 0;
           // print_r($data_stop);
           // die();
@@ -83,7 +148,7 @@ if ($action == "daily_production_entry") {
               $stop_time += 0;
             }
           }
-          $param_1["prd_time"] = ($min_time_dan - $min_time_start) - $stop_time;
+          $param_1["prd_time"] = $prd_time - $stop_time;
           $param_1["pln_qty"] = round(($param_1["prd_time"] * 60) / floatval($param_1["cctime"]), 0, PHP_ROUND_HALF_UP);
           $save1 = $class->updateItem($param_1);
           if ($save1["status"] == false) {
@@ -91,20 +156,44 @@ if ($action == "daily_production_entry") {
             header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&error=" . $error);
             die();
           }
-          //step 2 
+          //step 2
           //tambahkan list baru dengan start time = dandori_time dan end_time = time_end
 
           $cls_dies = new Dies();
           $data_dies = $cls_dies->getDiesById($_GET["dies_id"]);
           $r_time_end = explode(":", $time_end);
-          $min_time_end = $r_time_end[0] * 60 + $r_time_end[1];
+          $min_time_end = strtotime(date("Y-m-d") . " " . $time_end);
+          $prd_time = ($min_time_end - $min_time_dan) / 60;
+          if ($prd_time < 0) {
+            $min_time_end = strtotime(date("Y-m-d") . " " . $time_end . " +1 day ");
+            $prd_time = ($min_time_end - $min_time_dan) / 60;
+          }
           $param_2 = $data_item_dtl;
           $param_2["dies_id"] = $_GET["dies_id"];
           $param_2["cctime"] = $data_dies["ctsec"];
           $param_2["time_start"] = $dandori_time;
+          $param_2["time_end"] = $time_end;
           $param_2["prd_seq"] = $seq;
-          $param_2["prd_time"] = $min_time_end - $min_time_dan;
+          $param_2["prd_time"] = $prd_time;
           $param_2["pln_qty"] = round(($param_2["prd_time"] * 60) / floatval($param_2["cctime"]), 0, PHP_ROUND_HALF_UP);
+          if (empty($param_2["prd_qty"])) {
+            $param_2["prd_qty"] = 0;
+          }
+          if (empty($param_2["dcqcp"])) {
+            $param_2["dcqcp"] = 0;
+          }
+          if (empty($param_2["qaqcp"])) {
+            $param_2["qaqcp"] = 0;
+          }
+          if (empty($param_2["scn_qty_ok"])) {
+            $param_2["scn_qty_ok"] = 0;
+          }
+          if (empty($param_2["scn_qty_ng"])) {
+            $param_2["scn_qty_ng"] = 0;
+          }
+          if (empty($param_2["wip"])) {
+            $param_2["wip"] = 0;
+          }
           // $save3 = $class->deleteStop($line, $date, $shift, $seq, null);
           $save2 = $class->appendItem($param_2);
           // $cek_data = $class->getPrdStop($line_id, date('Y-m-d', $date), $shift, $seq, null);
@@ -127,6 +216,39 @@ if ($action == "daily_production_entry") {
           }
 
           if ($save1["status"] == true && $save2["status"] == true) {
+            //update data item di bawahnya
+            $data_after = $class->getItemListAfter($line, $date, $shift, $time_end);
+            foreach ($data_after as $row) {
+              //mulai update 1 per 1
+              if (empty($row["prd_qty"])) {
+                $row["prd_qty"] = 0;
+              }
+              if (empty($row["dcqcp"])) {
+                $row["dcqcp"] = 0;
+              }
+              if (empty($row["qaqcp"])) {
+                $row["qaqcp"] = 0;
+              }
+              if (empty($row["scn_qty_ok"])) {
+                $row["scn_qty_ok"] = 0;
+              }
+              if (empty($row["scn_qty_ng"])) {
+                $row["scn_qty_ng"] = 0;
+              }
+              if (empty($row["wip"])) {
+                $row["wip"] = 0;
+              }
+              $param_x = $row;
+              $prd_time = $row["prd_time"];
+              $dies_id = $_GET["dies_id"];
+              $data_dies = $dies->getDiesById($dies_id);
+              $cctime = $data_dies["ctsec"];
+              $plan_qty = round($prd_time / $cctime * 60, 0, PHP_ROUND_HALF_UP);
+              $param_x["pln_qty"] = $plan_qty;
+              $param_x["dies_id"] = $dies_id;
+              $param_x["cctime"] = $cctime;
+              $class->updateItem($param_x);
+            }
             header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&success=Dandori Success");
             die();
           }
@@ -344,3 +466,4 @@ if ($action == "daily_production_entry") {
     require(TEMPLATE_PATH . "/t_production_entry.php");
   }
 }
+?>

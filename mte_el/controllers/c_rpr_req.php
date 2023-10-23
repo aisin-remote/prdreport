@@ -30,16 +30,17 @@ if ($action == "t_rpr_req") {
       $list_mp = $cManPower->getMP();
       $list_ld = $cManPower->getLD();
       $list_dept = $class->getMasterDept1();
-      $list_stats = $class->getMasterStatus();
+      $list_stats = $class->getMasterStatusRequest();
       $data["data"] = $class->getRequestById($id);
       require(TEMPLATE_PATH . "/t_rpr_req_edit.php");
     }
   } else {
-    $date_from = null;
+
+    $date_from = date("Ymd", strtotime(date("Y-m-d") . " -7 day"));
     if (!empty($_GET["date_from"])) {
       $date_from = $_GET["date_from"];
     }
-    $date_to = null;
+    $date_to = date("Ymd");
     if (!empty($_GET["date_to"])) {
       $date_to = $_GET["date_to"];
     }
@@ -47,9 +48,13 @@ if ($action == "t_rpr_req") {
     if (!empty($_GET["stats"])) {
       $stats = $_GET["stats"];
     }
+    $type1 = null;
+    if (!empty($_GET["type1"])) {
+      $type1 = $_GET["type1"];
+    }
     $list_type1 = $class->getMasterType();
-    $list_stats = $class->getMasterStatus();
-    $data["list"] = $class->getRequestList($date_from, $date_to, $stats);
+    $list_stats = $class->getMasterStatusRequest();
+    $data["list"] = $class->getRequestList($date_from, $date_to, $stats, $type1);
     require(TEMPLATE_PATH . "/t_rpr_req_list.php");
   }
 }

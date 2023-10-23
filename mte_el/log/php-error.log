@@ -13,3 +13,14 @@ LINE 1: ...rom m_prd_operator WHERE app_id = 'AISIN_ADN' AND role = 'JP...
 HINT:  Perhaps you meant to reference the column "m_prd_operator.role1".
 [10-Oct-2023 16:25:29 Asia/Jakarta] Call to undefined method ManPower::getOP()
 [10-Oct-2023 18:11:34 Asia/Jakarta] Call to undefined method OrderRepair::insert()
+[16-Oct-2023 14:20:28 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near "group"
+LINE 1: SELECT * FROM emte.m_stats WHERE 1 = 1 AND group = 'REQ' ORD...
+                                                   ^
+[16-Oct-2023 15:22:51 Asia/Jakarta] SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "t_rpr_act" does not exist
+LINE 1: SELECT act_id FROM t_rpr_act WHERE req_id = '2'
+                           ^
+[16-Oct-2023 17:10:30 Asia/Jakarta] Call to a member function getJP() on null
+[17-Oct-2023 21:48:21 Asia/Jakarta] syntax error, unexpected token ")"
+[19-Oct-2023 12:04:20 Asia/Jakarta] SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "emte.m_sctn1" does not exist
+LINE 1: ...N emte.m_type1 b ON b.type1 = a.type1  INNER JOIN emte.m_sct...
+                                                             ^
