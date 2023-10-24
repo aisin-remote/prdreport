@@ -412,8 +412,8 @@ and open the template in the editor.
                           <th class="text-right">Prod Qty</th>
                           <th class="text-right">NG Qty</th>
                           <th class="text-right">WIP</th>
-                          <th class="text-right">Scan Qty(OK)</th>
-                          <th class="text-right">Scan Qty(NG)</th>
+<!--                          <th class="text-right">Scan Qty(OK)</th>
+                          <th class="text-right">Scan Qty(NG)</th>-->
                           <th class="text-right">Stop Konten</th>
                           <th class="text-right">Efficiency</th>
                           <th class="text-center">Action</th>
@@ -459,8 +459,8 @@ and open the template in the editor.
                               . "<td class='text-right'>" . $list["prd_qty"] . "</td>"
                               . "<td class='text-right'>" . $list["ng_qty"] . "</td>"
                               . "<td class='text-right'>" . $list["wip"] . "</td>"
-                              . "<td class='text-right'>" . $list["scn_qty_ok"] . "</td>"
-                              . "<td class='text-right'>" . $list["scn_qty_ng"] . "</td>"
+//                              . "<td class='text-right'>" . $list["scn_qty_ok"] . "</td>"
+//                              . "<td class='text-right'>" . $list["scn_qty_ng"] . "</td>"
                               . "<td class='text-right'>" . $list["stop_count"] . "</td>"
                               . "<td class='text-right'>" . $efficiency . "</td>"
                               . "<td class='text-center py-0'>"
@@ -511,7 +511,7 @@ and open the template in the editor.
           <div class="form-group row">
             <label for="dandori_time" class="col-3 col-form-label">Dies</label>
             <div class="col-9">
-              <select name="dies_id" id="dies_id" class="form-control select2" data-live-search="true">
+              <select name="dies_id" id="dies_id" class="form-control select2" data-live-search="true" onchange="getDefaultCycleTime()">
                 <?php
                 foreach ($dies_list as $row) {
                   ?>
@@ -522,6 +522,12 @@ and open the template in the editor.
                 }
                 ?>
               </select>
+            </div>
+          </div>
+          <div class="form-group row">
+            <label for="dandori_time" class="col-3 col-form-label">Cycle Time</label>
+            <div class="col-3">
+              <input type="number" class="form-control" id="cctime" name="cctime">
             </div>
           </div>
           <input type="hidden" name="action" id="action" value="<?= $action ?>">
@@ -575,6 +581,7 @@ and open the template in the editor.
         defaultMinute: time_start.split(":")[1],
         disableMobile: "true",
       });
+      getDefaultCycleTime();
       $("#d_line").val(line);
       $("#d_date").val(date);
       $("#d_shift").val(shift);
@@ -674,6 +681,26 @@ and open the template in the editor.
         dataType: 'json'
       });
     }*/
+  
+    function getDefaultCycleTime() {
+      $.ajax({
+        type: 'POST',
+        url: '?action=api_get_default_cctime',
+        data: {
+          dies_id: $("#dies_id").val()
+        },
+        success: function (response) {
+          // handle the response here
+          // $("#cctime").removeAttr("readonly");
+          $("#cctime").val(response.cctime);
+        },
+        error: function (error) {
+          // handle the error here
+          alert(error);
+        },
+        dataType: 'json'
+      });
+    }
   </script>
 </body>
 

@@ -631,7 +631,13 @@ and open the template in the editor.
         maxTime: "<?php echo $data_item_dtl["time_end"] ?>",
         defaultHour: "<?php echo explode(":", $data_item_dtl["time_start"])[0] ?>",
         defaultMinute: "<?php echo explode(":", $data_item_dtl["time_start"])[1] ?>",
-        disableMobile: "true"
+        disableMobile: true,
+        plugins: [new confirmDatePlugin({
+          confirmIcon: "<i class='material-icons'>check</i>", // your icon's html, if you wish to override
+          confirmText: "OK ",
+          showAlways: true,
+          theme: "light" // or "dark"
+        })]
       });
 
       $(".jam_picker_end").flatpickr({
@@ -643,7 +649,13 @@ and open the template in the editor.
         maxTime: "<?php echo $data_item_dtl["time_end"] ?>",
         defaultHour: "<?php echo explode(":", $data_item_dtl["time_end"])[0] ?>",
         defaultMinute: "<?php echo explode(":", $data_item_dtl["time_end"])[1] ?>",
-        disableMobile: "true"
+        disableMobile: true,
+        plugins: [new confirmDatePlugin({
+          confirmIcon: "<i class='material-icons'>check</i>", // your icon's html, if you wish to override
+          confirmText: "OK ",
+          showAlways: true,
+          theme: "light" // or "dark"
+        })]
       });
 
       $(".cropit-preview").EZView();

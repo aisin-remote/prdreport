@@ -1044,11 +1044,15 @@ class Production {
     return $data;
   }
 
-  public function getItemListAfter($line_id, $prd_dt, $shift, $last_seq) {
+  public function getItemListAfter($line_id, $prd_dt, $shift, $time_end, $real_dt) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT * FROM mach.t_prd_daily_i WHERE line_id = '$line_id' AND TO_CHAR(prd_dt,'YYYYMMDD') = '$prd_dt' AND shift = '$shift' AND time_end > '$last_seq'
-            ORDER BY prd_seq ASC";
+    $sql = "SELECT * FROM mach.t_prd_daily_i WHERE line_id = '$line_id' "
+            . "AND TO_CHAR(prd_dt,'YYYYMMDD') = '$prd_dt' "
+            . "AND shift = '$shift' "
+            . "AND time_end > '$time_end' "
+            . "AND real_dt >= '$real_dt' "
+            . "ORDER BY prd_seq ASC";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute() or die($sql)) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

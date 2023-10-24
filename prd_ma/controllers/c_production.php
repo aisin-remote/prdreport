@@ -24,15 +24,12 @@ if ($action == "daily_production_entry") {
         if (empty($param["prd_qty"])) {
           $param["prd_qty"] = 0;
         }
-
         if (empty($param["wip"])) {
           $param["wip"] = 0;
         }
-
         if (empty($param["dcqcp"])) {
           $param["dcqcp"] = 0;
         }
-
         if (empty($param["qaqcp"])) {
           $param["qaqcp"] = 0;
         }
@@ -55,7 +52,7 @@ if ($action == "daily_production_entry") {
           // $dies->updateStroke($prev_dies_id, $param["dies_id"], $prev_prd_qty, $param["prd_qty"]);
           // Update data item dibawahnya
           //update data item di bawahnya
-          $data_after = $class->getItemListAfter($line, $date, $shift, $prev_data["time_end"]);
+          $data_after = $class->getItemListAfter($line, $date, $shift, $prev_data["time_end"], $prev_data["real_dt"]);
 
           foreach ($data_after as $row) {
             //mulai update 1 per 1
@@ -83,7 +80,7 @@ if ($action == "daily_production_entry") {
             $prd_time = $row["prd_time"];
             $dies_id = $param["dies_id"];
             $data_dies = $dies->getDiesById($dies_id);
-            $cctime = $data_dies["ctsec"];
+            $cctime = $param["cctime"];
             $plan_qty = round($prd_time / $cctime * 60, 0, PHP_ROUND_HALF_UP);
             $param_x["pln_qty"] = $plan_qty;
             $param_x["dies_id"] = $dies_id;
@@ -104,6 +101,7 @@ if ($action == "daily_production_entry") {
         $time_start = $data_item_dtl["time_start"];
         $time_end = $data_item_dtl["time_end"];
         $dandori_time = $_GET["dandori_time"];
+        $cctime_input = $_GET["cctime"];
         if ($dandori_time == $data_item_dtl["time_start"] || $dandori_time == $data_item_dtl["time_end"]) {
           header("location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&error=Dandori Time tidak boleh sama dengan time start / time end");
         } else {
@@ -170,7 +168,7 @@ if ($action == "daily_production_entry") {
           }
           $param_2 = $data_item_dtl;
           $param_2["dies_id"] = $_GET["dies_id"];
-          $param_2["cctime"] = $data_dies["ctsec"];
+          $param_2["cctime"] = $cctime_input;//$data_dies["ctsec"];
           $param_2["time_start"] = $dandori_time;
           $param_2["time_end"] = $time_end;
           $param_2["prd_seq"] = $seq;
@@ -217,7 +215,7 @@ if ($action == "daily_production_entry") {
 
           if ($save1["status"] == true && $save2["status"] == true) {
             //update data item di bawahnya
-            $data_after = $class->getItemListAfter($line, $date, $shift, $time_end);
+            $data_after = $class->getItemListAfter($line, $date, $shift, $time_end, $data_item_dtl["real_dt"]);
             foreach ($data_after as $row) {
               //mulai update 1 per 1
               if (empty($row["prd_qty"])) {
@@ -242,7 +240,7 @@ if ($action == "daily_production_entry") {
               $prd_time = $row["prd_time"];
               $dies_id = $_GET["dies_id"];
               $data_dies = $dies->getDiesById($dies_id);
-              $cctime = $data_dies["ctsec"];
+              $cctime = $cctime_input;
               $plan_qty = round($prd_time / $cctime * 60, 0, PHP_ROUND_HALF_UP);
               $param_x["pln_qty"] = $plan_qty;
               $param_x["dies_id"] = $dies_id;
