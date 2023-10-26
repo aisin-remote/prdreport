@@ -48,9 +48,14 @@ and open the template in the editor.
                       <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Konten ID</label>
                       <div class="col-lg-3 col-md-5 col-sm-12">
                         <input type="text" name="srna_id" class="form-control" maxlength="100"
-                          value="<?php echo $data["data"]["srna_id"]; ?>" <?php if (!empty($data["data"]["srna_id"])) {
-                               echo "readonly";
-                             } ?> required>
+                          value="<?php if ($_GET["id"] == "0") {
+                            echo $max["maxid"];
+                          } else {
+                            echo $data["data"]["srna_id"];
+                          } ?>"
+                          <?php if (!empty($data["data"]["srna_id"])) {
+                            echo "readonly";
+                          } ?> required>
                       </div>
                     </div>
 
@@ -63,7 +68,8 @@ and open the template in the editor.
                             ?>
                             <option value="<?php echo $type["type"]; ?>" <?php if ($type["type"] == $data["data"]["type1"]) {
                                  echo "selected";
-                               } ?>><?php echo $type["name1"]; ?></option>
+                               } ?>><?php echo $type["name1"]; ?>
+                            </option>
                             <?php
                           }
                           ?>
@@ -79,7 +85,8 @@ and open the template in the editor.
                             ?>
                             <option value="<?php echo $type["type"]; ?>" <?php if ($type["type"] == $data["data"]["type2"]) {
                                  echo "selected";
-                               } ?>><?php echo $type["name1"]; ?></option>
+                               } ?>><?php echo $type["name1"]; ?>
+                            </option>
                             <?php
                           }
                           ?>
@@ -92,8 +99,14 @@ and open the template in the editor.
                       <div class="col-lg-2 col-md-5 col-sm-12">
                         <select name="type3" class="form-control select2">
                           <option value="" selected>No Group</option>
-                          <option value="MESIN" <?php if($data["data"]["type3"] == "MESIN"){echo "selected";} ?>>MESIN</option>
-                          <option value="MODEL" <?php if($data["data"]["type3"] == "MODEL"){echo "selected";} ?>>MODEL</option>
+                          <option value="MESIN" <?php if ($data["data"]["type3"] == "MESIN") {
+                            echo "selected";
+                          } ?>>MESIN
+                          </option>
+                          <option value="MODEL" <?php if ($data["data"]["type3"] == "MODEL") {
+                            echo "selected";
+                          } ?>>MODEL
+                          </option>
                         </select>
                       </div>
                     </div>
@@ -102,7 +115,7 @@ and open the template in the editor.
                       <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Sub Group</label>
                       <div class="col-lg-3 col-md-5 col-sm-12">
                         <input type="text" name="type4" class="form-control" maxlength="100"
-                          value="<?=$data["data"]["type4"]?>">
+                          value="<?= $data["data"]["type4"] ?>">
                       </div>
                     </div>
 

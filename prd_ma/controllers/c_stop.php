@@ -90,6 +90,7 @@ if ($action == "stop_reason_action") {
       // $device_types = $class->getDeviceType();
       $type_list = $class->getListType();
       $type2_list = $class->getListType2();
+      $max = $class->getMaxId();
 
       require(TEMPLATE_PATH . "/t_stop_reason_edit.php");
     }
