@@ -1,4 +1,5 @@
 <?php
+
 if ($action == "stop_reason_action") {
   $template["group"] = "Master Data";
   $template["menu"] = "Stop Reason Action";
@@ -56,6 +57,15 @@ if ($action == "stop_reason_action") {
 
   if (isset($_GET["id"])) {
     $id = $_GET["id"];
+    if (isset($_GET["delete"])) {
+      $del = $class->delete($id);
+      if ($del["status"] == true) {
+        header("Location: ?action=" . $action . "&success=Data%20Deleted");
+      } else {
+        header("Location: ?action=" . $action . "&error=" . $del["message"]);
+      }
+      die();
+    }
     if (isset($_POST["save"])) {
       $param = $_POST;
       $param["crt_by"] = $_SESSION[LOGIN_SESSION];

@@ -68,10 +68,10 @@ and open the template in the editor.
                         foreach ($data["list"] as $list) {
                           echo "<tr>"
                             . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["req_id"] . "</u></a></td>"
-                            . "<td>" . $list["type1_tx"] . "</td>"
-                            . "<td>" . $list["sctn1_tx"] . "</td>"
-                            . "<td>" . $list["prob_dt"] . "</td>"
-                            . "<td>" . $list["req_dt"] . "</td>"
+                            . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["type1_tx"] . "</u></a></td>"
+                            . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["sctn1_tx"] . "</u></a></td>"
+                            . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["prob_dt"] . "</u></a></td>"
+                            . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["req_dt"] . "</u></a></td>"
                             . "<td>" . $list["stats_tx"] . "</td>"
                             . "</tr>";
                         }

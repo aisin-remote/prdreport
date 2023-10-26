@@ -1,4 +1,5 @@
 <?php
+
 if ($action == "t_rpr_req") {
   $template["group"] = "Transaction";
   $template["menu"] = "Order Repair Request";
@@ -36,7 +37,7 @@ if ($action == "t_rpr_req") {
     }
   } else {
 
-    $date_from = date("Ymd", strtotime(date("Y-m-d") . " -7 day"));
+    $date_from = date("Ymd", strtotime(date("Y-m-d") . " -30 day"));
     if (!empty($_GET["date_from"])) {
       $date_from = $_GET["date_from"];
     }

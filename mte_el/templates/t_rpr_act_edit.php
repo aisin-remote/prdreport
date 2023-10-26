@@ -6,935 +6,1064 @@ and open the template in the editor.
 -->
 <html>
 
-<head>
-  <?php include "common/t_css.php"; ?>
-  <link href="vendors/flatpickr/plugins/confirmDate/confirmDate.css" rel="stylesheet" type="text/css" />
-  <link href="vendors/ega/css/styles.css" rel="stylesheet" type="text/css" />
-</head>
+  <head>
+    <?php include "common/t_css.php"; ?>
+    <link href="vendors/flatpickr/plugins/confirmDate/confirmDate.css" rel="stylesheet" type="text/css" />
+    <link href="vendors/ega/css/styles.css" rel="stylesheet" type="text/css" />
+    <link href="vendors/ega/css/fab.css" rel="stylesheet" type="text/css"/>
+  </head>
 
-<body>
-  <?php include "common/t_nav_top.php"; ?>
-  <div id="layoutSidenav">
-    <?php include "common/t_nav_left.php"; ?>
-    <div id="layoutSidenav_content">
-      <main>
-        <div class="container-fluid">
-          <ol class="breadcrumb mb-1 mt-2 bg-transparent">
-            <li class="breadcrumb-item">
-              <?php echo $template["group"]; ?>
-            </li>
-            <li class="breadcrumb-item">
-              <a href="?action=<?= $action ?>">
-                <?php echo $template["menu"]; ?>
-              </a>
-            </li>
-            <li class="breadcrumb-item active">
-              Edit
-            </li>
-            <li class="breadcrumb-item">
-              <a href="javascript:void(0)" data-toggle="modal" data-target="#modal01">View Repair Request</a>
-            </li>
-          </ol>
-          <?php
-          if (isset($_GET["error"])) {
-            echo '<div class="alert alert-danger mb-1 alert-dismissible fade show" role="alert">
+  <body>
+    <?php include "common/t_nav_top.php"; ?>
+    <div id="layoutSidenav">
+      <?php include "common/t_nav_left.php"; ?>
+      <div id="layoutSidenav_content">
+        <main>
+          <div class="container-fluid">
+            <ol class="breadcrumb mb-1 mt-2 bg-transparent">
+              <li class="breadcrumb-item">
+                <?php echo $template["group"]; ?>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="?action=<?= $action ?>">
+                  <?php echo $template["menu"]; ?>
+                </a>
+              </li>
+              <li class="breadcrumb-item active">
+                Edit
+              </li>
+              <li class="breadcrumb-item">
+                <a href="javascript:void(0)" data-toggle="modal" data-target="#modal01">View Repair Request</a>
+              </li>
+            </ol>
+            <?php
+            if (isset($_GET["error"])) {
+              echo '<div class="alert alert-danger mb-1 alert-dismissible fade show" role="alert">
                       Error : ' . $_GET["error"] . '
                       <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                       </button>
                     </div>';
-          }
-          ?>
-          <form id="my_form" method="post" action="?action=<?php echo $action; ?>&id=<?php echo $id; ?>">
-            <input type="hidden" name="save" value="save">
-            <input type="hidden" name="act_id" value="<?= $act_id ?>">
-            <div class="row">
-              <div class="col-12">
-                <div class="card mt-0">
-                  <div class="card-body">
-                    <!-- Edit Here -->
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">STOP 6</label>
-                      <div class="col-lg-10 col-md-9 col-sm-12 pt-2">
-                        <?php
-                        if (!empty($list_stop6)) {
-                          foreach ($list_stop6 as $grp) {
-                            if ($grp["type1"] == $data["data"]["stop6"]) {
-                              echo '<div class="custom-control custom-radio custom-control-inline">';
-                              echo '<input class="custom-control-input" type="radio" name="stop6" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required checked>';
-                              echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
-                                        ' . $grp["name1"] . '
-                                      </label>';
-                              echo '</div>';
-                            } else {
-                              echo '<div class="custom-control custom-radio custom-control-inline">';
-                              echo '<input class="custom-control-input" type="radio" name="stop6" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required>';
-                              echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
-                                        ' . $grp["name1"] . '
-                                      </label>';
-                              echo '</div>';
-                            }
-                          }
-                        }
-                        ?>
-                      </div>
-                    </div>
-                    <hr>
-                    <h6>Analisa Potensi Bahaya</h6>
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Potensi Bahaya</label>
-                      <div class="col-lg-5 col-md-9 col-sm-12">
-                        <textarea required rows="3" maxlength="1000" name="pot_bhy"
-                          class="form-control"><?php echo $data["data"]["pot_bhy"]; ?></textarea>
-                      </div>
-                    </div>
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Cara penanggulangan</label>
-                      <div class="col-lg-5 col-md-9 col-sm-12">
-                        <textarea required rows="3" maxlength="1000" name="cpn_bhy"
-                          class="form-control"><?php echo $data["data"]["cpn_bhy"]; ?></textarea>
-                      </div>
-                    </div>
-                    <hr>
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Tanggal Kejadian</label>
-                      <div class="col-lg-3 col-md-5 col-sm-12">
-                        <input required type="text" name="date1" class="form-control date_time"
-                          value="<?php echo $data["data"]["date1"]; ?>">
-                      </div>
-                    </div>
-
-                    <div class="form-group row">
-                      <label for="mach_id" class="col-form-label col-lg-2 col-md-3 col-sm-12 ">Mesin</label>
-                      <div class="col-lg-3 col-md-5 col-sm-12">
-                        <select name="mach_id" id="mach_id" class="form-control select2" data-live-search="true">
-                          <option value="" selected disabled>Select Mesin</option>
+            }
+            ?>
+            <form id="my_form" method="post" action="?action=<?php echo $action; ?>&id=<?php echo $id; ?>">
+              <div class="fab-wrapper">
+                <input id="fabCheckbox" type="checkbox" class="fab-checkbox" />
+                <label class="fab" for="fabCheckbox">
+                  <span class="fab-dots fab-dots-1"></span>
+                  <span class="fab-dots fab-dots-2"></span>
+                  <span class="fab-dots fab-dots-3"></span>
+                </label>
+                <div class="fab-wheel">
+                  <button type="submit" name="btn-save" class="fab-action fab-action-1 bg-primary">
+                    <i class="material-icons">save</i>
+                  </button>
+                </div>
+              </div>
+              <input type="hidden" name="save" value="save">
+              <input type="hidden" name="act_id" value="<?= $act_id ?>">
+              <div class="row">
+                <div class="col-12">
+                  <div class="card mt-0">
+                    <div class="card-body">
+                      <!-- Edit Here -->
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">STOP 6</label>
+                        <div class="col-lg-10 col-md-9 col-sm-12 pt-2">
                           <?php
-                          if (!empty($list_mach)) {
-                            foreach ($list_mach as $row) {
-                              if ($row["mach_id"] == $data["data"]["mach_id"]) {
-                                echo '<option value=' . $row["mach_id"] . ' selected>' . $row["line_name"] . ' - ' . $row["name1"] . '</option>';
-                              } else {
-                                echo '<option value=' . $row["mach_id"] . '>' . $row["line_name"] . ' - ' . $row["name1"] . '</option>';
+                          if (!empty($list_stop6)) {
+                            foreach ($list_stop6 as $grp) {
+                              $checked = "";
+                              if ($grp["type1"] == $data["data"]["stop6"]) {
+                                $checked = "checked";
                               }
-                              ?>
-                              <?php
+                              echo '<div class="custom-control custom-radio custom-control-inline">';
+                              echo '<input class="custom-control-input" type="radio" name="stop6" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required ' . $checked . '>';
+                              echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
+                                        ' . $grp["name1"] . '
+                                      </label>';
+                              echo '</div>';
                             }
                           }
                           ?>
-                        </select>
+                        </div>
                       </div>
-                    </div>
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Tipe Mold</label>
-                      <div class="col-lg-3 col-md-5 col-sm-12">
-                        <input required type="text" name="mold_tx" class="form-control"
-                          value="<?php echo $data["data"]["mold_tx"]; ?>">
+                      <hr>
+                      <h6>Analisa Potensi Bahaya</h6>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Potensi Bahaya</label>
+                        <div class="col-lg-5 col-md-9 col-sm-12">
+                          <textarea required rows="3" maxlength="1000" name="pot_bhy"
+                                    class="form-control"><?php echo $data["data"]["pot_bhy"]; ?></textarea>
+                        </div>
                       </div>
-                    </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Cara penanggulangan</label>
+                        <div class="col-lg-5 col-md-9 col-sm-12">
+                          <textarea required rows="3" maxlength="1000" name="cpn_bhy"
+                                    class="form-control"><?php echo $data["data"]["cpn_bhy"]; ?></textarea>
+                        </div>
+                      </div>
+                      <hr>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Tanggal Kejadian</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input required type="text" name="date1" class="form-control date_time"
+                                 value="<?php echo $data["data"]["date1"]; ?>">
+                        </div>
+                      </div>
 
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Nama Mesin</label>
-                      <div class="col-lg-3 col-md-5 col-sm-12">
-                        <input required type="text" name="mach_name" id="mach_name" class="form-control"
-                          value="<?php echo $data["data"]["mach_name"]; ?>">
+                      <div class="form-group row">
+                        <label for="mach_id" class="col-form-label col-lg-2 col-md-3 col-sm-12 ">Mesin</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <select name="mach_id" id="mach_id" class="form-control select2" data-live-search="true">
+                            <option value="" selected disabled>Select Mesin</option>
+                            <?php
+                            if (!empty($list_mach)) {
+                              foreach ($list_mach as $row) {
+                                if ($row["mach_id"] == $data["data"]["mach_id"]) {
+                                  echo '<option value=' . $row["mach_id"] . ' selected>' . $row["line_name"] . ' - ' . $row["name1"] . '</option>';
+                                } else {
+                                  echo '<option value=' . $row["mach_id"] . '>' . $row["line_name"] . ' - ' . $row["name1"] . '</option>';
+                                }
+                                ?>
+                                <?php
+                              }
+                            }
+                            ?>
+                          </select>
+                        </div>
                       </div>
-                    </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Tipe Mold</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input type="text" name="mold_tx" class="form-control"
+                                 value="<?php echo $data["data"]["mold_tx"]; ?>">
+                        </div>
+                      </div>
 
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Maker</label>
-                      <div class="col-lg-3 col-md-5 col-sm-12">
-                        <input required type="text" name="mach_vndr" id="mach_vndr" class="form-control"
-                          value="<?php echo $data["data"]["mach_vndr"]; ?>">
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Nama Mesin</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input type="text" name="mach_name" id="mach_name" class="form-control"
+                                 value="<?php echo $data["data"]["mach_name"]; ?>">
+                        </div>
                       </div>
-                    </div>
 
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Produksi</label>
-                      <div class="col-lg-3 col-md-5 col-sm-12">
-                        <input required type="text" name="prod_tx" class="form-control"
-                          value="<?php echo $data["data"]["prod_tx"]; ?>">
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Maker</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input type="text" name="mach_vndr" id="mach_vndr" class="form-control"
+                                 value="<?php echo $data["data"]["mach_vndr"]; ?>">
+                        </div>
                       </div>
-                    </div>
 
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Line Code</label>
-                      <div class="col-lg-3 col-md-5 col-sm-12">
-                        <input required type="text" name="line_code" id="line_code" class="form-control"
-                          value="<?php echo $data["data"]["line_code"]; ?>">
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Produksi</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input type="text" name="prod_tx" class="form-control"
+                                 value="<?php echo $data["data"]["prod_tx"]; ?>">
+                        </div>
                       </div>
-                    </div>
 
-                    <div class="row">
-                      <div class="d-none d-md-block d-lg-block col-lg-2 col-md-3">&nbsp;</div>
-                      <div class="col-lg-3 col-md-5 col-sm-12">
-                        <button type="submit" name="save_btn" value="save" id="save_btn" class="btn btn-primary"><span
-                            class="material-icons">save</span> Save</button>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Line Code</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input type="text" name="line_code" id="line_code" class="form-control"
+                                 value="<?php echo $data["data"]["line_code"]; ?>">
+                        </div>
                       </div>
-                    </div>
-                    <hr>
-                    <h6>Klasifikasi Proses Repair</h6>
-                    <div class="table-responsive">
-                      <?php
-                      if (!empty($list_class)) {
-                        echo "<table class='table table-bordered table-sm'>";
-                        echo "<tbody><tr>";
-                        $colspan = 1;
-                        $temp_data = "";
-                        $i = 0;
-                        foreach ($list_class as $row) {
-                          if ($i == 0) {
-                            $temp_data = $row["cgrup"];
-                          } else {
-                            if ($temp_data == $row["cgrup"]) {
-                              $colspan++;
-                            } else {
-                              echo "<td class='text-center' colspan='$colspan'>";
-                              echo '<label>' . $temp_data . '</label>';
-                              echo "</td>";
+
+                      <div class="row">
+                        <div class="d-none d-md-block d-lg-block col-lg-2 col-md-3">&nbsp;</div>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <button type="submit" name="save_btn" value="save" id="save_btn" class="btn btn-primary"><span
+                              class="material-icons">save</span> Save</button>
+                        </div>
+                      </div>
+                      <hr>
+                      <h6>Klasifikasi Proses Repair</h6>
+                      <div class="table-responsive">
+                        <?php
+                        if (!empty($list_class)) {
+                          echo "<table class='table table-bordered table-sm'>";
+                          echo "<tbody><tr>";
+                          $colspan = 1;
+                          $temp_data = "";
+                          $i = 0;
+                          foreach ($list_class as $row) {
+                            if ($i == 0) {
                               $temp_data = $row["cgrup"];
-                              $colspan = 1;
+                            } else {
+                              if ($temp_data == $row["cgrup"]) {
+                                $colspan++;
+                              } else {
+                                echo "<td class='text-center' colspan='$colspan'>";
+                                echo '<label>' . $temp_data . '</label>';
+                                echo "</td>";
+                                $temp_data = $row["cgrup"];
+                                $colspan = 1;
+                              }
                             }
+                            $i++;
                           }
-                          $i++;
-                        }
-                        echo "<td class='text-center' colspan='$colspan'>";
-                        echo '<label>' . $temp_data . '</label>';
-                        echo "</td>";
-                        echo "</tr>";
-
-                        echo "<tr>";
-                        foreach ($list_class as $row) {
-                          echo "<td class='text-center'>";
-                          echo '<div class="custom-control custom-checkbox custom-control-inline">';
-                          echo '<input type="checkbox" class="custom-control-input" id="rclas_' . $row["rclas"] . '" name="rclas[' . $row["rclas"] . ']">';
-                          echo '<label class="custom-control-label" for="rclas_' . $row["rclas"] . '">' . $row["rclas"] . '</label>';
-                          echo '</div>';
+                          echo "<td class='text-center' colspan='$colspan'>";
+                          echo '<label>' . $temp_data . '</label>';
                           echo "</td>";
-                        }
-                        echo "</tr>";
-                        echo "<tr>";
-                        foreach ($list_class as $row) {
-                          echo "<td class='text-center'>";
-                          echo '<div class="label_rclas"><label>' . $row["name1"] . '</label></div>';
-                          echo "</td>";
-                        }
-                        echo "</tr></tbody>";
-                        echo "</table>";
-                      }
-                      ?>
-                    </div>
+                          echo "</tr>";
 
-                    <hr>
-                    <h6>Penggantian Sparepart</h6>
-                    <div class="table-responsive">
-                      <table class='table table-bordered table-sm' id='data-table-x'>
-                        <thead>
-                          <tr>
-                            <th>Part ID.</th>
-                            <th>Nama Part</th>
-                            <th>Maker</th>
-                            <th>Type</th>
-                            <th>Baru</th>
-                            <th>Bekas</th>
-                            <th>Qty</th>
-                            <th>Satuan</th>
-                            <th>Delete</th>
-                          </tr>
-                        </thead>
-                        <tbody id='spart_tbl'>
-
-                        </tbody>
-                      </table>
-                    </div>
-
-                    <hr>
-                    <h6>Konten Kerja</h6>
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Kondisi Aktual</label>
-                      <div class="col-lg-6 col-md-9 col-sm-12">
-                        <textarea name="cond_act" id="cond_act" maxlength="1000"
-                          class="form-control"><?php echo $data["data"]["cond_act"]; ?></textarea>
-                      </div>
-                    </div>
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Penyebab 1</label>
-                      <div class="col-lg-6 col-md-9 col-sm-12">
-                        <textarea name="reason_1" id="reason_1" maxlength="1000"
-                          class="form-control"><?php echo $data["data"]["reason_1"]; ?></textarea>
-                      </div>
-                    </div>
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Penyebab 2</label>
-                      <div class="col-lg-6 col-md-9 col-sm-12">
-                        <textarea name="reason_2" id="reason_2" maxlength="1000"
-                          class="form-control"><?php echo $data["data"]["reason_2"]; ?></textarea>
-                      </div>
-                    </div>
-                    <hr>
-                    <h6>Penanganan/Repair Abnormal</h6>
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Tipe Penanganan</label>
-                      <div class="col-lg-10 col-md-9 col-sm-12 pt-2">
-                        <?php
-                        if (!empty($list_hndty)) {
-                          foreach ($list_hndty as $grp) {
-                            if ($grp["type1"] == $data["data"]["hndl_typ"]) {
-                              echo '<div class="custom-control custom-radio custom-control-inline">';
-                              echo '<input class="custom-control-input" type="radio" name="hndl_typ" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required checked>';
-                              echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
-                                        ' . $grp["name1"] . '
-                                      </label>';
-                              echo '</div>';
-                            } else {
-                              echo '<div class="custom-control custom-radio custom-control-inline">';
-                              echo '<input class="custom-control-input" type="radio" name="hndl_typ" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required>';
-                              echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
-                                        ' . $grp["name1"] . '
-                                      </label>';
-                              echo '</div>';
+                          echo "<tr>";
+                          foreach ($list_class as $row) {
+                            $checked = "";
+                            if (!empty($data["act_cls"])) {
+                              foreach ($data["act_cls"] as $row2) {
+                                if ($row2["rclas"] == $row["rclas"]) {
+                                  $checked = "checked";
+                                  break;
+                                }
+                              }
                             }
+                            echo "<td class='text-center'>";
+                            echo '<div class="custom-control custom-checkbox custom-control-inline">';
+                            echo '<input ' . $checked . ' type="checkbox" class="custom-control-input" id="rclas_' . $row["rclas"] . '" name="rclas[' . $row["rclas"] . ']">';
+                            echo '<label class="custom-control-label" for="rclas_' . $row["rclas"] . '">' . $row["rclas"] . '</label>';
+                            echo '</div>';
+                            echo "</td>";
                           }
+                          echo "</tr>";
+                          echo "<tr>";
+                          foreach ($list_class as $row) {
+                            echo "<td class='text-center'>";
+                            echo '<div class="label_rclas"><label>' . $row["name1"] . '</label></div>';
+                            echo "</td>";
+                          }
+                          echo "</tr></tbody>";
+                          echo "</table>";
                         }
                         ?>
                       </div>
-                    </div>
 
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Detail Penanganan</label>
-                      <div class="col-lg-6 col-md-9 col-sm-12">
-                        <textarea name="hndl_det" id="hndl_det" maxlength="1000"
-                          class="form-control"><?php echo $data["data"]["hndl_det"]; ?></textarea>
-                      </div>
-                    </div>
-                    <hr>
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Responsibility</label>
-                      <div class="col-lg-10 col-md-9 col-sm-12 pt-2">
-                        <?php
-                        if (!empty($list_respn)) {
-                          foreach ($list_respn as $grp) {
-                            if ($grp["type1"] == $data["data"]["respn"]) {
-                              echo '<div class="custom-control custom-radio custom-control-inline">';
-                              echo '<input class="custom-control-input" type="radio" name="respn" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required checked>';
-                              echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
-                                        ' . $grp["name1"] . '
-                                      </label>';
-                              echo '</div>';
-                            } else {
-                              echo '<div class="custom-control custom-radio custom-control-inline">';
-                              echo '<input class="custom-control-input" type="radio" name="respn" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required>';
-                              echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
-                                        ' . $grp["name1"] . '
-                                      </label>';
-                              echo '</div>';
+                      <hr>
+                      <h6>Penggantian Sparepart</h6>
+                      <div class="table-responsive">
+                        <table class='table table-bordered table-sm' id='data-table-x'>
+                          <thead>
+                            <tr>
+                              <th>Part ID.</th>
+                              <th>Nama Part</th>
+                              <th>Maker</th>
+                              <th>Type</th>
+                              <th>Baru</th>
+                              <th>Bekas</th>
+                              <th>Qty</th>
+                              <th>Satuan</th>
+                              <th>Delete</th>
+                            </tr>
+                          </thead>
+                          <tbody id='spart_tbl'>
+                            <?php
+                            if (!empty($data["act_spr"])) {
+                              foreach ($data["act_spr"] as $row) {
+                                $baru = "<input class='form-control-plaintext text-center' type='text' name='new[" . $row["part_id"] . "]' value='" . $row["ty_new"] . "' readonly>";
+                                $old = "<input class='form-control-plaintext text-center' type='text' name='old[" . $row["part_id"] . "]' value='" . $row["ty_old"] . "' readonly>";
+                                $del = "<i class='material-icons text-danger icon-delete'>delete</i>";
+                                echo '<tr><td><input class="form-control-plaintext" type="text" readonly id="part_id_' . $row["part_id"] . '" name="part_id[]" value="' . $row["part_id"] . '"></td>' .
+                                '<td><input class="form-control-plaintext" type="text" readonly id="name1_' . $row["part_id"] . '" name="name1[' . $row["part_id"] . ']" value="' . $row["name1"] . '"></td>' .
+                                '<td><p class="mb-0 pt-2">' . $row["vendor"] . '</p></td>' .
+                                '<td><p class="mb-0 pt-2">' . $row["type1"] . '</p></td>' .
+                                '<td>' . $baru . '</td>' .
+                                '<td>' . $old . '</td>' .
+                                '<td><input class="form-control-plaintext text-right" type="number" name="part_qty[' . $row["part_id"] . ']" value="' . $row["qty"] . '"></td>' .
+                                '<td><p class="mb-0 pt-2 text-center">' . $row[" uom"] . '</p></td>' .
+                                '<td><p class="mb-0 pt-2 text-center">' . $del . '</p></td></tr>';
+                              }
                             }
-                          }
-                        }
-                        ?>
+                            ?>
+                          </tbody>
+                        </table>
                       </div>
-                    </div>
 
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Koreasi Preventive</label>
-                      <div class="col-lg-10 col-md-9 col-sm-12 pt-2">
-                        <?php
-                        if (!empty($list_kprev)) {
-                          foreach ($list_kprev as $grp) {
-                            if ($grp["type1"] == $data["data"]["kprev"]) {
-                              echo '<div class="custom-control custom-radio custom-control-inline">';
-                              echo '<input class="custom-control-input" type="radio" name="kprev" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required checked>';
-                              echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
-                                        ' . $grp["name1"] . '
-                                      </label>';
-                              echo '</div>';
-                            } else {
-                              echo '<div class="custom-control custom-radio custom-control-inline">';
-                              echo '<input class="custom-control-input" type="radio" name="kprev" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required>';
-                              echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
-                                        ' . $grp["name1"] . '
-                                      </label>';
-                              echo '</div>';
-                            }
-                          }
-                        }
-                        ?>
-                      </div>
-                    </div>
-
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Diterima Jam</label>
-                      <div class="col-lg-3 col-md-5 col-sm-12">
-                        <input required type="text" name="dt_recv" class="form-control date_time"
-                          value="<?php echo $data["data"]["dt_recv"]; ?>">
-                      </div>
-                    </div>
-
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Proses Repair Start</label>
-                      <div class="col-lg-3 col-md-5 col-sm-12">
-                        <input required type="text" name="dt_rprs" class="form-control date_time"
-                          value="<?php echo $data["data"]["dt_rprs"]; ?>">
-                      </div>
-                    </div>
-
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Proses Repair Finish</label>
-                      <div class="col-lg-3 col-md-5 col-sm-12">
-                        <input required type="text" name="dt_rprf" class="form-control date_time"
-                          value="<?php echo $data["data"]["dt_rprf"]; ?>">
-                      </div>
-                    </div>
-
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Line Stop (menit)</label>
-                      <div class="col-lg-3 col-md-5 col-sm-12">
-                        <input required type="number" step="any" name="ln_stop" class="form-control"
-                          value="<?php echo $data["data"]["ln_stop"]; ?>">
-                      </div>
-                    </div>
-
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Tidak Line Stop (menit)</label>
-                      <div class="col-lg-3 col-md-5 col-sm-12">
-                        <input required type="number" step="any" name="no_stop" class="form-control"
-                          value="<?php echo $data["data"]["no_stop"]; ?>">
-                      </div>
-                    </div>
-                    <hr>
-                    <h6>Waktu Repair</h6>
-                    <div class="table-responsive">
-                      <table class="table table-striped table-bordered table-sm">
-                        <thead>
-                          <tr>
-                            <th>Activity</th>
-                            <th>Time</th>
-                            <th colspan="4">Total Waktu Kerja</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td class='align-middle'>Diagnosa</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk1_tm" name="wk1_tm">
-                            </td>
-                            <td class='align-middle text-center'>M</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk1_mp" name="wk1_mp">
-                            </td>
-                            <td class='align-middle text-center'>MP</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk1_tot"></td>
-                          </tr>
-                          <tr>
-                            <td class='align-middle'>Dissasembly</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk2_tm" name="wk2_tm">
-                            </td>
-                            <td class='align-middle text-center'>M</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk2_mp" name="wk2_mp">
-                            </td>
-                            <td class='align-middle text-center'>MP</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk2_tot"></td>
-                          </tr>
-                          <tr>
-                            <td class='align-middle'>Spare part</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk3_tm" name="wk3_tm">
-                            </td>
-                            <td class='align-middle text-center'>M</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk3_mp" name="wk3_mp">
-                            </td>
-                            <td class='align-middle text-center'>MP</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk3_tot"></td>
-                          </tr>
-                          <tr>
-                            <td class='align-middle'>Analysis</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk4_tm" name="wk4_tm">
-                            </td>
-                            <td class='align-middle text-center'>M</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk4_mp" name="wk4_mp">
-                            </td>
-                            <td class='align-middle text-center'>MP</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk4_tot"></td>
-                          </tr>
-                          <tr>
-                            <td class='align-middle'>Repair + Assy</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk5_tm" name="wk5_tm">
-                            </td>
-                            <td class='align-middle text-center'>M</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk5_mp" name="wk5_mp">
-                            </td>
-                            <td class='align-middle text-center'>MP</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk5_tot"></td>
-                          </tr>
-                          <tr>
-                            <td class='align-middle'>Trial</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk6_tm" name="wk6_tm">
-                            </td>
-                            <td class='align-middle text-center'>M</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk6_mp" name="wk6_mp">
-                            </td>
-                            <td class='align-middle text-center'>MP</td>
-                            <td><input class="form-control form-control-sm" type="number" id="wk6_tot"></td>
-                          </tr>
-                          <tr>
-                            <td class='align-middle'>Total</td>
-                            <td><input class="form-control form-control-sm" type="number" id="tot_tm">
-                            </td>
-                            <td class='align-middle text-center'>M</td>
-                            <td colspan='3'><input class="form-control form-control-sm" type="number" id="tot_all">
-                            </td>
-                          </tr>
-
-
-
-
-
-
-                        </tbody>
-                      </table>
-                    </div>
-                    <hr>
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-3 col-md-3 col-sm-12 h6">∆ Konfirmasi setelah proses
-                        repair</label>
-                      <div class="col-lg-9 col-md-9 col-sm-12">
-                        <div class="custom-control custom-checkbox custom-control-inline">
-                          <input type="checkbox" class="custom-control-input" id="cf_qas" name="cf_qas"
-                            <?= ($data["data"]["cf_qas"] == 'X') ? "checked" : ""; ?>>
-                          <label class="custom-control-label" for="cf_qas">Quality Product</label>
-                        </div>
-                        <div class="custom-control custom-checkbox custom-control-inline">
-                          <input type="checkbox" class="custom-control-input" id="cf_mac" name="cf_mac"
-                            <?= ($data["data"]["cf_mac"] == 'X') ? "checked" : ""; ?>>
-                          <label class="custom-control-label" for="cf_mac">Trial auto machine</label>
+                      <hr>
+                      <h6>Konten Kerja</h6>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Kondisi Aktual</label>
+                        <div class="col-lg-6 col-md-9 col-sm-12">
+                          <textarea name="cond_act" id="cond_act" maxlength="1000"
+                                    class="form-control"><?php echo $data["data"]["cond_act"]; ?></textarea>
                         </div>
                       </div>
-                    </div>
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Checked Prod</label>
-                      <div class="col-lg-6 col-md-9 col-sm-12">
-                        <input type="text" maxlength="40" name="cek_prd" id="cek_prd" class="form-control"
-                          value="<?php echo $data["data"]["cek_prd"]; ?>">
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Penyebab 1</label>
+                        <div class="col-lg-6 col-md-9 col-sm-12">
+                          <textarea name="reason_1" id="reason_1" maxlength="1000"
+                                    class="form-control"><?php echo $data["data"]["reason_1"]; ?></textarea>
+                        </div>
                       </div>
-                    </div>
-
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Checked QA</label>
-                      <div class="col-lg-6 col-md-9 col-sm-12">
-                        <input type="text" maxlength="40" name="cek_qas" id="cek_qas" class="form-control"
-                          value="<?php echo $data["data"]["cek_qas"]; ?>">
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Penyebab 2</label>
+                        <div class="col-lg-6 col-md-9 col-sm-12">
+                          <textarea name="reason_2" id="reason_2" maxlength="1000"
+                                    class="form-control"><?php echo $data["data"]["reason_2"]; ?></textarea>
+                        </div>
                       </div>
-                    </div>
+                      <hr>
+                      <h6>Penanganan/Repair Abnormal</h6>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Tipe Penanganan</label>
+                        <div class="col-lg-10 col-md-9 col-sm-12 pt-2">
+                          <?php
+                          if (!empty($list_hndty)) {
+                            foreach ($list_hndty as $grp) {
+                              $checked = "";
+                              if ($grp["type1"] == $data["data"]["hndl_typ"]) {
+                                $checked = "checked";
+                              }
+                              echo '<div class="custom-control custom-radio custom-control-inline">';
+                              echo '<input class="custom-control-input" type="radio" name="hndl_typ" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" ' . $checked . '>';
+                              echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
+                                        ' . $grp["name1"] . '
+                                      </label>';
+                              echo '</div>';
+                            }
+                          }
+                          ?>
+                        </div>
+                      </div>
 
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Detail Penanganan</label>
+                        <div class="col-lg-6 col-md-9 col-sm-12">
+                          <textarea name="hndl_det" id="hndl_det" maxlength="1000"
+                                    class="form-control"><?php echo $data["data"]["hndl_det"]; ?></textarea>
+                        </div>
+                      </div>
+                      <hr>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Responsibility</label>
+                        <div class="col-lg-10 col-md-9 col-sm-12 pt-2">
+                          <?php
+                          if (!empty($list_respn)) {
+                            foreach ($list_respn as $grp) {
+                              $checked = "";
+                              if ($grp["type1"] == $data["data"]["respn"]) {
+                                $checked = "checked";
+                              }
+                              echo '<div class="custom-control custom-radio custom-control-inline">';
+                              echo '<input class="custom-control-input" type="radio" name="respn" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" ' . $checked . '>';
+                              echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
+                                        ' . $grp["name1"] . '
+                                      </label>';
+                              echo '</div>';
+                            }
+                          }
+                          ?>
+                        </div>
+                      </div>
 
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Checked MTE</label>
-                      <div class="col-lg-6 col-md-9 col-sm-12">
-                        <input type="text" maxlength="40" name="cek_mte" id="cek_mte" class="form-control"
-                          value="<?php echo $data["data"]["cek_mte"]; ?>">
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Korelasi Preventive</label>
+                        <div class="col-lg-10 col-md-9 col-sm-12 pt-2">
+                          <?php
+                          if (!empty($list_kprev)) {
+                            foreach ($list_kprev as $grp) {
+                              $checked = "";
+                              if ($grp["type1"] == $data["data"]["kprev"]) {
+                                $checked = "checked";
+                              }
+                              echo '<div class="custom-control custom-radio custom-control-inline">';
+                              echo '<input class="custom-control-input" type="radio" name="kprev" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" ' . $checked . '>';
+                              echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
+                                        ' . $grp["name1"] . '
+                                      </label>';
+                              echo '</div>';
+                            }
+                          }
+                          ?>
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Diterima Jam</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input type="text" name="dt_recv" class="form-control date_time"
+                                 value="<?php echo $data["data"]["dt_recv"]; ?>">
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Proses Repair Start</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input type="text" name="dt_rprs" class="form-control date_time"
+                                 value="<?php echo $data["data"]["dt_rprs"]; ?>">
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Proses Repair Finish</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input type="text" name="dt_rprf" class="form-control date_time"
+                                 value="<?php echo $data["data"]["dt_rprf"]; ?>">
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Line Stop (menit)</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input type="number" step="any" name="ln_stop" class="form-control"
+                                 value="<?php echo $data["data"]["ln_stop"]; ?>">
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Tidak Line Stop (menit)</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input type="number" step="any" name="no_stop" class="form-control"
+                                 value="<?php echo $data["data"]["no_stop"]; ?>">
+                        </div>
+                      </div>
+                      <hr>
+                      <h6>Waktu Repair</h6>
+                      <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-sm">
+                          <thead>
+                            <tr>
+                              <th class="text-center">Activity</th>
+                              <th class="text-center">Time</th>
+                              <th class="text-center" colspan="2">Man Power</th>
+                              <th class="text-center" colspan="2">Total Waktu Kerja</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td class='align-middle'>Diagnosa</td>
+                              <td><input value="<?= $data["data"]["wk1_tm"]; ?>" class="form-control form-control-sm" type="number" id="wk1_tm" name="wk1_tm" onChange="calculateWaktuKerja('1')">
+                              </td>
+                              <td class='align-middle text-center'>M</td>
+                              <td><input value="<?= $data["data"]["wk1_mp"]; ?>" class="form-control form-control-sm" type="number" id="wk1_mp" name="wk1_mp" onChange="calculateWaktuKerja('1')">
+                              </td>
+                              <td class='align-middle text-center'>MP</td>
+                              <td><input class="form-control form-control-sm" type="number" id="wk1_tot"></td>
+                            </tr>
+                            <tr>
+                              <td class='align-middle'>Dissasembly</td>
+                              <td><input value="<?= $data["data"]["wk2_tm"]; ?>" class="form-control form-control-sm" type="number" id="wk2_tm" name="wk2_tm" onChange="calculateWaktuKerja('2')">
+                              </td>
+                              <td class='align-middle text-center'>M</td>
+                              <td><input value="<?= $data["data"]["wk2_mp"]; ?>" class="form-control form-control-sm" type="number" id="wk2_mp" name="wk2_mp" onChange="calculateWaktuKerja('2')">
+                              </td>
+                              <td class='align-middle text-center'>MP</td>
+                              <td><input class="form-control form-control-sm" type="number" id="wk2_tot"></td>
+                            </tr>
+                            <tr>
+                              <td class='align-middle'>Spare part</td>
+                              <td><input value="<?= $data["data"]["wk3_tm"]; ?>" class="form-control form-control-sm" type="number" id="wk3_tm" name="wk3_tm" onChange="calculateWaktuKerja('3')">
+                              </td>
+                              <td class='align-middle text-center'>M</td>
+                              <td><input value="<?= $data["data"]["wk3_mp"]; ?>" class="form-control form-control-sm" type="number" id="wk3_mp" name="wk3_mp" onChange="calculateWaktuKerja('3')">
+                              </td>
+                              <td class='align-middle text-center'>MP</td>
+                              <td><input class="form-control form-control-sm" type="number" id="wk3_tot"></td>
+                            </tr>
+                            <tr>
+                              <td class='align-middle'>Analysis</td>
+                              <td><input value="<?= $data["data"]["wk4_tm"]; ?>" class="form-control form-control-sm" type="number" id="wk4_tm" name="wk4_tm" onChange="calculateWaktuKerja('4')">
+                              </td>
+                              <td class='align-middle text-center'>M</td>
+                              <td><input value="<?= $data["data"]["wk4_mp"]; ?>" class="form-control form-control-sm" type="number" id="wk4_mp" name="wk4_mp" onChange="calculateWaktuKerja('4')">
+                              </td>
+                              <td class='align-middle text-center'>MP</td>
+                              <td><input class="form-control form-control-sm" type="number" id="wk4_tot"></td>
+                            </tr>
+                            <tr>
+                              <td class='align-middle'>Repair + Assy</td>
+                              <td><input value="<?= $data["data"]["wk5_tm"]; ?>" class="form-control form-control-sm" type="number" id="wk5_tm" name="wk5_tm" onChange="calculateWaktuKerja('5')">
+                              </td>
+                              <td class='align-middle text-center'>M</td>
+                              <td><input value="<?= $data["data"]["wk5_mp"]; ?>" class="form-control form-control-sm" type="number" id="wk5_mp" name="wk5_mp" onChange="calculateWaktuKerja('5')">
+                              </td>
+                              <td class='align-middle text-center'>MP</td>
+                              <td><input class="form-control form-control-sm" type="number" id="wk5_tot"></td>
+                            </tr>
+                            <tr>
+                              <td class='align-middle'>Trial</td>
+                              <td><input value="<?= $data["data"]["wk6_tm"]; ?>" class="form-control form-control-sm" type="number" id="wk6_tm" name="wk6_tm" onChange="calculateWaktuKerja('6')">
+                              </td>
+                              <td class='align-middle text-center'>M</td>
+                              <td><input value="<?= $data["data"]["wk6_mp"]; ?>" class="form-control form-control-sm" type="number" id="wk6_mp" name="wk6_mp" onChange="calculateWaktuKerja('6')">
+                              </td>
+                              <td class='align-middle text-center'>MP</td>
+                              <td><input class="form-control form-control-sm" type="number" id="wk6_tot"></td>
+                            </tr>
+                            <tr>
+                              <td class='align-middle'>Total</td>
+                              <td><input class="form-control form-control-sm" type="number" id="tot_tm">
+                              </td>
+                              <td class='align-middle text-center'>M</td>
+                              <td colspan='3'><input class="form-control form-control-sm" type="number" id="tot_all">
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <hr>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-3 col-md-3 col-sm-12 h6">Kind problem</label>
+                        <div class="col-lg-9 col-md-9 col-sm-12">
+                          <div class="custom-control custom-radio custom-control-inline">
+                            <input type="radio" id="knprob1" name="knprob" value="Electric" class="custom-control-input" <?= ($data["data"]["knprob"] == "Electric") ? "Checked" : "" ?>>
+                            <label class="custom-control-label" for="knprob1">Electric</label>
+                          </div>
+                          <div class="custom-control custom-radio custom-control-inline">
+                            <input type="radio" id="knprob2" name="knprob" value="Mechanic" class="custom-control-input" <?= ($data["data"]["knprob"] == "Mechanic") ? "Checked" : "" ?>>
+                            <label class="custom-control-label" for="knprob2">Mechanic</label>
+                          </div>
+                        </div>
+                      </div>
+                      <h6>Pencegahan terjadinya kembali abnormality</h6>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12 h6">Item request</label>
+                        <div class="col-lg-9 col-md-9 col-sm-12">
+                          <textarea name="prev_ir" class="form-control" rows="3" maxlength="1000"><?= $data["data"]["prev_ir"] ?></textarea>
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12 h6">Content jawaban</label>
+                        <div class="col-lg-9 col-md-9 col-sm-12">
+                          <textarea name="prev_ac" class="form-control" rows="3" maxlength="1000"><?= $data["data"]["prev_ac"] ?></textarea>
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12 h6">Tanggal pelaksanaan</label>
+                        <div class="col-lg-9 col-md-9 col-sm-12">
+                          <input type="text" name="prev_dt" class="form-control date-picker" value="<?= $data["data"]["prev_dt"] ?>">
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12 h6">Approve By</label>
+                        <div class="col-lg-9 col-md-9 col-sm-12">
+                          <input type="text" name="prev_apr" class="form-control" maxlength="255" value="<?= $data["data"]["prev_apr"] ?>">
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12 h6">Divisi</label>
+                        <div class="col-lg-9 col-md-9 col-sm-12">
+                          <input type="text" name="prev_div" class="form-control" maxlength="255" value="<?= $data["data"]["prev_div"] ?>">
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12 h6">Section</label>
+                        <div class="col-lg-9 col-md-9 col-sm-12">
+                          <input type="text" name="prev_sec" class="form-control" maxlength="255" value="<?= $data["data"]["prev_sec"] ?>">
+                        </div>
+                      </div>
+                      <hr>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-3 col-md-3 col-sm-12 h6">∆ Konfirmasi setelah proses
+                          repair</label>
+                        <div class="col-lg-9 col-md-9 col-sm-12">
+                          <div class="custom-control custom-checkbox custom-control-inline pt-2">
+                            <input type="checkbox" class="custom-control-input" id="cf_qas" name="cf_qas"
+                                   <?= ($data["data"]["cf_qas"] == 'X') ? "checked" : ""; ?>>
+                            <label class="custom-control-label" for="cf_qas">Quality Product</label>
+                          </div>
+                          <div class="custom-control custom-checkbox custom-control-inline pt-2">
+                            <input type="checkbox" class="custom-control-input" id="cf_mac" name="cf_mac"
+                                   <?= ($data["data"]["cf_mac"] == 'X') ? "checked" : ""; ?>>
+                            <label class="custom-control-label" for="cf_mac">Trial auto machine</label>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Checked Prod</label>
+                        <div class="col-lg-6 col-md-9 col-sm-12">
+                          <input type="text" maxlength="40" name="cek_prd" id="cek_prd" class="form-control"
+                                 value="<?php echo $data["data"]["cek_prd"]; ?>">
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Checked QA</label>
+                        <div class="col-lg-6 col-md-9 col-sm-12">
+                          <input type="text" maxlength="40" name="cek_qas" id="cek_qas" class="form-control"
+                                 value="<?php echo $data["data"]["cek_qas"]; ?>">
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Checked MTE</label>
+                        <div class="col-lg-6 col-md-9 col-sm-12">
+                          <input type="text" maxlength="40" name="cek_mte" id="cek_mte" class="form-control"
+                                 value="<?php echo $data["data"]["cek_mte"]; ?>">
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Dominant Cause</label>
+                        <div class="col-lg-10 col-md-9 col-sm-12">
+                          <?php
+                          if (!empty($list_dcause)) {
+                            foreach ($list_dcause as $row) {
+                              $checked = "";
+                              if ($row["type1"] == $data["data"]["dom_cause"]) {
+                                $checked = "checked";
+                              }
+                              echo '<div class="custom-control custom-radio custom-control-inline">
+                                      <input ' . $checked . ' type="radio" id="dom_cause_' . $row["type1"] . '" name="dom_cause" value="' . $row["type1"] . '" class="custom-control-input">
+                                      <label class="custom-control-label" for="dom_cause_' . $row["type1"] . '">' . $row["name1"] . '</label>
+                                    </div>';
+                            }
+                          }
+                          ?>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="d-none d-md-block d-lg-block col-lg-2 col-md-3">&nbsp;</div>
+                        <div class="col-lg-10 col-md-9 col-sm-12"><button type="submit" name="save_btn" value="save" id="save_btn" class="btn btn-primary"><span
+                              class="material-icons">save</span> Save</button></div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </form>
-        </div>
-      </main>
-      <?php include 'common/t_footer.php'; ?>
-    </div>
-  </div>
-  <div class="modal fade" id="modal01" tabindex="-1" data-backdrop="static" data-keyboard="false"
-    aria-labelledby="modal01Label" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="modal01Label">Repair Request</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body">
-          <div class="form-group row">
-            <label class="col-form-label col-lg-2 col-md-3 col-sm-12 text-nowrap">Kriteria Pekerjaan</label>
-            <div class="col-lg-10 col-md-9 col-sm-12 pt-2">
-              <?php
-              if (!empty($list_type1)) {
-                foreach ($list_type1 as $grp) {
-                  if ($grp["type1"] == $data["req"]["type1"]) {
-                    echo '<div class="custom-control custom-radio custom-control-inline">';
-                    echo '<input disabled class="custom-control-input" type="radio" name="type1" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required checked>';
-                    echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
-                                        ' . $grp["name1"] . '
-                                      </label>';
-                    echo '</div>';
-                  } else {
-                    echo '<div class="custom-control custom-radio custom-control-inline">';
-                    echo '<input disabled class="custom-control-input" type="radio" name="type1" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required>';
-                    echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
-                                        ' . $grp["name1"] . '
-                                      </label>';
-                    echo '</div>';
-                  }
-                }
-              }
-              ?>
-            </div>
+            </form>
           </div>
-
-          <div class="form-group row">
-            <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Section</label>
-            <div class="col-lg-10 col-md-9 col-sm-12 pt-2">
-              <?php
-              if (!empty($list_sctn1)) {
-                foreach ($list_sctn1 as $grp) {
-                  if ($grp["type1"] == $data["req"]["sctn1"]) {
-                    echo '<div class="custom-control custom-radio custom-control-inline">';
-                    echo '<input disabled class="custom-control-input" type="radio" name="sctn1" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required checked>';
-                    echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
-                                        ' . $grp["name1"] . '
-                                      </label>';
-                    echo '</div>';
-                  } else {
-                    echo '<div class="custom-control custom-radio custom-control-inline">';
-                    echo '<input disabled class="custom-control-input" type="radio" name="sctn1" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required>';
-                    echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
-                                        ' . $grp["name1"] . '
-                                      </label>';
-                    echo '</div>';
-                  }
-                }
-              }
-              ?>
-            </div>
-          </div>
-          <hr>
-          <h6>Departement Pelaksana</h6>
-          <div class="form-group row">
-            <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Leader/JP</label>
-            <div class="col-lg-3 col-md-5 col-sm-12">
-              <select disabled name="emp_jp" class="form-control select2">
-                <?php
-                if (!empty($list_jp)) {
-                  foreach ($list_jp as $grp) {
-                    if ($grp["empid"] == $data["req"]["emp_jp"]) {
-                      echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
-                    } else {
-                      echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
-                    }
-                  }
-                }
-                if (!empty($list_ld)) {
-                  foreach ($list_ld as $grp) {
-                    if ($grp["empid"] == $data["req"]["emp_jp"]) {
-                      echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
-                    } else {
-                      echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
-                    }
-                  }
-                }
-                ?>
-              </select>
-            </div>
-          </div>
-          <div class="form-group row">
-            <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Man Power</label>
-            <div class="col-lg-3 col-md-5 col-sm-12">
-              <select disabled name="emp_mp" class="form-control select2">
-                <?php
-                if (!empty($list_mp)) {
-                  foreach ($list_mp as $grp) {
-                    if ($grp["empid"] == $data["req"]["emp_mp"]) {
-                      echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
-                    } else {
-                      echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
-                    }
-                  }
-                }
-                ?>
-              </select>
-            </div>
-          </div>
-          <div class="form-group row">
-            <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Departement Request</label>
-            <div class="col-lg-3 col-md-5 col-sm-12">
-              <select disabled name="dept1" class="form-control select2">
-                <?php
-                if (!empty($list_dept)) {
-                  foreach ($list_dept as $grp) {
-                    if ($grp["dept1"] == $data["req"]["dept1"]) {
-                      echo "<option value='" . $grp["dept1"] . "' selected>" . $grp["name1"] . "</option>";
-                    } else {
-                      echo "<option value='" . $grp["dept1"] . "'>" . $grp["name1"] . "</option>";
-                    }
-                  }
-                }
-                ?>
-              </select>
-            </div>
-          </div>
-          <div class="form-group row">
-            <label class="col-form-label col-lg-3 col-md-5 col-sm-12">PIC Departement</label>
-            <div class="col-lg-3 col-md-5 col-sm-12">
-              <input disabled type="text" name="emp_dept" class="form-control"
-                value="<?php echo $data["req"]["emp_dept"]; ?>">
-            </div>
-          </div>
-          <hr>
-          <div class="form-group row">
-            <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Waktu Terjadinya Kerusakan</label>
-            <div class="col-lg-3 col-md-5 col-sm-12">
-              <input disabled type="text" name="prob_dt" class="form-control date_time"
-                value="<?php echo $data["req"]["prob_dtx"]; ?>">
-            </div>
-          </div>
-
-          <div class="form-group row">
-            <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Waktu Request Repair</label>
-            <div class="col-lg-3 col-md-5 col-sm-12">
-              <input disabled type="text" name="req_dt" class="form-control date_time"
-                value="<?php echo $data["req"]["req_dtx"]; ?>">
-            </div>
-          </div>
-
-          <div class="form-group row">
-            <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Content Request</label>
-            <div class="col-lg-7 col-md-7 col-sm-12">
-              <textarea disabled class="form-control"
-                name="req_content"><?php echo $data["req"]["req_content"]; ?></textarea>
-            </div>
-          </div>
-
-          <div class="form-group row">
-            <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Waktu Pelaksanaan</label>
-            <div class="col-lg-9 col-md-7 col-sm-12 pt-2">
-              <?php
-              if (!empty($list_time1)) {
-                foreach ($list_time1 as $grp) {
-                  if ($grp["type1"] == $data["req"]["time1"]) {
-                    echo '<div class="custom-control custom-radio custom-control-inline">';
-                    echo '<input disabled class="custom-control-input" type="radio" name="time1" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required checked>';
-                    echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
-                                        ' . $grp["name1"] . '
-                                      </label>';
-                    echo '</div>';
-                  } else {
-                    echo '<div class="custom-control custom-radio custom-control-inline">';
-                    echo '<input disabled class="custom-control-input" type="radio" name="time1" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required>';
-                    echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
-                                        ' . $grp["name1"] . '
-                                      </label>';
-                    echo '</div>';
-                  }
-                }
-              }
-              ?>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-        </div>
+        </main>
+        <?php include 'common/t_footer.php'; ?>
       </div>
     </div>
-  </div>
-
-  <div class="modal fade" id="modal_spart" tabindex="-1" data-backdrop="static" data-keyboard="false"
-    aria-labelledby="modal_spartLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="modal_spartLabel">Add Spare Part</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <div class="modal-body">
-          <div class="form-group row">
-            <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Spare Part</label>
-            <div class="col-lg-9 col-md-7 col-sm-12">
-              <select id="mspart" class="form-control select2_spart">
+    <div class="modal fade" id="modal01" tabindex="-1" data-backdrop="static" data-keyboard="false"
+         aria-labelledby="modal01Label" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal01Label">Repair Request</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group row">
+              <label class="col-form-label col-lg-2 col-md-3 col-sm-12 text-nowrap">Kriteria Pekerjaan</label>
+              <div class="col-lg-10 col-md-9 col-sm-12 pt-2">
                 <?php
-                if (!empty($list_mspart)) {
-                  foreach ($list_mspart as $grp) {
-                    echo "<option value='" . $grp["part_id"] . "'>" . $grp["part_id"] . " " . $grp["name1"] . "</option>";
+                if (!empty($list_type1)) {
+                  foreach ($list_type1 as $grp) {
+                    if ($grp["type1"] == $data["req"]["type1"]) {
+                      echo '<div class="custom-control custom-radio custom-control-inline">';
+                      echo '<input disabled class="custom-control-input" type="radio" name="type1" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required checked>';
+                      echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
+                                        ' . $grp["name1"] . '
+                                      </label>';
+                      echo '</div>';
+                    } else {
+                      echo '<div class="custom-control custom-radio custom-control-inline">';
+                      echo '<input disabled class="custom-control-input" type="radio" name="type1" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required>';
+                      echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
+                                        ' . $grp["name1"] . '
+                                      </label>';
+                      echo '</div>';
+                    }
                   }
                 }
                 ?>
-              </select>
-            </div>
-          </div>
-          <div class="form-group row">
-            <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Baru/Bekas</label>
-            <div class="col-lg-9 col-md-7 col-sm-12">
-              <div class="form-check form-check-inline pt-2">
-                <input class="form-check-input" type="radio" name="new_old" id="inlineRadio1" value="new">
-                <label class="form-check-label" for="inlineRadio1">Baru</label>
               </div>
-              <div class="form-check form-check-inline">
-                <input class="form-check-input" type="radio" name="new_old" id="inlineRadio2" value="old">
-                <label class="form-check-label" for="inlineRadio2">Bekas</label>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Section</label>
+              <div class="col-lg-10 col-md-9 col-sm-12 pt-2">
+                <?php
+                if (!empty($list_sctn1)) {
+                  foreach ($list_sctn1 as $grp) {
+                    if ($grp["type1"] == $data["req"]["sctn1"]) {
+                      echo '<div class="custom-control custom-radio custom-control-inline">';
+                      echo '<input disabled class="custom-control-input" type="radio" name="sctn1" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required checked>';
+                      echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
+                                        ' . $grp["name1"] . '
+                                      </label>';
+                      echo '</div>';
+                    } else {
+                      echo '<div class="custom-control custom-radio custom-control-inline">';
+                      echo '<input disabled class="custom-control-input" type="radio" name="sctn1" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required>';
+                      echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
+                                        ' . $grp["name1"] . '
+                                      </label>';
+                      echo '</div>';
+                    }
+                  }
+                }
+                ?>
+              </div>
+            </div>
+            <hr>
+            <h6>Departement Pelaksana</h6>
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Leader/JP</label>
+              <div class="col-lg-3 col-md-5 col-sm-12">
+                <select disabled name="emp_jp" class="form-control select2">
+                  <?php
+                  if (!empty($list_jp)) {
+                    foreach ($list_jp as $grp) {
+                      if ($grp["empid"] == $data["req"]["emp_jp"]) {
+                        echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
+                      } else {
+                        echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
+                      }
+                    }
+                  }
+                  if (!empty($list_ld)) {
+                    foreach ($list_ld as $grp) {
+                      if ($grp["empid"] == $data["req"]["emp_jp"]) {
+                        echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
+                      } else {
+                        echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
+                      }
+                    }
+                  }
+                  ?>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Man Power</label>
+              <div class="col-lg-3 col-md-5 col-sm-12">
+                <select disabled name="emp_mp" class="form-control select2">
+                  <?php
+                  if (!empty($list_mp)) {
+                    foreach ($list_mp as $grp) {
+                      if ($grp["empid"] == $data["req"]["emp_mp"]) {
+                        echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
+                      } else {
+                        echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
+                      }
+                    }
+                  }
+                  ?>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Departement Request</label>
+              <div class="col-lg-3 col-md-5 col-sm-12">
+                <select disabled name="dept1" class="form-control select2">
+                  <?php
+                  if (!empty($list_dept)) {
+                    foreach ($list_dept as $grp) {
+                      if ($grp["dept1"] == $data["req"]["dept1"]) {
+                        echo "<option value='" . $grp["dept1"] . "' selected>" . $grp["name1"] . "</option>";
+                      } else {
+                        echo "<option value='" . $grp["dept1"] . "'>" . $grp["name1"] . "</option>";
+                      }
+                    }
+                  }
+                  ?>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12">PIC Departement</label>
+              <div class="col-lg-3 col-md-5 col-sm-12">
+                <input disabled type="text" name="emp_dept" class="form-control"
+                       value="<?php echo $data["req"]["emp_dept"]; ?>">
+              </div>
+            </div>
+            <hr>
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Waktu Terjadinya Kerusakan</label>
+              <div class="col-lg-3 col-md-5 col-sm-12">
+                <input disabled type="text" name="prob_dt" class="form-control date_time"
+                       value="<?php echo $data["req"]["prob_dtx"]; ?>">
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Waktu Request Repair</label>
+              <div class="col-lg-3 col-md-5 col-sm-12">
+                <input disabled type="text" name="req_dt" class="form-control date_time"
+                       value="<?php echo $data["req"]["req_dtx"]; ?>">
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Content Request</label>
+              <div class="col-lg-7 col-md-7 col-sm-12">
+                <textarea disabled class="form-control"
+                          name="req_content"><?php echo $data["req"]["req_content"]; ?></textarea>
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Waktu Pelaksanaan</label>
+              <div class="col-lg-9 col-md-7 col-sm-12 pt-2">
+                <?php
+                if (!empty($list_time1)) {
+                  foreach ($list_time1 as $grp) {
+                    if ($grp["type1"] == $data["req"]["time1"]) {
+                      echo '<div class="custom-control custom-radio custom-control-inline">';
+                      echo '<input disabled class="custom-control-input" type="radio" name="time1" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required checked>';
+                      echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
+                                        ' . $grp["name1"] . '
+                                      </label>';
+                      echo '</div>';
+                    } else {
+                      echo '<div class="custom-control custom-radio custom-control-inline">';
+                      echo '<input disabled class="custom-control-input" type="radio" name="time1" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required>';
+                      echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
+                                        ' . $grp["name1"] . '
+                                      </label>';
+                      echo '</div>';
+                    }
+                  }
+                }
+                ?>
               </div>
             </div>
           </div>
-          <div class="form-group row">
-            <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Qty</label>
-            <div class="col-lg-9 col-md-7 col-sm-12">
-              <input class="form-control" type="number" id="qty" step="any">
-            </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
           </div>
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" class="btn btn-primary" onclick="addSparePart()" id="btn-add-spart">Add</button>
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         </div>
       </div>
     </div>
-  </div>
-  <?php include 'common/t_js.php'; ?>
-  <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
-  <script src="vendors/flatpickr/plugins/confirmDate/confirmDate.js"></script>
-  <script>
-    var table_spart = $("#data-table-x").DataTable({
-      stateSave: true,
-      ordering: false,
-      searching: false,
-      paging: false,
-      dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
-        "<'row'<'col-sm-12'tr>>" +
-        "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
-      buttons: [
-        {
-          className: 'btn btn-info btn-sm',
-          text: '<i class="material-icons">add</i> Add Spare Part',
-          action: function () {
-            $('#modal_spart').modal("show");
-          }
-        }
-      ]
-    });
 
-    $(document).ready(function () {
-      $(".date_time").flatpickr({
-        allowInput: true,
-        enableTime: true,
-        time_24hr: true,
-        altInput: true,
-        defaultHour: 6,
-        altFormat: "F j, Y H:i",
-        dateFormat: "Y-m-d H:i",
-        plugins: [new confirmDatePlugin({
-          confirmIcon: "<i class='material-icons'>check</i>", // your icon's html, if you wish to override
-          confirmText: "",
-          showAlways: true,
-          theme: "light" // or "dark"
-        })]
-      });
+    <div class="modal fade" id="modal_spart" tabindex="-1" data-backdrop="static" data-keyboard="false"
+         aria-labelledby="modal_spartLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal_spartLabel">Add Spare Part</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Spare Part</label>
+              <div class="col-lg-9 col-md-7 col-sm-12">
+                <select id="mspart" class="form-control select2_spart">
+                  <?php
+                  if (!empty($list_mspart)) {
+                    foreach ($list_mspart as $grp) {
+                      echo "<option value='" . $grp["part_id"] . "'>" . $grp["part_id"] . " " . $grp["name1"] . "</option>";
+                    }
+                  }
+                  ?>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Baru/Bekas</label>
+              <div class="col-lg-9 col-md-7 col-sm-12">
+                <div class="form-check form-check-inline pt-2">
+                  <input class="form-check-input" type="radio" name="new_old" id="inlineRadio1" value="new">
+                  <label class="form-check-label" for="inlineRadio1">Baru</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="new_old" id="inlineRadio2" value="old">
+                  <label class="form-check-label" for="inlineRadio2">Bekas</label>
+                </div>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Qty</label>
+              <div class="col-lg-9 col-md-7 col-sm-12">
+                <input class="form-control" type="number" id="qty" step="any">
+              </div>
+            </div>
+          </div>
 
-      $(".select2_spart").select2({
-        dropdownParent: $('#modal_spart'),
-        theme: 'bootstrap4',
-        width: '100%'
-      });
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary" onclick="addSparePart()" id="btn-add-spart">Add</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <?php include 'common/t_js.php'; ?>
+    <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
+    <script src="vendors/flatpickr/plugins/confirmDate/confirmDate.js"></script>
+    <script type="text/javascript">
+              var table_spart = $("#data-table-x").DataTable({
+                stateSave: true,
+                ordering: false,
+                searching: false,
+                paging: false,
+                dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
+                        "<'row'<'col-sm-12'tr>>" +
+                        "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+                buttons: [
+                  {
+                    className: 'btn btn-info btn-sm',
+                    text: '<i class="material-icons">add</i> Add Spare Part',
+                    action: function () {
+                      $('#modal_spart').modal("show");
+                    }
+                  }
+                ]
+              });
 
-      // jQuery.fn.rotate = function (degrees) {
-      //   $(this).css({ 'transform': 'rotate(' + degrees + 'deg)' });
-      // };
-      // $('.label_rclas').rotate("-90");
+              $(document).ready(function () {
+                $(".date_time").flatpickr({
+                  allowInput: true,
+                  enableTime: true,
+                  time_24hr: true,
+                  altInput: true,
+                  defaultHour: 6,
+                  altFormat: "F j, Y H:i",
+                  dateFormat: "Y-m-d H:i",
+                  plugins: [new confirmDatePlugin({
+                      confirmIcon: "<i class='material-icons'>check</i>", // your icon's html, if you wish to override
+                      confirmText: "",
+                      showAlways: true,
+                      theme: "light" // or "dark"
+                    })]
+                });
 
-    });
+                $(".date-picker").flatpickr({
+                  allowInput: false,
+                  altInput: true,
+                  defaultHour: 6,
+                  altFormat: "F j, Y",
+                  dateFormat: "Y-m-d",
+                  plugins: [new confirmDatePlugin({
+                      confirmIcon: "<i class='material-icons'>check</i>", // your icon's html, if you wish to override
+                      confirmText: "",
+                      showAlways: true,
+                      theme: "light" // or "dark"
+                    })]
+                });
 
-    $("#my_form").submit(function () {
-      $(".btn").attr("disabled", "disabled");
-      $(".btn").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
-    });
+                $(".select2_spart").select2({
+                  dropdownParent: $('#modal_spart'),
+                  theme: 'bootstrap4',
+                  width: '100%'
+                });
 
-    $("#mach_id").change(function () {
-      $("#mach_name").val("");
-      $("#mach_vndr").val("");
-      $("#line_code").val("");
-      $.getJSON("?action=api_get_mach", { mach_id: $("#mach_id").val() }, function (data, textStatus, jqXHR) {
-        if (data.name1) {
-          $("#mach_name").val(data.name1);
-        }
-        if (data.vendor) {
-          $("#mach_vndr").val(data.vendor);
-        }
-        if (data.line_name) {
-          $("#line_code").val(data.line_name);
-        }
-      });
-    });
+                // jQuery.fn.rotate = function (degrees) {
+                //   $(this).css({ 'transform': 'rotate(' + degrees + 'deg)' });
+                // };
+                // $('.label_rclas').rotate("-90");
+                for (var i = 1; i <= 6; i++) {
+                  calculateWaktuKerja(i);
+                }
 
-    function addSparePart() {
-      var part_id = $("#mspart").val();
-      var old_new = $('input[name="new_old"]:checked').val();
-      var qty = $("#qty").val();
-      if ($("#part_id_" + part_id).val()) {
-        alert("Part " + part_id + " sudah pernah ada");
-        return false;
-      }
-      if (part_id && old_new && qty) {
-        var baru = "";
-        if (old_new == "new") {
-          baru = "<input class='form-control-plaintext text-center' type='text' name='new[]' value='X' readonly>";
-        } else {
-          baru = "<input class='form-control-plaintext text-center' type='text' name='new[]' value='' readonly>";
-        }
-        var old = "";
-        if (old_new == "old") {
-          old = "<input class='form-control-plaintext text-center' type='text' name='old[]' value='X' readonly>";
-        } else {
-          old = "<input class='form-control-plaintext text-center' type='text' name='old[]' value='' readonly>";
-        }
-        var name1 = "";
-        var vendor = "";
-        var uom = "";
-        var type1 = "";
-        var del = "<i class='material-icons text-danger icon-delete'>delete</i>";
-        $("#btn-add-spart").attr("disabled", "disabled");
-        $("#btn-add-spart").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
-        $.getJSON("?action=api_get_mspart", { part_id: part_id }, function (data, textStatus, jqXHR) {
-          if (data.name1) {
-            name1 = data.name1;
-          }
-          if (data.vendor) {
-            vendor = data.vendor;
-          }
-          if (data.type1) {
-            type1 = data.type1;
-          }
-          if (data.meins) {
-            uom = data.meins;
-          }
-          table_spart.row
-            .add([
-              '<input class="form-control-plaintext" type="text" readonly id="part_id_' + part_id + '" name="part_id[]" value="' + part_id + '">',
-              '<p class="mb-0 pt-2">' + name1 + '</p>',
-              '<p class="mb-0 pt-2">' + vendor + '</p>',
-              '<p class="mb-0 pt-2">' + type1 + '</p>',
-              baru,
-              old,
-              '<input class="form-control-plaintext text-right" type="number" name="part_qty[]" value="' + qty + '">',
-              '<p class="mb-0 pt-2 text-center">' + uom + '</p>',
-              '<p class="mb-0 pt-2 text-center">' + del + '</p>'
-            ])
-            .draw(true);
-          $('#modal_spart').modal('hide');
-          $("#btn-add-spart").removeAttr("disabled");
-          $("#btn-add-spart").html("Add");
-        });
+              });
 
-      } else {
-        alert("Semua field harus diisi!");
-      }
-    }
+              $("#my_form").submit(function () {
+                $(".btn").attr("disabled", "disabled");
+                $(".btn").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+                $(".fab-action").attr("disabled", "disabled");
+                $(".fab-action").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>');
+              });
 
-    $('#data-table-x tbody').on('click', 'i.icon-delete', function () {
-      table_spart
-        .row($(this).parents('tr'))
-        .remove()
-        .draw();
-    });
-  </script>
-</body>
+              $("#mach_id").change(function () {
+                $("#mach_name").val("");
+                $("#mach_vndr").val("");
+                $("#line_code").val("");
+                $.getJSON("?action=api_get_mach", {mach_id: $("#mach_id").val()}, function (data, textStatus, jqXHR) {
+                  if (data.name1) {
+                    $("#mach_name").val(data.name1);
+                  }
+                  if (data.vendor) {
+                    $("#mach_vndr").val(data.vendor);
+                  }
+                  if (data.line_name) {
+                    $("#line_code").val(data.line_name);
+                  }
+                });
+              });
+
+              function addSparePart() {
+                var part_id = $("#mspart").val();
+                var old_new = $('input[name="new_old"]:checked').val();
+                var qty = $("#qty").val();
+                if ($("#part_id_" + part_id).val()) {
+                  alert("Part " + part_id + " sudah pernah ada");
+                  return false;
+                }
+                if (part_id && old_new && qty) {
+                  var baru = "";
+                  if (old_new == "new") {
+                    baru = "<input class='form-control-plaintext text-center' type='text' name='new[" + part_id + "]' value='X' readonly>";
+                  } else {
+                    baru = "<input class='form-control-plaintext text-center' type='text' name='new[" + part_id + "]' value='' readonly>";
+                  }
+                  var old = "";
+                  if (old_new == "old") {
+                    old = "<input class='form-control-plaintext text-center' type='text' name='old[" + part_id + "]' value='X' readonly>";
+                  } else {
+                    old = "<input class='form-control-plaintext text-center' type='text' name='old[" + part_id + "]' value='' readonly>";
+                  }
+                  var name1 = "";
+                  var vendor = "";
+                  var uom = "";
+                  var type1 = "";
+                  var del = "<i class='material-icons text-danger icon-delete'>delete</i>";
+                  $("#btn-add-spart").attr("disabled", "disabled");
+                  $("#btn-add-spart").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+                  $.getJSON("?action=api_get_mspart", {part_id: part_id}, function (data, textStatus, jqXHR) {
+                    if (data.name1) {
+                      name1 = data.name1;
+                    }
+                    if (data.vendor) {
+                      vendor = data.vendor;
+                    }
+                    if (data.type1) {
+                      type1 = data.type1;
+                    }
+                    if (data.meins) {
+                      uom = data.meins;
+                    }
+                    table_spart.row
+                            .add([
+                              '<input class="form-control-plaintext" type="text" readonly id="part_id_' + part_id + '" name="part_id[]" value="' + part_id + '">',
+                              '<input class="form-control-plaintext" type="text" readonly id="name1_' + part_id + '" name="name1[' + part_id + ']" value="' + name1 + '">',
+                              '<p class="mb-0 pt-2">' + vendor + '</p>',
+                              '<p class="mb-0 pt-2">' + type1 + '</p>',
+                              baru,
+                              old,
+                              '<input class="form-control-plaintext text-right" type="number" name="part_qty[' + part_id + ']" value="' + qty + '">',
+                              '<p class="mb-0 pt-2 text-center">' + uom + '</p>',
+                              '<p class="mb-0 pt-2 text-center">' + del + '</p>'
+                            ])
+                            .draw(true);
+                    $('#modal_spart').modal('hide');
+                    $("#btn-add-spart").removeAttr("disabled");
+                    $("#btn-add-spart").html("Add");
+                  });
+
+                } else {
+                  alert("Semua field harus diisi!");
+                }
+              }
+
+              $('#data-table-x tbody').on('click', 'i.icon-delete', function () {
+                table_spart
+                        .row($(this).parents('tr'))
+                        .remove()
+                        .draw();
+              });
+
+              function calculateWaktuKerja(col_no) {
+                var time = parseFloat($("#wk" + col_no + "_tm").val());
+                var mp = parseFloat($("#wk" + col_no + "_mp").val());
+                var total = time * mp;
+                $("#wk" + col_no + "_tot").val(total);
+                calculateWaktuKerjaTotal();
+              }
+
+              function calculateWaktuKerjaTotal() {
+                var total_time = 0;
+                var grand_total = 0;
+                for (var i = 1; i <= 6; i++) {
+                  if ($("#wk" + i + "_tm").val()) {
+                    total_time += parseFloat($("#wk" + i + "_tm").val());
+                  }
+                  if ($("#wk" + i + "_tot").val()) {
+                    grand_total += parseFloat($("#wk" + i + "_tot").val());
+                  }
+                }
+                $("#tot_tm").val(total_time);
+                $("#tot_all").val(grand_total);
+              }
+    </script>
+  </body>
 
 </html>

@@ -24,3 +24,19 @@ LINE 1: SELECT act_id FROM t_rpr_act WHERE req_id = '2'
 [19-Oct-2023 12:04:20 Asia/Jakarta] SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "emte.m_sctn1" does not exist
 LINE 1: ...N emte.m_type1 b ON b.type1 = a.type1  INNER JOIN emte.m_sct...
                                                              ^
+[26-Oct-2023 11:51:33 Asia/Jakarta] SQLSTATE[22007]: Invalid datetime format: 7 ERROR:  invalid input syntax for type date: "Approve By"
+[26-Oct-2023 11:54:43 Asia/Jakarta] SQLSTATE[22007]: Invalid datetime format: 7 ERROR:  invalid input syntax for type timestamp: ""
+[26-Oct-2023 12:01:13 Asia/Jakarta] SQLSTATE[22001]: String data, right truncated: 7 ERROR:  value too long for type character varying(3)
+[26-Oct-2023 12:03:55 Asia/Jakarta] SQLSTATE[23502]: Not null violation: 7 ERROR:  null value in column "req_id" violates not-null constraint
+DETAIL:  Failing row contains (1, null, STOP1, potensi bahaya, Cara penanggulangan, 2023-10-26 06:00:00, A02, , Harness & Terminal Caulking, PF GOCENG, , ASAN01, kondisi aktual, Penyebab 1, Penyebab 2, PRMN, Detail Penanganan, on, on, Checked Prod, Checked QA, Checked MTE, DC09, RES01, KP03, null, null, null, 30, 30, 5, 1, 5, 1, 5, 1, 5, 1, 5, 1, 5, 3, Electric, Item request, Content jawaban, 2023-10-27, Approve By, Divisi, Section).
+[26-Oct-2023 12:05:00 Asia/Jakarta] SQLSTATE[42703]: Undefined column: 7 ERROR:  column "rclass" of relation "t_rpr_act_cls" does not exist
+LINE 1: INSERT INTO emte.t_rpr_act_cls (act_id, rclass) VALUES ('2',...
+                                                ^
+[26-Oct-2023 12:06:21 Asia/Jakarta] Cannot use a scalar value as an array
+[26-Oct-2023 12:11:38 Asia/Jakarta] Cannot use a scalar value as an array
+[26-Oct-2023 12:17:04 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :act_id
+[26-Oct-2023 12:18:06 Asia/Jakarta] SQLSTATE[428C9]: <<Unknown error>>: 7 ERROR:  cannot insert into column "act_id"
+DETAIL:  Column "act_id" is an identity column defined as GENERATED ALWAYS.
+HINT:  Use OVERRIDING SYSTEM VALUE to override.
+[26-Oct-2023 12:19:18 Asia/Jakarta] SQLSTATE[22007]: Invalid datetime format: 7 ERROR:  invalid input syntax for type timestamp: ""
+[26-Oct-2023 12:27:09 Asia/Jakarta] SQLSTATE[22P02]: Invalid text representation: 7 ERROR:  invalid input syntax for type double precision: ""

@@ -168,7 +168,7 @@ if ($action == "daily_production_entry") {
           }
           $param_2 = $data_item_dtl;
           $param_2["dies_id"] = $_GET["dies_id"];
-          $param_2["cctime"] = $cctime_input;//$data_dies["ctsec"];
+          $param_2["cctime"] = $cctime_input; //$data_dies["ctsec"];
           $param_2["time_start"] = $dandori_time;
           $param_2["time_end"] = $time_end;
           $param_2["prd_seq"] = $seq;
@@ -378,7 +378,7 @@ if ($action == "daily_production_entry") {
               $prd_time = floatval($itm["prd_time"]);
               $stop_time = 0;
               foreach ($planned_stops as $ps) {
-                if ($itm["time_id"] == $ps["time_id"]) {
+                if ($itm["time_id"] == $ps["time_id"] && $ps["type2"] == "P") {
                   $stop_time += floatval($ps["stop_time"]);
                 }
               }
@@ -411,6 +411,7 @@ if ($action == "daily_production_entry") {
                 $param_stop["stop_id"] = $ps["srna_id"];
                 $param_stop["action_id"] = null;
                 $param_stop["exe_empid"] = null;
+                $param_stop["cat_stop"] = $ps["type4"];
                 $class->insertStop($param_stop);
               }
               header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift);
