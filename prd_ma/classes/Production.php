@@ -1046,6 +1046,9 @@ class Production {
 
   public function getItemListAfter($line_id, $prd_dt, $shift, $time_end, $real_dt) {
     $return = array();
+    if ($time_end == "00:00") {
+      $real_dt = date("Y-m-d", strtotime($real_dt . " +1 day"));
+    }
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM mach.t_prd_daily_i WHERE line_id = '$line_id' "
             . "AND TO_CHAR(prd_dt,'YYYYMMDD') = '$prd_dt' "
