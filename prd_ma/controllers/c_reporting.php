@@ -415,6 +415,7 @@ if ($action == "daily_production") {
 
         $dies_list = $dies->getListDies($line);
         $exe_stop = $class2->getStopExeReport($line, $date, $shift, $seq);
+        $mach_stop = $class2->getStopMesinReport($line, $date, $shift, $seq);
 
         require(TEMPLATE_PATH . "/t_report_daily_production_detail.php");
       }

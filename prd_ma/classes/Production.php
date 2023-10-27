@@ -490,6 +490,9 @@ class Production {
         if (!empty($param["exe_empid"])) {
           $this->insertStopExe($param["line_id"], $param["prd_dt"], $param["shift"], $param["prd_seq"], $param["exe_empid"]);
         }
+        if (!empty($param["mach_id"])) {
+          $this->insertMesinId($param["line_id"], $param["prd_dt"], $param["shift"], $param["prd_seq"], $param["mach_id"]);
+        }
       } else {
         $error = $stmt->errorInfo();
         $return["status"] = false;
@@ -965,6 +968,81 @@ class Production {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "DELETE FROM mach.t_prd_daily_exec WHERE line_id = '$line' AND prd_dt = '$prd_dt' AND shift = '$shift' AND prd_seq = '$prd_seq' AND stop_seq = '$stop_seq' AND app_id = 'AISIN_MACH' ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      $return["status"] = true;
+    } else {
+      $error = $stmt->errorInfo();
+      $return["status"] = false;
+      $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      error_log($error[2]);
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
+  public function getStopMesin($line, $prd_dt, $shift, $prd_seq) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT a.* FROM mach.t_prd_daily_mach a
+        WHERE a.line_id = '$line' AND TO_CHAR(a.prd_dt, 'YYYYMMDD') = '$prd_dt' AND a.shift = '$shift'
+        AND a.prd_seq = '$prd_seq' ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
+  public function getStopMesinReport($line, $prd_dt, $shift, $prd_seq) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT a.* FROM mach.t_prd_daily_mach a
+        WHERE a.line_id = '$line' AND a.prd_dt = '$prd_dt' AND a.shift = '$shift'
+        AND a.prd_seq = '$prd_seq' ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
+  public function insertMesinId($line, $prd_dt, $shift, $prd_seq, $mach_id = array()) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "INSERT INTO mach.t_prd_daily_mach (line_id, prd_dt, shift, prd_seq, mach_id, stop_seq) VALUES ";
+    $arr_insert = array();
+    foreach ($mach_id as $mach) {
+      $arr_insert[] = "('$line', '$prd_dt', '$shift', '$prd_seq', '$mach', (select coalesce(max(stop_seq),0) as stop_seq FROM mach.t_prd_daily_stop where line_id = '" . $line . "' AND prd_dt = '" . $prd_dt . "' AND shift = '" . $shift . "' AND prd_seq = '" . $prd_seq . "'))";
+    }
+    $sql .= implode(",", $arr_insert);
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      $return["status"] = true;
+    } else {
+      $error = $stmt->errorInfo();
+      $return["status"] = false;
+      $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      error_log($error[2]);
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
+  public function deleteMesinId($line, $prd_dt, $shift, $prd_seq, $stop_seq) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "DELETE FROM mach.t_prd_daily_mach WHERE line_id = '$line' AND prd_dt = '$prd_dt' AND shift = '$shift' AND prd_seq = '$prd_seq' AND stop_seq = '$stop_seq' ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       $return["status"] = true;

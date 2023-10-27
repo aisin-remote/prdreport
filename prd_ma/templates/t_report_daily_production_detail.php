@@ -272,6 +272,7 @@ and open the template in the editor.
                       <th>End Time</th>
                       <th class='text-center'>Stop Time(m)</th>
                       <th class='text-center'>Mesin</th>
+                      <th class='text-center'>Remarks Mesin</th>
                       <th>Kategori</th>
                       <th>Konten Stop</th>
                       <th>Konten Penanganan (Action)</th>
@@ -292,7 +293,13 @@ and open the template in the editor.
                           . "<td class='text-center text-nowrap'>" . $row["start_time"] . "</td>"
                           . "<td class='text-center text-nowrap'>" . $row["end_time"] . "</td>"
                           . "<td class='text-center'>" . $row["stop_time"] . "</td>"
-                          . "<td class='text-center'>" . $row["mach_id"] . "</td>"
+                          . "<td class='text-center text-nowrap'>";
+                        foreach ($mach_stop as $mesin) {
+                          if ($mesin["stop_seq"] == $row["stop_seq"] && $mesin["prd_seq"] == $row["prd_seq"]) {
+                            echo $mesin["mach_id"] . ", ";
+                          }
+                        }
+                        echo "</td>"
                           . "<td class='text-nowrap'>" . $row["remarks_m"] . "</td>"
                           . "<td class='text-center text-nowrap'>" . $row["name1"] . "</td>"
                           . "<td class='text-center text-nowrap'>" . $row["stop_name"] . "</td>"

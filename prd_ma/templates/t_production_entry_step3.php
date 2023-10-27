@@ -296,7 +296,13 @@ and open the template in the editor.
                           . "<td class='text-center text-nowrap'>" . $row["start_time"] . "</td>"
                           . "<td class='text-center text-nowrap'>" . $row["end_time"] . "</td>"
                           . "<td class='text-center'>" . $row["stop_time"] . "</td>"
-                          . "<td class='text-center'>" . $row["mach_id"] . "</td>"
+                          . "<td class='text-center text-nowrap'>";
+                          foreach ($mach_stop as $mesin) {
+                            if ($mesin["stop_seq"] == $row["stop_seq"] && $mesin["prd_seq"] == $row["prd_seq"]) {
+                              echo $mesin["mach_id"] . ", ";
+                            }
+                          }
+                          echo "</td>"
                           . "<td class='text-nowrap'>" . $row["remarks_m"] . "</td>"
                           . "<td class='text-center text-nowrap'>" . $row["cat_stop_id"] . "</td>"
                           . "<td class='text-center text-nowrap'>" . $row["stop_name"] . "</td>"
@@ -416,7 +422,8 @@ and open the template in the editor.
               <div class="form-group row">
                 <label for="mesin_id" class="col-sm-3 col-form-label">Mesin</label>
                 <div class="col-sm-9">
-                  <select id="mesin_id" class="form-control modalSelect01" data-live-search="true">
+                  <select id="mesin_id" name="mesin_id[]" class="form-control modalSelect01" multiple=""
+                    data-live-search="true">
                     <option value="">Select Mesin</option>
                     <?php
                     if (!empty($mach_list)) {
