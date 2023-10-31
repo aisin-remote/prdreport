@@ -49,6 +49,9 @@
               <a href="mte_el">
                 <h4 class="link"><i class="material-icons-outlined">tools_wrench</i> ORDER REPAIR</h4>
               </a>
+              <a href="prn_el">
+                <h4 class="link"><i class="material-icons-outlined">print</i> ZEBRA PRINT</h4>
+              </a>
             </div>
           </div>
         </div>

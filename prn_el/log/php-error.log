@@ -1,0 +1,6 @@
+
+[30-Oct-2023 14:34:31 Asia/Jakarta] SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "m_printer" does not exist
+LINE 1: SELECT a.* FROM m_printer a WHERE 1=1  ORDER by a.printer_ip...
+                        ^
+[30-Oct-2023 17:29:36 Asia/Jakarta] SQLSTATE[22001]: String data, right truncated: 7 ERROR:  value too long for type character varying(10)
+[31-Oct-2023 11:53:45 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :kunnr
