@@ -1,4 +1,5 @@
 <?php
+
 if ($action == "migo_gr_po") {
   $template["group"] = "Transaction";
   $template["menu"] = "Good Receipt from PO";
@@ -24,8 +25,8 @@ if ($action == "migo_gr_po") {
     if (empty($ebeln)) {
       $ebeln = date("ymdHis");
     }
-    $chargs = $_POST["charg"];
-    //insert header    
+    $chargs = $_POST["matnr"]; //$_POST["charg"];
+    //insert header
     $save = $cMatDoc->insertHeader($mkpf);
     if ($save["status"] == true) {
       $mseg = [];
@@ -93,12 +94,12 @@ if ($action == "migo_gr_po") {
           $add_stock = $cStock->addStock($mchb);
           // print_r($mchb);
           // $die();
-          
+
           $mats = $row . "-NG";
           $mchb1["matnr"] = $mats;
           $mchb1["werks"] = $_POST["werks"];
           $mchb1["lgort"] = $lgort[$i];
-          $mchb1["charg"] = $charg."NG";
+          $mchb1["charg"] = $charg . "NG";
           $mchb1["clabs"] = $ng[$i]; //unrest stock
           $mchb1["cinsm"] = 0; //QA Stock
           $mchb1["chg_by"] = $_SESSION[LOGIN_SESSION];
@@ -121,7 +122,7 @@ if ($action == "migo_gr_po") {
             $mseg["aufnr"] = "";
             $insert_mseg = $cMatDoc->insertItem($mseg);
 
-            $mseg1["mblnr"] = $mblnr."NG";
+            $mseg1["mblnr"] = $mblnr . "NG";
             $mseg1["mjahr"] = $mjahr;
             $mseg1["mblpo"] = $i + 1;
             $mseg1["matnr"] = $mchb1["matnr"];
@@ -190,7 +191,7 @@ if ($action == "migo_gr_au") {
     $werks = $_POST["werks"];
     $ebeln = "";
     $aufnr = $_POST["aufnr"];
-    //insert header    
+    //insert header
     $save = $cMatDoc->insertHeader($mkpf);
     if ($save["status"] == true) {
       $mseg = [];
@@ -199,7 +200,7 @@ if ($action == "migo_gr_au") {
       $i = 0;
       foreach ($matnr as $row) {
         //coba masukkan stok dulu
-        $charg = $cStock->generateBatchNumber(); //batch number di generate otomatis by system
+        $charg = $matnr; //$cStock->generateBatchNumber(); //batch number di generate otomatis by system
         $mchb["matnr"] = $row;
         $mchb["werks"] = $_POST["werks"];
         $mchb["lgort"] = $lgort[$i];
@@ -279,7 +280,7 @@ if ($action == "migo_gr_rt") {
     $werks = $_POST["werks"];
     $ebeln = "";
     $aufnr = "";
-    //insert header    
+    //insert header
     $save = $cMatDoc->insertHeader($mkpf);
     if ($save["status"] == true) {
       $mseg = [];
@@ -288,7 +289,7 @@ if ($action == "migo_gr_rt") {
       $i = 0;
       foreach ($matnr as $row) {
         //coba masukkan stok dulu
-        $charg = $cStock->generateBatchNumber(); //batch number di generate otomatis by system
+        $charg = $matnr; //$cStock->generateBatchNumber(); //batch number di generate otomatis by system
         $mchb["matnr"] = $row;
         $mchb["werks"] = $_POST["werks"];
         $mchb["lgort"] = $lgort[$i];
