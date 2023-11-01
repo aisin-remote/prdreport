@@ -4,9 +4,7 @@
       <div class="just-padding">
 
         <div class="list-group list-group-root well">
-          <a href="?action=home" class="list-group-item <?php if ($action == "home") {
-            echo "active";
-          } ?>"><i class="material-icons">home</i> Dashboard</a>
+          <a href="?action=home" class="list-group-item <?= ($action == "home") ? "active" : "" ?>"><i class="material-icons">home</i> Home</a>
           <?php
           if (isset($_SESSION["MENUGROUP"])) {
             foreach ($_SESSION["MENUGROUP"] as $grp) {
