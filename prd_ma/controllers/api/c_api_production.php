@@ -1,4 +1,5 @@
 <?php
+
 if ($action == "api_get_list_stop") {
   $type = $_REQUEST["type"];
   $class = new Stop();
@@ -17,6 +18,9 @@ if ($action == "api_insert_daily_stop") {
   //recalculate stop_time agar jika ada salah parameter dari post js bisa dibetulkan di sini
   $start_time = strtotime($param["prd_dt"] . " " . $param["start_time"] . ":00");
   $end_time = strtotime($param["prd_dt"] . " " . $param["end_time"] . ":00");
+  if ($param["end_time"] == "00:00") {
+    $end_time = strtotime($param["prd_dt"] . " " . $param["end_time"] . ":00" . " +1 day");
+  }
   $menit = round(abs($end_time - $start_time) / 60, 2);
   $param["stop_time"] = $menit;
   //end of recalculate stop_time
@@ -199,12 +203,12 @@ if ($action == "api_get_qty") {
   // die();
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   // $query = "select t.line_name, TO_CHAR(t.prd_dt, 'DD-MM-YYYY') as date, t.pval1 as shift, t.ok_qty,
-  // (select coalesce(sum(ng_qty),0) as ng_qty FROM t_prd_daily_ng WHERE prd_dt = t.prd_dt AND shift = t.shift AND line_id = t.line_id), 
-  // round((t.ok_qty * t.cctime / 60 / t.prd_time * 100)::numeric, 2) as eff from 
+  // (select coalesce(sum(ng_qty),0) as ng_qty FROM t_prd_daily_ng WHERE prd_dt = t.prd_dt AND shift = t.shift AND line_id = t.line_id),
+  // round((t.ok_qty * t.cctime / 60 / t.prd_time * 100)::numeric, 2) as eff from
   // (select TO_CHAR(a.prd_dt, 'YYYY') as prd_year, TO_CHAR(a.prd_dt,'MM') as prd_month, f.pval1,
   // a.prd_dt, a.line_id, b.name1 as line_name, a.shift, d.name1 as ld_name, e.name1 as jp_name,
   // AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty
-  // from t_prd_daily_i a 
+  // from t_prd_daily_i a
   // inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'MCH'
   // inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
   // left join m_prd_operator d on d.empid = c.ldid
@@ -212,11 +216,11 @@ if ($action == "api_get_qty") {
   // inner join m_param f on f.pid = 'SHIFT' and f.seq = a.shift
   // where 1=1 and TO_CHAR(a.prd_dt, 'DD-MM-YYYY') = '$prd_dt'
   // group by 1,2,3,4,5,6,7,8,9) t";
-  $query = "select line_name, date, coalesce(sum(ok_qty),0) as ok_qty, coalesce(sum(ng_qty),0) as ng_qty FROM ( 
-  select b.name1 as line_name, a.prd_seq, TO_CHAR(a.prd_dt, 'DD-MM-YYYY') as date, a.prd_qty as ok_qty, 
-  (select sum(ng_qty) from mach.t_prd_daily_ng where line_id = a.line_id and prd_dt = a.prd_dt and prd_seq = a.prd_seq) as ng_qty 
-  from mach.t_prd_daily_i a 
-  inner join mach.m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'MCH' 
+  $query = "select line_name, date, coalesce(sum(ok_qty),0) as ok_qty, coalesce(sum(ng_qty),0) as ng_qty FROM (
+  select b.name1 as line_name, a.prd_seq, TO_CHAR(a.prd_dt, 'DD-MM-YYYY') as date, a.prd_qty as ok_qty,
+  (select sum(ng_qty) from mach.t_prd_daily_ng where line_id = a.line_id and prd_dt = a.prd_dt and prd_seq = a.prd_seq) as ng_qty
+  from mach.t_prd_daily_i a
+  inner join mach.m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'MCH'
   where a.prd_dt = '$prd_dt') t group by 1,2 ";
   $stmt = $conn->prepare($query);
   if ($stmt->execute()) {

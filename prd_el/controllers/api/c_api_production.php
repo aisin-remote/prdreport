@@ -1,4 +1,5 @@
 <?php
+
 if ($action == "api_insert_daily_stop") {
   $class = new Production();
   $stop = new Stop();
@@ -10,12 +11,15 @@ if ($action == "api_insert_daily_stop") {
   //recalculate stop_time agar jika ada salah parameter dari post js bisa dibetulkan di sini
   $start_time = strtotime($param["prd_dt"] . " " . $param["start_time"] . ":00");
   $end_time = strtotime($param["prd_dt"] . " " . $param["end_time"] . ":00");
+  if ($param["end_time"] == "00:00") {
+    $end_time = strtotime($param["prd_dt"] . " " . $param["end_time"] . ":00" . " +1 day");
+  }
   $menit = round(abs($end_time - $start_time) / 60, 2);
   $param["stop_time"] = $menit;
   //end of recalculate stop_time
   if (!empty($param["line_id"])) {
     //cek dulu apakah data update atau baru
-    if($param["save_type"] == "N") {
+    if ($param["save_type"] == "N") {
       //cek dulu tipe stop apakah planned atau unplanned,
       //jika planned maka recalculate production time dan planned qty
       $cek_data = $stop->getById($param["stop_id"]);
@@ -38,7 +42,7 @@ if ($action == "api_insert_daily_stop") {
         $save = $class->insertStop($param);
       }
     } else {
-      $process_id = explode("|",$param["process_id"]);
+      $process_id = explode("|", $param["process_id"]);
       //cek data lama
       $line_id = $process_id[0];
       $prd_dt = $process_id[1];
@@ -67,7 +71,7 @@ if ($action == "api_insert_daily_stop") {
         $del = $class->deleteStop($line_id, $prd_dt, $shift, $prd_seq, $stop_seq);
         $del = $class->deleteExeStop($line_id, $prd_dt, $shift, $prd_seq, $stop_seq);
       }
-      
+
       //insert data baru
       //cek dulu tipe stop apakah planned atau unplanned,
       //jika planned maka recalculate production time dan planned qty
@@ -91,7 +95,6 @@ if ($action == "api_insert_daily_stop") {
         $save = $class->insertStop($param);
       }
     }
-      
   }
   echo json_encode($save);
 }
@@ -140,14 +143,13 @@ if ($action == "api_insert_daily_ng") {
   }
   $save = array();
   if (!empty($param["line_id"])) {
-    if($param["save_type"] == "N") {
+    if ($param["save_type"] == "N") {
       $save = $class->insertNG($param);
     } else {
-      $arr_pid = explode("|",$param["process_id"]);
+      $arr_pid = explode("|", $param["process_id"]);
       $param["ng_seq"] = $arr_pid[4];
       $save = $class->updateNG($param);
     }
-    
   }
   echo json_encode($save);
 }
@@ -234,7 +236,7 @@ if ($action == "api_get_opr") {
 if ($action == "api_get_ng") {
   $return = [];
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-  $query = "SELECT * FROM m_prd_ng_type WHERE app_id = '".APP."' ";
+  $query = "SELECT * FROM m_prd_ng_type WHERE app_id = '" . APP . "' ";
   $stmt = $conn->prepare($query);
   if ($stmt->execute()) {
     $return["status"] = true;

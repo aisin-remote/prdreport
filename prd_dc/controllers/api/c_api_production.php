@@ -11,6 +11,9 @@ if ($action == "api_insert_daily_stop") {
   //recalculate stop_time agar jika ada salah parameter dari post js bisa dibetulkan di sini
   $start_time = strtotime($param["prd_dt"] . " " . $param["start_time"] . ":00");
   $end_time = strtotime($param["prd_dt"] . " " . $param["end_time"] . ":00");
+  if ($param["end_time"] == "00:00") {
+    $end_time = strtotime($param["prd_dt"] . " " . $param["end_time"] . ":00" . " +1 day");
+  }
   $menit = round(abs($end_time - $start_time) / 60, 2);
   $param["stop_time"] = $menit;
   //end of recalculate stop_time
