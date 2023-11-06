@@ -32,6 +32,7 @@ if ($action == "t_rpr_req") {
       $list_ld = $cManPower->getLD();
       $list_dept = $class->getMasterDept1();
       $list_stats = $class->getMasterStatusRequest();
+      $list_mach = $class->getMasterMesin();
       $data["data"] = $class->getRequestById($id);
       require(TEMPLATE_PATH . "/t_rpr_req_edit.php");
     }

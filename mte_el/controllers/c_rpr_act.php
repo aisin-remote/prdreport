@@ -81,7 +81,6 @@ if ($action == "t_rpr_act") {
         //baru
       }
       $list_stop6 = $class->getMasterStop6();
-      $list_mach = $class->getMasterMesin();
       $list_type1 = $class->getMasterType();
       $list_sctn1 = $class->getMasterSection();
       $list_time1 = $class->getMasterTime1();

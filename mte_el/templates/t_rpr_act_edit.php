@@ -105,74 +105,6 @@ and open the template in the editor.
                         </div>
                       </div>
                       <hr>
-                      <div class="form-group row">
-                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Tanggal Kejadian</label>
-                        <div class="col-lg-3 col-md-5 col-sm-12">
-                          <input required type="text" name="date1" class="form-control date_time"
-                                 value="<?php echo $data["data"]["date1"]; ?>">
-                        </div>
-                      </div>
-
-                      <div class="form-group row">
-                        <label for="mach_id" class="col-form-label col-lg-2 col-md-3 col-sm-12 ">Mesin</label>
-                        <div class="col-lg-3 col-md-5 col-sm-12">
-                          <select name="mach_id" id="mach_id" class="form-control select2" data-live-search="true">
-                            <option value="" selected disabled>Select Mesin</option>
-                            <?php
-                            if (!empty($list_mach)) {
-                              foreach ($list_mach as $row) {
-                                if ($row["mach_id"] == $data["data"]["mach_id"]) {
-                                  echo '<option value=' . $row["mach_id"] . ' selected>' . $row["line_name"] . ' - ' . $row["name1"] . '</option>';
-                                } else {
-                                  echo '<option value=' . $row["mach_id"] . '>' . $row["line_name"] . ' - ' . $row["name1"] . '</option>';
-                                }
-                                ?>
-                                <?php
-                              }
-                            }
-                            ?>
-                          </select>
-                        </div>
-                      </div>
-                      <div class="form-group row">
-                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Tipe Mold</label>
-                        <div class="col-lg-3 col-md-5 col-sm-12">
-                          <input type="text" name="mold_tx" class="form-control"
-                                 value="<?php echo $data["data"]["mold_tx"]; ?>">
-                        </div>
-                      </div>
-
-                      <div class="form-group row">
-                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Nama Mesin</label>
-                        <div class="col-lg-3 col-md-5 col-sm-12">
-                          <input type="text" name="mach_name" id="mach_name" class="form-control"
-                                 value="<?php echo $data["data"]["mach_name"]; ?>">
-                        </div>
-                      </div>
-
-                      <div class="form-group row">
-                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Maker</label>
-                        <div class="col-lg-3 col-md-5 col-sm-12">
-                          <input type="text" name="mach_vndr" id="mach_vndr" class="form-control"
-                                 value="<?php echo $data["data"]["mach_vndr"]; ?>">
-                        </div>
-                      </div>
-
-                      <div class="form-group row">
-                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Produksi</label>
-                        <div class="col-lg-3 col-md-5 col-sm-12">
-                          <input type="text" name="prod_tx" class="form-control"
-                                 value="<?php echo $data["data"]["prod_tx"]; ?>">
-                        </div>
-                      </div>
-
-                      <div class="form-group row">
-                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Line Code</label>
-                        <div class="col-lg-3 col-md-5 col-sm-12">
-                          <input type="text" name="line_code" id="line_code" class="form-control"
-                                 value="<?php echo $data["data"]["line_code"]; ?>">
-                        </div>
-                      </div>
 
                       <div class="row">
                         <div class="d-none d-md-block d-lg-block col-lg-2 col-md-3">&nbsp;</div>
@@ -886,8 +818,8 @@ and open the template in the editor.
                 searching: false,
                 paging: false,
                 dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
-                        "<'row'<'col-sm-12'tr>>" +
-                        "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+                  "<'row'<'col-sm-12'tr>>" +
+                  "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
                 buttons: [
                   {
                     className: 'btn btn-info btn-sm',
@@ -953,23 +885,6 @@ and open the template in the editor.
                 $(".fab-action").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>');
               });
 
-              $("#mach_id").change(function () {
-                $("#mach_name").val("");
-                $("#mach_vndr").val("");
-                $("#line_code").val("");
-                $.getJSON("?action=api_get_mach", {mach_id: $("#mach_id").val()}, function (data, textStatus, jqXHR) {
-                  if (data.name1) {
-                    $("#mach_name").val(data.name1);
-                  }
-                  if (data.vendor) {
-                    $("#mach_vndr").val(data.vendor);
-                  }
-                  if (data.line_name) {
-                    $("#line_code").val(data.line_name);
-                  }
-                });
-              });
-
               function addSparePart() {
                 var part_id = $("#mspart").val();
                 var old_new = $('input[name="new_old"]:checked').val();
@@ -1012,18 +927,18 @@ and open the template in the editor.
                       uom = data.meins;
                     }
                     table_spart.row
-                            .add([
-                              '<input class="form-control-plaintext" type="text" readonly id="part_id_' + part_id + '" name="part_id[]" value="' + part_id + '">',
-                              '<input class="form-control-plaintext" type="text" readonly id="name1_' + part_id + '" name="name1[' + part_id + ']" value="' + name1 + '">',
-                              '<p class="mb-0 pt-2">' + vendor + '</p>',
-                              '<p class="mb-0 pt-2">' + type1 + '</p>',
-                              baru,
-                              old,
-                              '<input class="form-control-plaintext text-right" type="number" name="part_qty[' + part_id + ']" value="' + qty + '">',
-                              '<p class="mb-0 pt-2 text-center">' + uom + '</p>',
-                              '<p class="mb-0 pt-2 text-center">' + del + '</p>'
-                            ])
-                            .draw(true);
+                      .add([
+                        '<input class="form-control-plaintext" type="text" readonly id="part_id_' + part_id + '" name="part_id[]" value="' + part_id + '">',
+                        '<input class="form-control-plaintext" type="text" readonly id="name1_' + part_id + '" name="name1[' + part_id + ']" value="' + name1 + '">',
+                        '<p class="mb-0 pt-2">' + vendor + '</p>',
+                        '<p class="mb-0 pt-2">' + type1 + '</p>',
+                        baru,
+                        old,
+                        '<input class="form-control-plaintext text-right" type="number" name="part_qty[' + part_id + ']" value="' + qty + '">',
+                        '<p class="mb-0 pt-2 text-center">' + uom + '</p>',
+                        '<p class="mb-0 pt-2 text-center">' + del + '</p>'
+                      ])
+                      .draw(true);
                     $('#modal_spart').modal('hide');
                     $("#btn-add-spart").removeAttr("disabled");
                     $("#btn-add-spart").html("Add");
@@ -1036,9 +951,9 @@ and open the template in the editor.
 
               $('#data-table-x tbody').on('click', 'i.icon-delete', function () {
                 table_spart
-                        .row($(this).parents('tr'))
-                        .remove()
-                        .draw();
+                  .row($(this).parents('tr'))
+                  .remove()
+                  .draw();
               });
 
               function calculateWaktuKerja(col_no) {
