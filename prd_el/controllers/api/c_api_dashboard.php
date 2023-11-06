@@ -1,43 +1,44 @@
 <?php
+
 if ($action == "api_dashboard_adn") {
   $today = date("Y-m-d");
   //$today = "2023-01-26";
   $jam_now = intval(date("H"));
   $min_now = intval(date("i"));
-  /*if($min_now > 0) {
-  $jam_now += 1;
-  }*/
+  /* if($min_now > 0) {
+    $jam_now += 1;
+    } */
   $jam_end = str_pad($jam_now, 2, "0", STR_PAD_LEFT);
   //$jam_end = "16";
   $message = [];
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-  /*$query = "select a.line_id, b.name1 as line_name, c.gstat, CONCAT(c.group_id,' ',c.model_id,' ',c.dies_no) as dies_name, a.cctime, a.pln_qty, a.prd_time, coalesce(a.prd_qty,0) as prd_qty, 
-            (select coalesce(sum(ng_qty),0) as ril_qty from t_prd_daily_ng 
-            WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL'), 
-            (select coalesce(sum(ng_qty),0) as rol_qty from t_prd_daily_ng 
-            WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'ROL') 
-            from t_prd_daily_i a 
-            inner join m_prd_line b ON b.line_id = a.line_id AND b.line_ty = 'ECU' 
-            left join m_dm_dies_asset c on c.dies_id = a.dies_id::int
-            where a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' AND a.stats = 'A' ";
-  //$query .= "and a.stats = 'A' ";
-  $query .= "ORDER BY line_name ASC";*/
-  $query = "select a.line_id, a.name1 as line_name, a.line_ty as type, 
-            coalesce(i.dies_id,'-') as dies_id, coalesce(m.name1,'-') as dies_name, 
-            coalesce(i.cctime,0) as cctime, coalesce(i.pln_qty,0) as pln_time, 
-            coalesce(i.prd_time,0) as prd_time, coalesce(i.prd_qty,0) as prd_qty, 
-            (select coalesce(sum(ng_qty),0) as ril_qty from t_prd_daily_ng 
-            WHERE line_id = a.line_id and prd_dt = i.prd_dt and shift = i.shift and prd_seq = i.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL'), 
-            (select coalesce(sum(ng_qty),0) as rol_qty from t_prd_daily_ng 
-            WHERE line_id = a.line_id and prd_dt = i.prd_dt and shift = i.shift and prd_seq = i.prd_seq and SUBSTRING(ng_type,1,3) = 'ROL') 
-            from m_prd_line a 
-            LEFT JOIN t_prd_daily_i i 
-            ON i.line_id = a.line_id 
-            AND i.prd_dt = '$today' 
-            AND TO_CHAR(TO_TIMESTAMP(i.prd_dt||' '||i.time_start,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' 
-            AND i.stats = 'A' 
-            left join wms.m_mara m on m.matnr = i.dies_id 
-            where a.line_ty = 'ECU' 
+  /* $query = "select a.line_id, b.name1 as line_name, c.gstat, CONCAT(c.group_id,' ',c.model_id,' ',c.dies_no) as dies_name, a.cctime, a.pln_qty, a.prd_time, coalesce(a.prd_qty,0) as prd_qty,
+    (select coalesce(sum(ng_qty),0) as ril_qty from t_prd_daily_ng
+    WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL'),
+    (select coalesce(sum(ng_qty),0) as rol_qty from t_prd_daily_ng
+    WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'ROL')
+    from t_prd_daily_i a
+    inner join m_prd_line b ON b.line_id = a.line_id AND b.line_ty = 'ECU'
+    left join m_dm_dies_asset c on c.dies_id = a.dies_id::int
+    where a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' AND a.stats = 'A' ";
+    //$query .= "and a.stats = 'A' ";
+    $query .= "ORDER BY line_name ASC"; */
+  $query = "select a.line_id, a.name1 as line_name, a.line_ty as type,
+            coalesce(i.dies_id,'-') as dies_id, coalesce(m.name1,'-') as dies_name,
+            coalesce(i.cctime,0) as cctime, coalesce(i.pln_qty,0) as pln_time,
+            coalesce(i.prd_time,0) as prd_time, coalesce(i.prd_qty,0) as prd_qty,
+            (select coalesce(sum(ng_qty),0) as ril_qty from t_prd_daily_ng
+            WHERE line_id = a.line_id and prd_dt = i.prd_dt and shift = i.shift and prd_seq = i.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL'),
+            (select coalesce(sum(ng_qty),0) as rol_qty from t_prd_daily_ng
+            WHERE line_id = a.line_id and prd_dt = i.prd_dt and shift = i.shift and prd_seq = i.prd_seq and SUBSTRING(ng_type,1,3) = 'ROL')
+            from m_prd_line a
+            LEFT JOIN t_prd_daily_i i
+            ON i.line_id = a.line_id
+            AND i.prd_dt = '$today'
+            AND TO_CHAR(TO_TIMESTAMP(i.prd_dt||' '||i.time_start,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end'
+            AND i.stats = 'A'
+            left join wms.m_mara m on m.matnr = i.dies_id
+            where a.line_ty = 'ECU'
             ORDER BY line_id asc";
   $stmt = $conn->prepare($query);
   $return = [];
@@ -72,18 +73,18 @@ if ($action == "api_dashboard_adn") {
     $message[] = trim(str_replace("\n", " ", $error[2]));
   }
   //var_dump($data_line_name);
-  /*if (empty($data_line_name)) {
+  /* if (empty($data_line_name)) {
     $query = "SELECT * FROM m_prd_line WHERE line_ty = 'ECU' ORDER by seq ASC";
     $stmt = $conn->prepare($query);
     if ($stmt->execute()) {
-      $i = 0;
-      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-        $data_line_name[$i]["line"] = $row["name1"];
-        $data_line_name[$i]["dies"] = "-";
-        $i++;
-      }
+    $i = 0;
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+    $data_line_name[$i]["line"] = $row["name1"];
+    $data_line_name[$i]["dies"] = "-";
+    $i++;
     }
-  }*/
+    }
+    } */
 
   //cek shift
   $shift1_s = strtotime(date("Y-m-d") . " 06:00");
@@ -112,18 +113,18 @@ if ($action == "api_dashboard_adn") {
     $today = date("Y-m-d", strtotime($today . "- 1 days"));
   }
 
-  $query_sum = "select line_id, line_name, sum(cctime) as cctime, sum(pln_qty) as pln_qty, sum(prd_time) as prd_time, sum(prd_qty) as prd_qty, sum(ril_qty) as ril_qty, sum(rol_qty) as rol_qty, sum(per_jam) as per_jam from ( 
-    select a.line_id, b.name1 as line_name, a.cctime, a.pln_qty, a.prd_time, coalesce(a.prd_qty,0) as prd_qty, 
-    (select coalesce(sum(ng_qty),0) from t_prd_daily_ng 
-    WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift 
-     and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL') as ril_qty, 
-    (select coalesce(sum(ng_qty),0) from t_prd_daily_ng 
-    WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift 
-     and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'ROL') as rol_qty, 
-    60 as per_jam 
-    from t_prd_daily_i a 
+  $query_sum = "select line_id, line_name, sum(cctime) as cctime, sum(pln_qty) as pln_qty, sum(prd_time) as prd_time, sum(prd_qty) as prd_qty, sum(ril_qty) as ril_qty, sum(rol_qty) as rol_qty, sum(per_jam) as per_jam from (
+    select a.line_id, b.name1 as line_name, a.cctime, a.pln_qty, a.prd_time, coalesce(a.prd_qty,0) as prd_qty,
+    (select coalesce(sum(ng_qty),0) from t_prd_daily_ng
+    WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift
+     and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL') as ril_qty,
+    (select coalesce(sum(ng_qty),0) from t_prd_daily_ng
+    WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift
+     and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'ROL') as rol_qty,
+    60 as per_jam
+    from t_prd_daily_i a
     inner join m_prd_line b ON b.line_id = a.line_id AND b.line_ty = 'ECU'
-    where a.prd_dt = '$today' and a.shift = '$shift' and a.stats = 'A' ) t 
+    where a.prd_dt = '$today' and a.shift = '$shift' and a.stats = 'A' ) t
     group by 1,2 order by 1 asc";
 
   $stmt = $conn->prepare($query_sum);
@@ -145,7 +146,7 @@ if ($action == "api_dashboard_adn") {
     $error = $stmt->errorInfo();
     $message[] = trim(str_replace("\n", " ", $error[2]));
   }
-  /*echo $query_sum;*/
+  /* echo $query_sum; */
   //$return["data_per_jam"] = $data_per_jam;
   $return["data_ril"] = $data_ril;
   $return["data_rol"] = $data_rol;
@@ -194,9 +195,9 @@ if ($action == "dashboard_line") {
   //$today = "2023-01-25";
   $jam_now = intval(date("H"));
   $min_now = intval(date("i"));
-  /*if($min_now > 0) {
-  $jam_now += 1;
-  }*/
+  /* if($min_now > 0) {
+    $jam_now += 1;
+    } */
   //cek shift
   $shift1_s = strtotime(date("Y-m-d") . " 06:00");
   $shift1_e = strtotime(date("Y-m-d") . " 13:59");
@@ -221,15 +222,15 @@ if ($action == "dashboard_line") {
     $shift = "3";
   } else if ($current_time >= $shift4_s && $current_time <= $shift4_e) {
     $shift = "3";
-    $today = date( "Y-m-d", strtotime($today . " - 1 days"));
+    $today = date("Y-m-d", strtotime($today . " - 1 days"));
   }
 
   $jam_end = str_pad($jam_now, 2, "0", STR_PAD_LEFT);
   //$jam_end = "18";
-  $query = "select a.prd_dt, a.line_id, a.shift, a.cctime, a.prd_seq, b.name1, b.backno from t_prd_daily_i a 
-            left join wms.m_mara b ON b.matnr = a.dies_id 
+  $query = "select a.prd_dt, a.line_id, a.shift, a.cctime, a.prd_seq, b.name1, b.backno from t_prd_daily_i a
+            left join wms.m_mara b ON b.matnr = a.dies_id
             where a.line_id = '$line_id'
-            AND TO_CHAR(a.prd_dt,'YYYY-MM-DD') = '$today' 
+            AND TO_CHAR(a.prd_dt,'YYYY-MM-DD') = '$today'
             AND TO_CHAR(TO_TIMESTAMP(a.real_dt||' '||a.time_start,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end'";
 
   $stmt = $conn->prepare($query);
@@ -259,11 +260,14 @@ if ($action == "dashboard_line") {
   $dandori_pc = 0;
   $ril = 0;
   $eff = 0;
+  $ng_qty = 0;
+  $stop_tool = 0;
+  $stop_tool_pc = 0;
   if (!empty($shift)) {
     //dapatkan prd_seq yang pertama
-    $query = "select min(a.prd_seq) as prd_seq from t_prd_daily_i a 
-              where a.line_id = '$line_id' 
-              AND a.prd_dt = '$prd_dt' 
+    $query = "select min(a.prd_seq) as prd_seq from t_prd_daily_i a
+              where a.line_id = '$line_id'
+              AND a.prd_dt = '$prd_dt'
               AND a.shift = '$shift' ";
 
     $stmt = $conn->prepare($query);
@@ -289,9 +293,9 @@ if ($action == "dashboard_line") {
     $time_now = strtotime(date("Y-m-d H:i:s"));
     $diff = $time_now - $start_time;
     //get production qty
-    $query = "select coalesce(sum(a.prd_qty),0) as prd_qty FROM t_prd_daily_i a 
-              where a.line_id = '$line_id' 
-              AND a.prd_dt = '$prd_dt'  
+    $query = "select coalesce(sum(a.prd_qty),0) as prd_qty FROM t_prd_daily_i a
+              where a.line_id = '$line_id'
+              AND a.prd_dt = '$prd_dt'
               AND a.shift = '$shift'";
     $stmt = $conn->prepare($query);
     $prd_qty = 0;
@@ -302,9 +306,9 @@ if ($action == "dashboard_line") {
     }
 
     //get planned stop
-    $query = "select a.prd_dt, a.stop_id, a.start_time, a.end_time, a.stop_time, b.type1, b.type2, c.real_dt from t_prd_daily_stop a 
-              inner join m_prd_stop_reason_action b ON b.srna_id = a.stop_id 
-              inner join t_prd_daily_i c ON c.line_id = a.line_id AND c.prd_dt = a.prd_dt AND c.shift = a.shift AND c.prd_seq = a.prd_seq 
+    $query = "select a.prd_dt, a.stop_id, a.start_time, a.end_time, a.stop_time, b.type1, b.type2, c.real_dt from t_prd_daily_stop a
+              inner join m_prd_stop_reason_action b ON b.srna_id = a.stop_id
+              inner join t_prd_daily_i c ON c.line_id = a.line_id AND c.prd_dt = a.prd_dt AND c.shift = a.shift AND c.prd_seq = a.prd_seq
               where a.line_id = '$line_id' and a.prd_dt = '$prd_dt' AND a.shift = '$shift' and b.type2 = 'P' and b.app_id = '" . APP . "'";
 
     $pengurang_detik = 0;
@@ -327,9 +331,9 @@ if ($action == "dashboard_line") {
     $pln_qty = round(($diff / floatval($cctime)), 0, PHP_ROUND_HALF_UP);
 
     //get NG
-    $query = "select coalesce(sum(a.ng_qty),0) as ng_qty FROM t_prd_daily_ng a 
-              where a.line_id = '$line_id' 
-              AND a.prd_dt = '$prd_dt'  
+    $query = "select coalesce(sum(a.ng_qty),0) as ng_qty FROM t_prd_daily_ng a
+              where a.line_id = '$line_id'
+              AND a.prd_dt = '$prd_dt'
               AND a.shift = '$shift'";
     $stmt = $conn->prepare($query);
     $ng_qty = 0;
@@ -339,63 +343,78 @@ if ($action == "dashboard_line") {
       }
     }
     $ril = round((($ng_qty * ($cctime / 60)) / ($diff / 60)) * 100, 1);
-    
+
     $rol = 0;
 
     $balance = $pln_qty - ($prd_qty + $ng_qty);
     $achieve = round((($prd_qty + $ng_qty) / $pln_qty * 100), 1);
 
     //get stop part
-    $query = "select coalesce(sum(b.stop_time),0) as stop_part 
+    $query = "select coalesce(sum(b.stop_time),0) as stop_part
               from t_prd_daily_i a
               inner join t_prd_daily_stop b on b.line_id = a.line_id and b.prd_dt = a.prd_dt and b.shift = a.shift and b.prd_seq = a.prd_seq
               inner join m_prd_stop_reason_action c on c.srna_id = b.stop_id and c.type3 = 'PART'
-              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'   
+              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'
               and c.app_id = '" . APP . "'";
     $stmt = $conn->prepare($query);
     $stop_dies = 0;
     if ($stmt->execute() or die($stmt->errorInfo()[2] . PHP_EOL . "Full Query : " . $query)) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $stop_dies = $row["stop_part"] * 60;
-        $stop_dies_pc = round(($stop_dies / $diff * 100),  0, PHP_ROUND_HALF_UP);
+        $stop_dies_pc = round(($stop_dies / $diff * 100), 0, PHP_ROUND_HALF_UP);
       }
     }
     //get stop mesin
-    $query = "select coalesce(sum(b.stop_time),0) as stop_mesin 
+    $query = "select coalesce(sum(b.stop_time),0) as stop_mesin
               from t_prd_daily_i a
               inner join t_prd_daily_stop b on b.line_id = a.line_id and b.prd_dt = a.prd_dt and b.shift = a.shift and b.prd_seq = a.prd_seq
               inner join m_prd_stop_reason_action c on c.srna_id = b.stop_id and c.type3 = 'MESIN'
-              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'  
+              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'
               and c.app_id = '" . APP . "'";
     $stmt = $conn->prepare($query);
     $stop_mesin = 0;
     if ($stmt->execute() or die($stmt->errorInfo()[2] . PHP_EOL . "Full Query : " . $query)) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $stop_mesin = $row["stop_mesin"] * 60;
-        $stop_mesin_pc = round(($stop_mesin / $diff * 100),  0, PHP_ROUND_HALF_UP);
+        $stop_mesin_pc = round(($stop_mesin / $diff * 100), 0, PHP_ROUND_HALF_UP);
       }
     }
     //get stop quality
-    $query = "select coalesce(sum(b.stop_time),0) as stop_qas 
+    $query = "select coalesce(sum(b.stop_time),0) as stop_qas
               from t_prd_daily_i a
               inner join t_prd_daily_stop b on b.line_id = a.line_id and b.prd_dt = a.prd_dt and b.shift = a.shift and b.prd_seq = a.prd_seq
               inner join m_prd_stop_reason_action c on c.srna_id = b.stop_id and b.stop_id = '2002'
-              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'   
+              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'
               and c.app_id = '" . APP . "'";
     $stmt = $conn->prepare($query);
     $stop_qas = 0;
     if ($stmt->execute() or die($stmt->errorInfo()[2] . PHP_EOL . "Full Query : " . $query)) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $stop_qas = $row["stop_qas"] * 60;
-        $stop_qas_pc = round(($stop_qas / $diff * 100),  0, PHP_ROUND_HALF_UP);        
+        $stop_qas_pc = round(($stop_qas / $diff * 100), 0, PHP_ROUND_HALF_UP);
+      }
+    }
+    //get stop tool
+    $query = "select coalesce(sum(b.stop_time),0) as stop_qas
+              from t_prd_daily_i a
+              inner join t_prd_daily_stop b on b.line_id = a.line_id and b.prd_dt = a.prd_dt and b.shift = a.shift and b.prd_seq = a.prd_seq
+              inner join m_prd_stop_reason_action c on c.srna_id = b.stop_id and b.stop_id = '2007'
+              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'
+              and c.app_id = '" . APP . "'";
+    $stmt = $conn->prepare($query);
+    $stop_qas = 0;
+    if ($stmt->execute() or die($stmt->errorInfo()[2] . PHP_EOL . "Full Query : " . $query)) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $stop_tool = $row["stop_qas"] * 60;
+        $stop_tool_pc = round(($stop_tool / $diff * 100), 0, PHP_ROUND_HALF_UP);
       }
     }
     //get stop dandori
-    $query = "select coalesce(sum(b.stop_time),0) as stop_dandori 
+    $query = "select coalesce(sum(b.stop_time),0) as stop_dandori
               from t_prd_daily_i a
               inner join t_prd_daily_stop b on b.line_id = a.line_id and b.prd_dt = a.prd_dt and b.shift = a.shift and b.prd_seq = a.prd_seq
               inner join m_prd_stop_reason_action c on c.srna_id = b.stop_id and b.stop_id = '2005'
-              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'   
+              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'
               and c.app_id = '" . APP . "'";
     $stmt = $conn->prepare($query);
     $dandori = 0;
@@ -403,7 +422,7 @@ if ($action == "dashboard_line") {
     if ($stmt->execute() or die($stmt->errorInfo()[2] . PHP_EOL . "Full Query : " . $query)) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $stop_dandori = $row["stop_dandori"];
-        $stop_dandori_pc = round(($stop_dandori / $diff * 100),  0, PHP_ROUND_HALF_UP);
+        $stop_dandori_pc = round(($stop_dandori / $diff * 100), 0, PHP_ROUND_HALF_UP);
       }
     }
     $dandori = $stop_dandori * 60;
@@ -413,10 +432,10 @@ if ($action == "dashboard_line") {
   }
 
 
-  $sql_get_andon = "SELECT a.*, b.name1 as mach_name, c.\"desc\", c.bgcolor, c.text_color FROM public.m_prd_mach_btn a 
-                    inner join public.m_prd_mach b ON b.line_id = a.line_id and b.mach_id = a.mach_id 
-                    inner join public.m_andon_status c ON c.andon_id = a.andon_id 
-                    WHERE a.line_id = '$line_id' and a.app_id = '" . APP . "' 
+  $sql_get_andon = "SELECT a.*, b.name1 as mach_name, c.\"desc\", c.bgcolor, c.text_color FROM public.m_prd_mach_btn a
+                    inner join public.m_prd_mach b ON b.line_id = a.line_id and b.mach_id = a.mach_id
+                    inner join public.m_andon_status c ON c.andon_id = a.andon_id
+                    WHERE a.line_id = '$line_id' and a.app_id = '" . APP . "'
                     ORDER by mach_id, andon_id";
 
   $stmt = $conn->prepare($sql_get_andon);
@@ -433,13 +452,13 @@ if ($action == "api_dashboard_adn_single") {
   $line_id = $_REQUEST["line_id"];
   $today = date("Y-m-d");
   $prd_dt = $today;
-  /*$today = "2023-01-25";*/
+  /* $today = "2023-01-25"; */
   $jam_now = intval(date("H"));
   $min_now = intval(date("i"));
   $line_name = "???";
-  /*if($min_now > 0) {
-  $jam_now += 1;
-  }*/
+  /* if($min_now > 0) {
+    $jam_now += 1;
+    } */
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   $query = "SELECT name1 FROM m_prd_line WHERE line_id = '$line_id' AND line_ty = 'ECU'";
   $stmt = $conn->prepare($query);
@@ -472,14 +491,14 @@ if ($action == "api_dashboard_adn_single") {
     $shift = "3";
   } else if ($current_time >= $shift4_s && $current_time <= $shift4_e) {
     $shift = "3";
-    $today = date( "Y-m-d", strtotime($today . " - 1 days"));
+    $today = date("Y-m-d", strtotime($today . " - 1 days"));
   }
   $jam_end = str_pad($jam_now, 2, "0", STR_PAD_LEFT);
 
-  $query = "select a.prd_dt, a.line_id, a.shift, a.cctime, a.prd_seq, b.name1, b.backno from t_prd_daily_i a 
-            left join wms.m_mara b ON b.matnr = a.dies_id 
+  $query = "select a.prd_dt, a.line_id, a.shift, a.cctime, a.prd_seq, b.name1, b.backno from t_prd_daily_i a
+            left join wms.m_mara b ON b.matnr = a.dies_id
             where a.line_id = '$line_id'
-            AND TO_CHAR(a.prd_dt,'YYYY-MM-DD') = '$today' 
+            AND TO_CHAR(a.prd_dt,'YYYY-MM-DD') = '$today'
             AND TO_CHAR(TO_TIMESTAMP(a.real_dt||' '||a.time_start,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end'";
   $stmt = $conn->prepare($query);
   $shift = "0"; //initialize shift
@@ -508,11 +527,12 @@ if ($action == "api_dashboard_adn_single") {
   $dandori_pc = 0;
   $ril = 0;
   $eff = 0;
+  $ng_qty = 0;
   if (!empty($shift)) {
     //dapatkan prd_seq yang pertama
-    $query = "select min(a.prd_seq) as prd_seq from t_prd_daily_i a 
-              where a.line_id = '$line_id' 
-              AND a.prd_dt = '$today' 
+    $query = "select min(a.prd_seq) as prd_seq from t_prd_daily_i a
+              where a.line_id = '$line_id'
+              AND a.prd_dt = '$today'
               AND a.shift = '$shift'";
     $stmt = $conn->prepare($query);
     $prd_seq = "0";
@@ -537,9 +557,9 @@ if ($action == "api_dashboard_adn_single") {
     $time_now = strtotime(date("Y-m-d H:i:s"));
     $diff = $time_now - $start_time;
     //get production qty
-    $query = "select coalesce(sum(a.prd_qty),0) as prd_qty FROM t_prd_daily_i a 
-              where a.line_id = '$line_id' 
-              AND a.prd_dt = '$prd_dt'  
+    $query = "select coalesce(sum(a.prd_qty),0) as prd_qty FROM t_prd_daily_i a
+              where a.line_id = '$line_id'
+              AND a.prd_dt = '$prd_dt'
               AND a.shift = '$shift'";
     $stmt = $conn->prepare($query);
     $prd_qty = 0;
@@ -549,9 +569,9 @@ if ($action == "api_dashboard_adn_single") {
       }
     }
     //get planned stop
-    $query = "select a.prd_dt, a.stop_id, a.start_time, a.end_time, a.stop_time, b.type1, b.type2, c.real_dt from t_prd_daily_stop a 
-              inner join m_prd_stop_reason_action b ON b.srna_id = a.stop_id 
-              inner join t_prd_daily_i c ON c.line_id = a.line_id AND c.prd_dt = a.prd_dt AND c.shift = a.shift AND c.prd_seq = a.prd_seq 
+    $query = "select a.prd_dt, a.stop_id, a.start_time, a.end_time, a.stop_time, b.type1, b.type2, c.real_dt from t_prd_daily_stop a
+              inner join m_prd_stop_reason_action b ON b.srna_id = a.stop_id
+              inner join t_prd_daily_i c ON c.line_id = a.line_id AND c.prd_dt = a.prd_dt AND c.shift = a.shift AND c.prd_seq = a.prd_seq
               where a.line_id = '$line_id' and a.prd_dt = '$prd_dt' AND a.shift = '$shift' and b.type2 = 'P' and b.app_id = '" . APP . "'";
 
     $pengurang_detik = 0;
@@ -576,9 +596,9 @@ if ($action == "api_dashboard_adn_single") {
     $pln_qty = round(($diff / floatval($cctime)), 0, PHP_ROUND_HALF_UP);
 
     //get NG
-    $query = "select coalesce(sum(a.ng_qty),0) as ng_qty FROM t_prd_daily_ng a 
-              where a.line_id = '$line_id' 
-              AND a.prd_dt = '$prd_dt'  
+    $query = "select coalesce(sum(a.ng_qty),0) as ng_qty FROM t_prd_daily_ng a
+              where a.line_id = '$line_id'
+              AND a.prd_dt = '$prd_dt'
               AND a.shift = '$shift'";
     $stmt = $conn->prepare($query);
     $ng_qty = 0;
@@ -588,63 +608,78 @@ if ($action == "api_dashboard_adn_single") {
       }
     }
     $ril = round((($ng_qty * ($cctime / 60)) / ($diff / 60)) * 100, 1);
-    
+
     $rol = 0;
 
     $balance = $pln_qty - ($prd_qty + $ng_qty);
     $achieve = round((($prd_qty + $ng_qty) / $pln_qty * 100), 1);
 
     //get stop part
-    $query = "select coalesce(sum(b.stop_time),0) as stop_part 
+    $query = "select coalesce(sum(b.stop_time),0) as stop_part
               from t_prd_daily_i a
               inner join t_prd_daily_stop b on b.line_id = a.line_id and b.prd_dt = a.prd_dt and b.shift = a.shift and b.prd_seq = a.prd_seq
               inner join m_prd_stop_reason_action c on c.srna_id = b.stop_id and c.type3 = 'PART'
-              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'   
+              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'
               and c.app_id = '" . APP . "'";
     $stmt = $conn->prepare($query);
     $stop_dies = 0;
     if ($stmt->execute() or die($stmt->errorInfo()[2])) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $stop_dies = $row["stop_part"] * 60;
-        $stop_dies_pc = round(($stop_dies / $diff * 100),  0, PHP_ROUND_HALF_UP);
+        $stop_dies_pc = round(($stop_dies / $diff * 100), 0, PHP_ROUND_HALF_UP);
       }
     }
     //get stop mesin
-    $query = "select coalesce(sum(b.stop_time),0) as stop_mesin 
+    $query = "select coalesce(sum(b.stop_time),0) as stop_mesin
               from t_prd_daily_i a
               inner join t_prd_daily_stop b on b.line_id = a.line_id and b.prd_dt = a.prd_dt and b.shift = a.shift and b.prd_seq = a.prd_seq
               inner join m_prd_stop_reason_action c on c.srna_id = b.stop_id and c.type3 = 'MESIN'
-              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'  
+              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'
               and c.app_id = '" . APP . "'";
     $stmt = $conn->prepare($query);
     $stop_mesin = 0;
     if ($stmt->execute() or die($stmt->errorInfo()[2])) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $stop_mesin = $row["stop_mesin"] * 60;
-        $stop_mesin_pc = round(($stop_mesin / $diff * 100),  0, PHP_ROUND_HALF_UP);
+        $stop_mesin_pc = round(($stop_mesin / $diff * 100), 0, PHP_ROUND_HALF_UP);
       }
     }
     //get stop quality
-    $query = "select coalesce(sum(b.stop_time),0) as stop_qas 
+    $query = "select coalesce(sum(b.stop_time),0) as stop_qas
               from t_prd_daily_i a
               inner join t_prd_daily_stop b on b.line_id = a.line_id and b.prd_dt = a.prd_dt and b.shift = a.shift and b.prd_seq = a.prd_seq
               inner join m_prd_stop_reason_action c on c.srna_id = b.stop_id and b.stop_id = '2002'
-              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'   
+              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'
               and c.app_id = '" . APP . "'";
     $stmt = $conn->prepare($query);
     $stop_qas = 0;
     if ($stmt->execute() or die($stmt->errorInfo()[2])) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $stop_qas = $row["stop_qas"] * 60;
-        $stop_qas_pc = round(($stop_qas / $diff * 100),  0, PHP_ROUND_HALF_UP);
+        $stop_qas_pc = round(($stop_qas / $diff * 100), 0, PHP_ROUND_HALF_UP);
+      }
+    }
+    //get stop tool
+    $query = "select coalesce(sum(b.stop_time),0) as stop_qas
+              from t_prd_daily_i a
+              inner join t_prd_daily_stop b on b.line_id = a.line_id and b.prd_dt = a.prd_dt and b.shift = a.shift and b.prd_seq = a.prd_seq
+              inner join m_prd_stop_reason_action c on c.srna_id = b.stop_id and b.stop_id = '2007'
+              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'
+              and c.app_id = '" . APP . "'";
+    $stmt = $conn->prepare($query);
+    $stop_qas = 0;
+    if ($stmt->execute() or die($stmt->errorInfo()[2] . PHP_EOL . "Full Query : " . $query)) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $stop_tool = $row["stop_qas"] * 60;
+        $stop_tool_pc = round(($stop_tool / $diff * 100), 0, PHP_ROUND_HALF_UP);
       }
     }
     //get stop dandori
-    $query = "select coalesce(sum(b.stop_time),0) as stop_dandori 
+    $query = "select coalesce(sum(b.stop_time),0) as stop_dandori
               from t_prd_daily_i a
               inner join t_prd_daily_stop b on b.line_id = a.line_id and b.prd_dt = a.prd_dt and b.shift = a.shift and b.prd_seq = a.prd_seq
               inner join m_prd_stop_reason_action c on c.srna_id = b.stop_id and b.stop_id = '2005'
-              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'   
+              where a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' and a.shift = '$shift'
               and c.app_id = '" . APP . "'";
     $stmt = $conn->prepare($query);
     $dandori = 0;
@@ -655,7 +690,7 @@ if ($action == "api_dashboard_adn_single") {
       }
     }
     $dandori = $stop_dandori * 60;
-    $dandori_pc = round(($dandori / $diff * 100),  0, PHP_ROUND_HALF_UP);
+    $dandori_pc = round(($dandori / $diff * 100), 0, PHP_ROUND_HALF_UP);
     $eff = round((($prd_qty * $cctime / 60) / ($diff / 60)) * 100, 1);
   }
   $query_dt = "select TO_CHAR(current_timestamp, 'Day, DD-MM-YYYY') as date, TO_CHAR(current_timestamp, 'HH24.MI AM') as time";
@@ -684,21 +719,25 @@ if ($action == "api_dashboard_adn_single") {
   $return["dandori_pc"] = number_format($dandori_pc);
   $return["eff"] = $eff;
   $conn->exec("UPDATE m_prd_line SET eff = '$eff' WHERE line_id = '$line_id'");
+  $return["ng_qty"] = $ng_qty;
   $return["ril"] = $ril;
   $return["rol"] = $rol;
   $return["date"] = $date;
   $return["time"] = $time;
   $return["diff"] = $diff;
   $return["total_pengurang"] = $total_pengurang;
+  $return["stop_tool"] = number_format($stop_tool);
+  $return["stop_tool_pc"] = number_format($stop_tool_pc);
+
   echo json_encode($return);
 }
 
 if ($action == "api_get_andon_status") {
   $line_id = $_GET["line_id"];
-  $sql = "SELECT a.*, TO_CHAR(a.start_time,'YYYY-MM-DD HH24:MI:SS') as start_timex, b.name1 as mach_name, c.\"desc\" as andon_desc, c.bgcolor, c.text_color 
-          FROM public.t_stop_time a 
-          INNER JOIN public.m_prd_mach b ON b.line_id = a.line_id and b.mach_id = a.mach_id 
-          INNER JOIN public.m_andon_status c ON c.andon_id = a.andon_id 
+  $sql = "SELECT a.*, TO_CHAR(a.start_time,'YYYY-MM-DD HH24:MI:SS') as start_timex, b.name1 as mach_name, c.\"desc\" as andon_desc, c.bgcolor, c.text_color
+          FROM public.t_stop_time a
+          INNER JOIN public.m_prd_mach b ON b.line_id = a.line_id and b.mach_id = a.mach_id
+          INNER JOIN public.m_andon_status c ON c.andon_id = a.andon_id
           WHERE a.line_id = '$line_id' AND a.status IN ('N','P')";
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   $stmt = $conn->prepare($sql);
