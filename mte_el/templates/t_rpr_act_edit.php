@@ -88,6 +88,51 @@ and open the template in the editor.
                           ?>
                         </div>
                       </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Leader/JP</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <select name="emp_jp" class="form-control select2">
+                            <?php
+                            if (!empty($list_jp)) {
+                              foreach ($list_jp as $grp) {
+                                if ($grp["empid"] == $data["data"]["emp_jp"]) {
+                                  echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
+                                } else {
+                                  echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
+                                }
+                              }
+                            }
+                            if (!empty($list_ld)) {
+                              foreach ($list_ld as $grp) {
+                                if ($grp["empid"] == $data["data"]["emp_jp"]) {
+                                  echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
+                                } else {
+                                  echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
+                                }
+                              }
+                            }
+                            ?>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Man Power</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <select name="emp_mp" class="form-control select2">
+                            <?php
+                            if (!empty($list_mp)) {
+                              foreach ($list_mp as $grp) {
+                                if ($grp["empid"] == $data["data"]["emp_mp"]) {
+                                  echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
+                                } else {
+                                  echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
+                                }
+                              }
+                            }
+                            ?>
+                          </select>
+                        </div>
+                      </div>
                       <hr>
                       <h6>Analisa Potensi Bahaya</h6>
                       <div class="form-group row">
@@ -627,51 +672,6 @@ and open the template in the editor.
             <hr>
             <h6>Departement Pelaksana</h6>
             <div class="form-group row">
-              <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Leader/JP</label>
-              <div class="col-lg-3 col-md-5 col-sm-12">
-                <select disabled name="emp_jp" class="form-control select2">
-                  <?php
-                  if (!empty($list_jp)) {
-                    foreach ($list_jp as $grp) {
-                      if ($grp["empid"] == $data["req"]["emp_jp"]) {
-                        echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
-                      } else {
-                        echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
-                      }
-                    }
-                  }
-                  if (!empty($list_ld)) {
-                    foreach ($list_ld as $grp) {
-                      if ($grp["empid"] == $data["req"]["emp_jp"]) {
-                        echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
-                      } else {
-                        echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
-                      }
-                    }
-                  }
-                  ?>
-                </select>
-              </div>
-            </div>
-            <div class="form-group row">
-              <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Man Power</label>
-              <div class="col-lg-3 col-md-5 col-sm-12">
-                <select disabled name="emp_mp" class="form-control select2">
-                  <?php
-                  if (!empty($list_mp)) {
-                    foreach ($list_mp as $grp) {
-                      if ($grp["empid"] == $data["req"]["emp_mp"]) {
-                        echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
-                      } else {
-                        echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
-                      }
-                    }
-                  }
-                  ?>
-                </select>
-              </div>
-            </div>
-            <div class="form-group row">
               <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Departement Request</label>
               <div class="col-lg-3 col-md-5 col-sm-12">
                 <select disabled name="dept1" class="form-control select2">
@@ -745,6 +745,75 @@ and open the template in the editor.
                   }
                 }
                 ?>
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Tanggal Kejadian</label>
+              <div class="col-lg-3 col-md-5 col-sm-12">
+                <input disabled type="text" name="date1" class="form-control date_time"
+                       value="<?php echo $data["req"]["date1"]; ?>">
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label for="mach_id" class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Mesin</label>
+              <div class="col-lg-6 col-md-7 col-sm-12">
+                <select disabled name="mach_id" id="mach_id" class="form-control">
+                  <option value="" selected disabled>Select Mesin</option>
+                  <?php
+                  if (!empty($list_mach)) {
+                    foreach ($list_mach as $row) {
+                      if ($row["mach_id"] == $data["req"]["mach_id"]) {
+                        echo '<option value=' . $row["mach_id"] . ' selected>' . $row["line_name"] . ' - ' . $row["mach_id"] . " - " . $row["name1"] . '</option>';
+                      } else {
+                        echo '<option value=' . $row["mach_id"] . '>' . $row["line_name"] . ' - ' . $row["mach_id"] . " - " . $row["name1"] . '</option>';
+                      }
+                      ?>
+                      <?php
+                    }
+                  }
+                  ?>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Tipe Mold</label>
+              <div class="col-lg-3 col-md-5 col-sm-12">
+                <input disabled type="text" name="mold_tx" class="form-control"
+                       value="<?php echo $data["req"]["mold_tx"]; ?>">
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Nama Mesin</label>
+              <div class="col-lg-6 col-md-7 col-sm-12">
+                <input disabled type="text" name="mach_name" id="mach_name" class="form-control"
+                       value="<?php echo $data["req"]["mach_name"]; ?>">
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Maker</label>
+              <div class="col-lg-3 col-md-5 col-sm-12">
+                <input disabled type="text" name="mach_vndr" id="mach_vndr" class="form-control"
+                       value="<?php echo $data["req"]["mach_vndr"]; ?>">
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Produksi</label>
+              <div class="col-lg-3 col-md-5 col-sm-12">
+                <input disabled type="text" name="prod_tx" class="form-control"
+                       value="<?php echo $data["req"]["prod_tx"]; ?>">
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Line Code</label>
+              <div class="col-lg-3 col-md-5 col-sm-12">
+                <input disabled type="text" name="line_code" id="line_code" class="form-control"
+                       value="<?php echo $data["req"]["line_code"]; ?>">
               </div>
             </div>
           </div>
