@@ -156,9 +156,7 @@ class OrderRepair {
   public function getMasterMesin() {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "select a.*, b.name1 as line_name from m_prd_mach a
-            inner join m_prd_line b ON b.line_id = a.line_id
-            order by line_name asc, mach_id asc ";
+    $sql = "select a.* FROM emte.m_mach a order by line_name asc, mach_id asc ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -222,14 +220,12 @@ class OrderRepair {
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "INSERT INTO emte.t_rpr_req (type1, sctn1, emp_jp, emp_mp, dept1, emp_dept, prob_dt, req_dt, req_content, time1, crt_by, date1, mach_id, mold_tx, mach_name, mach_vndr, prod_tx, line_code) "
+      $sql = "INSERT INTO emte.t_rpr_req (type1, sctn1, dept1, emp_dept, prob_dt, req_dt, req_content, time1, crt_by, date1, mach_id, mold_tx, mach_name, mach_vndr, prod_tx, line_code) "
               . "values (:type1, :sctn1, :emp_jp, :emp_mp, :dept1, :emp_dept, :prob_dt, :req_dt, :req_content, :time1, :crt_by, :date1, :mach_id, :mold_tx, :mach_name, :mach_vndr, :prod_tx, :line_code) ";
       $stmt = $conn->prepare($sql);
 
       $stmt->bindValue(":type1", $param["type1"], PDO::PARAM_STR);
       $stmt->bindValue(":sctn1", $param["sctn1"], PDO::PARAM_STR);
-      $stmt->bindValue(":emp_jp", $param["emp_jp"], PDO::PARAM_STR);
-      $stmt->bindValue(":emp_mp", $param["emp_mp"], PDO::PARAM_STR);
       $stmt->bindValue(":dept1", $param["dept1"], PDO::PARAM_STR);
       $stmt->bindValue(":emp_dept", $param["emp_dept"], PDO::PARAM_STR);
       $stmt->bindValue(":prob_dt", $param["prob_dt"], PDO::PARAM_STR);
@@ -268,8 +264,8 @@ class OrderRepair {
       $sql = "UPDATE emte.t_rpr_req SET "
               . "type1 = :type1, "
               . "sctn1 = :sctn1, "
-              . "emp_jp = :emp_jp, "
-              . "emp_mp = :emp_mp, "
+//              . "emp_jp = :emp_jp, "
+//              . "emp_mp = :emp_mp, "
               . "dept1 = :dept1, "
               . "emp_dept = :emp_dept, "
               . "prob_dt = :prob_dt, "
@@ -281,8 +277,6 @@ class OrderRepair {
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":type1", $param["type1"], PDO::PARAM_STR);
       $stmt->bindValue(":sctn1", $param["sctn1"], PDO::PARAM_STR);
-      $stmt->bindValue(":emp_jp", $param["emp_jp"], PDO::PARAM_STR);
-      $stmt->bindValue(":emp_mp", $param["emp_mp"], PDO::PARAM_STR);
       $stmt->bindValue(":dept1", $param["dept1"], PDO::PARAM_STR);
       $stmt->bindValue(":emp_dept", $param["emp_dept"], PDO::PARAM_STR);
       $stmt->bindValue(":prob_dt", $param["prob_dt"], PDO::PARAM_STR);
@@ -413,9 +407,9 @@ class OrderRepair {
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
       $sql = "INSERT INTO emte.t_rpr_act(
-              req_id, stop6, pot_bhy, cpn_bhy, cond_act, reason_1, reason_2, hndl_typ, hndl_det, cf_qas, cf_mac, cek_prd, cek_qas, cek_mte, dom_cause, respn, kprev, dt_recv, dt_rprs, dt_rprf, ln_stop, no_stop, wk1_tm, wk1_mp, wk2_tm, wk2_mp, wk3_tm, wk3_mp, wk4_tm, wk4_mp, wk5_tm, wk5_mp, wk6_tm, wk6_mp, knprob, prev_ir, prev_ac, prev_dt, prev_apr, prev_div, prev_sec)
+              req_id, stop6, pot_bhy, cpn_bhy, cond_act, reason_1, reason_2, hndl_typ, hndl_det, cf_qas, cf_mac, cek_prd, cek_qas, cek_mte, dom_cause, respn, kprev, dt_recv, dt_rprs, dt_rprf, ln_stop, no_stop, wk1_tm, wk1_mp, wk2_tm, wk2_mp, wk3_tm, wk3_mp, wk4_tm, wk4_mp, wk5_tm, wk5_mp, wk6_tm, wk6_mp, knprob, prev_ir, prev_ac, prev_dt, prev_apr, prev_div, prev_sec, emp_jp, emp_mp )
               VALUES (
-              :req_id, :stop6, :pot_bhy, :cpn_bhy, :cond_act, :reason_1, :reason_2, :hndl_typ, :hndl_det, :cf_qas, :cf_mac, :cek_prd, :cek_qas, :cek_mte, :dom_cause, :respn, :kprev, :dt_recv, :dt_rprs, :dt_rprf, :ln_stop, :no_stop, :wk1_tm, :wk1_mp, :wk2_tm, :wk2_mp, :wk3_tm, :wk3_mp, :wk4_tm, :wk4_mp, :wk5_tm, :wk5_mp, :wk6_tm, :wk6_mp, :knprob, :prev_ir, :prev_ac, :prev_dt, :prev_apr, :prev_div, :prev_sec)";
+              :req_id, :stop6, :pot_bhy, :cpn_bhy, :cond_act, :reason_1, :reason_2, :hndl_typ, :hndl_det, :cf_qas, :cf_mac, :cek_prd, :cek_qas, :cek_mte, :dom_cause, :respn, :kprev, :dt_recv, :dt_rprs, :dt_rprf, :ln_stop, :no_stop, :wk1_tm, :wk1_mp, :wk2_tm, :wk2_mp, :wk3_tm, :wk3_mp, :wk4_tm, :wk4_mp, :wk5_tm, :wk5_mp, :wk6_tm, :wk6_mp, :knprob, :prev_ir, :prev_ac, :prev_dt, :prev_apr, :prev_div, :prev_sec, :emp_jp, :emp_mp)";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":req_id", $param["req_id"], PDO::PARAM_STR);
       $stmt->bindValue(":stop6", $param["stop6"], PDO::PARAM_STR);
@@ -458,6 +452,8 @@ class OrderRepair {
       $stmt->bindValue(":prev_apr", $param["prev_apr"], PDO::PARAM_STR);
       $stmt->bindValue(":prev_div", $param["prev_div"], PDO::PARAM_STR);
       $stmt->bindValue(":prev_sec", $param["prev_sec"], PDO::PARAM_STR);
+      $stmt->bindValue(":emp_jp", $param["emp_jp"], PDO::PARAM_STR);
+      $stmt->bindValue(":emp_mp", $param["emp_mp"], PDO::PARAM_STR);
       if ($stmt->execute()) {
         $return["status"] = true;
         $act_id = $conn->lastInsertId();
@@ -486,9 +482,9 @@ class OrderRepair {
       $sql = "DELETE FROM emte.t_rpr_act WHERE req_id = '" . $param["req_id"] . "'";
       $conn->exec($sql);
       $sql = "INSERT INTO emte.t_rpr_act(act_id,
-              req_id, stop6, pot_bhy, cpn_bhy, cond_act, reason_1, reason_2, hndl_typ, hndl_det, cf_qas, cf_mac, cek_prd, cek_qas, cek_mte, dom_cause, respn, kprev, dt_recv, dt_rprs, dt_rprf, ln_stop, no_stop, wk1_tm, wk1_mp, wk2_tm, wk2_mp, wk3_tm, wk3_mp, wk4_tm, wk4_mp, wk5_tm, wk5_mp, wk6_tm, wk6_mp, knprob, prev_ir, prev_ac, prev_dt, prev_apr, prev_div, prev_sec)
+              req_id, stop6, pot_bhy, cpn_bhy, cond_act, reason_1, reason_2, hndl_typ, hndl_det, cf_qas, cf_mac, cek_prd, cek_qas, cek_mte, dom_cause, respn, kprev, dt_recv, dt_rprs, dt_rprf, ln_stop, no_stop, wk1_tm, wk1_mp, wk2_tm, wk2_mp, wk3_tm, wk3_mp, wk4_tm, wk4_mp, wk5_tm, wk5_mp, wk6_tm, wk6_mp, knprob, prev_ir, prev_ac, prev_dt, prev_apr, prev_div, prev_sec, emp_jp, emp_mp)
               OVERRIDING SYSTEM VALUE VALUES (:act_id,
-              :req_id, :stop6, :pot_bhy, :cpn_bhy, :cond_act, :reason_1, :reason_2, :hndl_typ, :hndl_det, :cf_qas, :cf_mac, :cek_prd, :cek_qas, :cek_mte, :dom_cause, :respn, :kprev, :dt_recv, :dt_rprs, :dt_rprf, :ln_stop, :no_stop, :wk1_tm, :wk1_mp, :wk2_tm, :wk2_mp, :wk3_tm, :wk3_mp, :wk4_tm, :wk4_mp, :wk5_tm, :wk5_mp, :wk6_tm, :wk6_mp, :knprob, :prev_ir, :prev_ac, :prev_dt, :prev_apr, :prev_div, :prev_sec)";
+              :req_id, :stop6, :pot_bhy, :cpn_bhy, :cond_act, :reason_1, :reason_2, :hndl_typ, :hndl_det, :cf_qas, :cf_mac, :cek_prd, :cek_qas, :cek_mte, :dom_cause, :respn, :kprev, :dt_recv, :dt_rprs, :dt_rprf, :ln_stop, :no_stop, :wk1_tm, :wk1_mp, :wk2_tm, :wk2_mp, :wk3_tm, :wk3_mp, :wk4_tm, :wk4_mp, :wk5_tm, :wk5_mp, :wk6_tm, :wk6_mp, :knprob, :prev_ir, :prev_ac, :prev_dt, :prev_apr, :prev_div, :prev_sec, :emp_jp, :emp_mp)";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":act_id", $param["act_id"], PDO::PARAM_STR);
       $stmt->bindValue(":req_id", $param["req_id"], PDO::PARAM_STR);
@@ -532,6 +528,8 @@ class OrderRepair {
       $stmt->bindValue(":prev_apr", $param["prev_apr"], PDO::PARAM_STR);
       $stmt->bindValue(":prev_div", $param["prev_div"], PDO::PARAM_STR);
       $stmt->bindValue(":prev_sec", $param["prev_sec"], PDO::PARAM_STR);
+      $stmt->bindValue(":emp_jp", $param["emp_jp"], PDO::PARAM_STR);
+      $stmt->bindValue(":emp_mp", $param["emp_mp"], PDO::PARAM_STR);
       if ($stmt->execute()) {
         $return["status"] = true;
         $act_id = $param["act_id"];

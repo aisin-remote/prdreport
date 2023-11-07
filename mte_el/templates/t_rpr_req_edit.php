@@ -104,51 +104,7 @@ and open the template in the editor.
                       </div>
                       <hr>
                       <h6>Departement Pelaksana</h6>
-                      <div class="form-group row">
-                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Leader/JP</label>
-                        <div class="col-lg-3 col-md-5 col-sm-12">
-                          <select name="emp_jp" class="form-control select2">
-                            <?php
-                            if (!empty($list_jp)) {
-                              foreach ($list_jp as $grp) {
-                                if ($grp["empid"] == $data["data"]["emp_jp"]) {
-                                  echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
-                                } else {
-                                  echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
-                                }
-                              }
-                            }
-                            if (!empty($list_ld)) {
-                              foreach ($list_ld as $grp) {
-                                if ($grp["empid"] == $data["data"]["emp_jp"]) {
-                                  echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
-                                } else {
-                                  echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
-                                }
-                              }
-                            }
-                            ?>
-                          </select>
-                        </div>
-                      </div>
-                      <div class="form-group row">
-                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Man Power</label>
-                        <div class="col-lg-3 col-md-5 col-sm-12">
-                          <select name="emp_mp" class="form-control select2">
-                            <?php
-                            if (!empty($list_mp)) {
-                              foreach ($list_mp as $grp) {
-                                if ($grp["empid"] == $data["data"]["emp_mp"]) {
-                                  echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
-                                } else {
-                                  echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
-                                }
-                              }
-                            }
-                            ?>
-                          </select>
-                        </div>
-                      </div>
+
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Departement Request</label>
                         <div class="col-lg-3 col-md-5 col-sm-12">
@@ -235,16 +191,16 @@ and open the template in the editor.
 
                       <div class="form-group row">
                         <label for="mach_id" class="col-form-label col-lg-2 col-md-3 col-sm-12 ">Mesin</label>
-                        <div class="col-lg-3 col-md-5 col-sm-12">
+                        <div class="col-lg-6 col-md-9 col-sm-12">
                           <select name="mach_id" id="mach_id" class="form-control select2" data-live-search="true">
                             <option value="" selected disabled>Select Mesin</option>
                             <?php
                             if (!empty($list_mach)) {
                               foreach ($list_mach as $row) {
                                 if ($row["mach_id"] == $data["data"]["mach_id"]) {
-                                  echo '<option value=' . $row["mach_id"] . ' selected>' . $row["line_name"] . ' - ' . $row["name1"] . '</option>';
+                                  echo '<option value=' . $row["mach_id"] . ' selected>' . $row["line_name"] . ' - ' . $row["mach_id"] . " - " . $row["name1"] . '</option>';
                                 } else {
-                                  echo '<option value=' . $row["mach_id"] . '>' . $row["line_name"] . ' - ' . $row["name1"] . '</option>';
+                                  echo '<option value=' . $row["mach_id"] . '>' . $row["line_name"] . ' - ' . $row["mach_id"] . " - " . $row["name1"] . '</option>';
                                 }
                                 ?>
                                 <?php
@@ -264,7 +220,7 @@ and open the template in the editor.
 
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Nama Mesin</label>
-                        <div class="col-lg-3 col-md-5 col-sm-12">
+                        <div class="col-lg-6 col-md-7 col-sm-12">
                           <input type="text" name="mach_name" id="mach_name" class="form-control"
                                  value="<?php echo $data["data"]["mach_name"]; ?>">
                         </div>

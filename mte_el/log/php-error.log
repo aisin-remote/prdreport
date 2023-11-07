@@ -40,3 +40,9 @@ DETAIL:  Column "act_id" is an identity column defined as GENERATED ALWAYS.
 HINT:  Use OVERRIDING SYSTEM VALUE to override.
 [26-Oct-2023 12:19:18 Asia/Jakarta] SQLSTATE[22007]: Invalid datetime format: 7 ERROR:  invalid input syntax for type timestamp: ""
 [26-Oct-2023 12:27:09 Asia/Jakarta] SQLSTATE[22P02]: Invalid text representation: 7 ERROR:  invalid input syntax for type double precision: ""
+[06-Nov-2023 16:46:45 Asia/Jakarta] SQLSTATE[42P01]: Undefined table: 7 ERROR:  missing FROM-clause entry for table "a"
+LINE 1: select a.* FROM emte.m_mach order by line_name asc, mach_id ...
+               ^
+[06-Nov-2023 16:46:49 Asia/Jakarta] SQLSTATE[42P01]: Undefined table: 7 ERROR:  missing FROM-clause entry for table "a"
+LINE 1: select a.* FROM emte.m_mach order by line_name asc, mach_id ...
+               ^
