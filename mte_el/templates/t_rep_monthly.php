@@ -146,7 +146,7 @@ and open the template in the editor.
                           <th colspan="2" class="align-middle text-center thead-color1">Konfirmasi Setelah
                             repair</th>
                           <th colspan="5" class="align-middle text-center thead-color1">Part yang rusak/di ganti</th>
-                          <th rowspan="2" class="align-middle text-center thead-color3">PENCEGAHAN TERJADI KEMBALI</th>
+                          <th colspan="6" class="align-middle text-center thead-color3">PENCEGAHAN TERJADI KEMBALI</th>
                         </tr>
                         <tr>
                           <th class="text-center align-middle thead-color1">Mulai</th>
@@ -158,6 +158,12 @@ and open the template in the editor.
                           <th class="text-center align-middle thead-color1">Maker</th>
                           <th class="text-center align-middle thead-color1">Status Part</th>
                           <th class="text-center align-middle thead-color1">Quantity</th>
+                          <th class="text-center align-middle thead-color3">Item Request</th>
+                          <th class="text-center align-middle thead-color3">Dept Request</th>
+                          <th class="text-center align-middle thead-color3">Content Jawaban</th>
+                          <th class="text-center align-middle thead-color3">Tanggal</th>
+                          <th class="text-center align-middle thead-color3">Divisi Pelaksana</th>
+                          <th class="text-center align-middle thead-color3">Section</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -200,6 +206,39 @@ and open the template in the editor.
                               . "<td class='text-center align-middle'>" . $list["dt_rprf"] . "</td>"
                               . "<td class='text-center align-middle'>" . $list["diff_format"] . "</td>"
                               . "<td class='text-center align-middle'>" . $list["diff_minutes"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["konv_stop"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["ln_stop"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["konv"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["not_stop"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["wk1_tm"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["wk1_mp"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["wk2_tm"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["wk2_mp"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["wk4_tm"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["wk4_mp"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["wk3_tm"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["wk3_mp"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["wk5_tm"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["wk5_mp"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["wk6_tm"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["wk6_mp"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["tot_waktu"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["tot_man_h"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["line_list"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["dom_name"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["qas"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["mac"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["part_name"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list[""] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list[""] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list[""] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["part_qty"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["prev_ir"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["prev_apr"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["prev_ac"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["prev_dt"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["prev_div"] . "</td>"
+                              . "<td class='text-center align-middle'>" . $list["prev_sec"] . "</td>"
                               . "</tr>";
                           }
                         } else {
@@ -224,30 +263,7 @@ and open the template in the editor.
   <?php include 'common/t_js.php'; ?>
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script>
-    $(document).ready(function () {
-      /*$("#data-table-x").DataTable({
-        stateSave: true,
-        order: [
-          [2, 'asc']
-        ],
-        dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
-          "<'row'<'col-sm-12'tr>>" +
-          "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
-        buttons: [{
-          extend: 'excel',
-          title: "master_menu",
-          className: 'btn btn-success btn-sm',
-          text: '<i class="material-icons">download</i>Download Excel'
-        },
-        {
-          className: 'btn btn-pale-green-outlined btn-sm',
-          text: '<i class="material-icons">filter_alt</i> Filter',
-          action: function () {
-            $('#modal_filter').modal("show");
-          }
-        }
-        ]
-      });*/
+    $(document).ready(function () {       /*$("#data-table-x").DataTable({         stateSave: true,         order: [           [2, 'asc']         ],         dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +           "<'row'<'col-sm-12'tr>>" +           "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",         buttons: [{           extend: 'excel',           title: "master_menu",           className: 'btn btn-success btn-sm',           text: '<i class="material-icons">download</i>Download Excel'         },         {           className: 'btn btn-pale-green-outlined btn-sm',           text: '<i class="material-icons">filter_alt</i> Filter',           action: function () {             $('#modal_filter').modal("show");           }         }         ]       });*/
     });
     $(".datepicker").flatpickr({
       plugins: [

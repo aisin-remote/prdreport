@@ -25,7 +25,10 @@ class Report
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT a.*, b.*, c.name1 as type_name, d.name1 as sctn_name, e.name1 as dept_name, f.name1 as time_name, g.name1 as stop_name, STRING_AGG(i.name1, ', ') as rclas_list, STRING_AGG(j.name1, ', ') as line_list, STRING_AGG(k.name1, ', ') as pic_list, l.name1 as handle_name, m.name1 as resp_name, n.name1 as kprev_name, TO_CHAR(b.dt_recv, 'DD-MM-YYYY HH24:MI:SS') as dt_recv, TO_CHAR(b.dt_rprs, 'HH24:MI') as dt_rprs, TO_CHAR(b.dt_rprf, 'HH24:MI') as dt_rprf
+    $sql = "SELECT a.*, b.*, c.name1 as type_name, d.name1 as sctn_name, e.name1 as dept_name, f.name1 as time_name, g.name1 as stop_name, STRING_AGG(i.name1, ', ') as rclas_list, STRING_AGG(j.name1, ', ') as line_list, STRING_AGG(k.name1, ', ') as pic_list, l.name1 as handle_name, m.name1 as resp_name, n.name1 as kprev_name, TO_CHAR(b.dt_recv, 'DD-MM-YYYY HH24:MI:SS') as dt_recv, TO_CHAR(b.dt_rprs, 'HH24:MI') as dt_rprs, TO_CHAR(b.dt_rprf, 'HH24:MI') as dt_rprf, o.name1 as dom_name,
+    (select string_agg(name1, ', ') from emte.t_rpr_act_spr where act_id = b.act_id) as part_name,
+    (select string_agg(ty_new, ', ') from emte.t_rpr_act_spr where act_id = b.act_id) as part_stats,
+    (select string_agg(qty::varchar, ', ') from emte.t_rpr_act_spr where act_id = b.act_id) as part_qty
     FROM emte.t_rpr_req a 
     LEFT JOIN emte.t_rpr_act b ON a.req_id = b.req_id 
     LEFT JOIN emte.m_type1 c ON a.type1 = c.type1 AND c.colgrp = 'req_type1' 
@@ -40,8 +43,9 @@ class Report
     LEFT JOIN emte.m_type1 l ON b.hndl_typ = l.type1 AND l.colgrp = 'act_hndty'
     LEFT JOIN emte.m_type1 m ON b.respn = m.type1 AND m.colgrp = 'act_resp'
     LEFT JOIN emte.m_type1 n ON b.kprev = n.type1 AND n.colgrp = 'act_koprv'
+    LEFT JOIN emte.m_type1 o ON b.dom_cause = o.type1 AND o.colgrp = 'act_dcaus'
     WHERE TO_CHAR(a.crt_dy, 'MM-YYYY') = '$month' 
-    GROUP BY a.req_id, b.act_id, c.name1, d.name1, e.name1, f.name1, g.name1, l.name1, m.name1, n.name1
+    GROUP BY a.req_id, b.act_id, c.name1, d.name1, e.name1, f.name1, g.name1, l.name1, m.name1, n.name1, o.name1
     ORDER BY a.crt_dy ASC ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
@@ -69,6 +73,45 @@ class Report
 
         $row["diff_minutes"] = $time_difference;
         $row["diff_format"] = $result_time;
+
+        //Konversi stop
+        if (!empty($row["ln_stop"])) {
+          $row["konv_stop"] = "Line Stop";
+        } else {
+          $row["konv_stop"] = "Tidak Line Stop";
+        }
+
+        //Konversi
+        if ($row["ln_stop"] >= "0" && $row["ln_stop"] < "30") {
+          $row["konv"] = "1";
+        } elseif ($row["ln_stop"] >= "30" && $row["ln_stop"] < "60") {
+          $row["konv"] = "2";
+        } elseif ($row["ln_stop"] >= "60" && $row["ln_stop"] < "120") {
+          $row["konv"] = "3";
+        } elseif ($row["ln_stop"] >= "120") {
+          $row["konv"] = "4";
+        }
+
+        //Tidak Stop
+        $row["not_stop"] = intval($row["diff_minutes"]) - intval($row["ln_stop"]);
+
+        //Total Waktu
+        $row["tot_waktu"] = $row["wk1_tm"] + $row["wk2_tm"] + $row["wk3_tm"] + $row["wk4_tm"] + $row["wk5_tm"] + $row["wk6_tm"];
+
+        //Total man hours
+        $row["tot_man_h"] = ($row["wk1_tm"] * $row["wk1_mp"]) + ($row["wk2_tm"] * $row["wk2_mp"]) + ($row["wk3_tm"] * $row["wk3_mp"]) + ($row["wk4_tm"] * $row["wk4_mp"]) + ($row["wk5_tm"] * $row["wk5_mp"]) + ($row["wk6_tm"] * $row["wk6_mp"]);
+
+        //konfirmasi setelah repair
+        if (!empty($row["cf_qas"])) {
+          $row["qas"] = "Need";
+        } else {
+          $row["qas"] = "No Need";
+        }
+        if (!empty($row["cf_mac"])) {
+          $row["mac"] = "Need";
+        } else {
+          $row["mac"] = "No Need";
+        }
 
         $return[] = $row;
       }
