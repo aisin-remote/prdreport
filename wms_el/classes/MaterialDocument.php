@@ -1,11 +1,12 @@
 <?php
 
 class MaterialDocument {
+
   //put your code here
   public function generateID() {
     $return = null;
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT CAST (COALESCE (MAX (mblnr), to_char(current_timestamp, 'YYYYMMDD')||'0000000') AS bigint)+1 AS lastid 
+    $sql = "SELECT CAST (COALESCE (MAX (mblnr), to_char(current_timestamp, 'YYYYMMDD')||'0000000') AS bigint)+1 AS lastid
             FROM wms.t_mkpf WHERE mblnr LIKE to_char(current_timestamp, 'YYYYMMDD')||'%'";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
@@ -17,34 +18,45 @@ class MaterialDocument {
     $conn = null;
     return $return;
   }
-  
-  public function getList($budat_from = null, $budat_to = null, $matnr = null, $werks = null, $lgort = null, $type = null, $matkl = null) {
+
+  public function getList($budat_from = null, $budat_to = null, $matnr = null, $werks = null, $lgort = null, $type = null, $matkl = null, $bwart = null, $shkzg = null, $is_delivery = null) {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT TO_CHAR(a.budat,'DD-MM-YYYY') as posting_date, TO_CHAR(a.crt_dt,'HH24:MI:SS') as posting_time, a.*, i.*, b.*, b.name1 as maktx, c.name1 as plant_name, d.name1 as sloc_name FROM wms.t_mkpf a "
+    $sql = "SELECT TO_CHAR(a.budat,'DD-MM-YYYY') as posting_date, TO_CHAR(a.crt_dt,'HH24:MI:SS') as posting_time, a.*, i.*, b.*, b.name1 as maktx, c.name1 as plant_name, d.name1 as sloc_name "
+            . "FROM wms.t_mkpf a "
             . "INNER JOIN wms.t_mseg i ON i.mblnr = a.mblnr AND i.mjahr = a.mjahr "
             . "INNER JOIN wms.m_mara b ON b.matnr = i.matnr "
             . "INNER JOIN wms.m_werks c ON c.werks = i.werks "
             . "INNER JOIN wms.m_lgort d ON d.werks = i.werks AND d.lgort = i.lgort "
             . "WHERE 1=1 ";
-    if(!empty($budat_from)&&!empty($budat_to)) {
+    if (!empty($budat_from) && !empty($budat_to)) {
       $sql .= " AND a.budat between '$budat_from' AND '$budat_to' ";
     }
-    if(!empty($matnr)) {
+    if (!empty($matnr)) {
       $sql .= " AND i.matnr = '$matnr' ";
     }
-    if(!empty($werks)) {
+    if (!empty($werks)) {
       $sql .= " AND i.werks = '$werks' ";
     }
-    if(!empty($lgort)) {
+    if (!empty($lgort)) {
       $sql .= " AND i.lgort = '$lgort' ";
     }
-    if(!empty($type)) {
+    if (!empty($type)) {
       $sql .= " AND b.mtart = '$type' ";
     }
-    if(!empty($matkl)) {
+    if (!empty($matkl)) {
       $sql .= " AND b.matkl = '$matkl' ";
     }
+    if (!empty($bwart)) {
+      $sql .= " AND i.bwart = '$bwart' ";
+    }
+    if (!empty($shkzg)) {
+      $sql .= " AND i.shkzg = '$shkzg' ";
+    }
+    if ($is_delivery == "Y") {
+      $sql .= " AND i.lifnr is not null ";
+    }
+
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -55,7 +67,7 @@ class MaterialDocument {
     $conn = null;
     return $return;
   }
-  
+
   public function insertHeader($param = array()) {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -67,7 +79,7 @@ class MaterialDocument {
     $stmt->bindValue(":budat", $param["budat"], PDO::PARAM_STR);
     $stmt->bindValue(":crt_by", $param["crt_by"], PDO::PARAM_STR);
     $stmt->bindValue(":xblnr", $param["xblnr"], PDO::PARAM_STR);
-    if($stmt->execute()) {
+    if ($stmt->execute()) {
       $return["status"] = true;
     } else {
       $error = $stmt->errorInfo();
@@ -79,12 +91,12 @@ class MaterialDocument {
     $conn = null;
     return $return;
   }
-  
+
   public function insertItem($param = array()) {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "INSERT INTO wms.t_mseg (mblnr,mjahr,mblpo,matnr,bwart,shkzg,menge,werks,lgort,charg,ebeln,aufnr, vbeln, lifnr) "
-            . "VALUES (:mblnr,:mjahr,:mblpo,:matnr,:bwart,:shkzg,:menge,:werks,:lgort,:charg,:ebeln,:aufnr, '".$param["vbeln"]."','".$param["lifnr"]."')";
+            . "VALUES (:mblnr,:mjahr,:mblpo,:matnr,:bwart,:shkzg,:menge,:werks,:lgort,:charg,:ebeln,:aufnr, '" . $param["vbeln"] . "','" . $param["lifnr"] . "')";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":mblnr", $param["mblnr"], PDO::PARAM_STR);
     $stmt->bindValue(":mjahr", $param["mjahr"], PDO::PARAM_STR);
@@ -98,7 +110,7 @@ class MaterialDocument {
     $stmt->bindValue(":charg", $param["charg"], PDO::PARAM_STR);
     $stmt->bindValue(":ebeln", $param["ebeln"], PDO::PARAM_STR);
     $stmt->bindValue(":aufnr", $param["aufnr"], PDO::PARAM_STR);
-    if($stmt->execute()) {
+    if ($stmt->execute()) {
       $return["status"] = true;
     } else {
       $error = $stmt->errorInfo();
@@ -110,16 +122,16 @@ class MaterialDocument {
     $conn = null;
     return $return;
   }
-  
-  public function rollBackMaterialDocument($mblnr,$mjahr) {
-    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);    
+
+  public function rollBackMaterialDocument($mblnr, $mjahr) {
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $conn->setAttribute(PDO::ATTR_EMULATE_PREPARES, 1);
-    
+
     $sql = "DELETE FROM wms.t_mkpf WHERE mblnr = '$mblnr' AND mjahr = '$mjahr'; "
             . "DELETE FROM wms.t_mseg WHERE mblnr = '$mblnr' AND mjahr = '$mjahr'; ";
     $conn->exec($sql);
   }
-  
+
   public function getById($mblnr, $mjahr) {
     //select header
     $return = [];
@@ -133,7 +145,7 @@ class MaterialDocument {
         $mkpf = $row;
       }
     }
-    
+
     $sql = "SELECT a.*, b.name1 as maktx, c.name1 as plant_name, d.name1 as sloc_name FROM wms.t_mseg a "
             . "INNER JOIN wms.m_mara b ON b.matnr = a.matnr "
             . "INNER JOIN wms.m_werks c ON c.werks = a.werks "
@@ -145,7 +157,7 @@ class MaterialDocument {
         $mseg[] = $row;
       }
     }
-    
+
     $return["mkpf"] = $mkpf;
     $return["mseg"] = $mseg;
     unset($mkpf);
@@ -154,8 +166,8 @@ class MaterialDocument {
     $conn = null;
     return $return;
   }
-  
-  public function isReversed($mblnr,$mjahr) {
+
+  public function isReversed($mblnr, $mjahr) {
     $return = 0;
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT count(*) as cnt FROM wms.t_mkpf WHERE xblnr = '$mblnr' AND mjahr = '$mjahr'";
