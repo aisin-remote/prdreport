@@ -1,10 +1,9 @@
 <?php
 
-class User
-{
+class User {
+
   //put your code here
-  public function getById($usrid)
-  {
+  public function getById($usrid) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM m_user a WHERE UPPER(a.usrid) = :usrid";
@@ -20,8 +19,7 @@ class User
     return $return;
   }
 
-  public function getList()
-  {
+  public function getList() {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, (select string_agg(roleid, ' , ') from m_user_role where usrid = a.usrid and app_id = '" . APP . "') as roles FROM m_user a";
@@ -45,8 +43,7 @@ class User
     return $return;
   }
 
-  public function login($userid, $userpw)
-  {
+  public function login($userid, $userpw) {
     $return = array();
     if (empty($userid) || empty($userpw)) {
       $return["status"] = false;
@@ -90,8 +87,7 @@ class User
     return $return;
   }
 
-  public function insert($data = array())
-  {
+  public function insert($data = array()) {
     $return = array();
     if (empty($data)) {
       $return["status"] = false;
@@ -99,7 +95,7 @@ class User
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
       $sql = "INSERT INTO m_user (usrid,usrpw,name1,phone,stats,crt_by,crt_dt,lifnr, ttd) "
-        . "values (:usrid,:usrpw,:name1,:phone,'A',:crt_by,CURRENT_TIMESTAMP,:lifnr,:ttd)";
+              . "values (:usrid,:usrpw,:name1,:phone,'A',:crt_by,CURRENT_TIMESTAMP,:lifnr,:ttd)";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":usrid", strtoupper($data["usrid"]), PDO::PARAM_STR);
       $stmt->bindValue(":usrpw", password_hash($data["usrpw"], PASSWORD_DEFAULT), PDO::PARAM_STR);
@@ -126,8 +122,7 @@ class User
     return $return;
   }
 
-  public function update($data = array())
-  {
+  public function update($data = array()) {
     $return = array();
     if (empty($data["usrid"])) {
       $return["status"] = false;
@@ -144,7 +139,7 @@ class User
       if (!empty($data["stats"])) {
         $sql .= " , stats = '" . $data["stats"] . "' ";
       }
-      if(!empty($data["foto_ktp"])) {
+      if (!empty($data["foto_ktp"])) {
         $sql .= " , ttd = '" . $data["foto_ktp"] . "' ";
       }
 
@@ -169,8 +164,7 @@ class User
     return $return;
   }
 
-  public function updateProfile($data = array())
-  {
+  public function updateProfile($data = array()) {
     $return = array();
     if (empty($data["usrid"])) {
       $return["status"] = false;
@@ -201,8 +195,7 @@ class User
     return $return;
   }
 
-  public function insertUserRole($userid, $data)
-  {
+  public function insertUserRole($userid, $data) {
     $return = array();
     if (empty($userid) || empty($data)) {
       $return["status"] = false;
@@ -231,8 +224,7 @@ class User
     return $return;
   }
 
-  public function deleteUserRole($userid)
-  {
+  public function deleteUserRole($userid) {
     $return = array();
     if (empty($userid)) {
       $return["status"] = false;
@@ -254,15 +246,14 @@ class User
     return $return;
   }
 
-  public function getMenuByUser($usrid)
-  {
+  public function getMenuByUser($usrid) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "select distinct a.menuid, b.name1, b.groupid, b.sort1, c.usrid 
-            from m_role_menu a 
-            inner join m_menu b on b.menuid = a.menuid AND b.app_id = '" . APP . "' 
-            inner join m_user_role c on c.roleid = a.roleid AND c.app_id = '" . APP . "' 
-            where UPPER(c.usrid) = '" . strtoupper($usrid) . "' AND a.app_id = '" . APP . "' 
+    $sql = "select distinct a.menuid, b.name1, b.groupid, b.sort1, c.usrid
+            from m_role_menu a
+            inner join m_menu b on b.menuid = a.menuid AND b.app_id = '" . APP . "'
+            inner join m_user_role c on c.roleid = a.roleid AND c.app_id = '" . APP . "'
+            where UPPER(c.usrid) = '" . strtoupper($usrid) . "' AND a.app_id = '" . APP . "'
             ORDER by sort1 ASC";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
@@ -276,16 +267,15 @@ class User
     return $return;
   }
 
-  public function getMenuGroupByUser($usrid)
-  {
+  public function getMenuGroupByUser($usrid) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "select pval1 as groupid, pval2 as groupdsc from m_param 
-            where pid = 'MENUGROUP' AND pval3 = '" . APP . "' and pval1 in (select b.groupid 
-            from m_role_menu a 
-            inner join m_menu b on b.menuid = a.menuid AND b.app_id = '" . APP . "' 
-            inner join m_user_role c on c.roleid = a.roleid AND c.app_id = '" . APP . "' 
-            where UPPER(c.usrid) = '" . strtoupper($usrid) . "' ) 
+    $sql = "select pval1 as groupid, pval2 as groupdsc from m_param
+            where pid = 'MENUGROUP' AND pval3 = '" . APP . "' and pval1 in (select b.groupid
+            from m_role_menu a
+            inner join m_menu b on b.menuid = a.menuid AND b.app_id = '" . APP . "'
+            inner join m_user_role c on c.roleid = a.roleid AND c.app_id = '" . APP . "'
+            where UPPER(c.usrid) = '" . strtoupper($usrid) . "' )
             ORDER by seq ASC";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
@@ -298,8 +288,7 @@ class User
     return $return;
   }
 
-  public function getUserRole($id)
-  {
+  public function getUserRole($id) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM m_user_role WHERE UPPER(usrid) = :id and app_id = '" . APP . "' ";
@@ -318,8 +307,7 @@ class User
     return $return;
   }
 
-  public function isExist($usrid)
-  {
+  public function isExist($usrid) {
     $return = false;
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT count(*) as cnt FROM m_user WHERE UPPER(usrid) = :id";
@@ -339,19 +327,45 @@ class User
     return $return;
   }
 
-  /*public function getVendorID($id) {
+  /* public function getVendorID($id) {
     $return = null;
     $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
     $sql = "SELECT lifnr FROM m_user a WHERE UPPER(a.usrid) = :usrid";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":usrid", strtoupper($id), PDO::PARAM_STR);
     if($stmt->execute()) {
-      while($row = $stmt->fetch(PDO::FETCH_ASSOC)) { 
-        $return = $row["lifnr"];
-      }
+    while($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+    $return = $row["lifnr"];
+    }
     }
     $stmt = null;
     $conn = null;
     return $return;
-  }*/
+    } */
+
+  public function generateToken($userid) {
+    $return = array();
+    if (empty($userid)) {
+      $return["status"] = false;
+      $return["msg"] = "ID Empty";
+    } else {
+      $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+      $today = date("Y-m-d H:i:s");
+      $token = md5($userid . $today);
+      $sql = "UPDATE m_user SET access_token = :token WHERE UPPER(usrid) = :id";
+      $stmt = $conn->prepare($sql);
+      $stmt->bindValue(":token", strtoupper($token), PDO::PARAM_STR);
+      $stmt->bindValue(":id", strtoupper($userid), PDO::PARAM_STR);
+      if ($stmt->execute()) {
+        $return["status"] = true;
+      } else {
+        $return["status"] = false;
+        $error = $stmt->errorInfo();
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      }
+      $stmt = null;
+      $conn = null;
+    }
+    return $return;
+  }
 }

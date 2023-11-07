@@ -1,0 +1,56 @@
+<?php
+
+if ($action == "api_preventive") {
+  $return = array();
+
+  $headers = apache_request_headers();
+  $token = $headers["access-token"];
+
+  if (empty($token)) {
+    $return["status"] = false;
+    $return["message"] = "Authorization Failed";
+    echo json_encode($return);
+    die();
+  }
+
+  $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+
+  //cek auuthorization
+  $sql = "SELECT usrid FROM m_user WHERE access_token = '$token'";
+  $stmt = $conn->prepare($sql);
+  $userid = "";
+  if ($stmt->execute()) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $userid = $row["usrid"];
+    }
+  }
+
+  if (empty($userid)) {
+    $return["status"] = false;
+    $return["message"] = "Authorization Failed";
+    echo json_encode($return);
+    die();
+  }
+
+  $prev_id = $_REQUEST["preventive_id"];
+  $date1 = $_REQUEST["date_time"];
+  $line_code = $_REQUEST["line_code"];
+  $sql = "INSERT INTO emte.t_prev (prev_id,date1,line_code) VALUES (:prev_id, :date1, :line_code)";
+  $stmt = $conn->prepare($sql);
+
+  $stmt->bindValue(":prev_id", $prev_id, PDO::PARAM_STR);
+  $stmt->bindValue(":date1", $date1, PDO::PARAM_STR);
+  $stmt->bindValue(":line_code", $line_code, PDO::PARAM_STR);
+  if ($stmt->execute()) {
+    $return["status"] = true;
+    $return["message"] = "Data Saved";
+  } else {
+    $return["status"] = false;
+    $error = $stmt->errorInfo();
+    $return["message"] = trim(str_replace("\n", " ", $error[2]));
+  }
+
+  echo json_encode($return);
+  die();
+}
+?>
