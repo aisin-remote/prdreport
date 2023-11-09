@@ -50,7 +50,7 @@ and open the template in the editor.
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Template</label>
                         <div class="col-lg-5 col-md-5 col-sm-12">
-                          <textarea class="form-control" rows="15"><?= $data["data"]["text1"] ?></textarea>
+                          <textarea name="text1" class="form-control" rows="15"><?= $data["data"]["text1"] ?></textarea>
                         </div>
                       </div>
 

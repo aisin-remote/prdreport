@@ -104,8 +104,8 @@ and open the template in the editor.
         $("#data-table-x").DataTable({
           stateSave: true,
           dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
-                  "<'row'<'col-sm-12'tr>>" +
-                  "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+            "<'row'<'col-sm-12'tr>>" +
+            "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
           buttons: [{
               extend: 'excel',
               title: "master_menu",
@@ -128,7 +128,7 @@ and open the template in the editor.
       function resetPrinter(printer_ip, printer_port) {
         $.ajax({
           type: "POST",
-          url: "reset_zebra_printer",
+          url: "?action=reset_zebra_printer",
           crossDomain: true,
           data: {
             ip_addr: printer_ip,
@@ -160,7 +160,7 @@ and open the template in the editor.
       function testPrinter(printer_ip, printer_port) {
         $.ajax({
           type: "POST",
-          url: "test_zebra_printer",
+          url: "?action=test_zebra_printer",
           crossDomain: true,
           data: {
             ip_addr: printer_ip,
