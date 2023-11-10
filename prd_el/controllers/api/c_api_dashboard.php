@@ -136,6 +136,9 @@ if ($action == "api_dashboard_adn") {
     $i = 0;
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
       $eff_sum = round((($row["prd_qty"] * $row["cctime"] / $row["per_jam"]) / $row["prd_time"]) * 100, 2);
+      if ($eff_sum > 100) {
+        $eff_sum = 100;
+      }
       $data_eff_sum[] = $eff_sum;
       $data_ril_sum[] = round((($row["ril_qty"] * $row["cctime"] / $row["per_jam"]) / $row["prd_time"]) * 100, 2);
       $data_rol_sum[] = round((($row["rol_qty"] * $row["cctime"] / $row["per_jam"]) / $row["prd_time"]) * 100, 2);
@@ -427,6 +430,9 @@ if ($action == "dashboard_line") {
     }
     $dandori = $stop_dandori * 60;
     $eff = round((($prd_qty * $cctime / 60) / ($diff / 60)) * 100, 1);
+    if ($eff > 100) {
+      $eff = 100;
+    }
   } else {
     //berarti production belum dibuat
   }
@@ -692,6 +698,9 @@ if ($action == "api_dashboard_adn_single") {
     $dandori = $stop_dandori * 60;
     $dandori_pc = round(($dandori / $diff * 100), 0, PHP_ROUND_HALF_UP);
     $eff = round((($prd_qty * $cctime / 60) / ($diff / 60)) * 100, 1);
+    if ($eff > 100) {
+      $eff = 100;
+    }
   }
   $query_dt = "select TO_CHAR(current_timestamp, 'Day, DD-MM-YYYY') as date, TO_CHAR(current_timestamp, 'HH24.MI AM') as time";
   $stmt = $conn->prepare($query_dt);
