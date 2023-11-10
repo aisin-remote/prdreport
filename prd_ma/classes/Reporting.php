@@ -58,7 +58,8 @@ class Reporting
         round((t.prd_qty * t.cctime / 60 / t.prd_time * 100)::numeric, 2) as eff from 
         (select TO_CHAR(a.prd_dt, 'YYYY') as prd_year, TO_CHAR(a.prd_dt,'MM') as prd_month, f.pval1,
         a.prd_dt, a.line_id, b.name1 as line_name, a.shift, d.name1 as ld_name, e.name1 as jp_name,
-        AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as prd_qty
+        AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as prd_qty, coalesce(sum(a.wip),0) as wip,
+         sum((select coalesce(sum(stop_time),0) FROM mach.t_prd_daily_stop s inner join mach.m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_MACH' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'U' )) as loss_time
         from mach.t_prd_daily_i a 
         inner join mach.m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'MCH'
         inner join mach.t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
@@ -103,23 +104,33 @@ class Reporting
                 $prd_time = floatval($row["prd_time"]);
                 $ril = $row["ng_ril"];
                 $rol = $row["ng_rol"];
+                $losstime = $row["loss_time"];
+                $wip = $row["wip"];
 
                 $persen_ril = $ril * $cctime / 60 / $row["prd_time"] * 100;
                 $roundril = round($persen_ril, 2);
                 $persen_rol = $rol * $cctime / 60 / $row["prd_time"] * 100;
                 $roundrol = round($persen_rol, 2);
-
+                $loss_persen = $losstime / $row["prd_time"] * 100;
+                $roundloss = round($loss_persen, 2);
+                $persen_wip = $wip * $cctime / 60 / $row["prd_time"] * 100;
+                $roundwip = round($persen_wip, 2);
+                $total = round($row["eff"] + $roundloss + $roundril + $roundrol + $roundwip, 2);
+                
                 if ($prd_time == 0) {
                     $efficiency = 0;
                 } else {
                     $efficiency = ($prd_qty * ($cctime / 60)) / $prd_time;
                 }
-
+                
                 $roundEff = round($efficiency, 3);
                 $totalEff = $roundEff * 100;
 
                 $row["ril%"] = $roundril;
                 $row["rol%"] = $roundrol;
+                $row["total%"] = $total;
+                $row["loss%"] = $roundloss;
+                $row["wip%"] = $roundwip;
                 // $row["eff"] = $totalEff;
                 $return[] = $row;
             }

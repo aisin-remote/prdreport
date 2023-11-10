@@ -28,6 +28,8 @@ if ($action == "rep_prev_plan") {
         $row["status"] = "Accepted";
       } else if ($row["stats"] == "R") {
         $row["status"] = "Rescheduled";
+      } else if ($row["stats"] == "C") {
+        $row["status"] = "Confirmed";
       }
       $list[] = $row;
     }

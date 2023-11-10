@@ -68,8 +68,10 @@ and open the template in the editor.
                           <th class="text-center align-middle text-nowrap">Prod. Qty</th>
                           <th class="text-center align-middle text-nowrap">NG Qty</th>
                           <th class="text-center align-middle text-nowrap">Lost Time(m)</th>
+                          <th class="text-center align-middle text-nowrap">Lost Time(%)</th>
                           <th class="text-center align-middle text-nowrap">RIL (%)</th>
                           <th class="text-center align-middle text-nowrap">ROL (%)</th>
+                          <th class="text-center align-middle text-nowrap">WIP (%)</th>
                           <th class="text-center align-middle text-nowrap">Efficiency (%)</th>
                           <th class="text-center align-middle text-nowrap">Details</th>
                         </tr>
@@ -88,9 +90,11 @@ and open the template in the editor.
                               . "<td class='text-center pr-3 align-middle text-nowrap'>" . $list["prd_qty"] . "</td>"
                               . "<td class='text-center pr-3 align-middle text-nowrap'>" . $list["ng_tot"] . "</td>"
                               . "<td class='text-center pr-3 align-middle text-nowrap'>" . $list["stop_time"] . "</td>"
+                              . "<td class='text-center pr-3 align-middle text-nowrap'>" . $list["loss%"] . "</td>"
                               . "<td class='text-center pr-3 align-middle text-nowrap'>" . $list["ril%"] . "</td>"
                               . "<td class='text-center pr-3 align-middle text-nowrap'>" . $list["rol%"] . "</td>"
-                              . "<td class='text-center pr-3 align-middle text-nowrap'>" . $list["eff"] . "</td>"
+                              . "<td class='text-center pr-3 align-middle text-nowrap'>" . $list["wip%"] . "</td>"
+                              . "<td class='text-center pr-3 align-middle text-nowrap'>" . $list["total%"] . "</td>"
                               . "<td class='text-center pr-3'>"
                               . "<a href='?action=$action&id=" . $list["line_id"] . "&id2=" . $list["prd_dt"] . "&id3=" . $list["shift"] . "&step=2" . "' class='btn btn-outline-dark btn-xs text-center mb-1'><i class='material-icons'>visibility</i> </a>"
                               . "</td>"
@@ -203,7 +207,7 @@ and open the template in the editor.
           className: 'btn btn-pale-green btn-sm',
           text: '<i class="material-icons">download</i>Download Excel',
           exportOptions: {
-            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
           }
         },
         {
