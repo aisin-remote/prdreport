@@ -263,8 +263,22 @@ and open the template in the editor.
   <?php include 'common/t_js.php'; ?>
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script>
-    $(document).ready(function () {       /*$("#data-table-x").DataTable({         stateSave: true,         order: [           [2, 'asc']         ],         dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +           "<'row'<'col-sm-12'tr>>" +           "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",         buttons: [{           extend: 'excel',           title: "master_menu",           className: 'btn btn-success btn-sm',           text: '<i class="material-icons">download</i>Download Excel'         },         {           className: 'btn btn-pale-green-outlined btn-sm',           text: '<i class="material-icons">filter_alt</i> Filter',           action: function () {             $('#modal_filter').modal("show");           }         }         ]       });*/
+    $(document).ready(function () {
+      $("#data-table-x").DataTable({
+        stateSave: true,
+        order: [[2, 'asc']],
+        dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" + "<'row'<'col-sm-12'tr>>" + "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+        buttons: [
+          {
+            extend: 'excel',
+            title: "Monthly Problem",
+            className: 'btn btn-success btn-sm',
+            text: '<i class="material-icons">download</i>Download Excel'
+          },
+        ]
+      });
     });
+
     $(".datepicker").flatpickr({
       plugins: [
         new monthSelectPlugin({
