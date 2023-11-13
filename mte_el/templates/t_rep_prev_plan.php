@@ -109,7 +109,7 @@ and open the template in the editor.
                 </div>
                 <label for="date_to" class="col-sm-3 col-form-label">To</label>
                 <div class="col-sm-3">
-                  <input type="text" id="date_to" name="date_to" class="form-control datepicker" value="<?= $date_from ?>">
+                  <input type="text" id="date_to" name="date_to" class="form-control datepicker" value="<?= $date_to ?>">
                 </div>
               </div>
             </div>

@@ -81,7 +81,7 @@ class Whatsapp {
 
     $response = curl_exec($curl);
     $err = curl_error($curl);
-
+    $this->writeLog($response);
     curl_close($curl);
 
     return json_decode($response)->status; /* sent || error */
@@ -115,11 +115,19 @@ class Whatsapp {
   }
 
   public function writeLog($message) {
-    $myFile = dirname(__FILE__) . "/whatsapp.log";
-    $str_log = $message . "\n";
-    $fh = fopen($myFile, 'a');
-    fwrite($fh, $str_log);
-    fclose($fh);
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "INSERT INTO emte.t_wa_log (text1) values (:message)";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(":message", $message, PDO::PARAM_STR);
+    if ($stmt->execute()) {
+      $return["status"] = true;
+    } else {
+      $error = $stmt->errorInfo();
+      $return["status"] = false;
+      $return["message"] = trim(str_replace("\n", " ", $error[2]));
+    }
+    $stmt = null;
+    $conn = null;
   }
 }
 

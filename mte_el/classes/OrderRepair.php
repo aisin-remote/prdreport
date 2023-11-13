@@ -221,7 +221,7 @@ class OrderRepair {
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
       $sql = "INSERT INTO emte.t_rpr_req (type1, sctn1, dept1, emp_dept, prob_dt, req_dt, req_content, time1, crt_by, date1, mach_id, mold_tx, mach_name, mach_vndr, prod_tx, line_code) "
-              . "values (:type1, :sctn1, :emp_jp, :emp_mp, :dept1, :emp_dept, :prob_dt, :req_dt, :req_content, :time1, :crt_by, :date1, :mach_id, :mold_tx, :mach_name, :mach_vndr, :prod_tx, :line_code) ";
+              . "values (:type1, :sctn1, :dept1, :emp_dept, :prob_dt, :req_dt, :req_content, :time1, :crt_by, :date1, :mach_id, :mold_tx, :mach_name, :mach_vndr, :prod_tx, :line_code) ";
       $stmt = $conn->prepare($sql);
 
       $stmt->bindValue(":type1", $param["type1"], PDO::PARAM_STR);
@@ -242,6 +242,7 @@ class OrderRepair {
       $stmt->bindValue(":line_code", $param["line_code"], PDO::PARAM_STR);
       if ($stmt->execute()) {
         $return["status"] = true;
+        $return["id"] = $conn->lastInsertId();
       } else {
         $error = $stmt->errorInfo();
         $return["status"] = false;

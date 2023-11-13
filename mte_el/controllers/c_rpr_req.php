@@ -5,6 +5,8 @@ if ($action == "t_rpr_req") {
   $template["menu"] = "Order Repair Request";
   $class = new OrderRepair();
   $cManPower = new ManPower();
+  $whatsapp = new Whatsapp();
+  $cNumber = new BroadcastNumber();
   $data = [];
   if (isset($_GET["id"])) {
     $id = $_GET["id"];
@@ -19,6 +21,29 @@ if ($action == "t_rpr_req") {
         $save = $class->updateRequest($param);
       }
       if ($save["status"] == true) {
+        if ($id == "0") {
+          //mulai kirim whatsapp
+          $confirm_link = (empty($_SERVER['HTTPS']) ? 'http' : 'https') . "://$_SERVER[HTTP_HOST]/mte_el/?action=$action&id=" . $save["id"] . "&confirm=true";
+          $message = "*PT. Aisin Indonesia Automotive*" . PHP_EOL
+                  . "Order Repair Request Telah dibuat" . PHP_EOL
+                  . "PIC Departemen : " . $param["emp_dept"] . PHP_EOL
+                  . "Waktu Terjadinya Kerusakan : " . $param["prob_dt"] . PHP_EOL
+                  . "Waktu Request Repair : " . $param["req_dt"] . PHP_EOL
+                  . "Content Request : " . $param["req_content"] . PHP_EOL
+                  . "Mesin : " . $param["mach_id"] . PHP_EOL
+                  . "Type Mold : " . $param["mold_tx"] . PHP_EOL
+                  . "Nama Mesin : " . $param["mach_name"] . PHP_EOL
+                  . "Maker : " . $param["mach_vndr"] . PHP_EOL
+                  . "Line Code : " . $param["line_code"] . PHP_EOL;
+          $get_number = $cNumber->getNumberByMenu($action);
+          if (!empty($get_number)) {
+            foreach ($get_number as $row) {
+              $wa_no = preg_replace('/^0/', '+62', $row["phone_no"]);
+              $send_wa = $whatsapp->sendViaRuangWA($wa_no, $message);
+              sleep(3);
+            }
+          }
+        }
         header("Location: ?action=" . $action . "&success=Data%20Saved");
       } else {
         header("Location: ?action=" . $action . "&id=" . $id . "&error=" . $save["message"]);

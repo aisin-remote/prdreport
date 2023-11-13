@@ -9,7 +9,7 @@ if ($action == "rep_prev_plan") {
     $date_from = $_GET["date_from"];
   }
 
-  $date_to = date("Y-m-d");
+  $date_to = date("Y-m-d", strtotime(date("Y-m-d") . " +3 day"));
   if (isset($_GET["date_to"])) {
     $date_to = $_GET["date_to"];
   }
