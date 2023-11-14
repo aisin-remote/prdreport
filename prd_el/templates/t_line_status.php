@@ -39,6 +39,7 @@
           <div class="my-2 float-right" id="prd-btn"></div>
           <div class="my-2 float-right mr-2" id="buzzer"></div>
           <div class="my-2 float-right mr-2" id="scw"></div>
+          <div class="my-2 float-right mr-2" id="prev"></div>
         </div>
       </div>
     </div>
@@ -134,53 +135,53 @@
     <?php
     foreach ($result as $mach) {
       ?>
-        <!-- Modal Button -->
-        <div class="modal fade" id="<?= $mach["machid"] ?>" tabindex="-1" role="dialog"
-          aria-labelledby="<?= $mach["machid"] ?>" aria-hidden="true">
-          <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content bg-dark">
-              <div class="modal-header">
-                <h5 class="modal-title text-white" id="exampleModalLongTitle">Status</h5>
-                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">&times;</span>
-                </button>
-              </div>
-              <div class="modal-body">
-                <div class="container my-3" id="check" style="width: 70%">
-                  <?php
-                  foreach ($btns as $btn) {
-                    foreach ($status as $sts) {
-                      if ($sts["btn_on"] == 1 && $sts["andon_id"] == $btn["andon_id"] && $mach["machid"] == $btn["mach_id"]) {
-                        if ($sts["andon_id"] == 1) {
-                          $color = "danger";
-                        } else if ($sts["andon_id"] == 2) {
-                          $color = "warning";
-                        } else if ($sts["andon_id"] == 3) {
-                          $color = "success";
-                        } else if ($sts["andon_id"] == 7) {
-                          $color = "info";
-                        } else {
-                          $color = "primary";
-                        }
-                        ?>
-                              <div class="mb-3">
-                                <input onchange='cek_cb(<?= $sts["andon_id"] ?>, "<?= $mach["machid"] ?>")'
-                                  name='<?= $sts["andon_id"] ?>' id='<?= $sts["andon_id"] ?>_<?= $mach["machid"] ?>' type='checkbox'
-                                  data-toggle='toggle' data-on='<?= $sts["desc"] ?>' data-off='<?= $sts["desc"] ?>'
-                                  data-onstyle='<?= $color ?>' data-offstyle='secondary' data-width='100%' data-height='100%'
-                                  data-size='lg' <?= ($mach["machid"] == $btn["mach_id"] && $sts["andon_id"] == $btn["andon_id"] && $btn["btn_sts"] == 1) ? "checked='checked'" : ""; ?>></input>
-                              </div>
-                              <?php
+      <!-- Modal Button -->
+      <div class="modal fade" id="<?= $mach["machid"] ?>" tabindex="-1" role="dialog"
+        aria-labelledby="<?= $mach["machid"] ?>" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+          <div class="modal-content bg-dark">
+            <div class="modal-header">
+              <h5 class="modal-title text-white" id="exampleModalLongTitle">Status</h5>
+              <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div class="container my-3" id="check" style="width: 70%">
+                <?php
+                foreach ($btns as $btn) {
+                  foreach ($status as $sts) {
+                    if ($sts["btn_on"] == 1 && $sts["andon_id"] == $btn["andon_id"] && $mach["machid"] == $btn["mach_id"]) {
+                      if ($sts["andon_id"] == 1) {
+                        $color = "danger";
+                      } else if ($sts["andon_id"] == 2) {
+                        $color = "warning";
+                      } else if ($sts["andon_id"] == 3) {
+                        $color = "success";
+                      } else if ($sts["andon_id"] == 7) {
+                        $color = "info";
+                      } else {
+                        $color = "primary";
                       }
+                      ?>
+                      <div class="mb-3">
+                        <input onchange='cek_cb(<?= $sts["andon_id"] ?>, "<?= $mach["machid"] ?>")'
+                          name='<?= $sts["andon_id"] ?>' id='<?= $sts["andon_id"] ?>_<?= $mach["machid"] ?>' type='checkbox'
+                          data-toggle='toggle' data-on='<?= $sts["desc"] ?>' data-off='<?= $sts["desc"] ?>'
+                          data-onstyle='<?= $color ?>' data-offstyle='secondary' data-width='100%' data-height='100%'
+                          data-size='lg' <?= ($mach["machid"] == $btn["mach_id"] && $sts["andon_id"] == $btn["andon_id"] && $btn["btn_sts"] == 1) ? "checked='checked'" : ""; ?>></input>
+                      </div>
+                      <?php
                     }
                   }
-                  ?>
-                </div>
+                }
+                ?>
               </div>
             </div>
           </div>
         </div>
-        <?php
+      </div>
+      <?php
     }
     ?>
 
@@ -286,10 +287,52 @@
         </div>
       </div>
     </div>
+    <!-- Modal -->
+    <div class="modal fade" id="modal_prev" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
+      aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content bg-dark">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLongTitle">Preventive Maintenance Confirmation</h5>
+            <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group row">
+              <label class="col-form-label col-lg-4 col-md-1 col-sm-12">Date Preventive</label>
+              <div class="col-lg-8 col-md-2 col-sm-12">
+                <input type="text" id="date1" name="date1" class="form-control datepicker" maxlength="100" value=""
+                  readonly>
+              </div>
+            </div>
+            <input type="hidden" id="previd" value="">
+          </div>
+          <div class="modal-footer">
+            <div class="col-12 row justify-content-around">
+              <button type="button" onclick="handleConf()" class="btn btn-success col-5">
+                <h5>Confirm</h5>
+              </button>
+              <button type="button" onclick="handleRe()" class="btn btn-primary col-5">
+                <h5>Reschedule</h5>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
   <?php include 'common/t_js.php'; ?>
+  <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script>
     $(document).ready(function () {
+      $(".datepicker").flatpickr({
+        altInput: true,
+        altFormat: 'd-m-Y',
+        dateFormat: 'Y-m-d',
+        disableMobile: "true",
+        defaultDate: "today"
+      });
       updateDashboard();
       updateQty();
     });
@@ -458,6 +501,7 @@
           var btn = data.btn
           var sts = data.status
           var buzz = data.buzz
+          var prev = data.prev
           console.log(btn)
           $("#cctime").html(head?.cctime ? head?.cctime : 0);
           $("#shift").html(head?.shift ? head?.pval1 : "");
@@ -482,6 +526,14 @@
             $("#buzzer").html("<button class='btn btn-lg bg-warning-blink text-white font-weight-bold' onclick='offBuzz(\"" + $("#line_id").val() + "\")'>Silent Buzzer</button>")
           } else {
             $("#buzzer").html("");
+          }
+
+          console.log(prev)
+
+          if (typeof prev !== "undefined") {
+            $("#prev").html("<button class='btn btn-lg bg-warning-blink text-white font-weight-bold' onclick='modalPrev(\""+prev[0].auto_id+"\");'>Preventive Request</button>")
+          } else {
+            $("#prev").html("");
           }
 
           if (mach.length != 0) {
@@ -528,6 +580,37 @@
       }, function (data) {
         console.log(data)
         $("#prd-btn").html("");
+      });
+    }
+
+    function modalPrev(prev_id) {
+      $("#previd").val(prev_id);
+      $("#modal_prev").modal("show");
+    }
+
+    function handleConf() {
+      let date1 = $("#date1").val()
+      $.post("?action=api_confirmation_preventive", {
+        type: "C",
+        prev_id: $("#previd").val(),
+        line_id: '<?= $_GET["line_id"] ?>',
+        date: date1
+      }, function (data) {
+        console.log(data)
+        $("#modal_prev").modal("hide")
+      });
+    }
+
+    function handleRe() {
+      let date1 = $("#date1").val()
+      $.post("?action=api_confirmation_preventive", {
+        type: "R",
+        prev_id: $("#previd").val(),
+        line_id: '<?= $_GET["line_id"] ?>',
+        date: date1
+      }, function (data) {
+        console.log(data)
+        $("#modal_prev").modal("hide")
       });
     }
 

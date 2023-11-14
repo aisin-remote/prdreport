@@ -133,45 +133,14 @@ if ($action == "api_mach_status") {
     }
   }
 
-  // if (isset($_REQUEST["mach"])) {
-  //   foreach ($lines as $row) {
-  //     $i = 0;
-  //     foreach ($mach as $url) {
-  //       if ($row["mach_id"] == $url) {
-  //         $header["mach"][$i]["machid"] = $row["mach_id"];
-  //         $header["mach"][$i]["machname"] = $row["mach_name"];
-  //         $header["mach"][$i]["lineid"] = $row["line_id"];
-  //         $header["mach"][$i]["linename"] = $row["line_name"];
-  //         $header["mach"][$i]["andonid"] = $row["andon_id"];
-  //         $header["mach"][$i]["bgcolor"] = $row["bgcolor"];
-  //       }
-  //       $i++;
-  //     }
-  //   }
-  // } else {
-  //   $line_id = $lines[0]["line_id"];
-  //   $line_name = $lines[0]["line_name"];
-  //   $mach_id = $lines[0]["mach_id"];
-  //   $mach_name = $lines[0]["mach_name"];
-  //   $bgcolor = $lines[0]["bgcolor"];
-  // }
-
-  // if (isset($_GET["line_id"])) {
-  // $query = "SELECT line_st from m_prd_line where line_id = '$line_id' ";
-  // $stmt = $conn->prepare($query);
-  // if ($stmt->execute()) {
-  //   while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-  //     $line_st = $row["line_st"];
-  //   }
-  // }
-  // // echo $line_st;
-  // // die();
-  // if ($line_st == 5) {
-  //   $conn->exec("UPDATE m_prd_mach SET stats = 5 WHERE line_id = '$line_id' ");
-  // } else {
-  //   $conn->exec("UPDATE m_prd_mach SET stats = 0 WHERE line_id = '$line_id' ");
-  // }
-  // }
+  $query_prev = "select * from emte.t_prev 
+                where line_code = (select name1 from m_prd_line where line_id = '$line_id') and stats = 'N' and to_char(date1, 'YYYY-MM-DD') = '$now' ";
+  $stmt = $conn->prepare($query_prev);
+  if ($stmt->execute()) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $header["prev"][] = $row;
+    }
+  }
 
   $query = "SELECT * FROM m_prd_mach_btn ORDER BY mach_id, line_id, andon_id ASC ";
   $stmt = $conn->prepare($query);
@@ -261,6 +230,98 @@ if ($action == "api_update_stats") {
   }
 
   echo json_encode($return);
+}
+
+if ($action == "api_confirmation_preventive") {
+  $type = $_REQUEST["type"];
+  $date = $_REQUEST["date"];
+  $prev_id = $_REQUEST["prev_id"];
+  $line_id = $_REQUEST["line_id"];
+
+  // print_r($_REQUEST);
+  // die();
+  $data = [];
+  $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+  $sql = "SELECT * FROM m_param WHERE pid = 'PREV_API' AND seq = '1' ";
+  $url = "";
+  $method = "";
+  $post = false;
+  $stmt = $conn->prepare($sql);
+  if ($stmt->execute()) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $url = $row["pval1"];
+      $method = $row["pval2"];
+      if ($method == "POST") {
+        $post = true;
+      }
+    }
+  }
+  $stmt = null;
+  $conn = null;
+
+  if (!empty($url)) {
+    $curl = curl_init();
+
+    $headers = [
+      "Content-Type: application/json",
+      "User-Agent: PostmanRuntime/7.31.1",
+      "Accept: appication/json",
+      "Connection: keep-alive"
+    ];
+
+    if ($type == "C") {
+      curl_setopt($curl, CURLOPT_URL, $url);
+      curl_setopt($curl, CURLOPT_POST, $post);
+      curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+      curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 30);
+      curl_setopt($curl, CURLOPT_TIMEOUT, 30);
+      curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+      curl_setopt($curl, CURLOPT_POSTFIELDS, array(
+        'preventive_id' => $prev_id,
+        'date_time' => $date,
+        'is_confirm' => '1',
+      )
+      );
+      curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+      curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+    } else if ($type == "R") {
+      curl_setopt($curl, CURLOPT_URL, $url);
+      curl_setopt($curl, CURLOPT_POST, $post);
+      curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+      curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 30);
+      curl_setopt($curl, CURLOPT_TIMEOUT, 30);
+      curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+      curl_setopt($curl, CURLOPT_POSTFIELDS, array(
+        'preventive_id' => $prev_id,
+        'date_time' => $date,
+        'is_confirm' => '0',
+      )
+      );
+      curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+      curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+    }
+
+    $result = curl_exec($curl);
+    // $param_log = [];
+    // $param_log["api_url"] = $url;
+    // $param_log["api_body"] = "";
+    // $param_log["api_response"] = $result;
+    // $param_log["crt_by"] = $crt_by;
+    // $this->insertApiLog($param_log);
+
+    curl_close($curl);
+    $data = json_decode($result, 1);
+  }
+  return json_encode($data);
+
+  // $return = array();
+  // $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+  // if ($type == "C") {
+  //   $conn->exec("update emte.t_prev set stats = '$type' where line_code = (select name1 from m_prd_line where line_id = '$line_id') and to_char(date1, 'YYYYMMDD') = '$date'");
+  // } else if ($type == "R") {
+  //   $conn->exec("update emte.t_prev set stats = '$type', date2 = '$date' where line_code = (select name1 from m_prd_line where line_id = '$line_id') and to_char(date1, 'YYYYMMDD') = '$date'");
+  // }
+  // echo json_encode($return);
 }
 
 ?>
