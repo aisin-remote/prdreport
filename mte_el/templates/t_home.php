@@ -10,6 +10,7 @@ and open the template in the editor.
     <?php include "common/t_css.php"; ?>
     <link href="vendors/ega/css/styles.css" rel="stylesheet" type="text/css" />
     <link href="vendors/apexchart/apexcharts.css" rel="stylesheet" type="text/css" />
+    <link href="vendors/ega/css/dashboard.css" rel="stylesheet" type="text/css"/>
   </head>
 
   <body>
@@ -27,20 +28,22 @@ and open the template in the editor.
                 <?php echo $template["menu"]; ?>
               </li>
             </ol>
-            <div class="card mb-3" id="fs">
-              <div class="card-body">
-                <div class="container-fluid mb-2">
-
-                  <div class='row'>
-                    <!-- Filter -->
-                    <div class='col-12'>
-
-                    </div>
-                    <!-- Chart -->
-
-                  </div>
-                </div>
-              </div>
+            <div class="row" id="stock_dashboard">
+              <?php
+              if (!empty($shown_spart)) {
+                foreach ($shown_spart as $list) {
+                  echo '<div class="col-md-4 col-xl-3">
+                          <div class="card ' . $list["color"] . ' order-card">
+                            <div class="card-block">
+                              <h6 class="m-b-20">' . $list["name1"] . '</h6>
+                              <h2 class="text-right"><i class="material-icons f-left">inventory_2</i><span>' . $list["stock"] . '</span></h2>
+                              <p class="m-b-0">Minimum Stock<span class="f-right">' . $list["min_stock"] . '</span></p>
+                            </div>
+                          </div>
+                        </div>';
+                }
+              }
+              ?>
             </div>
           </div>
         </main>
@@ -53,9 +56,30 @@ and open the template in the editor.
     <script src="vendors/apexchart/apexcharts.min.js" type="text/javascript"></script>
     <script>
       $(document).ready(function () {
-
+        setInterval(updateDashboard, 5000);
       });
-
+      function updateDashboard() {
+        $.getJSON(
+          "?action=api_dashboard",
+          {device_id: '<?= $_SERVER["REMOTE_ADDR"] ?>'},
+          function (data) {
+            var append_data = "";
+            if (data.shown_spart) {
+              $.each(data.shown_spart, function (index, value) {
+                append_data += '<div class="col-md-4 col-xl-3">'
+                  + '<div class="card ' + value.color + ' order-card">'
+                  + '<div class="card-block">'
+                  + '<h6 class="m-b-20">' + value.name1 + '</h6>'
+                  + '<h2 class="text-right"><i class="material-icons f-left">inventory_2</i><span>' + value.stock + '</span></h2>'
+                  + '<p class="m-b-0">Minimum Stock<span class="f-right">' + value.min_stock + '</span></p>'
+                  + '</div>'
+                  + '</div>'
+                  + '</div>';
+              });
+            }
+            $("#stock_dashboard").html(append_data);
+          });
+      }
     </script>
   </body>
 

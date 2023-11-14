@@ -45,32 +45,42 @@ and open the template in the editor.
                 <div class="card">
                   <div class="card-body">
                     <!-- Edit Here -->
-                    <table class="table" id="data-table-x">
-                      <thead class="bg-light text-uppercase">
-                        <tr>
-                          <th>ID</th>
-                          <th>Name</th>
-                          <th class="text-center">Supplier</th>
-                          <th class="text-center">Dashboard</th>
-                          <th class="text-center">Delete</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <?php
-                        if (!empty($data["list"])) {
-                          foreach ($data["list"] as $list) {
-                            echo "<tr>"
-                            . "<td><a href='?action=$action&id=" . $list["part_id"] . "'><u>" . $list["part_id"] . "</u></a></td>"
-                            . "<td>" . $list["name1"] . "</td>"
-                            . "<td class='text-center'>" . $list["vendor"] . "</td>"
-                            . "<td class='text-center'>" . $list["dash_tx"] . "</td>"
-                            . "<td class='text-center'><a href='?action=$action&id=" . $list["mach_id"] . "&delete=true' class='btn btn-danger btn-xs'><i class='material-icons'>delete</i></a></td>"
-                            . "</tr>";
+                    <form id="my_form" method="post" action="?action=<?= $action ?>&update_status_dashboard=true">
+                      <table class="table" id="data-table-x">
+                        <thead class="bg-light text-uppercase">
+                          <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th class="text-center">Supplier</th>
+                            <th class="text-center">Dashboard</th>
+                            <th class="text-center">Delete</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <?php
+                          if (!empty($data["list"])) {
+                            foreach ($data["list"] as $list) {
+                              $selected = "";
+                              if ($list["dash"] == "X") {
+                                $selected = "checked";
+                              }
+                              $cb_dash = '<div class="custom-control custom-switch">
+                                          <input type="checkbox" ' . $selected . ' name="dash[' . $list["part_id"] . ']" class="custom-control-input" id="dash_' . $list["part_id"] . '">
+                                          <label class="custom-control-label" for="dash_' . $list["part_id"] . '">&nbsp</label>
+                                        </div>';
+                              echo "<tr>"
+                              . "<td><a href='?action=$action&id=" . $list["part_id"] . "'><u>" . $list["part_id"] . "</u></a></td>"
+                              . "<td>" . $list["name1"] . "</td>"
+                              . "<td class='text-center'>" . $list["vendor"] . "</td>"
+                              . "<td class='text-center'>" . $cb_dash . "</td>"
+                              . "<td class='text-center'><a href='?action=$action&id=" . $list["mach_id"] . "&delete=true' class='btn btn-danger btn-xs'><i class='material-icons'>delete</i></a></td>"
+                              . "</tr>";
+                            }
                           }
-                        }
-                        ?>
-                      </tbody>
-                    </table>
+                          ?>
+                        </tbody>
+                      </table>
+                    </form>
                   </div>
                 </div>
               </div>
@@ -86,6 +96,10 @@ and open the template in the editor.
     <?php include 'common/t_js.php'; ?>
     <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
     <script>
+      $("#my_form").submit(function () {
+        $(".btn").attr("disabled", "disabled");
+        $(".btn").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+      });
       $(document).ready(function () {
         $("#data-table-x").DataTable({
           stateSave: true,
@@ -113,6 +127,12 @@ and open the template in the editor.
                 $(".btn").attr("disabled", "disabled");
                 $(".btn").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
                 window.location.href = '?action=<?php echo $action ?>&refresh_from_sato=true';
+              }
+            }, {
+              className: 'btn btn-secondary btn-sm',
+              text: '<i class="material-icons">refresh</i> Update Status Dahsboard',
+              action: function () {
+                $("#my_form").submit();
               }
             }
           ]

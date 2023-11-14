@@ -56,3 +56,6 @@ LINE 1: ...6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)
 [13-Nov-2023 17:24:27 Asia/Jakarta] SQLSTATE[42703]: Undefined column: 7 ERROR:  column "part_id" of relation "m_mach" does not exist
 LINE 1: INSERT INTO emte.m_mach(part_id, name1, vendor, type1, meins...
                                 ^
+[14-Nov-2023 15:16:46 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near "WHERE"
+LINE 1: SELECT a.* FROM emte.m_spart a WHERE 1 = 1 WHERE dash = 'X'
+                                                   ^

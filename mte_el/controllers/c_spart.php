@@ -17,6 +17,7 @@ if ($action == "m_spart") {
         $save = $class->update($param);
       }
       if ($save["status"] == true) {
+        $class->setShownInDashboard($param["part_id"], $param["dash"]);
         header("Location: ?action=" . $action . "&success=Data%20Saved");
       } else {
         header("Location: ?action=" . $action . "&id=" . $id . "&error=" . $save["message"]);
@@ -62,6 +63,17 @@ if ($action == "m_spart") {
       $message = "Problem with SATO API";
       header("Location: ?action=" . $action . "&error=$message");
     }
+    die();
+  } else if (isset($_GET["update_status_dashboard"])) {
+    $dash = $_POST["dash"];
+    $class->setShownInDashboardAll("");
+    if (!empty($dash)) {
+      foreach ($dash as $row => $value) {
+        $class->setShownInDashboard($row, "X");
+      }
+    }
+    $message = "Data Updated";
+    header("Location: ?action=" . $action . "&success=$message");
     die();
   } else {
     $data["list"] = $class->getMasterList();
