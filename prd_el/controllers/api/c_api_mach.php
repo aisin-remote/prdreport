@@ -233,6 +233,7 @@ if ($action == "api_update_stats") {
 }
 
 if ($action == "api_confirmation_preventive") {
+  $prod = new Production();
   $type = $_REQUEST["type"];
   $date = $_REQUEST["date"];
   $prev_id = $_REQUEST["prev_id"];
@@ -276,11 +277,14 @@ if ($action == "api_confirmation_preventive") {
       curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 30);
       curl_setopt($curl, CURLOPT_TIMEOUT, 30);
       curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
-      curl_setopt($curl, CURLOPT_POSTFIELDS, array(
-        'preventive_id' => $prev_id,
-        'date_time' => $date,
-        'is_confirm' => '1',
-      )
+      curl_setopt(
+        $curl,
+        CURLOPT_POSTFIELDS,
+        array(
+          'preventive_id' => $prev_id,
+          'date_time' => $date,
+          'is_confirm' => '1',
+        )
       );
       curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
       curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
@@ -291,23 +295,30 @@ if ($action == "api_confirmation_preventive") {
       curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 30);
       curl_setopt($curl, CURLOPT_TIMEOUT, 30);
       curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
-      curl_setopt($curl, CURLOPT_POSTFIELDS, array(
-        'preventive_id' => $prev_id,
-        'date_time' => $date,
-        'is_confirm' => '0',
-      )
+      curl_setopt(
+        $curl,
+        CURLOPT_POSTFIELDS,
+        array(
+          'preventive_id' => $prev_id,
+          'date_time' => $date,
+          'is_confirm' => '0',
+        )
       );
       curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
       curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
     }
 
     $result = curl_exec($curl);
-    // $param_log = [];
-    // $param_log["api_url"] = $url;
-    // $param_log["api_body"] = "";
-    // $param_log["api_response"] = $result;
-    // $param_log["crt_by"] = $crt_by;
-    // $this->insertApiLog($param_log);
+    $param_log = [];
+    $param_log["api_url"] = $url;
+    $param_log["api_body"] = array(
+      'preventive_id' => $prev_id,
+      'date_time' => $date,
+      'is_confirm' => '0',
+    );
+    $param_log["api_response"] = $result;
+    $param_log["crt_by"] = $crt_by;
+    $prod->insertApiLog($param_log);
 
     curl_close($curl);
     $data = json_decode($result, 1);
