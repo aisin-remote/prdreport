@@ -75,7 +75,7 @@ class Sparepart {
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "UPDATE emte.m_spart SET name1=:name1, vendor=:vendor, type1=:type1, meins=:meins, dash=:dash WHERE part_id=:part_id";
+      $sql = "UPDATE emte.m_spart SET name1=:name1, vendor=:vendor, type1=:type1, meins=:meins WHERE part_id=:part_id";
       $stmt = $conn->prepare($sql);
 
       $stmt->bindValue(":part_id", strtoupper($param["part_id"]), PDO::PARAM_STR);
@@ -83,7 +83,6 @@ class Sparepart {
       $stmt->bindValue(":vendor", $param["vendor"], PDO::PARAM_STR);
       $stmt->bindValue(":type1", $param["type1"], PDO::PARAM_STR);
       $stmt->bindValue(":meins", $param["meins"], PDO::PARAM_STR);
-      $stmt->bindValue(":dash", $param["dash"], PDO::PARAM_STR);
       if ($stmt->execute()) {
         $return["status"] = true;
       } else {
@@ -209,6 +208,65 @@ class Sparepart {
       $conn = null;
     }
 
+    return $return;
+  }
+
+  public function setShownInDashboard($id, $dash) {
+    $return = array();
+    if (empty($id)) {
+      $return["status"] = false;
+      $return["message"] = "Data Empty";
+    } else {
+      $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+      $sql = "UPDATE emte.m_spart SET  dash=:dash WHERE part_id=:part_id";
+      $stmt = $conn->prepare($sql);
+
+      $stmt->bindValue(":part_id", strtoupper($id), PDO::PARAM_STR);
+      $stmt->bindValue(":dash", $dash, PDO::PARAM_STR);
+      if ($stmt->execute()) {
+        $return["status"] = true;
+      } else {
+        $error = $stmt->errorInfo();
+        $return["status"] = false;
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+        error_log($error[2]);
+      }
+      $stmt = null;
+      $conn = null;
+    }
+    return $return;
+  }
+
+  public function setShownInDashboardAll($dash) {
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "UPDATE emte.m_spart SET  dash=:dash";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(":dash", $dash, PDO::PARAM_STR);
+    if ($stmt->execute()) {
+      $return["status"] = true;
+    } else {
+      $error = $stmt->errorInfo();
+      $return["status"] = false;
+      $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      error_log($error[2]);
+    }
+    $stmt = null;
+    $conn = null;
+  }
+
+  public function getListShownInDashboard() {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT a.* FROM emte.m_spart a "
+            . "WHERE 1 = 1 AND dash = 'X'";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
     return $return;
   }
 }
