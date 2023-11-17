@@ -311,6 +311,95 @@ class Reporting
         $conn = null;
         return $return;
     }
+    public function getList4($line_id, $prd_dt, $shift, $seq)
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "select t.*,  
+        round((t.prd_qty * t.cctime / 60 / t.prd_time * 100)::numeric, 2) as eff from 
+        (select a.time_start || '-' || a.time_end as time,TO_CHAR(a.prd_dt,'DD-MM-YYYY') as prd_dty, TO_CHAR(a.prd_dt,'MM') as prd_dtm, 
+        a.prd_dt, a.line_id, b.name1 as line_name, a.shift, c.group_id, c.model_id, c.dies_no, 
+        coalesce(AVG(a.cctime),0) as cctime, 
+        coalesce(sum(a.prd_time),0) as prd_time, 
+        coalesce(sum(a.pln_qty),0) as pln_qty, 
+        coalesce(sum(a.prd_qty),0) as prd_qty, 
+        coalesce(sum(a.wip),0) as wip,
+        sum((select coalesce(sum(stop_time),0) FROM mach.t_prd_daily_stop s inner join mach.m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_MACH' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'P' )) as loss_time_p,
+        sum((select coalesce(sum(stop_time),0) FROM mach.t_prd_daily_stop s inner join mach.m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_MACH' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'U' )) as loss_time,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq)) as ng_tot,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type like 'RIL%')) as ng_ril,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type like 'ROL%')) as ng_rol,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'ROL1')) as ng_rol1,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'ROL2')) as ng_rol2,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'ROL3')) as ng_rol3,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'ROL4')) as ng_rol4,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'ROL5')) as ng_rol5,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'ROL6')) as ng_rol6,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'ROL7')) as ng_rol7,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'ROL8')) as ng_rol8,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'ROL9')) as ng_rol9,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'ROL10')) as ng_rol10,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'ROL11')) as ng_rol11,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'RIL1')) as ng_ril1,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'RIL2')) as ng_ril2,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'RIL3')) as ng_ril3,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'RIL4')) as ng_ril4,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'RIL5')) as ng_ril5,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'RIL6')) as ng_ril6,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'RIL7')) as ng_ril7,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'RIL8')) as ng_ril8,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'RIL9')) as ng_ril9,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'RIL10')) as ng_ril10,
+		sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type = 'RIL11')) as ng_ril11
+        from mach.t_prd_daily_i a 
+        inner join mach.m_prd_line b ON b.line_id = a.line_id
+        inner join mach.m_dm_dies_asset c on c.dies_id = CAST(a.dies_id as bigint)
+        where a.prd_dt = '$prd_dt' and a.shift = '$shift' AND a.line_id = '$line_id'
+        group by 1,2,3,4,5,6,7,8,9,10) t ";
+
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $nett_opr = $row["nett_opr"];
+                $tot_ng = $row["ng_tot"];
+                $prd_qty = $row["prd_qty"];
+                $cctime = $row["cctime"];
+                $losstime = $row["loss_time"];
+                $ril = $row["ng_ril"];
+                $rol = $row["ng_rol"];
+                $wip = $row["wip"];
+
+                $tot_qty = $prd_qty + $tot_ng + $wip;
+                $waktu_shift = $row["prd_time"] + $row["loss_time_p"];
+                // $efficiency = (($prd_qty * $cctime) / 60) / $row["prd_time"];
+                // $roundEff2 = round($efficiency, 2);
+                // $totalEff2 = $roundEff2 * 100;
+                $loss_persen = $losstime / $row["prd_time"] * 100;
+                $roundloss = round($loss_persen, 2);
+                $persen_ril = $ril * $cctime / 60 / $row["prd_time"] * 100;
+                $roundril = round($persen_ril, 2);
+                $persen_rol = $rol * $cctime / 60 / $row["prd_time"] * 100;
+                $roundrol = round($persen_rol, 2);
+                $persen_wip = $wip * $cctime / 60 / $row["prd_time"] * 100;
+                $roundwip = round($persen_wip, 2);
+                $total = round($row["eff"] + $roundloss + $roundril + $roundrol + $roundwip, 2);
+
+                $row["total%"] = $total;
+                $row["ril%"] = $roundril;
+                $row["rol%"] = $roundrol;
+                $row["loss%"] = $roundloss;
+                $row["wip%"] = $roundwip;
+                // $row["eff"] = $totalEff2;
+                $row["tot_qty"] = $tot_qty;
+                $row["nett_opr"] = $nett_opr;
+                $row["waktu_shift"] = $waktu_shift;
+                $return[] = $row;
+            }
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
 
     public function getPrdTime($line_id, $prd_dt, $shift)
     {

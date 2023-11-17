@@ -77,7 +77,8 @@ if ($action == "daily_production") {
     $spreadsheet->getActiveSheet()->setCellValue('F11', "Konten Stop");
     $spreadsheet->getActiveSheet()->setCellValue('G11', "Stop Time");
     $spreadsheet->getActiveSheet()->setCellValue('H11', "Konten Penanganan");
-    $spreadsheet->getActiveSheet()->setCellValue('I11', "Eksekutor");
+    $spreadsheet->getActiveSheet()->setCellValue('I11', "Remarks");
+    $spreadsheet->getActiveSheet()->setCellValue('J11', "Eksekutor");
 
 
     $i = 0;
@@ -101,58 +102,59 @@ if ($action == "daily_production") {
         }
         // $spreadsheet->getActiveSheet()->setCellValue('G' . ($i + 11), $detail["stop_time"]);
         $spreadsheet->getActiveSheet()->setCellValue('H' . ($i + 11), $detail["action_name"]);
+        $spreadsheet->getActiveSheet()->setCellValue('I' . ($i + 11), $detail["remarks"]);
         foreach ($stop_exe as $exe) {
           if ($exe["stop_seq"] == $detail["stop_seq"] && $exe["prd_seq"] == $detail["prd_seq"]) {
             $exec[] = $exe["name1"];
             // $spreadsheet->getActiveSheet()->setCellValue('J' . ($i + 11), $detail["stop_name"] . " - " . $exe["member_name"]);
           }
         }
-        $spreadsheet->getActiveSheet()->setCellValue('I' . ($i + 11), implode(", ", $exec));
+        $spreadsheet->getActiveSheet()->setCellValue('J' . ($i + 11), implode(", ", $exec));
         $i++;
       }
     }
 
-    $spreadsheet->getActiveSheet()->setCellValue("K11", "NG RIL (PCS)");
-    $spreadsheet->getActiveSheet()->setCellValue("L11", "Crack");
-    $spreadsheet->getActiveSheet()->setCellValue("M11", "Yujiwa");
-    $spreadsheet->getActiveSheet()->setCellValue("N11", "Kajiri");
-    $spreadsheet->getActiveSheet()->setCellValue("O11", "Yogore");
-    $spreadsheet->getActiveSheet()->setCellValue("P11", "Dent");
-    $spreadsheet->getActiveSheet()->setCellValue("Q11", "NG Dial");
-    $spreadsheet->getActiveSheet()->setCellValue("R11", "Core Pin Patah")->getStyle("R11")->getAlignment()->setWrapText(true);
-    $spreadsheet->getActiveSheet()->setCellValue("S11", "Tool Injury")->getStyle("S11")->getAlignment()->setWrapText(true);
-    $spreadsheet->getActiveSheet()->setCellValue("T11", "Yakitsuki");
-    $spreadsheet->getActiveSheet()->setCellValue("U11", "Scratch");
-    $spreadsheet->getActiveSheet()->setCellValue("V11", "NG Marking");
-    $spreadsheet->getActiveSheet()->setCellValue("W11", "Mikui");
-    $spreadsheet->getActiveSheet()->setCellValue("X11", "Gompal");
-    $spreadsheet->getActiveSheet()->setCellValue("Y11", "Die Crack");
-    $spreadsheet->getActiveSheet()->setCellValue("Z11", "Mengelupas");
-    $spreadsheet->getActiveSheet()->setCellValue("AA11", "Over Kikir");
-    $spreadsheet->getActiveSheet()->setCellValue("AB11", "GAP Tebal (Thickness NG)")->getStyle("AB11")->getAlignment()->setWrapText(true);
-    $spreadsheet->getActiveSheet()->setCellValue("AC11", "DLL")->getStyle("AC11")->getAlignment()->setWrapText(true);
+    $spreadsheet->getActiveSheet()->setCellValue("L11", "NG RIL (PCS)");
+    $spreadsheet->getActiveSheet()->setCellValue("M11", "Crack");
+    $spreadsheet->getActiveSheet()->setCellValue("N11", "Yujiwa");
+    $spreadsheet->getActiveSheet()->setCellValue("O11", "Kajiri");
+    $spreadsheet->getActiveSheet()->setCellValue("P11", "Yogore");
+    $spreadsheet->getActiveSheet()->setCellValue("Q11", "Dent");
+    $spreadsheet->getActiveSheet()->setCellValue("R11", "NG Dial");
+    $spreadsheet->getActiveSheet()->setCellValue("S11", "Core Pin Patah")->getStyle("S11")->getAlignment()->setWrapText(true);
+    $spreadsheet->getActiveSheet()->setCellValue("T11", "Tool Injury")->getStyle("T11")->getAlignment()->setWrapText(true);
+    $spreadsheet->getActiveSheet()->setCellValue("U11", "Yakitsuki");
+    $spreadsheet->getActiveSheet()->setCellValue("V11", "Scratch");
+    $spreadsheet->getActiveSheet()->setCellValue("W11", "NG Marking");
+    $spreadsheet->getActiveSheet()->setCellValue("X11", "Mikui");
+    $spreadsheet->getActiveSheet()->setCellValue("Y11", "Gompal");
+    $spreadsheet->getActiveSheet()->setCellValue("Z11", "Die Crack");
+    $spreadsheet->getActiveSheet()->setCellValue("AA11", "Mengelupas");
+    $spreadsheet->getActiveSheet()->setCellValue("AB11", "Over Kikir");
+    $spreadsheet->getActiveSheet()->setCellValue("AC11", "GAP Tebal (Thickness NG)")->getStyle("AC11")->getAlignment()->setWrapText(true);
+    $spreadsheet->getActiveSheet()->setCellValue("AD11", "DLL")->getStyle("AD11")->getAlignment()->setWrapText(true);
 
     $j = 0;
     foreach ($data2["list"] as $key => $value) {
-      $spreadsheet->getActiveSheet()->setCellValue('K' . ($key + $j + 12), $value["group_id"] . " " . $value["model_id"] . " " . $value["dies_no"]);
-      $spreadsheet->getActiveSheet()->setCellValue('L' . ($key + $j + 12), $value["ng_ril1"]);
-      $spreadsheet->getActiveSheet()->setCellValue('M' . ($key + $j + 12), $value["ng_ril2"]);
-      $spreadsheet->getActiveSheet()->setCellValue('N' . ($key + $j + 12), $value["ng_ril3"]);
-      $spreadsheet->getActiveSheet()->setCellValue('O' . ($key + $j + 12), $value["ng_ril4"]);
-      $spreadsheet->getActiveSheet()->setCellValue('P' . ($key + $j + 12), $value["ng_ril5"]);
-      $spreadsheet->getActiveSheet()->setCellValue('Q' . ($key + $j + 12), $value["ng_ril6"]);
-      $spreadsheet->getActiveSheet()->setCellValue('R' . ($key + $j + 12), $value["ng_ril7"]);
-      $spreadsheet->getActiveSheet()->setCellValue('S' . ($key + $j + 12), $value["ng_ril8"]);
-      $spreadsheet->getActiveSheet()->setCellValue('T' . ($key + $j + 12), $value["ng_ril9"]);
-      $spreadsheet->getActiveSheet()->setCellValue('U' . ($key + $j + 12), $value["ng_ril10"]);
-      $spreadsheet->getActiveSheet()->setCellValue('V' . ($key + $j + 12), $value["ng_ril11"]);
-      $spreadsheet->getActiveSheet()->setCellValue('W' . ($key + $j + 12), $value["ng_ril12"]);
-      $spreadsheet->getActiveSheet()->setCellValue('X' . ($key + $j + 12), $value["ng_ril13"]);
-      $spreadsheet->getActiveSheet()->setCellValue('Y' . ($key + $j + 12), $value["ng_ril14"]);
-      $spreadsheet->getActiveSheet()->setCellValue('Z' . ($key + $j + 12), $value["ng_ril15"]);
-      $spreadsheet->getActiveSheet()->setCellValue('AA' . ($key + $j + 12), $value["ng_ril16"]);
-      $spreadsheet->getActiveSheet()->setCellValue('AB' . ($key + $j + 12), $value["ng_ril17"]);
-      $spreadsheet->getActiveSheet()->setCellValue('AC' . ($key + $j + 12), $value["ng_ril999"]);
+      $spreadsheet->getActiveSheet()->setCellValue('L' . ($key + $j + 12), $value["group_id"] . " " . $value["model_id"] . " " . $value["dies_no"]);
+      $spreadsheet->getActiveSheet()->setCellValue('M' . ($key + $j + 12), $value["ng_ril1"]);
+      $spreadsheet->getActiveSheet()->setCellValue('N' . ($key + $j + 12), $value["ng_ril2"]);
+      $spreadsheet->getActiveSheet()->setCellValue('O' . ($key + $j + 12), $value["ng_ril3"]);
+      $spreadsheet->getActiveSheet()->setCellValue('P' . ($key + $j + 12), $value["ng_ril4"]);
+      $spreadsheet->getActiveSheet()->setCellValue('Q' . ($key + $j + 12), $value["ng_ril5"]);
+      $spreadsheet->getActiveSheet()->setCellValue('R' . ($key + $j + 12), $value["ng_ril6"]);
+      $spreadsheet->getActiveSheet()->setCellValue('S' . ($key + $j + 12), $value["ng_ril7"]);
+      $spreadsheet->getActiveSheet()->setCellValue('T' . ($key + $j + 12), $value["ng_ril8"]);
+      $spreadsheet->getActiveSheet()->setCellValue('U' . ($key + $j + 12), $value["ng_ril9"]);
+      $spreadsheet->getActiveSheet()->setCellValue('V' . ($key + $j + 12), $value["ng_ril10"]);
+      $spreadsheet->getActiveSheet()->setCellValue('W' . ($key + $j + 12), $value["ng_ril11"]);
+      $spreadsheet->getActiveSheet()->setCellValue('X' . ($key + $j + 12), $value["ng_ril12"]);
+      $spreadsheet->getActiveSheet()->setCellValue('Y' . ($key + $j + 12), $value["ng_ril13"]);
+      $spreadsheet->getActiveSheet()->setCellValue('Z' . ($key + $j + 12), $value["ng_ril14"]);
+      $spreadsheet->getActiveSheet()->setCellValue('AA' . ($key + $j + 12), $value["ng_ril15"]);
+      $spreadsheet->getActiveSheet()->setCellValue('AB' . ($key + $j + 12), $value["ng_ril16"]);
+      $spreadsheet->getActiveSheet()->setCellValue('AC' . ($key + $j + 12), $value["ng_ril17"]);
+      $spreadsheet->getActiveSheet()->setCellValue('AD' . ($key + $j + 12), $value["ng_ril999"]);
       $j++;
     }
 
@@ -222,24 +224,24 @@ if ($action == "daily_production") {
     }
 
     $spreadsheet->getActiveSheet()->getStyle('A1')->getFont()->setBold(true)->setSize(24);
-    $spreadsheet->getActiveSheet()->getStyle('A11:I11')->getFont()->setBold(true);
+    $spreadsheet->getActiveSheet()->getStyle('A11:J11')->getFont()->setBold(true);
     $spreadsheet->getActiveSheet()->getStyle('A1')->getAlignment()->setHorizontal('center');
     $spreadsheet->getActiveSheet()->getStyle('A2')->getAlignment()->setHorizontal('center');
     $spreadsheet->getActiveSheet()->getStyle('AB')->getAlignment()->setHorizontal('center');
     $spreadsheet->getActiveSheet()->getStyle('I4:J8')->getAlignment()->setHorizontal('center');
-    $spreadsheet->getActiveSheet()->getStyle('I' . ($i + 13))->getAlignment()->setHorizontal('center');
-    $spreadsheet->getActiveSheet()->getStyle('I12:I' . ($i + 11))->getAlignment()->setWrapText(true);
-    $spreadsheet->getActiveSheet()->getStyle('A11:AC' . ($i + 16))->getAlignment()->setVertical('center')->setHorizontal('center');
+    $spreadsheet->getActiveSheet()->getStyle('J' . ($i + 13))->getAlignment()->setHorizontal('center');
+    $spreadsheet->getActiveSheet()->getStyle('J12:J' . ($i + 11))->getAlignment()->setWrapText(true);
+    $spreadsheet->getActiveSheet()->getStyle('A11:AD' . ($i + 16))->getAlignment()->setVertical('center')->setHorizontal('center');
     $spreadsheet->getActiveSheet()->getStyle('A4:D6')->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
     $spreadsheet->getActiveSheet()->getStyle('F4:G9')->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
-    $spreadsheet->getActiveSheet()->getStyle('A12:I' . ($i + 11))->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
-    $spreadsheet->getActiveSheet()->getStyle('A12:I' . ($i + 11))->getBorders()->getVertical()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
-    $spreadsheet->getActiveSheet()->getStyle('K12:AC' . ($i + 11))->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
-    $spreadsheet->getActiveSheet()->getStyle('K12:AC' . ($i + 11))->getBorders()->getVertical()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('A12:J' . ($i + 11))->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('A12:J' . ($i + 11))->getBorders()->getVertical()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('L12:AD' . ($i + 11))->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('L12:AD' . ($i + 11))->getBorders()->getVertical()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
     $spreadsheet->getActiveSheet()->getStyle('A' . ($i + 13) . ':AA' . ($i + 14))->getFont()->setBold(true);
     $spreadsheet->getActiveSheet()->getStyle('A' . ($i + 13) . ':AA' . ($i + 14))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
-    $spreadsheet->getActiveSheet()->getStyle('A11:I11')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
-    $spreadsheet->getActiveSheet()->getStyle('K11:AC11')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('A11:J11')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('L11:AD11')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
     $spreadsheet->getActiveSheet()->getStyle('I4:J8')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
 
     $spreadsheet->getActiveSheet()->getColumnDimension('A')->setAutoSize(true);
