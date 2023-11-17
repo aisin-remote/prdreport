@@ -300,6 +300,12 @@
           </div>
           <div class="modal-body">
             <div class="form-group row">
+              <label class="col-form-label col-lg-4 col-md-1 col-sm-12">Preventive ID</label>
+              <div class="col-lg-8 col-md-2 col-sm-12">
+                <select name="previd1" id="previd1" class="form-control"></select>
+              </div>
+            </div>
+            <div class="form-group row">
               <label class="col-form-label col-lg-4 col-md-1 col-sm-12">Date Preventive</label>
               <div class="col-lg-8 col-md-2 col-sm-12">
                 <input type="text" id="date1" name="date1" class="form-control datepicker" maxlength="100" value=""
@@ -329,7 +335,7 @@
       $(".datepicker").flatpickr({
         altInput: true,
         altFormat: 'd-m-Y',
-        dateFormat: 'Y-m-d',
+        dateFormat: 'Ymd',
         disableMobile: "true",
         defaultDate: "today"
       });
@@ -531,7 +537,7 @@
           console.log(prev)
 
           if (typeof prev !== "undefined") {
-            $("#prev").html("<button class='btn btn-lg bg-warning-blink text-white font-weight-bold' onclick='modalPrev(\""+prev[0].auto_id+"\");'>Preventive Request</button>")
+            $("#prev").html("<button class='btn btn-lg bg-warning-blink text-white font-weight-bold' onclick='modalPrev(\"" + prev[0].auto_id + "\");'>Preventive Request</button>")
           } else {
             $("#prev").html("");
           }
@@ -584,6 +590,18 @@
     }
 
     function modalPrev(prev_id) {
+      $.getJSON(
+        "?action=api_mach_status", {
+        line_id: '<?= $_GET["line_id"] ?>',
+        shift: $("#shift").text().trim(),
+      },
+        function (data) {
+          var html = "";
+          $.each(data.prev, function (index, row) {
+            html += "<option value='" + row.prev_id + "'>" + row.prev_id + " - " + row.mach_name + "</option>"
+          });
+          $("#previd1").html(html);
+        })
       $("#previd").val(prev_id);
       $("#modal_prev").modal("show");
     }
@@ -592,7 +610,7 @@
       let date1 = $("#date1").val()
       $.post("?action=api_confirmation_preventive", {
         type: "C",
-        prev_id: $("#previd").val(),
+        prev_id: $("#previd1").val(),
         line_id: '<?= $_GET["line_id"] ?>',
         date: date1
       }, function (data) {
@@ -602,12 +620,14 @@
     }
 
     function handleRe() {
+      let date_now = new Date();
       let date1 = $("#date1").val()
       $.post("?action=api_confirmation_preventive", {
         type: "R",
-        prev_id: $("#previd").val(),
+        prev_id: $("#previd1").val(),
         line_id: '<?= $_GET["line_id"] ?>',
-        date: date1
+        date: date1,
+        now: date_now.toISOString().slice(0,10).replace(/-/g,"")
       }, function (data) {
         console.log(data)
         $("#modal_prev").modal("hide")

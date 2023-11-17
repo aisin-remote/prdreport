@@ -238,6 +238,7 @@ if ($action == "api_confirmation_preventive") {
   $date = $_REQUEST["date"];
   $prev_id = $_REQUEST["prev_id"];
   $line_id = $_REQUEST["line_id"];
+  $now = $_REQUEST["now"];
 
   // print_r($_REQUEST);
   // die();
@@ -269,6 +270,8 @@ if ($action == "api_confirmation_preventive") {
       "Accept: appication/json",
       "Connection: keep-alive"
     ];
+
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
 
     if ($type == "C") {
       curl_setopt($curl, CURLOPT_URL, $url);
@@ -314,7 +317,7 @@ if ($action == "api_confirmation_preventive") {
     $param_log["api_body"] = array(
       'preventive_id' => $prev_id,
       'date_time' => $date,
-      'is_confirm' => '0',
+      'is_confirm' => $type,
     );
     $param_log["api_response"] = $result;
     $param_log["crt_by"] = $crt_by;
@@ -322,15 +325,35 @@ if ($action == "api_confirmation_preventive") {
 
     curl_close($curl);
     $data = json_decode($result, 1);
+    
+    if ($type == "C") {
+      $conn->exec("update emte.t_prev set stats = '$type' where line_code = (select name1 from m_prd_line where line_id = '$line_id') and to_char(date1, 'YYYYMMDD') = '$date' and prev_id = '$prev_id'");
+    } else if ($type == "R") {
+      $conn->exec("update emte.t_prev set stats = '$type', date2 = '$date' where line_code = (select name1 from m_prd_line where line_id = '$line_id') and to_char(date1, 'YYYYMMDD') = '$now' and prev_id = '$prev_id'");
+    }
   }
   return json_encode($data);
 
   // $return = array();
   // $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   // if ($type == "C") {
-  //   $conn->exec("update emte.t_prev set stats = '$type' where line_code = (select name1 from m_prd_line where line_id = '$line_id') and to_char(date1, 'YYYYMMDD') = '$date'");
+  //   $sql = "update emte.t_prev set stats = '$type' where line_code = (select name1 from m_prd_line where line_id = '$line_id') and to_char(date1, 'YYYYMMDD') = '$date' and prev_id = '$prev_id'";
+  //   $stmt = $conn->prepare($sql);
+  //   if ($stmt->execute()) {
+  //     $return["status"] = true;
+  //   } else {
+  //     $return["status"] = false;
+  //     $return["message"] = $stmt->errorInfo();
+  //   }
   // } else if ($type == "R") {
-  //   $conn->exec("update emte.t_prev set stats = '$type', date2 = '$date' where line_code = (select name1 from m_prd_line where line_id = '$line_id') and to_char(date1, 'YYYYMMDD') = '$date'");
+  //   $sql = "update emte.t_prev set stats = '$type', date2 = '$date' where line_code = (select name1 from m_prd_line where line_id = '$line_id') and to_char(date1, 'YYYYMMDD') = '$now' and prev_id = '$prev_id'";
+  //   $stmt = $conn->prepare($sql);
+  //   if ($stmt->execute()) {
+  //     $return["status"] = true;
+  //   } else {
+  //     $return["status"] = false;
+  //     $return["message"] = $stmt->errorInfo();
+  //   }
   // }
   // echo json_encode($return);
 }
