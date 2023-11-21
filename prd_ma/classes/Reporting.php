@@ -116,13 +116,13 @@ class Reporting
                 $persen_wip = $wip * $cctime / 60 / $row["prd_time"] * 100;
                 $roundwip = round($persen_wip, 2);
                 $total = round($row["eff"] + $roundloss + $roundril + $roundrol + $roundwip, 2);
-                
+
                 if ($prd_time == 0) {
                     $efficiency = 0;
                 } else {
                     $efficiency = ($prd_qty * ($cctime / 60)) / $prd_time;
                 }
-                
+
                 $roundEff = round($efficiency, 3);
                 $totalEff = $roundEff * 100;
 
@@ -393,6 +393,25 @@ class Reporting
                 $row["tot_qty"] = $tot_qty;
                 $row["nett_opr"] = $nett_opr;
                 $row["waktu_shift"] = $waktu_shift;
+                $return[] = $row;
+            }
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
+
+    public function getReportExcRolDtl($line_id, $prd_dt, $shift, $model, $group)
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "SELECT * from mach.m_ng_pos a
+        left join mach.t_prd_daily_ng b on b.loc_x = a.ng_pos_id and b.ng_type like 'ROL%' and b.prd_dt = '$prd_dt' and b.shift = '$shift' and b.line_id = '$line_id'
+        WHERE a.group_id = '$group' and a.model_id = '$model'
+        order by ng_pos_no::integer ";
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 $return[] = $row;
             }
         }

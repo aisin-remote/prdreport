@@ -33,6 +33,9 @@ if ($action == "daily_production") {
 
     require_once 'vendor/autoload.php';
     $spreadsheet = new PhpOffice\PhpSpreadsheet\Spreadsheet();
+    $newWorkSheet = new \PhpOffice\PhpSpreadsheet\Worksheet\Worksheet($spreadsheet, 'Data ROL');
+
+    $spreadsheet->addSheet($newWorkSheet, 1);
 
     $spreadsheet->getActiveSheet()->mergeCells('A1:K1');
     $spreadsheet->getActiveSheet()->mergeCells('A2:K2');
@@ -186,42 +189,6 @@ if ($action == "daily_production") {
       }
     }
 
-    // $spreadsheet->getActiveSheet()->setCellValue("N11", "Jam");
-    // $spreadsheet->getActiveSheet()->setCellValue("O11", "Dent");
-    // $spreadsheet->getActiveSheet()->setCellValue("P11", "Scratch");
-    // $spreadsheet->getActiveSheet()->setCellValue("Q11", "Dantsuki");
-    // $spreadsheet->getActiveSheet()->setCellValue("R11", "Work Contact");
-    // $spreadsheet->getActiveSheet()->setCellValue("S11", "Step");
-    // $spreadsheet->getActiveSheet()->setCellValue("T11", "Tool Patah");
-    // $spreadsheet->getActiveSheet()->setCellValue("U11", "Deflection NG")->getStyle("R11")->getAlignment()->setWrapText(true);
-    // $spreadsheet->getActiveSheet()->setCellValue("V11", "Kontaminasi Coolant")->getStyle("S11")->getAlignment()->setWrapText(true);
-    // $spreadsheet->getActiveSheet()->setCellValue("W11", "Bibiri");
-    // $spreadsheet->getActiveSheet()->setCellValue("X11", "1/2 Proses");
-    // $spreadsheet->getActiveSheet()->setCellValue("Y11", "DLL")->getStyle("AC11")->getAlignment()->setWrapText(true);
-
-    // $j = 0;
-    // foreach ($data2["list"] as $key => $value) {
-    //   $spreadsheet->getActiveSheet()->setCellValue('N' . ($key + $j + 12), $value["group_id"] . " " . $value["model_id"] . " " . $value["dies_no"]);
-    //   $spreadsheet->getActiveSheet()->setCellValue('O' . ($key + $j + 12), $value["ng_ril1"]);
-    //   $spreadsheet->getActiveSheet()->setCellValue('P' . ($key + $j + 12), $value["ng_ril2"]);
-    //   $spreadsheet->getActiveSheet()->setCellValue('Q' . ($key + $j + 12), $value["ng_ril3"]);
-    //   $spreadsheet->getActiveSheet()->setCellValue('R' . ($key + $j + 12), $value["ng_ril4"]);
-    //   $spreadsheet->getActiveSheet()->setCellValue('S' . ($key + $j + 12), $value["ng_ril5"]);
-    //   $spreadsheet->getActiveSheet()->setCellValue('T' . ($key + $j + 12), $value["ng_ril6"]);
-    //   $spreadsheet->getActiveSheet()->setCellValue('U' . ($key + $j + 12), $value["ng_ril7"]);
-    //   $spreadsheet->getActiveSheet()->setCellValue('V' . ($key + $j + 12), $value["ng_ril8"]);
-    //   $spreadsheet->getActiveSheet()->setCellValue('W' . ($key + $j + 12), $value["ng_ril9"]);
-    //   $spreadsheet->getActiveSheet()->setCellValue('X' . ($key + $j + 12), $value["ng_ril10"]);
-    //   $spreadsheet->getActiveSheet()->setCellValue('Y' . ($key + $j + 12), $value["ng_ril11"]);
-    //   $j++;
-    // }
-
-    // $dataRange = "K11:V22";
-    // $data = $spreadsheet->getActiveSheet()->rangeToArray($dataRange, null, true, true, true);
-    // $transposedData = array_map(null, ...$data);
-    // $transposedRange = "K11:" . $spreadsheet->getActiveSheet()->getCellByColumnAndRow(count($transposedData), count($transposedData[0]))->getCoordinate();
-    // $spreadsheet->getActiveSheet()->fromArray($transposedData, null, "K11");
-
     $spreadsheet->getActiveSheet()->mergeCells("A" . ($i + 13) . ":A" . ($i + 14) . "")->setCellValue('A' . ($i + 13), "Model");
     $spreadsheet->getActiveSheet()->mergeCells("B" . ($i + 13) . ":B" . ($i + 14) . "")->setCellValue('B' . ($i + 13), "Dies");
     $spreadsheet->getActiveSheet()->mergeCells("C" . ($i + 13) . ":C" . ($i + 14) . "")->setCellValue('C' . ($i + 13), "Waktu Kerja/Shift");
@@ -315,6 +282,122 @@ if ($action == "daily_production") {
     $spreadsheet->getActiveSheet()->getColumnDimension('Y')->setAutoSize(true);
     $spreadsheet->getActiveSheet()->getColumnDimension('Z')->setAutoSize(true);
     $spreadsheet->getActiveSheet()->getColumnDimension('AA')->setAutoSize(true);
+
+    // sheet 2
+    $spreadsheet->getSheet(1)->setCellValue('B2', 'MODEL');
+    $spreadsheet->getSheet(1)->setCellValue('C2', 'DIES');
+    $spreadsheet->getSheet(1)->setCellValue('D2', 'TOTAL QTY NG');
+
+    $rowIndex = 3; // Starting row index
+
+    foreach ($data2["list"] as $key => $row) {
+      $drawing = new \PhpOffice\PhpSpreadsheet\Worksheet\Drawing();
+      $listngpos = $class->getReportExcRolDtl($line_id, $prd_dt, $shift, $row["model_id"], $row["group_id"]);
+      $gambar = $dies->getModelById($row["model_id"], $row["group_id"]);
+
+      if (!empty($gambar["img"])) {
+        $img = base64_decode($gambar["img"]);
+        $imgPath = "media/" . $line_id . "_" . $shift . "_" . $key . ".jpeg";
+        file_put_contents($imgPath, $img);
+        // $img = base64_decode($gambar["img"]);
+        // $bin = imagecreatefromstring($img);
+
+        // header('Content-Type: image/jpeg');
+        // imagejpeg($bin, "media/" . $line_id . "_" . $shift . "_" . $key . ".jpeg");
+
+        // imagedestroy($bin);
+        // $imgName = "media/" . $line_id . "_" . $shift . "_" . $key . ".jpeg";
+
+        $drawing->setName('Logo' . $key);
+        $drawing->setDescription('Logo' . $key);
+        $drawing->setPath($imgPath);
+        $drawing->setCoordinates('B' . ($rowIndex + 11 + $key));
+        // $drawing->setCoordinates('B14');
+        $drawing->setHeight(400);
+        $drawing->setWorksheet($spreadsheet->getSheet(1));
+      }
+      $spreadsheet->getSheet(1)->mergeCells('B' . ($rowIndex + 9 + $key) . ':N' . ($rowIndex + 9 + $key));
+      $spreadsheet->getSheet(1)->mergeCells('B' . ($rowIndex + 11 + $key) . ':N' . ($rowIndex + 11 + $key));
+      $spreadsheet->getSheet(1)->getRowDimension(($rowIndex + 11 + $key))->setRowHeight(300);
+
+      $spreadsheet->getSheet(1)->setCellValue('B' . ($key + 3), $row["group_id"] . " " . $row["model_id"]);
+      $spreadsheet->getSheet(1)->setCellValue('C' . ($key + 3), $row["dies_no"]);
+      $spreadsheet->getSheet(1)->setCellValue('D' . ($key + 3), $row["ng_rol"]);
+
+      $spreadsheet->getSheet(1)->setCellValue('B' . ($rowIndex + 9 + $key), 'MAPPING AREA NG MODEL - ' . $row["group_id"] . " " . $row["model_id"] . " " . $row["dies_no"]);
+      // $spreadsheet->getSheet(1)->setCellValue('B' . ($rowIndex + 13), 'MAPPING AREA NG MODEL - DIES');
+      $spreadsheet->getSheet(1)->setCellValue('B' . ($rowIndex + 13 + $key), 'AREA');
+      $spreadsheet->getSheet(1)->setCellValue('C' . ($rowIndex + 13 + $key), 'QTY');
+      foreach ($listngpos as $key1 => $row1) {
+        $spreadsheet->getSheet(1)->setCellValue('B' . ($key1 + $rowIndex + 14 + $key), $row1["ng_pos_no"]);
+        $spreadsheet->getSheet(1)->setCellValue('C' . ($key1 + $rowIndex + 14 + $key), $row1["ng_qty"]);
+
+        $spreadsheet->getSheet(1)->getStyle('B' . ($key1 + $rowIndex + 13 + $key) . ':C' . ($key1 + $rowIndex + 14 + $key))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+      }
+
+      $spreadsheet->getSheet(1)->getStyle('B' . ($rowIndex + 9 + $key))->getAlignment()->setHorizontal('center');
+      $spreadsheet->getSheet(1)->getStyle('B' . ($rowIndex + 9 + $key) . ':N' . ($rowIndex + 9 + $key))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+      $spreadsheet->getSheet(1)->getStyle('B2:D9')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+      $spreadsheet->getSheet(1)->getStyle('B' . ($rowIndex - 1) . ':C' . ($rowIndex - 1))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+
+      // Increment the row index for the next iteration
+      $rowIndex += 6 + count($listngpos);
+    }
+
+    $spreadsheet->getSheet(1)->getColumnDimension('B')->setWidth(15);
+    $spreadsheet->getSheet(1)->getColumnDimension('C')->setAutoSize(true);
+    $spreadsheet->getSheet(1)->getColumnDimension('D')->setAutoSize(true);
+    // $spreadsheet->getSheet(1)->mergeCells('B12:N12');
+
+    // $spreadsheet->getSheet(1)->setCellValue('B2', 'MODEL');
+    // $spreadsheet->getSheet(1)->setCellValue('C2', 'DIES');
+    // $spreadsheet->getSheet(1)->setCellValue('D2', 'TOTAL QTY NG');
+    // foreach ($data2["list"] as $key => $row) {
+    //   $listngpos = $class->getReportExcRolDtl($line_id, $prd_dt, $shift, $row["model_id"], $row["group_id"]);
+    //   $gambar = $dies->getModelById($row["model_id"], $row["group_id"]);
+
+    //   if (!empty($gambar["img"])) {
+    //     $img = base64_decode($gambar["img"]);
+    //     $bin = imagecreatefromstring($img);
+
+    //     header('Content-Type: image/jpeg');
+    //     imagejpeg($bin, "media/" . $line_id . "_" . $shift . ".jpeg");
+
+    //     imagedestroy($bin);
+    //     $imgName = "media/" . $line_id . "_" . $shift . ".jpeg";
+
+    //     $drawing->setName('Logo' . $key);
+    //     $drawing->setDescription('Logo' . $key);
+    //     $drawing->setPath($imgName);
+    //     $drawing->setCoordinates('B' . ($key + 14));
+    //     $drawing->setHeight(400);
+    //     $drawing->setWorksheet($spreadsheet->getSheet(1));
+    //   }
+
+    //   $spreadsheet->getSheet(1)->setCellValue('B' . ($key + 3), $row["group_id"] . " " . $row["model_id"]);
+    //   $spreadsheet->getSheet(1)->setCellValue('C' . ($key + 3), $row["dies_no"]);
+    //   $spreadsheet->getSheet(1)->setCellValue('D' . ($key + 3), $row["ng_rol"]);
+
+    //   $spreadsheet->getSheet(1)->setCellValue('B' . ($key + 12), 'MAPPING AREA NG MODEL - ' . $row["group_id"] . " " . $row["model_id"] . " " . $row["dies_no"]);
+    //   // $spreadsheet->getSheet(1)->setCellValue('B' . ($key + 13), 'MAPPING AREA NG MODEL - DIES');
+    //   $spreadsheet->getSheet(1)->setCellValue('B' . ($key + 36), 'AREA');
+    //   $spreadsheet->getSheet(1)->setCellValue('C' . ($key + 36), 'QTY');
+    //   foreach ($listngpos as $key => $row1) {
+    //     $spreadsheet->getSheet(1)->setCellValue('B' . ($key + 37), $row1["ng_pos_no"]);
+    //     $spreadsheet->getSheet(1)->setCellValue('C' . ($key + 37), $row1["ng_qty"]);
+
+    //     $spreadsheet->getSheet(1)->getStyle('B' . ($key + 37) . ':C'  . ($key + 37))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    //   }
+    // }
+
+    // $spreadsheet->getSheet(1)->getColumnDimension('B')->setAutoSize(true);
+    // $spreadsheet->getSheet(1)->getColumnDimension('C')->setAutoSize(true);
+    // $spreadsheet->getSheet(1)->getColumnDimension('D')->setAutoSize(true);
+
+    // $spreadsheet->getSheet(1)->getStyle('B12')->getAlignment()->setHorizontal('center');
+    // $spreadsheet->getSheet(1)->getStyle('B12:N12')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    // $spreadsheet->getSheet(1)->getStyle('B2:D9')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    // $spreadsheet->getSheet(1)->getStyle('B36:C36')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
 
     header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     header('Content-Disposition: attachment;filename="DailyProductionReport_' . $prd_dt . '_' . $shift . '_' . $data_header["line_name"] . '.xlsx"');
