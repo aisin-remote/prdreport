@@ -1,10 +1,11 @@
 <?php
+
 if ($action == "rep_monthly") {
   $template["group"] = "Report";
   $template["menu"] = "Monthly Problem";
   $class = new Report();
 
-  $month = date("mY");
+  $month = date("m-Y");
   if (isset($_GET["date"])) {
     $month = $_GET["date"];
   }

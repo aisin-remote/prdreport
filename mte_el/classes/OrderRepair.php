@@ -581,11 +581,11 @@ class OrderRepair {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql_del = "DELETE FROM emte.t_rpr_act_spr WHERE act_id = '$act_id'";
     $conn->exec($sql_del);
-    $sql_ins = "INSERT INTO emte.t_rpr_act_spr (act_id, part_id, name1, ty_new, ty_old, qty) VALUES ";
+    $sql_ins = "INSERT INTO emte.t_rpr_act_spr (act_id, part_id, name1, ty_new, ty_old, qty, price) VALUES ";
     $data_ins = [];
     if (!empty($act_spart)) {
       foreach ($act_spart as $row) {
-        $data_ins[] = "('$act_id','" . $row["part_id"] . "','" . $row["name1"] . "','" . $row["ty_new"] . "','" . $row["ty_old"] . "','" . $row["qty"] . "')";
+        $data_ins[] = "('$act_id','" . $row["part_id"] . "','" . $row["name1"] . "','" . $row["ty_new"] . "','" . $row["ty_old"] . "','" . $row["qty"] . "','" . $row["price"] . "')";
       }
       $sql_ins .= implode(",", $data_ins);
       $stmt = $conn->prepare($sql_ins);

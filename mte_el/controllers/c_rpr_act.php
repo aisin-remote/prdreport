@@ -31,6 +31,7 @@ if ($action == "t_rpr_act") {
       $new = $_POST["new"];
       $old = $_POST["old"];
       $qty = $_POST["part_qty"];
+      $price = $_POST["part_price"];
       $act_spart = [];
       if (!empty($part_id)) {
         foreach ($part_id as $row => $value) {
@@ -56,6 +57,12 @@ if ($action == "t_rpr_act") {
           foreach ($qty as $row2 => $value2) {
             if ($row2 == $value) {
               $act_spart[$row]["qty"] = $value2;
+              break;
+            }
+          }
+          foreach ($price as $row2 => $value2) {
+            if ($row2 == $value) {
+              $act_spart[$row]["price"] = $value2;
               break;
             }
           }

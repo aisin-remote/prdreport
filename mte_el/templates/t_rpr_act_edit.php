@@ -234,6 +234,7 @@ and open the template in the editor.
                               <th>Bekas</th>
                               <th>Qty</th>
                               <th>Satuan</th>
+                              <th>Harga</th>
                               <th>Delete</th>
                             </tr>
                           </thead>
@@ -251,7 +252,8 @@ and open the template in the editor.
                                 '<td>' . $baru . '</td>' .
                                 '<td>' . $old . '</td>' .
                                 '<td><input class="form-control-plaintext text-right" type="number" name="part_qty[' . $row["part_id"] . ']" value="' . $row["qty"] . '"></td>' .
-                                '<td><p class="mb-0 pt-2 text-center">' . $row[" uom"] . '</p></td>' .
+                                '<td><p class="mb-0 pt-2 text-center">' . $row["meins"] . '</p></td>' .
+                                '<td><input readonly class="form-control-plaintext text-right" type="number" name="part_price[' . $row["part_id"] . ']" value="' . $row["price"] . '"></td>' .
                                 '<td><p class="mb-0 pt-2 text-center">' . $del . '</p></td></tr>';
                               }
                             }
@@ -980,6 +982,7 @@ and open the template in the editor.
                   var vendor = "";
                   var uom = "";
                   var type1 = "";
+                  var price = 0;
                   var del = "<i class='material-icons text-danger icon-delete'>delete</i>";
                   $("#btn-add-spart").attr("disabled", "disabled");
                   $("#btn-add-spart").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
@@ -996,6 +999,9 @@ and open the template in the editor.
                     if (data.meins) {
                       uom = data.meins;
                     }
+                    if (data.price) {
+                      price = data.price;
+                    }
                     table_spart.row
                       .add([
                         '<input class="form-control-plaintext" type="text" readonly id="part_id_' + part_id + '" name="part_id[]" value="' + part_id + '">',
@@ -1006,12 +1012,17 @@ and open the template in the editor.
                         old,
                         '<input class="form-control-plaintext text-right" type="number" name="part_qty[' + part_id + ']" value="' + qty + '">',
                         '<p class="mb-0 pt-2 text-center">' + uom + '</p>',
+                        '<input readonly class="form-control-plaintext text-right" type="number" name="part_price[' + part_id + ']" value="' + price + '">',
                         '<p class="mb-0 pt-2 text-center">' + del + '</p>'
                       ])
                       .draw(true);
                     $('#modal_spart').modal('hide');
                     $("#btn-add-spart").removeAttr("disabled");
                     $("#btn-add-spart").html("Add");
+                  }).fail(function () {
+                    $("#btn-add-spart").removeAttr("disabled");
+                    $("#btn-add-spart").html("Add");
+                    alert("Request Error!");
                   });
 
                 } else {
