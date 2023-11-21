@@ -35,12 +35,14 @@ if ($action == "api_preventive") {
   $prev_id = $_REQUEST["preventive_id"];
   $date1 = $_REQUEST["date_time"];
   $line_code = $_REQUEST["line_code"];
-  $sql = "INSERT INTO emte.t_prev (prev_id,date1,line_code) VALUES (:prev_id, :date1, :line_code)";
+  $mach_name = $_REQUEST["machine"];
+  $sql = "INSERT INTO emte.t_prev (prev_id,date1,line_code,mach_name) VALUES (:prev_id, :date1, :line_code, :mach_name)";
   $stmt = $conn->prepare($sql);
 
   $stmt->bindValue(":prev_id", $prev_id, PDO::PARAM_STR);
   $stmt->bindValue(":date1", $date1, PDO::PARAM_STR);
   $stmt->bindValue(":line_code", $line_code, PDO::PARAM_STR);
+  $stmt->bindValue(":mach_name", $mach_name, PDO::PARAM_STR);
   if ($stmt->execute()) {
     $return["status"] = true;
     $return["message"] = "Data Saved";

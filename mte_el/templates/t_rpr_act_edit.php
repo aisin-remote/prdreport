@@ -777,13 +777,6 @@ and open the template in the editor.
                 </select>
               </div>
             </div>
-            <div class="form-group row">
-              <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Tipe Mold</label>
-              <div class="col-lg-3 col-md-5 col-sm-12">
-                <input disabled type="text" name="mold_tx" class="form-control"
-                       value="<?php echo $data["req"]["mold_tx"]; ?>">
-              </div>
-            </div>
 
             <div class="form-group row">
               <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Nama Mesin</label>
@@ -806,6 +799,14 @@ and open the template in the editor.
               <div class="col-lg-3 col-md-5 col-sm-12">
                 <input disabled type="text" name="prod_tx" class="form-control"
                        value="<?php echo $data["req"]["prod_tx"]; ?>">
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Tipe Mold/Model</label>
+              <div class="col-lg-3 col-md-5 col-sm-12">
+                <input disabled type="text" name="mold_tx" class="form-control"
+                       value="<?php echo $data["req"]["mold_tx"]; ?>">
               </div>
             </div>
 

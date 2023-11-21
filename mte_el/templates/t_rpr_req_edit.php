@@ -134,7 +134,7 @@ and open the template in the editor.
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Waktu Terjadinya Kerusakan</label>
                         <div class="col-lg-3 col-md-5 col-sm-12">
-                          <input required type="text" name="prob_dt" class="form-control date_time"
+                          <input required type="text" name="prob_dt" id="prob_dt" class="form-control date_time"
                                  value="<?php echo $data["data"]["prob_dtx"]; ?>">
                         </div>
                       </div>
@@ -184,7 +184,7 @@ and open the template in the editor.
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Tanggal Kejadian</label>
                         <div class="col-lg-3 col-md-5 col-sm-12">
-                          <input required type="text" name="date1" class="form-control date_time"
+                          <input required type="text" name="date1" id="date1" class="form-control date_time"
                                  value="<?php echo $data["data"]["date1"]; ?>">
                         </div>
                       </div>
@@ -311,6 +311,23 @@ and open the template in the editor.
             $("#line_code").val(data.line_name);
           }
         });
+      });
+
+      $("#prob_dt").change(function () {
+        const fp = flatpickr("#date1", {allowInput: true,
+          enableTime: true,
+          time_24hr: true,
+          altInput: true,
+          defaultHour: 6,
+          altFormat: "F j, Y H:i",
+          dateFormat: "Y-m-d H:i",
+          plugins: [new confirmDatePlugin({
+              confirmIcon: "<i class='material-icons'>check</i>", // your icon's html, if you wish to override
+              confirmText: "",
+              showAlways: true,
+              theme: "light" // or "dark"
+            })]});
+        fp.setDate(new Date($(this).val()));
       });
     </script>
   </body>

@@ -217,3 +217,40 @@ if ($action == "api_get_qty") {
   $conn = null;
   echo json_encode($return);
 }
+
+if ($action == "api_get_qty_dies") {
+  $return = array();
+  $prd_dt = $_REQUEST["date"];
+  // echo $prd_dt;
+  // die();
+  $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+  $query = "select a.prd_dt, a.line_id, b.name1 as line_name, a.dies_id, d.name1 as dies_name, "
+          . "AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty, "
+          . "(select sum(ng_qty) as ng_qty FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id) "
+          . "from t_prd_daily_i a "
+          . "inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM' "
+          . "inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift "
+          . "inner join m_dm_dies_asset d ON d.dies_id::varchar = a.dies_id "
+          . "where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' "
+          . "group by 1,2,3,4,5";
+  $stmt = $conn->prepare($query);
+  if ($stmt->execute()) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $data[] = $row;
+    }
+    if (!empty($data)) {
+      $return["status"] = true;
+      $return["data"] = $data;
+    } else {
+      $return["status"] = false;
+      $return["message"] = "No data Found";
+    }
+  } else {
+    $return["status"] = false;
+    $error = $stmt->errorInfo();
+    $return["message"] = trim(str_replace("\n", " ", $error[2]));
+  }
+  $stmt = null;
+  $conn = null;
+  echo json_encode($return);
+}

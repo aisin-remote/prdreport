@@ -45,7 +45,7 @@ class Sparepart {
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "INSERT INTO emte.m_spart(part_id, name1, vendor, type1, meins, dash) VALUES (:part_id, :name1, :vendor, :type1, :meins, :dash);";
+      $sql = "INSERT INTO emte.m_spart(part_id, name1, vendor, type1, meins, dash, price) VALUES (:part_id, :name1, :vendor, :type1, :meins, :dash, :price);";
       $stmt = $conn->prepare($sql);
 
       $stmt->bindValue(":part_id", strtoupper($param["part_id"]), PDO::PARAM_STR);
@@ -54,6 +54,7 @@ class Sparepart {
       $stmt->bindValue(":type1", $param["type1"], PDO::PARAM_STR);
       $stmt->bindValue(":meins", $param["meins"], PDO::PARAM_STR);
       $stmt->bindValue(":dash", $param["dash"], PDO::PARAM_STR);
+      $stmt->bindValue(":price", $param["price"], PDO::PARAM_STR);
       if ($stmt->execute()) {
         $return["status"] = true;
       } else {
@@ -75,7 +76,7 @@ class Sparepart {
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "UPDATE emte.m_spart SET name1=:name1, vendor=:vendor, type1=:type1, meins=:meins WHERE part_id=:part_id";
+      $sql = "UPDATE emte.m_spart SET name1=:name1, vendor=:vendor, type1=:type1, meins=:meins, price=:price WHERE part_id=:part_id";
       $stmt = $conn->prepare($sql);
 
       $stmt->bindValue(":part_id", strtoupper($param["part_id"]), PDO::PARAM_STR);
@@ -83,6 +84,7 @@ class Sparepart {
       $stmt->bindValue(":vendor", $param["vendor"], PDO::PARAM_STR);
       $stmt->bindValue(":type1", $param["type1"], PDO::PARAM_STR);
       $stmt->bindValue(":meins", $param["meins"], PDO::PARAM_STR);
+      $stmt->bindValue(":price", $param["price"], PDO::PARAM_STR);
       if ($stmt->execute()) {
         $return["status"] = true;
       } else {
