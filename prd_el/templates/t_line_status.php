@@ -23,7 +23,7 @@
             border-radius: 10px;
         }
     </style> -->
-  <section class="fixed-top">
+  <section class="">
     <div class="container-fluid">
       <div class="row">
         <div class="col">
@@ -37,9 +37,9 @@
         </div>
         <div class="col">
           <div class="my-2 float-right" id="prd-btn"></div>
-          <div class="my-2 float-right mr-2" id="buzzer"></div>
-          <div class="my-2 float-right mr-2" id="scw"></div>
-          <div class="my-2 float-right mr-2" id="prev"></div>
+          <div class="my-2 float-right mr-1" id="buzzer"></div>
+          <div class="my-2 float-right mr-1" id="scw"></div>
+          <div class="my-2 float-right mr-1" id="prev"></div>
         </div>
       </div>
     </div>
@@ -89,7 +89,7 @@
       <input type="hidden" id="shift_hidden" value=""></input>
       <div id="alert"></div>
 
-      <div class="row px-2 justify-content-center" id="list" style="padding-top: 13%;">
+      <div class="row px-2 justify-content-center" id="list" style="padding-top: 1%;">
         <?php
         if (count($result) < 5) {
           $col = "col-3";
@@ -538,7 +538,7 @@
           console.log(prev)
 
           if (typeof prev !== "undefined") {
-            $("#prev").html("<button class='btn btn-lg bg-warning-blink text-white font-weight-bold' onclick='modalPrev(\"" + prev[0].auto_id + "\");'>Preventive Request</button>")
+            $("#prev").html("<button class='btn btn-lg bg-warning-blink text-white font-weight-bold' onclick='modalPrev(\"" + prev[0].auto_id + "\");'>Prev. Request</button>")
           } else {
             $("#prev").html("");
           }
