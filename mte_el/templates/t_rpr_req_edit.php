@@ -210,13 +210,6 @@ and open the template in the editor.
                           </select>
                         </div>
                       </div>
-                      <div class="form-group row">
-                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Tipe Mold</label>
-                        <div class="col-lg-3 col-md-5 col-sm-12">
-                          <input type="text" name="mold_tx" class="form-control"
-                                 value="<?php echo $data["data"]["mold_tx"]; ?>">
-                        </div>
-                      </div>
 
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Nama Mesin</label>
@@ -239,6 +232,14 @@ and open the template in the editor.
                         <div class="col-lg-3 col-md-5 col-sm-12">
                           <input type="text" name="prod_tx" class="form-control"
                                  value="<?php echo $data["data"]["prod_tx"]; ?>">
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Tipe Mold / Model</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input type="text" name="mold_tx" class="form-control"
+                                 value="<?php echo $data["data"]["mold_tx"]; ?>">
                         </div>
                       </div>
 
@@ -280,7 +281,7 @@ and open the template in the editor.
           time_24hr: true,
           altInput: true,
           defaultHour: 6,
-          altFormat: "F j, Y H:i",
+          altFormat: "d-m-Y | H:i",
           dateFormat: "Y-m-d H:i",
           plugins: [new confirmDatePlugin({
               confirmIcon: "<i class='material-icons'>check</i>", // your icon's html, if you wish to override

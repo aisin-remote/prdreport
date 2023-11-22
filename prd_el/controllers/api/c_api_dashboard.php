@@ -518,6 +518,13 @@ if ($action == "api_dashboard_adn_single") {
       $prd_dt = $row["prd_dt"];
     }
   }
+
+  if (empty($material_name)) {
+    //jika produksi tidak ditemukan trigger andon general off
+    $sql_update_andon_general = "UPDATE m_prd_line SET line_st = '0' WHERE line_id = '$line_id' AND line_ty = 'ECU'";
+    $conn->exec($sql_update_andon_general);
+  }
+
   //initialize variable
   $pln_qty = 0;
   $prd_qty = 0;
