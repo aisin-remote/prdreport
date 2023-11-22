@@ -134,7 +134,7 @@ if ($action == "api_mach_status") {
   }
 
   $query_prev = "select * from emte.t_prev 
-                where line_code = (select name1 from m_prd_line where line_id = '$line_id') and stats = 'N' and to_char(date1, 'YYYY-MM-DD') = '$now' ";
+                where line_code = (select name1 from m_prd_line where line_id = '$line_id') and stats = 'N' ";
   $stmt = $conn->prepare($query_prev);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -259,7 +259,6 @@ if ($action == "api_confirmation_preventive") {
     }
   }
   $stmt = null;
-  $conn = null;
 
   if (!empty($url)) {
     $curl = curl_init();
@@ -274,6 +273,12 @@ if ($action == "api_confirmation_preventive") {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
 
     if ($type == "C") {
+      $data1 = array(
+        'preventive_id' => floatval($prev_id),
+        'date_time' => $date,
+        'is_confirm' => 1,
+      );
+      $postdata = json_encode($data1);
       curl_setopt($curl, CURLOPT_URL, $url);
       curl_setopt($curl, CURLOPT_POST, $post);
       curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
@@ -283,15 +288,17 @@ if ($action == "api_confirmation_preventive") {
       curl_setopt(
         $curl,
         CURLOPT_POSTFIELDS,
-        array(
-          'preventive_id' => $prev_id,
-          'date_time' => $date,
-          'is_confirm' => '1',
-        )
+        $postdata
       );
       curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
       curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
     } else if ($type == "R") {
+      $data1 = array(
+        'preventive_id' => floatval($prev_id),
+        'date_time' => $date,
+        'is_confirm' => 0,
+      );
+      $postdata = json_encode($data1);
       curl_setopt($curl, CURLOPT_URL, $url);
       curl_setopt($curl, CURLOPT_POST, $post);
       curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
@@ -301,11 +308,7 @@ if ($action == "api_confirmation_preventive") {
       curl_setopt(
         $curl,
         CURLOPT_POSTFIELDS,
-        array(
-          'preventive_id' => $prev_id,
-          'date_time' => $date,
-          'is_confirm' => '0',
-        )
+        $postdata
       );
       curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
       curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
@@ -314,22 +317,22 @@ if ($action == "api_confirmation_preventive") {
     $result = curl_exec($curl);
     $param_log = [];
     $param_log["api_url"] = $url;
-    $param_log["api_body"] = array(
-      'preventive_id' => $prev_id,
+    $param_log["api_body"] = json_encode(array(
+      'preventive_id' => floatval($prev_id),
       'date_time' => $date,
       'is_confirm' => $type,
-    );
+    ));
     $param_log["api_response"] = $result;
     $param_log["crt_by"] = $crt_by;
     $prod->insertApiLog($param_log);
 
     curl_close($curl);
     $data = json_decode($result, 1);
-    
+
     if ($type == "C") {
-      $conn->exec("update emte.t_prev set stats = '$type' where line_code = (select name1 from m_prd_line where line_id = '$line_id') and to_char(date1, 'YYYYMMDD') = '$date' and prev_id = '$prev_id'");
+      $conn->exec("update emte.t_prev set stats = '$type' where line_code = (select name1 from m_prd_line where line_id = '$line_id') and prev_id = '$prev_id'");
     } else if ($type == "R") {
-      $conn->exec("update emte.t_prev set stats = '$type', date2 = '$date' where line_code = (select name1 from m_prd_line where line_id = '$line_id') and to_char(date1, 'YYYYMMDD') = '$now' and prev_id = '$prev_id'");
+      $conn->exec("update emte.t_prev set stats = '$type', date2 = '$date' where line_code = (select name1 from m_prd_line where line_id = '$line_id') and prev_id = '$prev_id'");
     }
   }
   return json_encode($data);

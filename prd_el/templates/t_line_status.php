@@ -306,7 +306,7 @@
               </div>
             </div>
             <div class="form-group row">
-              <label class="col-form-label col-lg-4 col-md-1 col-sm-12">Date Preventive</label>
+              <label class="col-form-label col-lg-4 col-md-1 col-sm-12">Schedule Date</label>
               <div class="col-lg-8 col-md-2 col-sm-12">
                 <input type="text" id="date1" name="date1" class="form-control datepicker" maxlength="100" value=""
                   readonly>
