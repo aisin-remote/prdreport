@@ -293,6 +293,7 @@
       <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content bg-dark">
           <div class="modal-header">
+            <div class="icon"></div>
             <h5 class="modal-title" id="exampleModalLongTitle">Preventive Maintenance Confirmation</h5>
             <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
@@ -300,14 +301,14 @@
           </div>
           <div class="modal-body">
             <div class="form-group row">
-              <label class="col-form-label col-lg-4 col-md-1 col-sm-12">Preventive ID</label>
-              <div class="col-lg-8 col-md-2 col-sm-12">
+              <label class="col-form-label col-4">Preventive</label>
+              <div class="col-8">
                 <select name="previd1" id="previd1" class="form-control"></select>
               </div>
             </div>
             <div class="form-group row">
-              <label class="col-form-label col-lg-4 col-md-1 col-sm-12">Schedule Date</label>
-              <div class="col-lg-8 col-md-2 col-sm-12">
+              <label class="col-form-label col-4">Re-schedule Date</label>
+              <div class="col-8">
                 <input type="text" id="date1" name="date1" class="form-control datepicker" maxlength="100" value=""
                   readonly>
               </div>
@@ -316,10 +317,10 @@
           </div>
           <div class="modal-footer">
             <div class="col-12 row justify-content-around">
-              <button type="button" onclick="handleConf()" class="btn btn-success col-5">
+              <button type="button" onclick="handleConf()" class="btn btn-c btn-success col-5">
                 <h5>Confirm</h5>
               </button>
-              <button type="button" onclick="handleRe()" class="btn btn-primary col-5">
+              <button type="button" onclick="handleRe()" class="btn btn-r btn-primary col-5">
                 <h5>Reschedule</h5>
               </button>
             </div>
@@ -590,23 +591,33 @@
     }
 
     function modalPrev(prev_id) {
-      $.getJSON(
-        "?action=api_mach_status", {
-        line_id: '<?= $_GET["line_id"] ?>',
-        shift: $("#shift").text().trim(),
-      },
-        function (data) {
-          var html = "";
-          $.each(data.prev, function (index, row) {
-            html += "<option value='" + row.prev_id + "'>" + row.prev_id + " - " + row.mach_name + "</option>"
-          });
-          $("#previd1").html(html);
-        })
       $("#previd").val(prev_id);
       $("#modal_prev").modal("show");
+      $("#modal_prev").on("shown.bs.modal", function () {
+        $(".icon").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>');
+        $("#previd1").attr("disabled");
+        $.getJSON(
+          "?action=api_mach_status", {
+          line_id: '<?= $_GET["line_id"] ?>',
+          shift: $("#shift").text().trim(),
+        },
+          function (data) {
+            $(".icon").html('');
+            $("#previd1").removeAttr("disabled");
+            var html = "";
+            $.each(data.prev, function (index, row) {
+              html += "<option value='" + row.prev_id + "'>" + row.prev_id + " - " + row.mach_name + " - " + row.prev_dt + "</option>"
+            });
+            $("#previd1").html(html);
+          })
+      })
     }
 
     function handleConf() {
+      $(".btn-c").attr("disabled", "disabled");
+      $(".btn-c").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+      $(".btn-r").attr("disabled", "disabled");
+      $(".btn-r").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
       let date1 = $("#date1").val()
       $.post("?action=api_confirmation_preventive", {
         type: "C",
@@ -614,12 +625,20 @@
         line_id: '<?= $_GET["line_id"] ?>',
         date: date1
       }, function (data) {
+        $(".btn-c").removeAttr("disabled");
+        $(".btn-c").html("<h5>Confirm</h5>");
+        $(".btn-r").removeAttr("disabled");
+        $(".btn-r").html("<h5>Reschedule</h5>");
         console.log(data)
         $("#modal_prev").modal("hide")
       });
     }
 
     function handleRe() {
+      $(".btn-c").attr("disabled", "disabled");
+      $(".btn-c").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+      $(".btn-r").attr("disabled", "disabled");
+      $(".btn-r").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
       let date_now = new Date();
       let date1 = $("#date1").val()
       $.post("?action=api_confirmation_preventive", {
@@ -627,8 +646,12 @@
         prev_id: $("#previd1").val(),
         line_id: '<?= $_GET["line_id"] ?>',
         date: date1,
-        now: date_now.toISOString().slice(0,10).replace(/-/g,"")
+        now: date_now.toISOString().slice(0, 10).replace(/-/g, "")
       }, function (data) {
+        $(".btn-c").removeAttr("disabled");
+        $(".btn-c").html("<h5>Confirm</h5>");
+        $(".btn-r").removeAttr("disabled");
+        $(".btn-r").html("<h5>Reschedule</h5>");
         console.log(data)
         $("#modal_prev").modal("hide")
       });

@@ -133,7 +133,7 @@ if ($action == "api_mach_status") {
     }
   }
 
-  $query_prev = "select * from emte.t_prev 
+  $query_prev = "select *, to_char(date1, 'DD/MM/YYYY') as prev_dt from emte.t_prev 
                 where line_code = (select name1 from m_prd_line where line_id = '$line_id') and stats = 'N' ";
   $stmt = $conn->prepare($query_prev);
   if ($stmt->execute()) {
