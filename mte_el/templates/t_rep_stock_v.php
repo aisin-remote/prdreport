@@ -52,6 +52,7 @@ and open the template in the editor.
                           <th>Telp</th>
                           <th>Part Number</th>
                           <th>Description</th>
+                          <th class='text-right pr-2'>Harga</th>
                           <th class="text-right pr-2">Quantity</th>
                         </tr>
                       </thead>
@@ -64,6 +65,7 @@ and open the template in the editor.
                             . "<td>" . $list["notelp"] . "</td>"
                             . "<td>" . $list["matnr"] . "</td>"
                             . "<td>" . $list["name1"] . "</td>"
+                            . "<td class='text-right pr-2'>" . $list["price"] . "</td>"
                             . "<td class='text-right pr-2'>" . $list["qty"] . "</td>"
                             . "</tr>";
                           }
@@ -162,8 +164,8 @@ and open the template in the editor.
             [2, 'asc']
           ],
           dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
-                  "<'row'<'col-sm-12'tr>>" +
-                  "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+            "<'row'<'col-sm-12'tr>>" +
+            "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
           buttons: [{
               extend: 'excel',
               title: "master_menu",

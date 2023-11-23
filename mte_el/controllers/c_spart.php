@@ -50,6 +50,7 @@ if ($action == "m_spart") {
         $param_ins["type1"] = $row["spare_part_kind"];
         $param_ins["meins"] = "PCS";
         $param_ins["dash"] = "";
+        $param_ins["price"] = $row["Price_per_Pcs"];
         if ($class->isExist($row["id_itm"]) > 0) {
           $class->update($param_ins);
         } else {

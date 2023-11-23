@@ -86,6 +86,13 @@ and open the template in the editor.
                       </div>
 
                       <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Price</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input type="number" step="any" name="price" class="form-control" value="<?php echo $data["data"]["price"]; ?>">
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Type</label>
                         <div class="col-lg-3 col-md-5 col-sm-12">
                           <input type="text" name="type1" class="form-control" maxlength="100" value="<?php echo $data["data"]["type1"]; ?>">

@@ -52,6 +52,7 @@ and open the template in the editor.
                             <th>ID</th>
                             <th>Name</th>
                             <th class="text-center">Supplier</th>
+                            <th class="text-center">Price</th>
                             <th class="text-center">Dashboard</th>
                             <th class="text-center">Delete</th>
                           </tr>
@@ -72,6 +73,7 @@ and open the template in the editor.
                               . "<td><a href='?action=$action&id=" . $list["part_id"] . "'><u>" . $list["part_id"] . "</u></a></td>"
                               . "<td>" . $list["name1"] . "</td>"
                               . "<td class='text-center'>" . $list["vendor"] . "</td>"
+                              . "<td class='text-center'>" . $list["price"] . "</td>"
                               . "<td class='text-center'>" . $cb_dash . "</td>"
                               . "<td class='text-center'><a href='?action=$action&id=" . $list["mach_id"] . "&delete=true' class='btn btn-danger btn-xs'><i class='material-icons'>delete</i></a></td>"
                               . "</tr>";
