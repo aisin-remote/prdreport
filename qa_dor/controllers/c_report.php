@@ -41,26 +41,15 @@ if ($action == "r_inspection") {
         $cell = $measure->getListMap($id);
 
         $decoded = base64_decode($header["tmpfl"]);
-        $ttd = base64_decode($header["ttd"]);
-        $bin = imagecreatefromstring($ttd);
+        $img = base64_decode($header["ttd"]);
+        $imgPath = "media/" . $id . "_" . $shift . ".jpeg";
+        file_put_contents($imgPath, $img);
 
-        // print_r($header);
-        // die();
-
-        if ($bin === false) {
-            echo "Error loading the image.";
-            exit;
-        }
-
-        header('Content-Type: image/jpeg');
-        imagejpeg($bin, "media/" . $id . "_" . $shift . ".jpeg");
-
-        imagedestroy($bin);
-
+        // file_put_contents("media/" . $id . "_" . $shift . ".jpeg", $ttd);
         file_put_contents("media/" . $id . "_" . $shift . ".xlsx", $decoded);
-        // imagejpeg($bin, "media/" . $id . "_" . $shift . ".jpg");
+        // imagejpeg($bin, "media/" . $id . "_" . $shift . ".jpeg");
         $fileName = "media/" . $id . "_" . $shift . ".xlsx";
-        $ttdName = "media/" . $id . "_" . $shift . ".jpeg";
+        // $ttdName = "media/" . $id . "_" . $shift . ".jpeg";
         // die();
         require_once 'vendor/autoload.php';
         $spreadsheet = new PhpOffice\PhpSpreadsheet\Spreadsheet();
@@ -77,9 +66,10 @@ if ($action == "r_inspection") {
             }
 
             $drawing = new \PhpOffice\PhpSpreadsheet\Worksheet\Drawing();
+
             $drawing->setName('Logo');
             $drawing->setDescription('Logo');
-            $drawing->setPath($ttdName);
+            $drawing->setPath($imgPath);
             $drawing->setCoordinates($header["sign_pos"]);
             $drawing->setHeight(55);
             $drawing->setWorksheet($sheet->getActiveSheet());
@@ -107,7 +97,7 @@ if ($action == "r_inspection") {
             ob_end_clean();
             $writer->save('php://output');
             unlink($fileName);
-            unlink($ttdName);
+            // unlink($ttdName);
             die();
         } catch (\Throwable $th) {
             //throw $th;

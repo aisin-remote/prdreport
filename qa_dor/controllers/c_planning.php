@@ -17,7 +17,7 @@ if ($action == "planning") {
                     header("Location: ?action=" . $action . "&error=" . $save["message"]);
                 }
             } else {
-                $save = $class->update($param);
+                $save = $class->update($param, $_GET["month"], $_GET["year"]);
                 if ($save["status"] == "success") {
                     header("Location: ?action=" . $action . "&success=" . $save["message"]);
                 } else {
@@ -53,9 +53,10 @@ if ($action == "planning") {
                         }
                         $param["partno"] = $row["A"];
                         $param["month"] = $row["B"];
+                        $param["year"] = $row["C"];
 
-                        if ($class->isExist($row["A"], $row["B"])) {
-                            $save = $class->update($param);
+                        if ($class->isExist($row["A"], $row["B"], $row["C"])) {
+                            $save = $class->update($param["partno"], $param["month"], $param["year"]);
                         } else {
                             $save = $class->insert($param);
                         }

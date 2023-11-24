@@ -82,6 +82,7 @@ and open the template in the editor.
                                                         <th class="">Part No.</th>
                                                         <th class="">Part Name</th>
                                                         <th class="">Month</th>
+                                                        <th class="">Year</th>
                                                         <th class="text-center pr-2">Action</th>
                                                     </tr>
                                                 </thead>
@@ -89,13 +90,15 @@ and open the template in the editor.
                                                     <?php
                                                     if (!empty($data["list"])) {
                                                         foreach ($data["list"] as $list) {
-                                                            $dt = DateTime::createFromFormat('!m', $list['month']);
+                                                            $dt = DateTime::createFromFormat('m', $list['month']);
+                                                            $dty = DateTime::createFromFormat('Y', $list['year']);
                                                             echo "<tr>"
                                                                 . "<td class=''>" . $list["partno"] . "</td>"
                                                                 . "<td class=''>" . $list["name1"] . "</td>"
                                                                 . "<td class=''>" . $dt->format('F') . "</td>"
+                                                                . "<td class=''>" . $dty->format('Y') . "</td>"
                                                                 . "<td class='text-center'>"
-                                                                . "<a href='?action=$action&id=" . $list["partno"] . "&month=" . $list["month"] . "' class='btn btn-outline-dark btn-xs'><i class='material-icons'>edit</i> Edit</a>"
+                                                                . "<a href='?action=$action&id=" . $list["partno"] . "&month=" . $list["month"] . "&year=" . $list["year"] . "' class='btn btn-outline-dark btn-xs'><i class='material-icons'>edit</i> Edit</a>"
                                                                 . "</td>"
                                                                 . "</tr>";
                                                         }

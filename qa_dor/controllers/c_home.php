@@ -139,6 +139,7 @@ if ($action == "home") {
       $i++;
     }
   }
-  $tanggal = date("Y-m");
+  $month = date("m");
+  $year = date("Y");
   require(TEMPLATE_PATH . "/t_home.php");
 }

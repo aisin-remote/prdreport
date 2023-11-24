@@ -208,7 +208,7 @@ if ($action == "measure") {
                     // echo "Akurasi: " . $data["akurasi"] * 100 . "<br>";
                     // die();
                     $ttd = $user->getById($_SESSION[LOGIN_SESSION]);
-                    $accur = $data["akurasi"] * 100;
+                    $accur = round($data["akurasi"] * 100, 2);
                     $approve = $measure->approve($id, $ttd["ttd"], $accur);
                     if ($approve["status"] == true) {
                         header("Location: ?action=" . $action . "&success=Data approved successfully");

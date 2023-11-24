@@ -75,7 +75,8 @@ and open the template in the editor.
                                                         ?>
                                                         <option value="<?php echo $row["seq"]; ?>" <?php if ($row["seq"] == $shift) {
                                                                echo "selected";
-                                                           } ?>><?php echo $row["pval1"]; ?></option>
+                                                           } ?>><?php echo $row["pval1"]; ?>
+                                                        </option>
                                                         <?php
                                                     }
                                                     ?>
@@ -90,7 +91,9 @@ and open the template in the editor.
                                                     <?php
                                                     foreach ($operator_list as $row) {
                                                         ?>
-                                                        <option value="<?php echo $row["empid"]; ?>"><?php echo $row["name1"]; ?></option>
+                                                        <option value="<?php echo $row["empid"]; ?>">
+                                                            <?php echo $row["name1"]; ?>
+                                                        </option>
                                                         <?php
                                                     }
                                                     ?>
@@ -105,8 +108,15 @@ and open the template in the editor.
                                                     <?php
                                                     foreach ($list_tmpl as $row) {
                                                         ?>
-                                                        <option value="<?php echo $row["partno"]; ?>"><?= $row["partno"] ?>
-                                                            - <?php echo $row["name1"]; ?></option>
+                                                        <option value="<?php echo $row["partno"]; ?>" <?php if ($row["partno"] == $_GET["partno"]) {
+                                                               echo "selected";
+                                                           } else {
+                                                               echo "";
+                                                           } ?>>
+                                                            <?= $row["partno"] ?>
+                                                            -
+                                                            <?php echo $row["name1"]; ?>
+                                                        </option>
                                                         <?php
                                                     }
                                                     ?>

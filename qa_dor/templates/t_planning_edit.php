@@ -69,6 +69,14 @@ and open the template in the editor.
                                         </div>
 
                                         <div class="form-group row">
+                                            <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Year</label>
+                                            <div class="col-lg-3 col-md-5 col-sm-12">
+                                                <input type="text" name="year" class="form-control" maxlength="100"
+                                                    value="<?php echo $data["data"]["year"]; ?>" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
                                             <div class="col-lg-2 col-md-3 col-sm-12 d-sm-none d-md-block"></div>
                                             <div class="col-lg-5 col-md-5 col-sm-12">
                                                 <button type="submit" name="save" value="save"

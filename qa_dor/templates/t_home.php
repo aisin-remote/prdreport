@@ -53,20 +53,6 @@ and open the template in the editor.
                   </div>
                   <div class="col-12">
                     <form method="get" action="#">
-                      <div class="row">
-                        <div class="col-1">
-                          <label class="col-form-label">Date</label>
-                        </div>
-                        <div class="col-3">
-                          <input type="month" class="form-control form-control-sm" name="tanggal" id="tanggal"
-                            value="<?= $tanggal ?>">
-                        </div>
-                        <div class="col-2">
-                          <button class="btn btn-block btn-primary btn-sm" type="button"
-                            onclick="updateDashboard()">Refresh
-                            Data</button>
-                        </div>
-                      </div>
                       <!-- <table class="table table-sm border-bottom py-1 ">
                         <tr>
                           <td><label class="col-form-label">Tanggal</label></td>
@@ -97,9 +83,21 @@ and open the template in the editor.
                         <div id="chart"></div>
                       </div>
                       <div class="col-3">
+                        <div class="row mb-2">
+                          <div class="col-4">
+                            <label class="col-form-label">Tahun</label>
+                          </div>
+                          <div class="col-8">
+                            <!-- <input type="text" class="form-control form-control-sm" name="tanggal" id="tanggal"
+                              value=""> -->
+                            <select name="tanggal" id="tanggal" class="form-control form-control-sm select2"></select>
+                          </div>
+                        </div>
                         <div id="month" class="row"></div>
                       </div>
                     </div>
+                    <hr>
+                    <div id="empty" class="row"></div>
                   </div>
                 </div>
               </div>
@@ -112,20 +110,22 @@ and open the template in the editor.
     </div>
   </div>
   <input type="hidden" id="usrid" value="<?php echo $_SESSION[LOGIN_SESSION]; ?>">
+  <input type="hidden" id="bulan" value="<?= $month ?>">
+  <input type="hidden" id="tahun" value="<?= $year ?>">
   <?php include 'common/t_js.php'; ?>
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script src="vendors/apexchart/apexcharts.min.js" type="text/javascript"></script>
   <script>
     setInterval(updateDashboard, 5000);
-    // const month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Des'];
-    // month.map((item, index) => {
-    //   $("#month").append("<div class='col-6 mb-2'><a href='/' class='btn btn-primary w-100 py-3'>" + item + "</a></div>");
-    // });
+    const month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Des'];
+    month.map((item, index) => {
+      $("#month").append("<div class='col-6 mb-2'><a id='month-" + (index + 1) + "' class='btn btn-primary w-100 button-month py-3 " + ($("#bulan").val() == (index + 1) ? 'bg-success' : '') + "' onclick='filter(\"" + (index + 1) + "\")'>" + item + "</a></div>");
+    });
     var options = {
       series: [],
       chart: {
         type: 'bar',
-        height: 350
+        height: 420
       },
       plotOptions: {
         bar: {
@@ -169,8 +169,48 @@ and open the template in the editor.
     chart.render();
 
     $(document).ready(function () {
+      // $("#tanggal").flatpickr({
+      //   // altInput: true,
+      //   plugins: [
+      //     new yearDropdownPlugin({
+      //       date: this.value,
+      //       yearStart: this.yearStart,
+      //       yearEnd: this.yearEnd
+      //     })
+      //   ],
+      //   wrap: true,
+      //   enableTime: false,
+      //   dateFormat: "d/m/Y",
+      //   minDate: this.min
+      // });
       updateDashboard();
     });
+    var currentYear = new Date().getFullYear();
+    var minYear = currentYear - 2015;
+    // for (var i = 1; i <= 5; i++) {
+    //   $("#tanggal").append(
+    //     $("<option></option>").attr("value", currentYear).text(currentYear)
+    //   );
+    //   currentYear++;
+    // }
+    for (var i = minYear; i >= 1; i--) {
+      $("#tanggal").append(
+        $("<option></option>").attr("value", currentYear).text(currentYear)
+      );
+      currentYear--;
+    }
+
+    function filter(month) {
+      $(".button-month").removeClass("bg-success");
+      $("#bulan").val(month);
+      $("#tahun").val($("#tanggal").val());
+      $("#month-" + month).addClass("bg-success");
+      updateDashboard();
+    }
+
+    // $("#tanggal").on("change", function () {
+    //   updateDashboard();
+    // });
 
     function testDate() {
       console.log($("#tanggal").val())
@@ -178,37 +218,43 @@ and open the template in the editor.
 
     function updateDashboard() {
       $.getJSON("?action=api_dashboard", {
-        tanggal: $("#tanggal").val()
+        "month": $("#bulan").val(),
+        "year": $("#tahun").val()
       },
         function (data) {
           console.log(data);
           let data_series = [];
           let categories = [];
           let html = "";
-          data.head.map((item) => {
-            if (!data.data) {
-              data_series.push(0);
-            } else {
-              data.data.map((item2) => {
-                if (item.partno != item2.partno) {
-                  html += "<div class='col-6 mb-2'><a href='?action=measure&id=0' class='btn btn-primary w-100 py-3 text-truncate'><small>" + item.name1 + "</small></a></div>";
-                  // $("#month").html("<div class='col-6 mb-2'><a href='/' class='btn btn-primary w-100 py-3'>" + item.name1 + "</a></div>");
-                } else if (item2.rasio == null && item.partno == item2.partno) {
-                  html += "<div class='col-6 mb-2'><a href='?action=measure&id="+item2.doc_no+"' class='btn btn-primary w-100 py-3 text-truncate'><small>" + item.name1 + "</small></a></div>";
-                }
-              });
-              $("#month").html(html);
-              let found = data.data.find((element) => {
-                return element.partno == item.partno;
-              });
-              if (found) {
-                data_series.push(found.rasio ? found.rasio : 0);
-              } else {
+          if (data.head) {
+            data.head.map((item) => {
+              if (!data.data) {
                 data_series.push(0);
+              } else {
+                // data.data.map((item2) => {
+                //   if (item.partno != item2.partno) {
+                //     html += "<div class='col-2 mb-2'><a href='?action=measure&id=0&partno=" + item.partno + "' class='btn btn-info w-100 py-3 text-truncate'><small>" + item.partno + "</small></a></div>";
+                //     // $("#month").html("<div class='col-6 mb-2'><a href='/' class='btn btn-primary w-100 py-3'>" + item.partno + "</a></div>");
+                //   }
+                // });
+                let found = data.data.find((element) => {
+                  return element.partno == item.partno;
+                });
+                if (found) {
+                  data_series.push(found.rasio ? found.rasio : 0);
+                } else {
+                  html += "<div class='col-2 mb-2'><a href='?action=measure&id=0&partno=" + item.partno + "' class='btn btn-info w-100 py-3 text-truncate'><small>" + item.partno + "</small></a></div>";
+                  data_series.push(0);
+                }
               }
-            }
-            categories.push(item.name1);
-          });
+              categories.push(item.name1);
+            });
+            $("#empty").html(html);
+          } else {
+            $("#empty").html("");
+            data_series.push(0);
+            categories.push("");
+          }
           chart.updateSeries([{
             name: "Rasio",
             data: data_series
@@ -220,14 +266,14 @@ and open the template in the editor.
             chart: {
               events: {
                 click: function (chart, chartContext, config) {
-                  try {
-                    console.log(config.seriesIndex);
-                    console.log(config.dataPointIndex);
-                    // console.log(data[config.dataPointIndex]);
-                    window.location.href = "?action=measure&id=" + data.data[config.dataPointIndex].doc_no + "";
-                  } catch (error) {
-                    window.location.href = "?action=measure&id=0";
-                  }
+                  // console.log(data.data);
+                  data.data.map(function (row) {
+                    if (row.partno == data.head[config.dataPointIndex].partno) {
+                      window.location.href = "?action=measure&id=" + row.doc_no;
+                    } else {
+                      console.log("hahahaha")
+                    }
+                  })
                 }
               }
             }
