@@ -230,6 +230,7 @@ and open the template in the editor.
             data.head.map((item) => {
               if (!data.data) {
                 data_series.push(0);
+                html += "<div class='col-2 mb-2'><a href='?action=measure&id=0&partno=" + item.partno + "' class='btn btn-info w-100 py-3 text-truncate'><small>" + item.partno + "</small></a></div>";
               } else {
                 // data.data.map((item2) => {
                 //   if (item.partno != item2.partno) {
