@@ -61,7 +61,7 @@ and open the template in the editor.
                           foreach ($data["list"] as $list) {
                             echo "<tr>"
                             . "<td>" . $list["maker"] . "</td>"
-                            . "<td>" . $list["id_itm"] . "</td>"
+                            . "<td>" . $list["id_item"] . "</td>"
                             . "<td>" . $list["part_name"] . "</td>"
                             . "<td class='text-right pr-2'>" . $list["Price_per_Pcs"] . "</td>"
                             . "<td class='text-right pr-2'>" . $list["qty_stock"] . "</td>"

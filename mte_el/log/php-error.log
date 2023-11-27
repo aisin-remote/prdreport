@@ -59,3 +59,6 @@ LINE 1: INSERT INTO emte.m_mach(part_id, name1, vendor, type1, meins...
 [14-Nov-2023 15:16:46 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near "WHERE"
 LINE 1: SELECT a.* FROM emte.m_spart a WHERE 1 = 1 WHERE dash = 'X'
                                                    ^
+[27-Nov-2023 11:27:24 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near "S"
+LINE 1: ...OR LAMP","part_type":"S-100Z GREEN","maker":"BWIN'S","first_...
+                                                             ^
