@@ -44,7 +44,7 @@ if ($action == "m_spart") {
       $i = 0;
       foreach ($stock_sato as $row) {
         $param_ins = [];
-        $param_ins["part_id"] = $row["id_itm"];
+        $param_ins["part_id"] = $row["id_item"];
         $param_ins["name1"] = $row["part_name"];
         $param_ins["vendor"] = $row["maker"];
         $param_ins["type1"] = $row["spare_part_kind"];
