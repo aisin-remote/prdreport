@@ -90,13 +90,13 @@ and open the template in the editor.
                                                     <?php
                                                     if (!empty($data["list"])) {
                                                         foreach ($data["list"] as $list) {
-                                                            $dt = DateTime::createFromFormat('m', $list['month']);
-                                                            $dty = DateTime::createFromFormat('Y', $list['year']);
+                                                            // $dt = DateTime::createFromFormat('!m', $list['month']);
+                                                            $monthName = date('F', mktime(0, 0, 0, $list['month'], 10));
                                                             echo "<tr>"
                                                                 . "<td class=''>" . $list["partno"] . "</td>"
                                                                 . "<td class=''>" . $list["name1"] . "</td>"
-                                                                . "<td class=''>" . $dt->format('F') . "</td>"
-                                                                . "<td class=''>" . $dty->format('Y') . "</td>"
+                                                                . "<td class=''>" . $monthName . "</td>"
+                                                                . "<td class=''>" . $list['year'] . "</td>"
                                                                 . "<td class='text-center'>"
                                                                 . "<a href='?action=$action&id=" . $list["partno"] . "&month=" . $list["month"] . "&year=" . $list["year"] . "' class='btn btn-outline-dark btn-xs'><i class='material-icons'>edit</i> Edit</a>"
                                                                 . "</td>"
