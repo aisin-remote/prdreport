@@ -186,13 +186,7 @@ and open the template in the editor.
       updateDashboard();
     });
     var currentYear = new Date().getFullYear();
-    var minYear = currentYear - 2015;
-    // for (var i = 1; i <= 5; i++) {
-    //   $("#tanggal").append(
-    //     $("<option></option>").attr("value", currentYear).text(currentYear)
-    //   );
-    //   currentYear++;
-    // }
+    var minYear = currentYear - 2019;
     for (var i = minYear; i >= 1; i--) {
       $("#tanggal").append(
         $("<option></option>").attr("value", currentYear).text(currentYear)
@@ -207,10 +201,6 @@ and open the template in the editor.
       $("#month-" + month).addClass("bg-success");
       updateDashboard();
     }
-
-    // $("#tanggal").on("change", function () {
-    //   updateDashboard();
-    // });
 
     function testDate() {
       console.log($("#tanggal").val())
@@ -232,12 +222,6 @@ and open the template in the editor.
                 data_series.push(0);
                 html += "<div class='col-2 mb-2'><a href='?action=measure&id=0&partno=" + item.partno + "' class='btn btn-info w-100 py-3 text-truncate'><small>" + item.partno + "</small></a></div>";
               } else {
-                // data.data.map((item2) => {
-                //   if (item.partno != item2.partno) {
-                //     html += "<div class='col-2 mb-2'><a href='?action=measure&id=0&partno=" + item.partno + "' class='btn btn-info w-100 py-3 text-truncate'><small>" + item.partno + "</small></a></div>";
-                //     // $("#month").html("<div class='col-6 mb-2'><a href='/' class='btn btn-primary w-100 py-3'>" + item.partno + "</a></div>");
-                //   }
-                // });
                 let found = data.data.find((element) => {
                   return element.partno == item.partno;
                 });
