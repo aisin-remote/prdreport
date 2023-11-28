@@ -525,7 +525,7 @@ if ($action == "api_dashboard_adn_single") {
     $conn->exec($sql_update_andon_general);
   } else {
     //cek dulu apakah status = 0, jika status 0 ubah ke running, jika tidak biarkan
-    $sql_cek = "SELECT line_st WHERE line_id = '$line_id' AND line_ty = 'ECU'";
+    $sql_cek = "SELECT line_st from m_prd_line WHERE line_id = '$line_id' AND line_ty = 'ECU'";
     $stmt = $conn->prepare($sql_cek);
     $line_st = "0";
     if ($stmt->execute() or die($stmt->errorInfo()[2])) {
