@@ -523,6 +523,21 @@ if ($action == "api_dashboard_adn_single") {
     //jika produksi tidak ditemukan trigger andon general off
     $sql_update_andon_general = "UPDATE m_prd_line SET line_st = '0' WHERE line_id = '$line_id' AND line_ty = 'ECU'";
     $conn->exec($sql_update_andon_general);
+  } else {
+    //cek dulu apakah status = 0, jika status 0 ubah ke running, jika tidak biarkan
+    $sql_cek = "SELECT line_st WHERE line_id = '$line_id' AND line_ty = 'ECU'";
+    $stmt = $conn->prepare($sql_cek);
+    $line_st = "0";
+    if ($stmt->execute() or die($stmt->errorInfo()[2])) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $line_st = $row["line_st"];
+      }
+    }
+
+    if ($line_st == "0") {
+      $sql_update_andon_general = "UPDATE m_prd_line SET line_st = '5' WHERE line_id = '$line_id' AND line_ty = 'ECU'";
+      $conn->exec($sql_update_andon_general);
+    }
   }
 
   //initialize variable
