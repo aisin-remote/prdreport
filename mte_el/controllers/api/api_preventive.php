@@ -16,7 +16,7 @@ if ($action == "api_preventive") {
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
 
   //cek auuthorization
-  $sql = "SELECT usrid FROM m_user WHERE access_token = '$token'";
+  $sql = "SELECT usrid FROM m_user WHERE UPPER(access_token) = '" . strtoupper($token) . "'";
   $stmt = $conn->prepare($sql);
   $userid = "";
   if ($stmt->execute()) {
@@ -27,7 +27,7 @@ if ($action == "api_preventive") {
 
   if (empty($userid)) {
     $return["status"] = false;
-    $return["message"] = "Authorization Failed";
+    $return["message"] = "Authorization Failed - Wrong Access Token";
     echo json_encode($return);
     die();
   }
@@ -36,6 +36,28 @@ if ($action == "api_preventive") {
   $date1 = $_REQUEST["date_time"];
   $line_code = $_REQUEST["line_code"];
   $mach_name = $_REQUEST["machine"];
+
+  if (empty($prev_id)) {
+    $return["status"] = false;
+    $return["message"] = "Error - Preventive ID Empty";
+    echo json_encode($return);
+    die();
+  }
+
+  if (empty($date1)) {
+    $return["status"] = false;
+    $return["message"] = "Error - Date Empty";
+    echo json_encode($return);
+    die();
+  }
+
+  if (empty($line_code)) {
+    $return["status"] = false;
+    $return["message"] = "Error - Line Code Empty";
+    echo json_encode($return);
+    die();
+  }
+
   $sql = "INSERT INTO emte.t_prev (prev_id,date1,line_code,mach_name) VALUES (:prev_id, :date1, :line_code, :mach_name)";
   $stmt = $conn->prepare($sql);
 

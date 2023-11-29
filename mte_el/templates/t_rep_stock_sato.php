@@ -49,10 +49,13 @@ and open the template in the editor.
                       <thead class="bg-light text-uppercase">
                         <tr>
                           <th>Vendor</th>
-                          <th>Part Number</th>
+                          <!--th>Part Number</th-->
                           <th>Description</th>
+                          <th>Type</th>
+                          <th>Lokasi</th>
                           <th class='text-right pr-2'>Harga</th>
-                          <th class="text-right pr-2">Quantity</th>
+                          <th class="text-right pr-2">Qty.</th>
+                          <th class="text-right pr-2 text-nowrap">Min. Qty</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -61,10 +64,13 @@ and open the template in the editor.
                           foreach ($data["list"] as $list) {
                             echo "<tr>"
                             . "<td>" . $list["maker"] . "</td>"
-                            . "<td>" . $list["id_item"] . "</td>"
+                            /* . "<td>" . $list["id_item"] . "</td>" */
                             . "<td>" . $list["part_name"] . "</td>"
+                            . "<td>" . $list["part_type"] . "</td>"
+                            . "<td>" . $list["location"] . "</td>"
                             . "<td class='text-right pr-2'>" . $list["Price_per_Pcs"] . "</td>"
                             . "<td class='text-right pr-2'>" . $list["qty_stock"] . "</td>"
+                            . "<td class='text-right pr-2'>" . $list["min_stock"] . "</td>"
                             . "</tr>";
                           }
                         }

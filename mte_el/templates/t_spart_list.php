@@ -75,7 +75,7 @@ and open the template in the editor.
                               . "<td class='text-center'>" . $list["vendor"] . "</td>"
                               . "<td class='text-center'>" . $list["price"] . "</td>"
                               . "<td class='text-center'>" . $cb_dash . "</td>"
-                              . "<td class='text-center'><a href='?action=$action&id=" . $list["mach_id"] . "&delete=true' class='btn btn-danger btn-xs'><i class='material-icons'>delete</i></a></td>"
+                              . "<td class='text-center'><a href='?action=$action&id=" . $list["part_id"] . "&delete=true' class='btn btn-danger btn-xs'><i class='material-icons'>delete</i></a></td>"
                               . "</tr>";
                             }
                           }

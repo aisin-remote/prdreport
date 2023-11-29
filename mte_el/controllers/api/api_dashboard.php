@@ -25,6 +25,7 @@ if ($action == "api_dashboard") {
             } else if ($shown_spart[$i]["stock"] == 0) {
               $shown_spart[$i]["color"] = "bg-c-pink";
             }
+            $show_spart["part_type"] = $row2["part_type"];
             break;
           }
         }
