@@ -1,0 +1,12 @@
+[29-Nov-2023 22:48:59 Asia/Jakarta] SQLSTATE[08006] [7] could not connect to server: Software caused connection abort (0x00002745/10053)
+	Is the server running on host "5.181.217.2" and accepting
+	TCP/IP connections on port 5432?
+[29-Nov-2023 22:48:59 Asia/Jakarta] SQLSTATE[08006] [7] could not connect to server: No route to host (0x00002751/10065)
+	Is the server running on host "5.181.217.2" and accepting
+	TCP/IP connections on port 5432?
+[29-Nov-2023 22:48:59 Asia/Jakarta] SQLSTATE[08006] [7] could not connect to server: No route to host (0x00002751/10065)
+	Is the server running on host "5.181.217.2" and accepting
+	TCP/IP connections on port 5432?
+[29-Nov-2023 22:50:15 Asia/Jakarta] SQLSTATE[08006] [7] could not connect to server: No route to host (0x00002751/10065)
+	Is the server running on host "5.181.217.2" and accepting
+	TCP/IP connections on port 5432?

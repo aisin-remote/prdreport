@@ -51,6 +51,7 @@ and open the template in the editor.
                           <tr>
                             <th>ID</th>
                             <th>Name</th>
+                            <th>Type</th>
                             <th class="text-center">Supplier</th>
                             <th class="text-center">Price</th>
                             <th class="text-center">Dashboard</th>
@@ -72,6 +73,7 @@ and open the template in the editor.
                               echo "<tr>"
                               . "<td><a href='?action=$action&id=" . $list["part_id"] . "'><u>" . $list["part_id"] . "</u></a></td>"
                               . "<td>" . $list["name1"] . "</td>"
+                              . "<td>" . $list["type1"] . "</td>"
                               . "<td class='text-center'>" . $list["vendor"] . "</td>"
                               . "<td class='text-center'>" . $list["price"] . "</td>"
                               . "<td class='text-center'>" . $cb_dash . "</td>"

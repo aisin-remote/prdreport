@@ -35,7 +35,7 @@ and open the template in the editor.
                   echo '<div class="col-md-4 col-xl-3">
                           <div class="card ' . $list["color"] . ' order-card">
                             <div class="card-block">
-                              <h6 class="m-b-20">' . $list["name1"] . '</h6>
+                              <h6 class="m-b-20">' . $list["name1"] . ' ' . $list["part_type"] . '</h6>
                               <h2 class="text-right"><i class="material-icons f-left">inventory_2</i><span>' . $list["stock"] . '</span></h2>
                               <p class="m-b-0">Minimum Stock<span class="f-right">' . $list["min_stock"] . '</span></p>
                             </div>
