@@ -3,34 +3,34 @@
 if ($action == "api_preventive") {
   $return = array();
 
-  $headers = apache_request_headers();
-  $token = $headers["access-token"];
-
-  if (empty($token)) {
-    $return["status"] = false;
-    $return["message"] = "Authorization Failed";
-    echo json_encode($return);
-    die();
-  }
-
-  $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-
-  //cek auuthorization
-  $sql = "SELECT usrid FROM m_user WHERE UPPER(access_token) = '" . strtoupper($token) . "'";
-  $stmt = $conn->prepare($sql);
-  $userid = "";
-  if ($stmt->execute()) {
-    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-      $userid = $row["usrid"];
-    }
-  }
-
-  if (empty($userid)) {
-    $return["status"] = false;
-    $return["message"] = "Authorization Failed - Wrong Access Token";
-    echo json_encode($return);
-    die();
-  }
+//  $headers = apache_request_headers();
+//  $token = $headers["access-token"];
+//
+//  if (empty($token)) {
+//    $return["status"] = false;
+//    $return["message"] = "Authorization Failed";
+//    echo json_encode($return);
+//    die();
+//  }
+//
+//  $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+//
+//  //cek auuthorization
+//  $sql = "SELECT usrid FROM m_user WHERE UPPER(access_token) = '" . strtoupper($token) . "'";
+//  $stmt = $conn->prepare($sql);
+//  $userid = "";
+//  if ($stmt->execute()) {
+//    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+//      $userid = $row["usrid"];
+//    }
+//  }
+//
+//  if (empty($userid)) {
+//    $return["status"] = false;
+//    $return["message"] = "Authorization Failed - Wrong Access Token";
+//    echo json_encode($return);
+//    die();
+//  }
 
   $prev_id = $_REQUEST["preventive_id"];
   $date1 = $_REQUEST["date_time"];
