@@ -13,7 +13,7 @@ if ($action == "api_preventive") {
 //    die();
 //  }
 //
-//  $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+  $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
 //
 //  //cek auuthorization
 //  $sql = "SELECT usrid FROM m_user WHERE UPPER(access_token) = '" . strtoupper($token) . "'";
