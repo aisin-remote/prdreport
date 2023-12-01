@@ -146,7 +146,7 @@ if ($action == "api_dashboard_prd") {
     ) g ON a.line_id = g.line_id 
     where a.prd_dt = '$today' and p.pval4 = '$shift' and a.stats = 'A' AND a.line_id = g.line_id ) t 
     group by 1,2 order by 1 asc";
-
+  
   $stmt = $conn->prepare($query_sum);
   $data_eff_sum = [];
   $data_ril_sum = [];
@@ -177,7 +177,7 @@ if ($action == "api_dashboard_prd") {
   $return["data_line_name_sum"] = $data_line_name_sum;
   $return["data_eff_sum"] = $data_eff_sum;
   $return["message"] = $message;
-
+  $return["query"] = $query_sum;
   echo json_encode($return);
 }
 
