@@ -144,7 +144,7 @@ if ($action == "api_dashboard_prd") {
       FROM mach.m_prd_line 
       WHERE line_ty = 'MCH' 
     ) g ON a.line_id = g.line_id 
-    where a.prd_dt = '$today' and p.pval4 = '$shift' and a.stats = 'A' AND a.line_id = g.line_id ) t 
+    where a.prd_dt = '$today' and a.shift = '$shift' and a.stats = 'A' AND a.line_id = g.line_id ) t 
     group by 1,2 order by 1 asc";
 
   $stmt = $conn->prepare($query_sum);
