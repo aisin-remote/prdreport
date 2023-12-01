@@ -31,8 +31,8 @@ if ($action == "api_dashboard_prd") {
             where a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' AND a.stats = 'A' AND a.line_id = g.line_id ";
   //$query .= "and a.stats = 'A' ";
   $query .= "ORDER BY line_name ASC";*/
-  $query = "select t.line_id, t.line_name, t.type, t.gstat, string_agg(t.dies_name,' - ') as dies_name, 
-            avg(t.cctime) as cctime,  
+  $query = "select t.line_id, t.line_name, t.type, t.gstat, string_agg(t.dies_name,' - ') as dies_name, t.shift,
+            avg(t.cctime) as cctime, 
             sum(pln_qty) as pln_qty, sum(prd_qty) as prd_qty, sum(prd_time) as prd_time, sum(ril_qty) as ril_qty, sum(rol_qty) as rol_qty 
             from (select a.line_id, a.name1 as line_name, a.line_ty as type, 
             coalesce(i.dies_id,'-') as dies_id, coalesce(CONCAT(c.group_id,' ',c.model_id,' ',c.dies_no),'-') as dies_name, c.gstat, 
@@ -41,7 +41,7 @@ if ($action == "api_dashboard_prd") {
             (select coalesce(sum(ng_qty),0) as ril_qty from mach.t_prd_daily_ng 
             WHERE line_id = a.line_id and prd_dt = i.prd_dt and shift = i.shift and prd_seq = i.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL'), 
             (select coalesce(sum(ng_qty),0) as rol_qty from mach.t_prd_daily_ng 
-            WHERE line_id = a.line_id and prd_dt = i.prd_dt and shift = i.shift and prd_seq = i.prd_seq and SUBSTRING(ng_type,1,3) = 'ROL') 
+            WHERE line_id = a.line_id and prd_dt = i.prd_dt and shift = i.shift and prd_seq = i.prd_seq and SUBSTRING(ng_type,1,3) = 'ROL'), i.shift
             from mach.m_prd_line a 
             LEFT JOIN mach.t_prd_daily_i i 
             ON i.line_id = a.line_id 
@@ -51,7 +51,7 @@ if ($action == "api_dashboard_prd") {
             left join mach.m_dm_dies_asset c on c.dies_id = i.dies_id::int 
             where a.line_ty = 'MCH' 
             ORDER BY line_id asc) t 
-            group by 1,2,3,4";
+            group by 1,2,3,4,6";
   $stmt = $conn->prepare($query);
   $return = [];
   $data_per_jam = [];
@@ -59,6 +59,7 @@ if ($action == "api_dashboard_prd") {
   $data_rol = [];
   $data_line_name = [];
   $data_eff = [];
+  $data_shift = [];
   if ($stmt->execute()) {
     $i = 0;
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -71,6 +72,7 @@ if ($action == "api_dashboard_prd") {
         $data_rol[$i] = round((($row["rol_qty"] * $row["cctime"] / 60) / $row["prd_time"]) * 100, 2);
       }        
       $data_per_jam[] = $row;          
+      $data_shift[] = $row["shift"];          
       
       $data_line_name[$i]["line"] = $row["line_name"];
       $data_line_name[$i]["dies"] = $row["dies_name"];
@@ -144,7 +146,7 @@ if ($action == "api_dashboard_prd") {
       FROM mach.m_prd_line 
       WHERE line_ty = 'MCH' 
     ) g ON a.line_id = g.line_id 
-    where a.prd_dt = '$today' and p.pval4 = '$shift' and a.stats = 'A' AND a.line_id = g.line_id ) t 
+    where a.prd_dt = '$today' and a.shift IN('".implode("','",$data_shift)."') and a.stats = 'A' AND a.line_id = g.line_id ) t 
     group by 1,2 order by 1 asc";
   
   $stmt = $conn->prepare($query_sum);
@@ -178,6 +180,7 @@ if ($action == "api_dashboard_prd") {
   $return["data_eff_sum"] = $data_eff_sum;
   $return["message"] = $message;
   $return["query"] = $query_sum;
+  $return["shift"] = $data_shift;
   echo json_encode($return);
 }
 
