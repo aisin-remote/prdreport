@@ -50,6 +50,7 @@ and open the template in the editor.
                         <tr>
                           <th>Preventive ID</th>
                           <th>Line Code</th>
+                          <th>Machine</th>
                           <th class='text-center'>Date</th>
                           <th class='text-center'>Time</th>
                           <th class='text-center'>Status</th>
@@ -64,6 +65,7 @@ and open the template in the editor.
                             echo "<tr>"
                             . "<td>" . $list["prev_id"] . "</td>"
                             . "<td>" . $list["line_code"] . "</td>"
+                            . "<td>" . $list["mach_name"] . "</td>"
                             . "<td class='text-center'>" . $list["tanggal"] . "</td>"
                             . "<td class='text-center'>" . $list["jam"] . "</td>"
                             . "<td class='text-center'>" . $list["status"] . "</td>"

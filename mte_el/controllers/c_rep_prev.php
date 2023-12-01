@@ -14,7 +14,7 @@ if ($action == "rep_prev_plan") {
     $date_to = $_GET["date_to"];
   }
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-  $sql = "SELECT *, TO_CHAR(date1, 'DD-YYYY-MM') as tanggal, TO_CHAR(date1, 'HH24:MI') as jam, TO_CHAR(date2, 'DD-YYYY-MM') as tanggal2, TO_CHAR(date2, 'HH24:MI') as jam2 FROM emte.t_prev WHERE 1=1 ";
+  $sql = "SELECT *, TO_CHAR(date1, 'DD-MM-YYYY') as tanggal, TO_CHAR(date1, 'HH24:MI') as jam, TO_CHAR(date2, 'DD-MM-YYYY') as tanggal2, TO_CHAR(date2, 'HH24:MI') as jam2 FROM emte.t_prev WHERE 1=1 ";
   if (!empty($date_from) && !empty($date_to)) {
     $sql .= " AND TO_CHAR(date1,'YYYY-MM-DD') between '$date_from' AND '$date_to'";
   }

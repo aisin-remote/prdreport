@@ -15,7 +15,7 @@ if ($action == "api_dashboard") {
       $shown_spart[$i]["color"] = "bg-secondary";
       if (!empty($stock_sato)) {
         foreach ($stock_sato as $row2) {
-          if ($row2["id_itm"] == $row["part_id"]) {
+          if ($row2["id_item"] == $row["part_id"]) {
             $shown_spart[$i]["stock"] = floatval($row2["qty_stock"]);
             $shown_spart[$i]["min_stock"] = floatval($row2["min_stock"]);
             if ($shown_spart[$i]["stock"] > 0 && $shown_spart[$i]["stock"] < $shown_spart[$i]["min_stock"]) {
@@ -25,6 +25,7 @@ if ($action == "api_dashboard") {
             } else if ($shown_spart[$i]["stock"] == 0) {
               $shown_spart[$i]["color"] = "bg-c-pink";
             }
+            $shown_spart[$i]["part_type"] = $row2["part_type"];
             break;
           }
         }
