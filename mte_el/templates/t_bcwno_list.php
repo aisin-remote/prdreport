@@ -49,6 +49,7 @@ and open the template in the editor.
                       <thead class="bg-light text-uppercase">
                         <tr>
                           <th>Phone No</th>
+                          <th>Section</th>
                           <th>Name</th>
                           <th class="text-center">Delete</th>
                         </tr>
@@ -59,6 +60,7 @@ and open the template in the editor.
                           foreach ($data["list"] as $list) {
                             echo "<tr>"
                             . "<td><a href='?action=$action&id=" . $list["phone_no"] . "'><u>" . $list["phone_no"] . "</u></a></td>"
+                            . "<td>" . $list["sctn1"] . "</td>"
                             . "<td>" . $list["name1"] . "</td>"
                             . "<td class='text-center'><a href='?action=$action&id=" . $list["phone_no"] . "&delete=true' class='btn btn-danger btn-xs'><i class='material-icons'>delete</i></a></td>"
                             . "</tr>";

@@ -187,12 +187,12 @@ class OrderRepair {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, b.name1 as type1_tx, c.name1 as sctn1_tx, d.name1 as stats_tx FROM emte.t_rpr_req a "
-            . " INNER JOIN emte.m_type1 b ON b.type1 = a.type1 AND b.colgrp = 'req_type1' "
-            . " INNER JOIN emte.m_type1 c ON c.type1 = a.sctn1 AND c.colgrp = 'req_sctn1' "
-            . " INNER JOIN emte.m_stats d ON d.group = 'REQ' AND d.stats = a.stats "
+            . " LEFT JOIN emte.m_type1 b ON b.type1 = a.type1 AND b.colgrp = 'req_type1' "
+            . " LEFT JOIN emte.m_type1 c ON c.type1 = a.sctn1 AND c.colgrp = 'req_sctn1' "
+            . " LEFT JOIN emte.m_stats d ON d.group = 'REQ' AND d.stats = a.stats "
             . " WHERE 1 = 1 ";
     if (!empty($date_from) && !empty($date_to)) {
-      $sql .= " AND TO_CHAR(a.req_dt,'YYYYMMDD') between '$date_from' AND '$date_to' ";
+      $sql .= " AND TO_CHAR(a.prob_dt,'YYYYMMDD') between '$date_from' AND '$date_to' ";
     }
 
     if (!empty($stats)) {
@@ -337,8 +337,8 @@ class OrderRepair {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, TO_CHAR(prob_dt,'YYYY-MM-DD HH24:MI') as prob_dtx, TO_CHAR(req_dt,'YYYY-MM-DD HH24:MI') as req_dtx, b.name1 as type1_tx, c.name1 as sctn1_tx FROM emte.t_rpr_req a "
-            . " INNER JOIN emte.m_type1 b ON b.type1 = a.type1 AND b.colgrp = 'req_type1' "
-            . " INNER JOIN emte.m_type1 c ON c.type1 = a.sctn1 AND c.colgrp = 'req_sctn1' "
+            . " LEFT JOIN emte.m_type1 b ON b.type1 = a.type1 AND b.colgrp = 'req_type1' "
+            . " LEFT JOIN emte.m_type1 c ON c.type1 = a.sctn1 AND c.colgrp = 'req_sctn1' "
             . " WHERE req_id = '$id' ";
 
     $stmt = $conn->prepare($sql);

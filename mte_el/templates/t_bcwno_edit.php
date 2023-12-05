@@ -58,7 +58,32 @@ and open the template in the editor.
                   <div class="card mt-2">
                     <div class="card-body">
                       <!-- Edit Here -->
-
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Section</label>
+                        <div class="col-lg-10 col-md-9 col-sm-12 pt-2">
+                          <?php
+                          if (!empty($list_sctn1)) {
+                            foreach ($list_sctn1 as $grp) {
+                              if ($grp["type1"] == $data["data"]["sctn1"]) {
+                                echo '<div class="custom-control custom-radio custom-control-inline">';
+                                echo '<input class="custom-control-input" type="radio" name="sctn1" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required checked>';
+                                echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
+                                        ' . $grp["name1"] . '
+                                      </label>';
+                                echo '</div>';
+                              } else {
+                                echo '<div class="custom-control custom-radio custom-control-inline">';
+                                echo '<input class="custom-control-input" type="radio" name="sctn1" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required>';
+                                echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
+                                        ' . $grp["name1"] . '
+                                      </label>';
+                                echo '</div>';
+                              }
+                            }
+                          }
+                          ?>
+                        </div>
+                      </div>
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Phone No</label>
                         <div class="col-lg-3 col-md-5 col-sm-12">
