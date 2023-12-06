@@ -36,7 +36,7 @@ and open the template in the editor.
                     </div>';
                     }
                     ?>
-                    <form method="post" action="?action=<?php echo $action; ?>&id=<?php echo $id; ?>">
+                    <form method="post" action="?action=<?php echo $action; ?>&id=<?php echo $id; ?>&month=<?= $data["data"]["month"] ?>&year=<?= $data["data"]["year"] ?>">
 
                         <div class="row">
                             <div class="col-12">

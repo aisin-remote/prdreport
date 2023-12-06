@@ -6,26 +6,29 @@ if ($action == "planning") {
 
     if (isset($_GET["id"])) {
         $id = $_GET["id"];
+        $month = $_GET["month"];
+        $year = $_GET["year"];
 
         if (isset($_POST["save"])) {
             $param = $_POST;
+            $param["id"] = $id;
             if ($id == 0) {
                 $save = $class->insert($param);
                 if ($save["status"] == "success") {
-                    header("Location: ?action=" . $action . "&success=" . $save["message"]);
+                    header("Location: ?action=" . $action . "&success=Insert new planning successful!");
                 } else {
                     header("Location: ?action=" . $action . "&error=" . $save["message"]);
                 }
             } else {
-                $save = $class->update($param, $_GET["month"], $_GET["year"]);
+                $save = $class->update($param, $month, $year);
                 if ($save["status"] == "success") {
-                    header("Location: ?action=" . $action . "&success=" . $save["message"]);
+                    header("Location: ?action=" . $action . "&success=Update planning successful!");
                 } else {
                     header("Location: ?action=" . $action . "&error=" . $save["message"]);
                 }
             }
         } else {
-            $data["data"] = $class->getPlanById($id, $_GET["month"]);
+            $data["data"] = $class->getPlanById($id, $month, $year);
             require(TEMPLATE_PATH . "/t_planning_edit.php");
         }
     } else {

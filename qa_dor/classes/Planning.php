@@ -17,16 +17,17 @@ class Planning
         return $return;
     }
 
-    public function getPlanById($partno, $month)
+    public function getPlanById($partno, $month, $year)
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "select a.partno, b.name1, a.month from qas.m_planning a
+        $sql = "select a.partno, b.name1, a.month, a.year from qas.m_planning a
         left join qas.m_tmpl_h b on b.partno = a.partno
-        where a.partno = :partno and a.month = :month";
+        where a.partno = :partno and a.month = :month and a.year = :year";
         $stmt = $conn->prepare($sql);
         $stmt->bindParam(":partno", $partno);
         $stmt->bindParam(":month", $month);
+        $stmt->bindParam(":year", $year);
         if ($stmt->execute()) {
             $return = $stmt->fetch(PDO::FETCH_ASSOC);
         }
@@ -57,8 +58,9 @@ class Planning
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "update qas.m_planning set partno = :partno, month = :month, year = :year where partno = :partno and month = '$month' and year = '$year'";
+        $sql = "update qas.m_planning set partno = :partno, month = :month, year = :year where partno = :id and month = '$month' and year = '$year'";
         $stmt = $conn->prepare($sql);
+        $stmt->bindParam(":id", $param["id"]);
         $stmt->bindParam(":partno", $param["partno"]);
         $stmt->bindParam(":month", $param["month"]);
         $stmt->bindParam(":year", $param["year"]);
