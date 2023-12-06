@@ -35,7 +35,7 @@ if ($action == "t_rpr_req") {
                   . "Nama Mesin : " . $param["mach_name"] . PHP_EOL
                   . "Maker : " . $param["mach_vndr"] . PHP_EOL
                   . "Line Code : " . $param["line_code"] . PHP_EOL;
-          $get_number = $cNumber->getNumberByMenu($action);
+          $get_number = $cNumber->getNumberByMenuAndSection($action, $param["sctn1"]);
           if (!empty($get_number)) {
             foreach ($get_number as $row) {
               $wa_no = preg_replace('/^0/', '+62', $row["phone_no"]);

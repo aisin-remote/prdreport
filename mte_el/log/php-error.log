@@ -10,3 +10,8 @@
 [29-Nov-2023 22:50:15 Asia/Jakarta] SQLSTATE[08006] [7] could not connect to server: No route to host (0x00002751/10065)
 	Is the server running on host "5.181.217.2" and accepting
 	TCP/IP connections on port 5432?
+[05-Dec-2023 14:49:47 Asia/Jakarta] SQLSTATE[08006] [7] could not connect to server: Connection timed out (0x0000274C/10060)
+	Is the server running on host "5.181.217.2" and accepting
+	TCP/IP connections on port 5432?
+[05-Dec-2023 14:56:40 Asia/Jakarta] SQLSTATE[23502]: Not null violation: 7 ERROR:  null value in column "sctn1" violates not-null constraint
+DETAIL:  Failing row contains (082245595455, T_RPR_REQ, Dheo Pratama, null).

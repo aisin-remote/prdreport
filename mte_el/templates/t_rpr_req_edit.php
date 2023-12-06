@@ -320,7 +320,7 @@ and open the template in the editor.
           time_24hr: true,
           altInput: true,
           defaultHour: 6,
-          altFormat: "F j, Y H:i",
+          altFormat: "d-m-Y | H:i",
           dateFormat: "Y-m-d H:i",
           plugins: [new confirmDatePlugin({
               confirmIcon: "<i class='material-icons'>check</i>", // your icon's html, if you wish to override

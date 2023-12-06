@@ -5,6 +5,7 @@ if ($action == "m_bcwno") {
   $template["menu"] = "Broadcast Phone Number";
   $data["list"];
   $class = new BroadcastNumber();
+  $cOrder = new OrderRepair();
   $cMenu = new Menu();
   if (isset($_GET["id"])) {
     $id = $_GET["id"];
@@ -47,6 +48,7 @@ if ($action == "m_bcwno") {
         $data["rolemenu"] = $class->getMenu($id);
       }
       $data["menu"] = $cMenu->getList();
+      $list_sctn1 = $cOrder->getMasterSection();
       require( TEMPLATE_PATH . "/t_bcwno_edit.php" );
     }
   } else {
