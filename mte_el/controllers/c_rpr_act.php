@@ -91,9 +91,9 @@ if ($action == "t_rpr_act") {
       $list_type1 = $class->getMasterType();
       $list_sctn1 = $class->getMasterSection();
       $list_time1 = $class->getMasterTime1();
-      $list_jp = $cManPower->getJP();
-      $list_mp = $cManPower->getMP();
-      $list_ld = $cManPower->getLD();
+//      $list_jp = $cManPower->getJP();
+//      $list_mp = $cManPower->getMP();
+//      $list_ld = $cManPower->getLD();
       $list_dept = $class->getMasterDept1();
       $list_stats = $class->getMasterStatusRequest();
       $list_class = $class->getMasterActivityClass();

@@ -366,15 +366,20 @@ and open the template in the editor.
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Diterima Jam</label>
                         <div class="col-lg-3 col-md-5 col-sm-12">
-                          <input type="text" name="dt_recv" class="form-control date_time"
-                                 value="<?php echo $data["data"]["dt_recv"]; ?>">
+                          <input type="text" name="dt_recv" id="dt_recv" class="form-control date_time"
+                                 value="<?= (!empty($data["data"]["dt_recv"]) ? $data["data"]["dt_recv"] : $data["req"]["created_date"]); ?>">
+                        </div>
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Wait Time (menit)</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input type="number" step="1" name="wait_tm" id="wait_tm" class="form-control"
+                                 value="<?php echo $data["data"]["wait_tm"]; ?>" readonly>
                         </div>
                       </div>
 
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Proses Repair Start</label>
                         <div class="col-lg-3 col-md-5 col-sm-12">
-                          <input type="text" name="dt_rprs" class="form-control date_time"
+                          <input type="text" name="dt_rprs" id="dt_rprs" class="form-control date_time"
                                  value="<?php echo $data["data"]["dt_rprs"]; ?>">
                         </div>
                       </div>
@@ -382,7 +387,7 @@ and open the template in the editor.
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Proses Repair Finish</label>
                         <div class="col-lg-3 col-md-5 col-sm-12">
-                          <input type="text" name="dt_rprf" class="form-control date_time"
+                          <input type="text" name="dt_rprf" id="dt_rprf" class="form-control date_time"
                                  value="<?php echo $data["data"]["dt_rprf"]; ?>">
                         </div>
                       </div>
@@ -390,7 +395,7 @@ and open the template in the editor.
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Line Stop (menit)</label>
                         <div class="col-lg-3 col-md-5 col-sm-12">
-                          <input type="number" step="any" name="ln_stop" class="form-control"
+                          <input type="number" step="any" name="ln_stop" id="ln_stop" class="form-control"
                                  value="<?php echo $data["data"]["ln_stop"]; ?>">
                         </div>
                       </div>
@@ -398,10 +403,11 @@ and open the template in the editor.
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Tidak Line Stop (menit)</label>
                         <div class="col-lg-3 col-md-5 col-sm-12">
-                          <input type="number" step="any" name="no_stop" class="form-control"
-                                 value="<?php echo $data["data"]["no_stop"]; ?>">
+                          <input type="number" step="any" name="no_stop" id="no_stop" class="form-control"
+                                 value="<?php echo $data["data"]["no_stop"]; ?>" readonly>
                         </div>
                       </div>
+
                       <hr>
                       <h6>Waktu Repair</h6>
                       <div class="table-responsive">
@@ -538,6 +544,14 @@ and open the template in the editor.
                         </div>
                       </div>
                       <hr>
+                      <?php
+                      $sign_prd = (!empty($data["data"]["cek_prd_ttd"])) ? "<a class='view_img btn btn-outline-primary text-nowrap btn-block' href='" . $data["data"]["cek_prd_ttd"] . "'>View Sign</a>" : "";
+                      $sign_qas = (!empty($data["data"]["cek_qas_ttd"])) ? "<a class='view_img btn btn-outline-primary text-nowrap btn-block' href='" . $data["data"]["cek_qas_ttd"] . "'>View Sign</a>" : "";
+                      $sign_mte = (!empty($data["data"]["cek_mte_ttd"])) ? "<a class='view_img btn btn-outline-primary text-nowrap btn-block' href='" . $data["data"]["cek_mte_ttd"] . "'>View Sign</a>" : "";
+                      $img_prd = (!empty($data["data"]["cek_prd_img"])) ? "<a class='view_img btn btn-outline-primary text-nowrap btn-block' href='" . $data["data"]["cek_prd_img"] . "'>View Foto</a>" : "";
+                      $img_qas = (!empty($data["data"]["cek_qas_img"])) ? "<a class='view_img btn btn-outline-primary text-nowrap btn-block' href='" . $data["data"]["cek_qas_img"] . "'>View Foto</a>" : "";
+                      $img_mte = (!empty($data["data"]["cek_mte_img"])) ? "<a class='view_img btn btn-outline-primary text-nowrap btn-block' href='" . $data["data"]["cek_mte_img"] . "'>View Foto</a>" : "";
+                      ?>
                       <div class="form-group row">
                         <label class="col-form-label col-lg-3 col-md-3 col-sm-12 h6">∆ Konfirmasi setelah proses
                           repair</label>
@@ -560,6 +574,8 @@ and open the template in the editor.
                           <input type="text" maxlength="40" name="cek_prd" id="cek_prd" class="form-control"
                                  value="<?php echo $data["data"]["cek_prd"]; ?>">
                         </div>
+                        <div class="col-lg-2 col-md-6 col-sm-12"><?= $sign_prd ?></div>
+                        <div class="col-lg-2 col-md-6 col-sm-12"><?= $img_prd ?></div>
                       </div>
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Checked QA</label>
@@ -567,6 +583,8 @@ and open the template in the editor.
                           <input type="text" maxlength="40" name="cek_qas" id="cek_qas" class="form-control"
                                  value="<?php echo $data["data"]["cek_qas"]; ?>">
                         </div>
+                        <div class="col-lg-2 col-md-6 col-sm-12"><?= $sign_qas ?></div>
+                        <div class="col-lg-2 col-md-6 col-sm-12"><?= $img_qas ?></div>
                       </div>
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Checked MTE</label>
@@ -574,6 +592,8 @@ and open the template in the editor.
                           <input type="text" maxlength="40" name="cek_mte" id="cek_mte" class="form-control"
                                  value="<?php echo $data["data"]["cek_mte"]; ?>">
                         </div>
+                        <div class="col-lg-2 col-md-6 col-sm-12"><?= $sign_mte ?></div>
+                        <div class="col-lg-2 col-md-6 col-sm-12"><?= $img_mte ?></div>
                       </div>
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Dominant Cause</label>
@@ -847,7 +867,7 @@ and open the template in the editor.
                   <?php
                   if (!empty($list_mspart)) {
                     foreach ($list_mspart as $grp) {
-                      echo "<option value='" . $grp["part_id"] . "'>" . $grp["part_id"] . " " . $grp["name1"] . "</option>";
+                      echo "<option value='" . $grp["part_id"] . "'>" . $grp["type1"] . " | " . $grp["name1"] . "</option>";
                     }
                   }
                   ?>
@@ -949,7 +969,9 @@ and open the template in the editor.
                 for (var i = 1; i <= 6; i++) {
                   calculateWaktuKerja(i);
                 }
-
+                if ($('.view_img').length > 0) {
+                  $('.view_img').EZView();
+                }
               });
 
               $("#my_form").submit(function () {
@@ -1060,6 +1082,40 @@ and open the template in the editor.
                 }
                 $("#tot_tm").val(total_time);
                 $("#tot_all").val(grand_total);
+              }
+
+              $("#dt_rprs").change(function () {
+                calculateWaitTime();
+                calculateNoLineStop();
+              });
+
+              $("#dt_rprf").change(function () {
+                calculateNoLineStop();
+              });
+
+              $("#ln_stop").change(function () {
+                calculateNoLineStop();
+              });
+
+              function calculateNoLineStop() {
+                if ($("#dt_rprs").val() && $("#dt_rprf").val()) {
+                  var dt_rprs = new Date($("#dt_rprs").val()).getTime();
+                  var dt_rprf = new Date($("#dt_rprf").val()).getTime();
+                  var tidak_linestop = (dt_rprf - dt_rprs) / 60000;
+                  if ($("#ln_stop").val()) {
+                    var ln_stop = $("#ln_stop").val();
+                    tidak_linestop -= ln_stop;
+                  }
+                  $("#no_stop").val(tidak_linestop);
+                }
+              }
+
+              function calculateWaitTime() {
+                if ($("#dt_recv").val() && $("#dt_rprs").val()) {
+                  var dt_recv = new Date($("#dt_recv").val()).getTime();
+                  var dt_rprs = new Date($("#dt_rprs").val()).getTime();
+                  $("#wait_tm").val((dt_rprs - dt_recv) / 60000);
+                }
               }
     </script>
   </body>

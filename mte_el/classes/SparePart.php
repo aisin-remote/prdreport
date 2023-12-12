@@ -6,7 +6,7 @@ class Sparepart {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.* FROM emte.m_spart a "
-            . "WHERE 1 = 1 ORDER by name1 ASC";
+            . "WHERE 1 = 1 ORDER by type1 ASC";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -57,6 +57,7 @@ class Sparepart {
       $stmt->bindValue(":price", $param["price"], PDO::PARAM_STR);
       if ($stmt->execute()) {
         $return["status"] = true;
+        $return["message"] = "Sparepart " . $param["part_id"] . " saved";
       } else {
         $error = $stmt->errorInfo();
         $return["status"] = false;
@@ -87,6 +88,7 @@ class Sparepart {
       $stmt->bindValue(":price", $param["price"], PDO::PARAM_STR);
       if ($stmt->execute()) {
         $return["status"] = true;
+        $return["message"] = "Sparepart " . $param["part_id"] . " saved";
       } else {
         $error = $stmt->errorInfo();
         $return["status"] = false;

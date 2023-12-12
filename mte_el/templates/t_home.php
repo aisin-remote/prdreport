@@ -34,10 +34,10 @@ and open the template in the editor.
                 foreach ($shown_spart as $list) {
                   echo '<div class="col-md-4 col-xl-3">
                           <div class="card ' . $list["color"] . ' order-card">
-                            <div class="card-block">
-                              <h6 class="m-b-20">' . $list["name1"] . ' ' . $list["part_type"] . '</h6>
+                            <div class="card-block mb-0">
+                              <h6 class="m-b-20">' . $list["name1"] . '<br>' . $list["part_type"] . '</h6>
                               <h2 class="text-right"><i class="material-icons f-left">inventory_2</i><span>' . $list["stock"] . '</span></h2>
-                              <p class="m-b-0">Minimum Stock<span class="f-right">' . $list["min_stock"] . '</span></p>
+                              <p class="mb-0">Minimum Stock<span class="f-right">' . $list["min_stock"] . '</span></p>
                             </div>
                           </div>
                         </div>';
@@ -68,10 +68,10 @@ and open the template in the editor.
               $.each(data.shown_spart, function (index, value) {
                 append_data += '<div class="col-md-4 col-xl-3">'
                   + '<div class="card ' + value.color + ' order-card">'
-                  + '<div class="card-block">'
-                  + '<h6 class="m-b-20">' + value.name1 + ' ' + value.part_type + '</h6>'
+                  + '<div class="card-block mb-0">'
+                  + '<h6 class="m-b-20">' + value.name1 + '<br>' + value.part_type + '</h6>'
                   + '<h2 class="text-right"><i class="material-icons f-left">inventory_2</i><span>' + value.stock + '</span></h2>'
-                  + '<p class="m-b-0">Minimum Stock<span class="f-right">' + value.min_stock + '</span></p>'
+                  + '<p class="mb-0">Minimum Stock<span class="f-right">' + value.min_stock + '</span></p>'
                   + '</div>'
                   + '</div>'
                   + '</div>';
