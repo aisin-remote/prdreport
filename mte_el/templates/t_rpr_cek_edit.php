@@ -46,7 +46,7 @@ and open the template in the editor.
                     </div>';
             }
             ?>
-            <form id="my_form" method="post" action="?action=<?php echo $action; ?>&id=<?php echo $id; ?>">
+            <form id="my_form" method="post" action="?action=<?php echo $action; ?>&id=<?php echo $id; ?>" enctype="multipart/form-data">
               <div class="fab-wrapper">
                 <input id="fabCheckbox" type="checkbox" class="fab-checkbox" />
                 <label class="fab" for="fabCheckbox">
@@ -316,6 +316,20 @@ and open the template in the editor.
                         <div class="col-lg-6 col-md-9 col-sm-12">
                           <textarea name="hndl_det" id="hndl_det" maxlength="1000"
                                     class="form-control"><?php echo $data["data"]["hndl_det"]; ?></textarea>
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Foto Penanganan</label>
+                        <div class="col-lg-6 col-md-9 col-sm-12">
+                          <input type="file" class="form-control-file" id="hndl_img" name="hndl_img" accept=".png,.jpg,.jpeg">
+                          <input type="hidden" name="hndl_imgx" value="<?= $data["data"]["hndl_img"] ?>">
+                        </div>
+                        <div class="col-lg-2 col-md-6 col-sm-12">
+                          <?php
+                          $view_hndl = (!empty($data["data"]["hndl_img"])) ? "<a class='view_img btn btn-outline-primary text-nowrap btn-block' href='" . $data["data"]["hndl_img"] . "'>View Foto</a>" : "";
+                          echo $view_hndl;
+                          ?>
                         </div>
                       </div>
                       <hr>

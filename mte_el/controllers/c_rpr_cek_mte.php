@@ -121,6 +121,45 @@ if ($action == "t_rpr_cek_mte") {
         }
       }
       $param["act_spart"] = $act_spart;
+      //gambar penanganan
+      $param["hndl_img"] = $_POST["hndl_imgx"];
+      $photo = $_FILES["hndl_img"];
+      $maxDim = 720;
+      if (!empty($photo["tmp_name"])) {
+        $outputImage = "media/foto_hndl_" . $id . ".jpg";
+        if (file_exists($outputImage)) {
+          unlink($outputImage);
+        }
+        $file_name = $photo["tmp_name"];
+
+        list($width, $height, $type, $attr) = getimagesize($file_name);
+        $target_filename = $file_name;
+        $ratio = $width / $height;
+        if ($ratio > 1) {
+          //landscape
+          $new_width = $maxDim;
+          $new_height = $maxDim / $ratio;
+          $y = 0;
+          $x = ($width - $height) / 2;
+          $smallestSide = $height;
+        } else {
+          //portrait
+          $new_width = $maxDim * $ratio;
+          $new_height = $maxDim;
+          $x = 0;
+          $y = ($height - $width) / 2;
+          $smallestSide = $width;
+        }
+        $src = imagecreatefromstring(file_get_contents($file_name));
+        $dst = imagecreatetruecolor($new_width, $new_height);
+        imagecopyresampled($dst, $src, 0, 0, $x, $y, $new_width, $new_height, $smallestSide, $smallestSide);
+        imagedestroy($src);
+        imagejpeg($dst, $outputImage, 100); // adjust format as needed
+        imagedestroy($dst);
+        $param["hndl_img"] = "data:image/jpeg;base64," . base64_encode(file_get_contents($outputImage));
+        unlink($outputImage);
+      }
+      //end of gambar penanganan
       $save = [];
       if ($param["act_id"] > 0) {
         $save = $class->updateActivity($param);

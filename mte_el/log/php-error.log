@@ -23,3 +23,10 @@ DETAIL:  Failing row contains (082245595455, T_RPR_REQ, Dheo Pratama, null).
 	TCP/IP connections on port 5432?
 [12-Dec-2023 19:45:01 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :wait_tm
 [13-Dec-2023 00:16:05 Asia/Jakarta] Call to undefined function imagecreatefromstring()
+[13-Dec-2023 01:34:19 Asia/Jakarta] SQLSTATE[08P01]: <<Unknown error>>: 7 ERROR:  bind message supplies 45 parameters, but prepared statement "pdo_stmt_00000001" requires 46
+[13-Dec-2023 01:38:28 Asia/Jakarta] SQLSTATE[08006] [7] could not connect to server: Connection timed out (0x0000274C/10060)
+	Is the server running on host "5.181.217.2" and accepting
+	TCP/IP connections on port 5432?
+[13-Dec-2023 01:39:56 Asia/Jakarta] SQLSTATE[08006] [7] could not connect to server: Connection timed out (0x0000274C/10060)
+	Is the server running on host "5.181.217.2" and accepting
+	TCP/IP connections on port 5432?
