@@ -23,4 +23,11 @@ if ($action == "api_get_mspart") {
   $data = $class->getMasterById($part_id);
   echo json_encode($data);
 }
+
+if ($action == "api_getmachbyline") {
+  $class = new OrderRepair();
+  $line_name = $_REQUEST["line_name"];
+  $data = $class->getMasterMesinByLine($line_name);
+  echo json_encode($data);
+}
 ?>

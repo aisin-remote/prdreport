@@ -168,6 +168,36 @@ class OrderRepair {
     return $return;
   }
 
+  public function getMasterMesinByLine($line_name) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select a.* FROM emte.m_mach a WHERE a.line_name = '$line_name' order by line_name asc, mach_id asc ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
+  public function getMasterLine() {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select distinct a.line_name FROM emte.m_mach a order by line_name asc ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
   public function getMasterActivityClass() {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -218,7 +248,8 @@ class OrderRepair {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, b.name1 as type1_tx, c.name1 as sctn1_tx, d.name1 as stats_tx, act.act_id, "
-            . " act.cek_prd_ttd, act.cek_qas_ttd, act.cek_mte_ttd, act.cek_prd_img, act.cek_qas_img, act.cek_mte_img"
+            . " act.cek_prd_ttd, act.cek_qas_ttd, act.cek_mte_ttd, act.cek_prd_img, act.cek_qas_img, act.cek_mte_img, "
+            . " act.emp_jp_ttd, act.emp_jp_img "
             . " FROM emte.t_rpr_req a "
             . " LEFT JOIN emte.m_type1 b ON b.type1 = a.type1 AND b.colgrp = 'req_type1' "
             . " LEFT JOIN emte.m_type1 c ON c.type1 = a.sctn1 AND c.colgrp = 'req_sctn1' "
@@ -668,6 +699,12 @@ class OrderRepair {
     $col_cek = "cek_" . $type;
     $col_ttd = "cek_" . $type . "_ttd";
     $col_img = "cek_" . $type . "_img";
+
+    if ($type == "apr_mte") {
+      $col_cek = "emp_jp";
+      $col_ttd = "emp_jp_ttd";
+      $col_img = "emp_jp_img";
+    }
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "UPDATE emte.t_rpr_act SET $col_cek = :name, $col_ttd = :sign, $col_img = :photo WHERE req_id = :id";
     $stmt = $conn->prepare($sql);

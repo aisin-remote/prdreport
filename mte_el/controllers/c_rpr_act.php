@@ -142,7 +142,8 @@ if ($action == "t_rpr_act") {
       $list_mspart = $cSPart->getMasterList();
       $list_dcause = $class->getMasterDominantCause();
       $data["req"] = $class->getRequestById($id);
-      $list_mach = $class->getMasterMesin();
+      $list_line = $class->getMasterLine();
+      $list_mach = $class->getMasterMesinByLine($list_line[0]["line_name"]);
       require(TEMPLATE_PATH . "/t_rpr_act_edit.php");
     }
   } else {

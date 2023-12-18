@@ -57,8 +57,14 @@ if ($action == "t_rpr_req") {
       $list_ld = $cManPower->getLD();
       $list_dept = $class->getMasterDept1();
       $list_stats = $class->getMasterStatusRequest();
-      $list_mach = $class->getMasterMesin();
+      $list_line = $class->getMasterLine();
+
       $data["data"] = $class->getRequestById($id);
+      if (!empty($data["data"]["line_code"])) {
+        $list_mach = $class->getMasterMesinByLine($data["data"]["line_code"]);
+      } else {
+        $list_mach = $class->getMasterMesinByLine($list_line[0]["line_name"]);
+      }
       require(TEMPLATE_PATH . "/t_rpr_req_edit.php");
     }
   } else {

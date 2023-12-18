@@ -190,6 +190,28 @@ and open the template in the editor.
                       </div>
 
                       <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-5 col-sm-12 text-nowrap">Line Code</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <select name="line_code" id="line_code" class="form-control select2">
+                            <option value="" selected disabled>Select Line</option>
+                            <?php
+                            if (!empty($list_line)) {
+                              foreach ($list_line as $row) {
+                                if ($row["line_name"] == $data["data"]["line_code"]) {
+                                  echo '<option value=' . $row["line_name"] . ' selected>' . $row["line_name"] . '</option>';
+                                } else {
+                                  echo '<option value=' . $row["line_name"] . '>' . $row["line_name"] . '</option>';
+                                }
+                                ?>
+                                <?php
+                              }
+                            }
+                            ?>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
                         <label for="mach_id" class="col-form-label col-lg-2 col-md-3 col-sm-12 ">Mesin</label>
                         <div class="col-lg-6 col-md-9 col-sm-12">
                           <select name="mach_id" id="mach_id" class="form-control select2" data-live-search="true">
@@ -243,13 +265,6 @@ and open the template in the editor.
                         </div>
                       </div>
 
-                      <div class="form-group row">
-                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Line Code</label>
-                        <div class="col-lg-3 col-md-5 col-sm-12">
-                          <input type="text" name="line_code" id="line_code" class="form-control"
-                                 value="<?php echo $data["data"]["line_code"]; ?>">
-                        </div>
-                      </div>
                       <div class="row">
                         <div class="d-none d-md-block d-lg-block col-lg-2 col-md-3">&nbsp;</div>
                         <div class="col-lg-3 col-md-5 col-sm-12">
@@ -300,7 +315,7 @@ and open the template in the editor.
       $("#mach_id").change(function () {
         $("#mach_name").val("");
         $("#mach_vndr").val("");
-        $("#line_code").val("");
+//        $("#line_code").val("");
         $.getJSON("?action=api_get_mach", {mach_id: $("#mach_id").val()}, function (data, textStatus, jqXHR) {
           if (data.name1) {
             $("#mach_name").val(data.name1);
@@ -308,9 +323,9 @@ and open the template in the editor.
           if (data.vendor) {
             $("#mach_vndr").val(data.vendor);
           }
-          if (data.line_name) {
-            $("#line_code").val(data.line_name);
-          }
+//          if (data.line_name) {
+//            $("#line_code").val(data.line_name);
+//          }
         });
       });
 
@@ -330,6 +345,27 @@ and open the template in the editor.
             })]});
         fp.setDate(new Date($(this).val()));
       });
+
+      $("#line_code").change(function () {
+        getMachine();
+      });
+
+      function getMachine() {
+        $("#mach_name").val("");
+        $("#mach_vndr").val("");
+        $.getJSON(
+          "?action=api_getmachbyline",
+          {device_id: '<?= $_SERVER["REMOTE_ADDR"] ?>', line_name: $("#line_code").val()},
+          function (data) {
+            $("#mach_id").empty();
+            var append_data = "<option value='' selected disabled>Select Machine</option>";
+            $.each(data, function (index, value) {
+              append_data += "<option value='" + value.mach_id + "'>" + value.line_name + " - " + value.mach_id + " - " + value.name1 + "</option>";
+            });
+            $("#mach_id").html(append_data);
+          }
+        );
+      }
     </script>
   </body>
 

@@ -16,7 +16,7 @@ if ($action == "t_rpr_cek_qas") {
     $foto = "";
     $maxDim = 720;
     if (!empty($photo["tmp_name"])) {
-      $outputImage = "media/foto_cek_" . $id . ".jpg";
+      $outputImage = "media/foto_cek_qas_" . $id . ".jpg";
       if (file_exists($outputImage)) {
         unlink($outputImage);
       }
@@ -155,7 +155,8 @@ if ($action == "t_rpr_cek_qas") {
       $list_mspart = $cSPart->getMasterList();
       $list_dcause = $class->getMasterDominantCause();
       $data["req"] = $class->getRequestById($id);
-      $list_mach = $class->getMasterMesin();
+      $list_line = $class->getMasterLine();
+      $list_mach = $class->getMasterMesinByLine($list_line[0]["line_name"]);
       $editable = false;
       require(TEMPLATE_PATH . "/t_rpr_cek_edit.php");
     }

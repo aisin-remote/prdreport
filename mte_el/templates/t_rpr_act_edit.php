@@ -91,48 +91,25 @@ and open the template in the editor.
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Leader/JP</label>
                         <div class="col-lg-3 col-md-5 col-sm-12">
-                          <input type="text" name="emp_jp" maxlength="40" class="form-control" value="<?= $data["data"]["emp_jp"] ?>">
-<!--                          <select name="emp_jp" class="form-control select2">
+                          <input type="text" name="emp_jp" maxlength="40" class="form-control" value="<?= $data["data"]["emp_jp"] ?>" readonly>
+                        </div>
+                        <div class="col-lg-2 col-md-6 col-sm-12">
                           <?php
-//                            if (!empty($list_jp)) {
-//                              foreach ($list_jp as $grp) {
-//                                if ($grp["empid"] == $data["data"]["emp_jp"]) {
-//                                  echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
-//                                } else {
-//                                  echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
-//                                }
-//                              }
-//                            }
-//                            if (!empty($list_ld)) {
-//                              foreach ($list_ld as $grp) {
-//                                if ($grp["empid"] == $data["data"]["emp_jp"]) {
-//                                  echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
-//                                } else {
-//                                  echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
-//                                }
-//                              }
-//                            }
+                          $view_jp_ttd = (!empty($data["data"]["emp_jp_ttd"])) ? "<a class='view_img btn btn-outline-primary text-nowrap btn-block' href='" . $data["data"]["emp_jp_ttd"] . "'>View Sign</a>" : "";
+                          echo $view_jp_ttd;
                           ?>
-                          </select>-->
+                        </div>
+                        <div class="col-lg-2 col-md-6 col-sm-12">
+                          <?php
+                          $view_jp_img = (!empty($data["data"]["emp_jp_img"])) ? "<a class='view_img btn btn-outline-primary text-nowrap btn-block' href='" . $data["data"]["emp_jp_img"] . "'>View Foto</a>" : "";
+                          echo $view_jp_img;
+                          ?>
                         </div>
                       </div>
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Man Power</label>
                         <div class="col-lg-3 col-md-5 col-sm-12">
                           <input type="text" name="emp_mp" maxlength="40" class="form-control" value="<?= $data["data"]["emp_mp"] ?>">
-<!--                          <select name="emp_mp" class="form-control select2">
-                          <?php
-//                            if (!empty($list_mp)) {
-//                              foreach ($list_mp as $grp) {
-//                                if ($grp["empid"] == $data["data"]["emp_mp"]) {
-//                                  echo "<option value='" . $grp["empid"] . "' selected>" . $grp["name1"] . "</option>";
-//                                } else {
-//                                  echo "<option value='" . $grp["empid"] . "'>" . $grp["name1"] . "</option>";
-//                                }
-//                              }
-//                            }
-                          ?>
-                          </select>-->
                         </div>
                       </div>
                       <hr>
@@ -794,6 +771,14 @@ and open the template in the editor.
             </div>
 
             <div class="form-group row">
+              <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Line Code</label>
+              <div class="col-lg-3 col-md-5 col-sm-12">
+                <input disabled type="text" name="line_code" id="line_code" class="form-control"
+                       value="<?php echo $data["req"]["line_code"]; ?>">
+              </div>
+            </div>
+
+            <div class="form-group row">
               <label for="mach_id" class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Mesin</label>
               <div class="col-lg-6 col-md-7 col-sm-12">
                 <select disabled name="mach_id" id="mach_id" class="form-control">
@@ -844,14 +829,6 @@ and open the template in the editor.
               <div class="col-lg-3 col-md-5 col-sm-12">
                 <input disabled type="text" name="mold_tx" class="form-control"
                        value="<?php echo $data["req"]["mold_tx"]; ?>">
-              </div>
-            </div>
-
-            <div class="form-group row">
-              <label class="col-form-label col-lg-3 col-md-5 col-sm-12 text-nowrap">Line Code</label>
-              <div class="col-lg-3 col-md-5 col-sm-12">
-                <input disabled type="text" name="line_code" id="line_code" class="form-control"
-                       value="<?php echo $data["req"]["line_code"]; ?>">
               </div>
             </div>
           </div>

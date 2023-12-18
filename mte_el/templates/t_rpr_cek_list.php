@@ -61,6 +61,8 @@ and open the template in the editor.
                             <th>Section</th>
                             <th>Waktu Terjadinya Kerusakan</th>
                             <th>Waktu Request Repair</th>
+                            <th>Sign Approve MTE</th>
+                            <th>Foto Approve MTE</th>
                             <th>Sign PRD</th>
                             <th>Foto PRD</th>
                             <th>Sign QA</th>
@@ -83,6 +85,8 @@ and open the template in the editor.
                                 $img_prd = (!empty($list["cek_prd_img"])) ? "<a class='view_img btn btn-outline-primary btn-xs text-nowrap' href='" . $list["cek_prd_img"] . "'>View Foto</a>" : "";
                                 $img_qas = (!empty($list["cek_qas_img"])) ? "<a class='view_img btn btn-outline-primary btn-xs text-nowrap' href='" . $list["cek_qas_img"] . "'>View Foto</a>" : "";
                                 $img_mte = (!empty($list["cek_mte_img"])) ? "<a class='view_img btn btn-outline-primary btn-xs text-nowrap' href='" . $list["cek_mte_img"] . "'>View Foto</a>" : "";
+                                $sign_apr_mte = (!empty($list["emp_jp_ttd"])) ? "<a class='view_img btn btn-outline-primary btn-xs text-nowrap' href='" . $list["emp_jp_ttd"] . "'>View Sign</a>" : "";
+                                $img_apr_mte = (!empty($list["emp_jp_img"])) ? "<a class='view_img btn btn-outline-primary btn-xs text-nowrap' href='" . $list["emp_jp_img"] . "'>View Foto</a>" : "";
 
                                 echo "<tr>"
                                 . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["req_id"] . "</u></a></td>"
@@ -90,6 +94,8 @@ and open the template in the editor.
                                 . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["sctn1_tx"] . "</u></a></td>"
                                 . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["prob_dt"] . "</u></a></td>"
                                 . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["req_dt"] . "</u></a></td>"
+                                . "<td class='text-center'>" . $sign_apr_mte . "</td>"
+                                . "<td class='text-center'>" . $img_apr_mte . "</td>"
                                 . "<td class='text-center'>" . $sign_prd . "</td>"
                                 . "<td class='text-center'>" . $img_prd . "</td>"
                                 . "<td class='text-center'>" . $sign_qas . "</td>"
