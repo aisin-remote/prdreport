@@ -1,9 +1,9 @@
 <?php
 
 set_time_limit(0);
-include ("../../db.php");
-include ("../config.php");
-include ("../classes/SparePart.php");
+include ( dirname(__FILE__, 3) . "/db.php");
+include ( dirname(__FILE__, 2) . "/config.php");
+include ( dirname(__FILE__, 2) . "/classes/SparePart.php");
 
 $class = new SparePart();
 $myFile = dirname(__FILE__) . "/sync_master_sato_log.txt";
@@ -26,11 +26,11 @@ if (!empty($stock_sato)) {
       $save = $class->insert($param_ins);
     }
     $fh = fopen($myFile, 'a');
-    fwrite($fh, $save["message"] . "\n");
+    fwrite($fh, $save["message"] . PHP_EOL);
     fclose($fh);
     $i++;
   }
-  $message = "Process done $i part processed from SATO";
+  $message = "Process done $i part processed from SATO" . PHP_EOL;
   echo $message;
 }
 ?>
