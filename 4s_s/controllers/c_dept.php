@@ -1,0 +1,30 @@
+<?php
+if ($action == "m_dept") {
+  $template["group"] = "Master Data";
+  $template["menu"] = "Departemen";
+  $dept = new Dept();
+
+  if (isset($_GET["id"])) {
+    $id = $_GET["id"];
+
+    if (isset($_POST["save"])) {
+      $param = $_POST;
+      if ($id == "0") {
+        $save = $dept->insert($param);
+      } else {
+        $save = $dept->update($param);
+      }
+      if ($save["status"] == true) {
+        header("Location: ?action=" . $action . "&success=Data%20Saved!");
+      } else {
+        header("Location: ?action=" . $action . "&error=" . $save["message"]);
+      }
+    }
+    $data["data"] = $dept->getById($id);
+    require(TEMPLATE_PATH . "/t_dept_edit.php");
+  }
+
+  $data["list"] = $dept->getList();
+  require(TEMPLATE_PATH . "/t_dept_list.php");
+}
+?>
