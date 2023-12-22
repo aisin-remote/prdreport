@@ -65,5 +65,21 @@ class Plants
     $stmt = null;
     return $return;
   }
+  public function delete($param)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "delete from tag.m_plant where plant_id = '$param'";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      $return["status"] = true;
+    } else {
+      $return["status"] = false;
+      $return["message"] = $stmt->errorInfo();
+    }
+    $conn = null;
+    $stmt = null;
+    return $return;
+  }
 }
 ?>

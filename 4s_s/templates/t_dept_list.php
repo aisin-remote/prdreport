@@ -74,7 +74,7 @@ and open the template in the editor.
                 <div class="card-body">
                   <div class="table-responsive">
                     <!-- Edit Here -->
-                    <table class="table table-sm table-striped" id="data-table-x">
+                    <table class="table table-sm table-striped text-center" id="data-table-x">
                       <thead>
                         <tr>
                           <th class="">Dept ID</th>
@@ -90,7 +90,8 @@ and open the template in the editor.
                               . "<td class=''>" . $list["dept_id"] . "</td>"
                               . "<td class=''>" . $list["desc1"] . "</td>"
                               . "<td class='text-center'>"
-                              . "<a href='?action=$action&id=" . $list["dept_id"] . "' class='btn btn-outline-dark btn-xs'><i class='material-icons'>edit</i> Edit</a>"
+                              . "<a href='?action=$action&id=" . $list["dept_id"] . "' class='btn btn-outline-dark btn-xs mr-1'><i class='material-icons'>edit</i> Edit</a>"
+                              . "<a href='?action=$action&delete=" . $list["dept_id"] . "' class='btn btn-outline-dark btn-xs'><i class='material-icons'>delete</i> Delete</a>"
                               . "</td>"
                               . "</tr>";
                           }

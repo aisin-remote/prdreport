@@ -21,9 +21,11 @@ class Tag
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "select a.*, to_char(a.abnormal_dt, 'DD-MM-YYYY') as date1, b.desc1 as dept_name, to_char(a.plan_dt, 'DD-MM-YYYY') as date2
+    $sql = "select a.*, to_char(a.abnormal_dt, 'DD-MM-YYYY') as date1, b.desc1 as dept_name, to_char(a.plan_dt, 'DD-MM-YYYY') as date2, c.desc1
     from tag.t_abnormal a
-    left join tag.m_dept b on b.dept_id = a.dept_id where status = :status";
+    left join tag.m_dept b on b.dept_id = a.dept_id 
+    left join tag.m_plant c on c.plant_id = a.plant
+    where a.status = :status";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(':status', $status);
     if ($stmt->execute()) {

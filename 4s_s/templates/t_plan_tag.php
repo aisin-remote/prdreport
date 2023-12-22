@@ -82,6 +82,7 @@ and open the template in the editor.
                             <th class="">Dept</th>
                             <th class="">Tanggal Temuan</th>
                             <th class="">Penemu</th>
+                            <th class="">Plant</th>
                             <th class="">Area Temuan</th>
                             <th class="">Gambar Temuan</th>
                             <th class="">Action</th>
@@ -104,6 +105,7 @@ and open the template in the editor.
                                 . "<td class=''>" . $list["dept_id"] . "</td>"
                                 . "<td class=''>" . $list["date1"] . "</td>"
                                 . "<td class=''>" . $list["finder"] . "</td>"
+                                . "<td class=''>" . $list['desc1'] . "</td>"
                                 . "<td class=''>" . $list['loc_code'] . "</td>"
                                 . "<td class=''><a class='view-image btn btn-sm btn-primary' href='data:image/jpg;base64," . $list["img"] . "'>View Image</a></td>"
                                 . "<td class='text-center'>"

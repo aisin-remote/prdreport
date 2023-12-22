@@ -60,6 +60,7 @@ and open the template in the editor.
                           <th class="text-nowrap align-middle" rowspan="2">Temuan 4S</th>
                           <th class="text-nowrap align-middle" rowspan="2">Tanggal Temuan</th>
                           <th class="text-nowrap align-middle" rowspan="2">Penemu</th>
+                          <th class="text-nowrap align-middle" rowspan="2">Plant</th>
                           <th class="text-nowrap align-middle" rowspan="2">Area Temuan</th>
                           <th class="text-nowrap align-middle" rowspan="2">Ide Improvement</th>
                           <th class="text-nowrap align-middle" colspan="4">PIC Dept</th>
@@ -110,6 +111,7 @@ and open the template in the editor.
                               . "<td class='text-left text-nowrap'>" . $list["abnormal"] . "</td>"
                               . "<td class=''>" . $list["date1"] . "</td>"
                               . "<td class=''>" . $list["finder"] . "</td>"
+                              . "<td class=''>" . $list['desc1'] . "</td>"
                               . "<td class=''>" . $list['loc_code'] . "</td>"
                               . "<td class=' text-nowrap'>" . $list['improve'] . "</td>"
                               . "<td class=''>" . $mte . "</td>"

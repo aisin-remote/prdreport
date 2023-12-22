@@ -5,14 +5,15 @@ class Report
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "select a.*, to_char(a.abnormal_dt, 'DD-MM-YYYY') as date1,b.name1 as signa, c.name1 as signb, d.name1 as signc, to_char(a.close_dt, 'DD-MM-YYYY') as date2 
+        $sql = "select a.*, to_char(a.abnormal_dt, 'DD-MM-YYYY') as date1,b.name1 as signa, c.name1 as signb, d.name1 as signc, to_char(a.close_dt, 'DD-MM-YYYY') as date2, e.desc1 
         from tag.t_abnormal a
         left join mach.m_user b on b.usrid = a.signa_by
         left join mach.m_user c on c.usrid = a.signb_by
         left join mach.m_user d on d.usrid = a.signc_by
+        left join tag.m_plant e on e.plant_id = a.plant
         where status = 'C' and tag = '$color' ";
         if ($date_from != "*" && $date_to != "*") {
-            $sql .= " AND TO_CHAR(a.close_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
+            $sql .= " AND TO_CHAR(a.close_dt, 'YYYYMM') between '$date_from' AND '$date_to' ";
         }
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {

@@ -75,6 +75,17 @@ if ($action == "m_plant") {
     $data["data"] = $plant->getById($id);
     require(TEMPLATE_PATH . "/t_plant_edit.php");
   } else {
+    if (isset($_GET["delete"])) {
+      $delete = $_GET["delete"];
+
+      $save = $plant->delete($delete);
+      if ($save["status"] == true) {
+        header("Location: ?action=" . $action . "&success=Data%20Deleted");
+      } else {
+        header("Location: ?action=" . $action . "&id=" . $id . "&error=" . $save["message"]);
+      }
+    }
+    
     $data["list"] = $plant->getList();
     require(TEMPLATE_PATH . "/t_plant_list.php");
   }
