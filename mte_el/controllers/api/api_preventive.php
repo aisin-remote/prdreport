@@ -3,6 +3,8 @@
 if ($action == "api_preventive") {
   $return = array();
 
+  $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+
   $headers = [];
   if (function_exists("apache_request_headers")) {
     $headers = apache_request_headers();
@@ -33,8 +35,6 @@ if ($action == "api_preventive") {
       die();
     }
   }
-
-  $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
 
   $prev_id = $_REQUEST["preventive_id"];
   $date1 = $_REQUEST["date_time"];
