@@ -112,7 +112,7 @@ class Machine {
   public function getLine() {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT name1 as line_code FROM m_prd_line WHERE line_ty = 'ECU' ";
+    $sql = "SELECT * FROM emte.m_line ORDER BY sort1 ASC ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

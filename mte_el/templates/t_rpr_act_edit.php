@@ -562,7 +562,7 @@ and open the template in the editor.
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Checked Prod</label>
                         <div class="col-lg-6 col-md-9 col-sm-12">
                           <input type="text" maxlength="40" name="cek_prd" id="cek_prd" class="form-control"
-                                 value="<?php echo $data["data"]["cek_prd"]; ?>">
+                                 value="<?php echo $data["data"]["cek_prd"]; ?>" readonly>
                         </div>
                         <div class="col-lg-2 col-md-6 col-sm-12"><?= $sign_prd ?></div>
                         <div class="col-lg-2 col-md-6 col-sm-12"><?= $img_prd ?></div>
@@ -571,7 +571,7 @@ and open the template in the editor.
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Checked QA</label>
                         <div class="col-lg-6 col-md-9 col-sm-12">
                           <input type="text" maxlength="40" name="cek_qas" id="cek_qas" class="form-control"
-                                 value="<?php echo $data["data"]["cek_qas"]; ?>">
+                                 value="<?php echo $data["data"]["cek_qas"]; ?>" readonly>
                         </div>
                         <div class="col-lg-2 col-md-6 col-sm-12"><?= $sign_qas ?></div>
                         <div class="col-lg-2 col-md-6 col-sm-12"><?= $img_qas ?></div>
@@ -580,7 +580,7 @@ and open the template in the editor.
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Checked MTE</label>
                         <div class="col-lg-6 col-md-9 col-sm-12">
                           <input type="text" maxlength="40" name="cek_mte" id="cek_mte" class="form-control"
-                                 value="<?php echo $data["data"]["cek_mte"]; ?>">
+                                 value="<?php echo $data["data"]["cek_mte"]; ?>" readonly>
                         </div>
                         <div class="col-lg-2 col-md-6 col-sm-12"><?= $sign_mte ?></div>
                         <div class="col-lg-2 col-md-6 col-sm-12"><?= $img_mte ?></div>

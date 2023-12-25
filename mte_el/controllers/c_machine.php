@@ -5,6 +5,7 @@ if ($action == "m_machine") {
   $template["menu"] = "Mesin";
   $data["list"];
   $class = new Machine();
+  $mLine = new Line();
   if (isset($_GET["id"])) {
     $id = $_GET["id"];
     if (isset($_POST["save"])) {
@@ -34,7 +35,7 @@ if ($action == "m_machine") {
       } else {
         $data["data"] = $class->getById($id);
       }
-      $data["line"] = $class->getLine();
+      $data["line"] = $mLine->getList();
       require( TEMPLATE_PATH . "/t_mach_edit.php" );
     }
   } else {
