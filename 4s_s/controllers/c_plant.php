@@ -40,14 +40,14 @@ if ($action == "m_plant") {
             $dst = imagecreatetruecolor($new_width, $new_height);
             imagecopyresampled($dst, $src, 0, 0, 0, 0, $new_width, $new_height, $width, $height);
             imagedestroy($src);
-            imagejpeg($dst, $outputImage, 60); // adjust format as needed
+            imagejpeg($dst, $outputImage, 100); // adjust format as needed
             imagedestroy($dst);
             $img64 = base64_encode(file_get_contents($outputImage));
             unlink($outputImage);
           } else {
             $file_name = $photo["tmp_name"];
             $src = imagecreatefromstring(file_get_contents($file_name));
-            imagejpeg($src, $outputImage, 60);
+            imagejpeg($src, $outputImage, 100);
             imagedestroy($src);
             $img64 = base64_encode(file_get_contents($outputImage));
             unlink($outputImage);

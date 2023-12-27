@@ -86,6 +86,9 @@ and open the template in the editor.
                             $eng = "";
                             $itd = "";
                             $omd = "";
+                            $ttda = "";
+                            $ttdb = "";
+                            $ttdc = "";
                             if ($list["dept_id"] == "MTE") {
                               $mte = "<i class='material-icons'>check</i>";
                             } else {
@@ -106,6 +109,23 @@ and open the template in the editor.
                             } else {
                               $omd = "-";
                             }
+                            if (!empty($list["signa"])) {
+                              $ttda = "<img width='70' height='50' src='" . $list["signa"] . "'></img>";
+                            } else {
+                              $ttda = "";
+                            }
+
+                            if (!empty($list["signb"])) {
+                              $ttdb = "<img width='70' height='50' src='" . $list["signb"] . "'></img>";
+                            } else {
+                              $ttdb = "";
+                            }
+
+                            if (!empty($list["signc"])) {
+                              $ttdc = "<img width='70' height='50' src='" . $list["signc"] . "'></img>";
+                            } else {
+                              $ttdc = "";
+                            }
                             echo "<tr>"
                               . "<td class=''>" . $list["docno"] . "</td>"
                               . "<td class='text-left text-nowrap'>" . $list["abnormal"] . "</td>"
@@ -119,9 +139,9 @@ and open the template in the editor.
                               . "<td class=''>" . $itd . "</td>"
                               . "<td class=''>" . $omd . "</td>"
                               . "<td class=''>" . $list['pic'] . "</td>"
-                              . "<td class='text-center'>" . $list["signa"] . "</td>"
-                              . "<td class='text-center'>" . $list["signb"] . "</td>"
-                              . "<td class='text-center'>" . $list["signc"] . "</td>"
+                              . "<td class='text-center'>" . $ttda . "</td>"
+                              . "<td class='text-center'>" . $ttdb . "</td>"
+                              . "<td class='text-center'>" . $ttdc . "</td>"
                               . "<td class=''>" . $list['date2'] . "</td>"
                               . "<td class='text-left'>" . $list['comment1'] . "</td>"
                               . "</tr>";

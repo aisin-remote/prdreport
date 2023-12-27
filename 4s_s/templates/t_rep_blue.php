@@ -77,6 +77,27 @@ and open the template in the editor.
                       <tbody class="">
                         <?php if (!empty($data["list"])) {
                           foreach ($data["list"] as $list) {
+                            $ttda = "";
+                            $ttdb = "";
+                            $ttdc = "";
+
+                            if (!empty($list["signa"])) {
+                              $ttda = "<img width='70' height='50' alt='".$list["signa_by"]."' src='" . $list["signa"] . "'></img>";
+                            } else {
+                              $ttda = "";
+                            }
+
+                            if (!empty($list["signb"])) {
+                              $ttdb = "<img width='70' height='50' alt='".$list["signb_by"]."' src='" . $list["signb"] . "'></img>";
+                            } else {
+                              $ttdb = "";
+                            }
+
+                            if (!empty($list["signc"])) {
+                              $ttdc = "<img width='70' height='50' alt='".$list["signc_by"]."' src='" . $list["signc"] . "'></img>";
+                            } else {
+                              $ttdc = "";
+                            }
                             echo "<tr>"
                               . "<td class=''>" . $list["docno"] . "</td>"
                               . "<td class='text-left text-nowrap'>" . $list["abnormal"] . "</td>"
@@ -86,9 +107,9 @@ and open the template in the editor.
                               . "<td class=''>" . $list['loc_code'] . "</td>"
                               . "<td class=' text-nowrap'>" . $list['improve'] . "</td>"
                               . "<td class=''>" . $list['pic'] . "</td>"
-                              . "<td class='text-center'>" . $list["signa"] . "</td>"
-                              . "<td class='text-center'>" . $list["signb"] . "</td>"
-                              . "<td class='text-center'>" . $list["signc"] . "</td>"
+                              . "<td class='text-center'>" . $ttda . "</td>"
+                              . "<td class='text-center'>" . $ttdb . "</td>"
+                              . "<td class='text-center'>" . $ttdc . "</td>"
                               . "<td class=''>" . $list['date2'] . "</td>"
                               . "<td class='text-left'>" . $list['comment1'] . "</td>"
                               . "</tr>";
@@ -202,8 +223,6 @@ and open the template in the editor.
           className: 'btn btn-pale-green btn-sm',
           text: '<i class="material-icons">download</i>Download Excel',
           customize: function (xlsx) {
-
-            //copy _createNode function from source
             function _createNode(doc, nodeName, opts) {
               var tempNode = doc.createElement(nodeName);
 
@@ -237,7 +256,7 @@ and open the template in the editor.
             rows[0].appendChild(_createNode(sheet, 'c', {
               attr: {
                 t: 'inlineStr',
-                r: 'H1', //address of new cell
+                r: 'I1', //address of new cell
                 s: 51 // center style - https://www.datatables.net/reference/button/excelHtml5
               },
               children: {
@@ -251,17 +270,14 @@ and open the template in the editor.
               }
             }));
 
-
             // set new cell merged
             mergeCells[0].appendChild(_createNode(sheet, 'mergeCell', {
               attr: {
-                ref: 'H1:J1' // merge address
+                ref: 'I1:K1' // merge address
               }
             }));
 
             mergeCells.attr('count', mergeCells.attr('count') + 1);
-
-            // add another merged cell
           }
         },
         {

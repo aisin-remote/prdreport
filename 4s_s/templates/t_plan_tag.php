@@ -76,6 +76,8 @@ and open the template in the editor.
                       <table class="table table-sm table-striped text-center" id="data-table-x">
                         <thead>
                           <tr>
+                            <th class="align-middle pl-2"><input id='checkAll' type='checkbox'
+                                style='height: 18px; width: 18px;' /></th>
                             <th class="">Document No.</th>
                             <th class="">Temuan 4S</th>
                             <th class="">TAG</th>
@@ -99,6 +101,7 @@ and open the template in the editor.
                                 $btn_approve = "disabled";
                               }
                               echo "<tr>"
+                                . "<td class='align-middle chkbox pl-2'><input name='chk_id[]' type='checkbox' value='" . $list["docno"] . "' style='height: 18px; width: 18px;' /></td>"
                                 . "<td class=''>" . $list["docno"] . "</td>"
                                 . "<td class='text-left'>" . $list["abnormal"] . "</td>"
                                 . "<td class=''>" . ucfirst($list["tag"]) . "</td>"
@@ -147,8 +150,7 @@ and open the template in the editor.
             <div class="form-group mb-1">
               <label class="col-form-label">Tanggal Planning Close</label>
               <div class="">
-                <input type="text" name="plan_dt" id="plan_dt" class="form-control form-control-md" value=""
-                  required />
+                <input type="text" name="plan_dt" id="plan_dt" class="form-control form-control-md" value="" required />
               </div>
             </div>
             <div class="form-group mb-1">
@@ -191,10 +193,19 @@ and open the template in the editor.
           title: "Member/Operator List",
           className: 'btn btn-primary btn-sm',
           text: '<i class="material-icons">download</i>Download Excel',
+        },
+        {
+          className: 'btn btn-primary btn-sm ml-1',
+          text: '<i class="material-icons">print</i> Print',
+          action: printQrCode,
         }]
       });
 
       $(".view-image").EZView();
+
+      $("#checkAll").change(function () {
+        $("input[type='checkbox']").prop("checked", this.checked);
+      });
 
       $("#plan_dt").flatpickr({
         defaultDate: "today",
@@ -219,6 +230,16 @@ and open the template in the editor.
       var fileName = e.target.files[0].name;
       $('.custom-file-label').html(fileName);
     });
+
+    function printQrCode() {
+      let arr = [];
+      let checkboxes = document.querySelectorAll("input[name='chk_id[]']:checked");
+      for (let i = 0; i < checkboxes.length; i++) {
+        arr.push(checkboxes[i].value)
+      }
+      var data_cb = arr.join(";");
+      window.open("?action=<?= $action ?>&print=true&docno=" + data_cb);
+    }
 
     $('td').each(function () {
       if ($(this).html() == 'Active') {

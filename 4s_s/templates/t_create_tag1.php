@@ -54,7 +54,8 @@ and open the template in the editor.
                     </div>';
           }
           ?>
-          <form id="my_form" method="post" enctype="multipart/form-data" action="?action=<?php echo $action; ?>&id=<?= $_GET["id"] ?>">
+          <form id="my_form" method="post" enctype="multipart/form-data"
+            action="?action=<?php echo $action; ?>&id=<?= $_GET["id"] ?>">
             <input type="hidden" name="save" value="post">
             <div class="row">
               <div class="col-12">
@@ -66,6 +67,13 @@ and open the template in the editor.
                         <div id="mapdiv"></div>
                       </div>
                       <div class="col-6">
+                        <div class="form-group mb-1">
+                          <label class="col-form-label">No. TAG</label>
+                          <div class="">
+                            <input type="text" name="notag" id="notag" class="form-control form-control-md" value=""
+                              required />
+                          </div>
+                        </div>
                         <div class="form-group mb-1">
                           <label class="col-form-label">Warna TAG</label>
                           <div class="">
@@ -120,10 +128,36 @@ and open the template in the editor.
                               required />
                           </div>
                         </div>
+                        <div class="row form-group mb-1">
+                          <div class="col-6">
+                            <label class="col-form-label">Line</label>
+                            <div class="">
+                              <select name="line" id="line" class="form-control form-control-md">
+                                <option value="">Pilih Line</option>
+                                <?php
+                                foreach ($data["line"] as $row) {
+                                  ?>
+                                  <option value="<?= $row["line1"] ?>">
+                                    <?= $row["line1"] ?>
+                                  </option>
+                                  <?php
+                                }
+                                ?>
+                              </select>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <label class="col-form-label">Mesin</label>
+                            <div class="">
+                              <select name="loc" id="loc" class="form-control form-control-md">
+                              </select>
+                            </div>
+                          </div>
+                        </div>
                         <div class="form-group mb-1">
-                          <label class="col-form-label">Lokasi</label>
+                          <label class="col-form-label">Area</label>
                           <div class="">
-                            <input type="text" name="loc" id="loc" class="form-control form-control-md" value=""
+                            <input type="text" name="area" id="area" class="form-control form-control-md" value=""
                               required />
                           </div>
                         </div>
@@ -137,7 +171,8 @@ and open the template in the editor.
                         <button type="submit" name="btn_save" id="btn_save" value="save"
                           class="btn mt-2 w-100 btn-pale-green">Save
                           & Create TAG</button>
-                        <input type="hidden" name="plant" id="plant" class="form-control form-control-md" value="<?= $_GET["id"] ?>" />
+                        <input type="hidden" name="plant" id="plant" class="form-control form-control-md"
+                          value="<?= $_GET["id"] ?>" />
                         <input type="hidden" name="lat" id="lat" class="form-control form-control-md" value="" />
                         <input type="hidden" name="long" id="long" class="form-control form-control-md" value="" />
                       </div>
@@ -181,6 +216,28 @@ and open the template in the editor.
         dateFormat: "Y-m-d"
       });
     });
+
+    $("#line").change(function () {
+      getLine($("#line").val())
+    })
+
+    function getLine(line) {
+      $.ajax({
+        type: "GET",
+        url: "?action=api_get_loc",
+        dataType: "json",
+        data: {
+          "plant": '<?= $_GET["id"] ?>',
+          "line": line
+        }, success: function (data) {
+          let html = "";
+          $.each(data, function (index, val) {
+            html += "<option value='" + val.loc + "'>" + val.loc + "</option>"
+          });
+          $("#loc").html(html);
+        }
+      })
+    }
 
     $("#color").change(function () {
       if ($("#color").val() == "merah") {

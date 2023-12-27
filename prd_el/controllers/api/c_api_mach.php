@@ -133,8 +133,10 @@ if ($action == "api_mach_status") {
     }
   }
 
-  $query_prev = "select *, to_char(date1, 'DD/MM/YYYY') as prev_dt from emte.t_prev 
-                where line_code = (select name1 from m_prd_line where line_id = '$line_id') and stats = 'N' ";
+  $query_prev = "select prev_id,line_code,mach_name, to_char(date1, 'DD/MM/YYYY') as prev_dt, est_time 
+  from emte.t_prev 
+  where line_code = (select name1 from m_prd_line where line_id = '$line_id') and stats = 'N'
+  group by 1,2,3,4,5 ";
   $stmt = $conn->prepare($query_prev);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

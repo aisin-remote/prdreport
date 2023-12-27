@@ -301,8 +301,8 @@
           </div>
           <div class="modal-body">
             <div class="form-group row">
-              <label class="col-form-label col-4">Preventive</label>
-              <div class="col-8">
+              <label class="col-2">Preventive</label>
+              <div class="col-10">
                 <select name="previd1" id="previd1" class="form-control"></select>
               </div>
             </div>
@@ -606,7 +606,7 @@
             $("#previd1").removeAttr("disabled");
             var html = "";
             $.each(data.prev, function (index, row) {
-              html += "<option value='" + row.prev_id + "'>" + row.prev_id + " - " + row.mach_name + " - " + row.prev_dt + "</option>"
+              html += "<option value='" + row.prev_id + "'>" + row.prev_id + " - " + row.mach_name + " - " + row.prev_dt + " - Est. Time " + (row.est_time == "null" ? 0 : row.est_time) + "</option>"
             });
             $("#previd1").html(html);
           })

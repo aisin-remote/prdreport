@@ -355,3 +355,8 @@ HINT:  There is a column named "long1" in table "t_abnormal", but it cannot be r
 [18-Dec-2023 13:00:16 Asia/Jakarta] PHP Fatal error:  require(): Failed opening required 'templates/t_sign.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\aiia_prod_report\mte_5s\controllers\c_tag.php on line 106
 [21-Dec-2023 14:42:44 Asia/Jakarta] Call to a member function getList() on array
 [21-Dec-2023 14:42:59 Asia/Jakarta] Call to a member function getList() on array
+[27-Dec-2023 13:30:53 Asia/Jakarta] SQLSTATE[08006] [7] SSL SYSCALL error: Connection reset by peer (0x00002746/10054)
+could not connect to server: Network is unreachable (0x00002743/10051)
+	Is the server running on host "5.181.217.2" and accepting
+	TCP/IP connections on port 5432?
+[27-Dec-2023 14:24:21 Asia/Jakarta] ERROR:  value too long for type character varying(25)

@@ -17,11 +17,30 @@ class Tag
     $conn = null;
     return $return;
   }
+  public function getListByDocno($docno)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select a.*, to_char(a.abnormal_dt, 'DD-MM-YYYY') as date1, b.desc1 as dept_name, to_char(a.plan_dt, 'DD-MM-YYYY') as date2, c.desc1, to_char(a.signa_dt, 'DD-MM-YYYY') as signadt, to_char(a.signb_dt, 'DD-MM-YYYY') as signbdt, to_char(a.signc_dt, 'DD-MM-YYYY') as signcdt, to_char(a.close_dt, 'DD-MM-YYYY') as closedt
+    from tag.t_abnormal a
+    left join tag.m_dept b on b.dept_id = a.dept_id 
+    left join tag.m_plant c on c.plant_id = a.plant
+    where a.docno IN ('" . implode("','", $docno) . "')";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
   public function getListByStats($status)
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "select a.*, to_char(a.abnormal_dt, 'DD-MM-YYYY') as date1, b.desc1 as dept_name, to_char(a.plan_dt, 'DD-MM-YYYY') as date2, c.desc1
+    $sql = "select a.*, to_char(a.abnormal_dt, 'DD-MM-YYYY') as date1, b.desc1 as dept_name, to_char(a.plan_dt, 'DD-MM-YYYY') as date2, c.desc1, to_char(a.signa_dt, 'DD-MM-YYYY') as signadt, to_char(a.signb_dt, 'DD-MM-YYYY') as signbdt, to_char(a.signc_dt, 'DD-MM-YYYY') as signcdt, to_char(a.close_dt, 'DD-MM-YYYY') as closedt
     from tag.t_abnormal a
     left join tag.m_dept b on b.dept_id = a.dept_id 
     left join tag.m_plant c on c.plant_id = a.plant
@@ -37,6 +56,26 @@ class Tag
     $conn = null;
     return $return;
   }
+  public function getById($docno)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select a.*, to_char(a.abnormal_dt, 'DD-MM-YYYY') as date1, b.desc1 as dept_name, to_char(a.plan_dt, 'DD-MM-YYYY') as date2, c.desc1, to_char(a.signa_dt, 'DD-MM-YYYY') as signadt, to_char(a.signb_dt, 'DD-MM-YYYY') as signbdt, to_char(a.signc_dt, 'DD-MM-YYYY') as signcdt, to_char(a.close_dt, 'DD-MM-YYYY') as closedt
+    from tag.t_abnormal a
+    left join tag.m_dept b on b.dept_id = a.dept_id 
+    left join tag.m_plant c on c.plant_id = a.plant
+    where a.docno = :docno";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(':docno', $docno);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
   public function insert($param)
   {
     if ($param["color"] == "biru") {
@@ -44,15 +83,16 @@ class Tag
     } else {
       $dept = $param["dept"];
     }
+    $loc = $param["line"] . " - " . $param["area"] . " " . $param["loc"];
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "insert into tag.t_abnormal (docno,tag,dept_id,finder,loc_code,abnormal,abnormal_dt,abnormal_by,status,lat1,long1,img,plant) values (:docno,:tag,:dept_id,:finder,:loc_code,:abnormal,:date,:abnormal_by,:status,:lat1,:long1,:img,:plant)";
+    $sql = "insert into tag.t_abnormal (docno,tag,dept_id,finder,loc_code,abnormal,abnormal_dt,abnormal_by,status,lat1,long1,img,plant,no_tag) values (:docno,:tag,:dept_id,:finder,:loc_code,:abnormal,:date,:abnormal_by,:status,:lat1,:long1,:img,:plant,:no_tag)";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":docno", $param["docno"], PDO::PARAM_STR);
     $stmt->bindValue(":tag", $param["color"], PDO::PARAM_STR);
     $stmt->bindValue(":dept_id", $dept, PDO::PARAM_STR);
     $stmt->bindValue(":finder", $param["finder"], PDO::PARAM_STR);
-    $stmt->bindValue(":loc_code", $param["loc"], PDO::PARAM_STR);
+    $stmt->bindValue(":loc_code", $loc, PDO::PARAM_STR);
     $stmt->bindValue(":abnormal", $param["abnormal"], PDO::PARAM_STR);
     $stmt->bindValue(":date", $param["date"], PDO::PARAM_STR);
     $stmt->bindValue(":abnormal_by", $_SESSION[LOGIN_SESSION], PDO::PARAM_STR);
@@ -61,6 +101,7 @@ class Tag
     $stmt->bindValue(":long1", $param["long"], PDO::PARAM_STR);
     $stmt->bindValue(":img", $param["img"], PDO::PARAM_STR);
     $stmt->bindValue(":plant", $param["plant"], PDO::PARAM_STR);
+    $stmt->bindValue(":no_tag", $param["notag"], PDO::PARAM_STR);
     if ($stmt->execute()) {
       $return["status"] = true;
     } else {
@@ -103,7 +144,7 @@ class Tag
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "update tag.t_abnormal set status = :status, close_dt = :close_dt, comment1 = :comment1, close_by = :close_by where docno = :docno ";
+    $sql = "update tag.t_abnormal set status = :status, close_dt = :close_dt, comment1 = :comment1, close_by = :close_by, no_tag = null where docno = :docno ";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":docno", $param["docno"], PDO::PARAM_STR);
     $stmt->bindValue(":status", $param["status"], PDO::PARAM_STR);
@@ -124,16 +165,16 @@ class Tag
     return $return;
   }
 
-  public function approve($param)
+  public function approve($id, $grup, $ttd)
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    if ($param["grup"] == "a") {
-      $sql = "update tag.t_abnormal set signa_dt = current_timestamp, signa_by = '" . $_SESSION[LOGIN_SESSION] . "' where docno = '" . $param["docno"] . "' ";
-    } else if ($param["grup"] == "b") {
-      $sql = "update tag.t_abnormal set signb_dt = current_timestamp, signb_by = '" . $_SESSION[LOGIN_SESSION] . "' where docno = '" . $param["docno"] . "' ";
+    if ($grup == "a") {
+      $sql = "update tag.t_abnormal set signa_dt = current_timestamp, signa_by = '" . $_SESSION[LOGIN_SESSION] . "', signa = '$ttd' where docno = '" . $id . "' ";
+    } else if ($grup == "b") {
+      $sql = "update tag.t_abnormal set signb_dt = current_timestamp, signb_by = '" . $_SESSION[LOGIN_SESSION] . "', signb = '$ttd' where docno = '" . $id . "' ";
     } else {
-      $sql = "update tag.t_abnormal set signc_dt = current_timestamp, signc_by = '" . $_SESSION[LOGIN_SESSION] . "' where docno = '" . $param["docno"] . "' ";
+      $sql = "update tag.t_abnormal set signc_dt = current_timestamp, signc_by = '" . $_SESSION[LOGIN_SESSION] . "', signc = '$ttd' where docno = '" . $id . "' ";
     }
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {

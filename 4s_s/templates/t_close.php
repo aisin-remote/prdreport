@@ -90,6 +90,8 @@ and open the template in the editor.
                             <th class="text-nowrap align-middle" rowspan="2">Gambar Temuan</th>
                             <th class="text-nowrap align-middle" colspan="3">Sign Leader</th>
                             <th class="text-nowrap align-middle" rowspan="2">Close</th>
+                            <th class="text-nowrap align-middle" rowspan="2">Close By</th>
+                            <th class="text-nowrap align-middle" rowspan="2">Close Date</th>
                           </tr>
                           <tr>
                             <th>Grup A</th>
@@ -102,10 +104,30 @@ and open the template in the editor.
                           if (!empty($data["list"])) {
                             foreach ($data["list"] as $list) {
                               $btn_close = "";
+                              $ttda = "";
+                              $ttdb = "";
+                              $ttdc = "";
                               if (!empty($list["signa_dt"]) && !empty($list["signb_dt"]) && !empty($list["signb_dt"])) {
                                 $btn_close = "";
                               } else {
                                 $btn_close = "disabled";
+                              }
+                              if (!empty($list["signa"])) {
+                                $ttda = "<img width='70' height='50' src='" . $list["signa"] . "'></img>";
+                              } else {
+                                $ttda = "";
+                              }
+
+                              if (!empty($list["signb"])) {
+                                $ttdb = "<img width='70' height='50' src='" . $list["signb"] . "'></img>";
+                              } else {
+                                $ttdb = "";
+                              }
+
+                              if (!empty($list["signc"])) {
+                                $ttdc = "<img width='70' height='50' src='" . $list["signc"] . "'></img>";
+                              } else {
+                                $ttdc = "";
                               }
                               echo "<tr>"
                                 . "<td class=''>" . $list["docno"] . "</td>"
@@ -120,12 +142,14 @@ and open the template in the editor.
                                 . "<td class=' text-nowrap'>" . $list['improve'] . "</td>"
                                 . "<td class=''>" . $list['date2'] . "</td>"
                                 . "<td class=''><a class='view-image btn btn-sm btn-primary' href='data:image/jpg;base64," . $list["img"] . "'>View Image</a></td>"
-                                . "<td class='text-center'>" . $list["signa_by"] . "</td>"
-                                . "<td class='text-center'>" . $list["signb_by"] . "</td>"
-                                . "<td class='text-center'>" . $list["signc_by"] . "</td>"
+                                . "<td class='text-center'>" . $ttda . "</td>"
+                                . "<td class='text-center'>" . $ttdb . "</td>"
+                                . "<td class='text-center'>" . $ttdc . "</td>"
                                 . "<td class='text-center'>"
                                 . "<button type='button' class='btn btn-sm btn-success' " . $btn_close . " onclick='openPlan(\"" . $list["docno"] . "\")'><i class='material-icons'>done_outline</i></button>"
                                 . "</td>"
+                                . "<td class=''>" . $list['close_by'] . "</td>"
+                                . "<td class=''>" . $list['closedt'] . "</td>"
                                 . "</tr>";
                             }
                           }
@@ -162,7 +186,8 @@ and open the template in the editor.
             <div class="form-group mb-1">
               <label class="col-form-label">Tanggal Close</label>
               <div class="">
-                <input type="text" name="close_dt" id="close_dt" class="form-control form-control-md" value="" required />
+                <input type="text" name="close_dt" id="close_dt" class="form-control form-control-md" value=""
+                  required />
               </div>
             </div>
             <div class="form-group mb-1">

@@ -171,7 +171,12 @@ and open the template in the editor.
               "latitude": parseFloat(row.lat1),
               "longitude": parseFloat(row.long1),
               "title": row.loc_code,
-              "flag": "media/images/" + row.tag + ".gif"
+              "flag": "media/images/" + row.tag + ".gif",
+              "url": "?action=t_tag&id=<?php if (!empty($_GET["id"])) {
+                echo "" . $_GET["id"] . "";
+              } else {
+                echo "mach";
+              } ?>&id1=" + row.docno
             });
           });
 
@@ -257,6 +262,7 @@ and open the template in the editor.
     // Set property fields
     imageSeriesTemplate.propertyFields.latitude = "latitude";
     imageSeriesTemplate.propertyFields.longitude = "longitude";
+    imageSeriesTemplate.propertyFields.url = "url";
 
     /**
    * ---------------------------------------

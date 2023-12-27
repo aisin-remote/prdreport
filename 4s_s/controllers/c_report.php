@@ -4,12 +4,12 @@ if ($action == "r_blue") {
     $template["menu"] = "Report TAG Biru";
     $rep = new Report();
 
-    $date_from = date('Ym');
+    $date_from = date('Ym') . "01";
     if (!empty($_GET["date_from"])) {
         $date_from = $_GET["date_from"];
     }
 
-    $date_to = date('Ym');
+    $date_to = date('Ym') . "31";
     if (!empty($_GET["date_to"])) {
         $date_to = $_GET["date_to"];
     }
@@ -22,12 +22,12 @@ if ($action == "r_red") {
     $template["menu"] = "Report TAG Merah";
     $rep = new Report();
 
-    $date_from = date('Ym');
+    $date_from = date('Ym') . "01";
     if (!empty($_GET["date_from"])) {
         $date_from = $_GET["date_from"];
     }
 
-    $date_to = date('Ym');
+    $date_to = date('Ym') . "31";
     if (!empty($_GET["date_to"])) {
         $date_to = $_GET["date_to"];
     }

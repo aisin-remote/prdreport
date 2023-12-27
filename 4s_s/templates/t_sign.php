@@ -9,6 +9,7 @@ and open the template in the editor.
 <head>
   <?php include "common/t_css.php"; ?>
   <link href="vendors/ega/css/styles.css" rel="stylesheet" type="text/css" />
+  <link href="vendors/ega/css/esign.css" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
@@ -89,6 +90,12 @@ and open the template in the editor.
                             <th class="text-nowrap align-middle" rowspan="2">Tanggal Plan Close</th>
                             <th class="text-nowrap align-middle" rowspan="2">Gambar Temuan</th>
                             <th class="text-nowrap align-middle" colspan="3">Sign Leader</th>
+                            <th class="text-nowrap align-middle" rowspan="2">Sign Grup A By</th>
+                            <th class="text-nowrap align-middle" rowspan="2">Sign Grup A Date</th>
+                            <th class="text-nowrap align-middle" rowspan="2">Sign Grup B By</th>
+                            <th class="text-nowrap align-middle" rowspan="2">Sign Grup B Date</th>
+                            <th class="text-nowrap align-middle" rowspan="2">Sign Grup C By</th>
+                            <th class="text-nowrap align-middle" rowspan="2">Sign Grup C Date</th>
                           </tr>
                           <tr>
                             <th>Grup A</th>
@@ -132,14 +139,20 @@ and open the template in the editor.
                                 . "<td class=''>" . $list['date2'] . "</td>"
                                 . "<td class=''><a class='view-image btn btn-sm btn-primary' href='data:image/jpg;base64," . $list["img"] . "'>View Image</a></td>"
                                 . "<td class='text-center'>"
-                                . "<button type='button' class='btn btn-sm btn-success' " . $btn_signa . " onclick='openPlan(\"" . $list["docno"] . "\", \"a\")'><i class='material-icons'>done_outline</i></button>"
+                                . "<button type='button' class='btn btn-sm btn-success' " . $btn_signa . " onclick='openModalCek(\"" . $list["docno"] . "\", \"a\")'><i class='material-icons'>done_outline</i></button>"
                                 . "</td>"
                                 . "<td class='text-center'>"
-                                . "<button type='button' class='btn btn-sm btn-success' " . $btn_signb . " onclick='openPlan(\"" . $list["docno"] . "\", \"b\")'><i class='material-icons'>done_outline</i></button>"
+                                . "<button type='button' class='btn btn-sm btn-success' " . $btn_signb . " onclick='openModalCek(\"" . $list["docno"] . "\", \"b\")'><i class='material-icons'>done_outline</i></button>"
                                 . "</td>"
                                 . "<td class='text-center'>"
-                                . "<button type='button' class='btn btn-sm btn-success' " . $btn_signc . " onclick='openPlan(\"" . $list["docno"] . "\", \"c\")'><i class='material-icons'>done_outline</i></button>"
+                                . "<button type='button' class='btn btn-sm btn-success' " . $btn_signc . " onclick='openModalCek(\"" . $list["docno"] . "\", \"c\")'><i class='material-icons'>done_outline</i></button>"
                                 . "</td>"
+                                . "<td class=''>" . $list['signa_by'] . "</td>"
+                                . "<td class=''>" . $list['signadt'] . "</td>"
+                                . "<td class=''>" . $list['signb_by'] . "</td>"
+                                . "<td class=''>" . $list['signbdt'] . "</td>"
+                                . "<td class=''>" . $list['signc_by'] . "</td>"
+                                . "<td class=''>" . $list['signcdt'] . "</td>"
                                 . "</tr>";
                             }
                           }
@@ -160,50 +173,43 @@ and open the template in the editor.
       <?php include 'common/t_footer.php'; ?>
     </div>
   </div>
-  <div class="modal fade" id="modal_plan" data-backdrop="static" data-keyboard="false" tabindex="-1"
-    aria-labelledby="modal_plan_label" aria-hidden="true">
-    <div class="modal-dialog">
-      <form method="POST" action="?action=<?php echo $action; ?>&plan=close" enctype="multipart/form-data">
-        <div class="modal-content">
+  <div class="modal fade" id="modal_cek" tabindex="-1" data-backdrop="static" data-keyboard="false"
+    aria-labelledby="modal_spartLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <form id="form_cek" method="post" action="?action=<?= $action ?>&cek_ttd=true" enctype="multipart/form-data">
+          <input type="hidden" name="id" id="id" value="">
+          <input type="hidden" name="grup" id="grup" value="">
+          <input type="hidden" name="save_ttd" id="save_ttd" value="true">
+          <input type="hidden" id="sig-dataUrl" name="cek_ttd">
           <div class="modal-header">
-            <h6 class="modal-title" id="modal_plan_label"><span class="material-icons">event</span>
-              Plan Closing TAG - <span id="docno1"></span></h6>
+            <h5 class="modal-title" id="modal_spartLabel">Sign</h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
           <div class="modal-body">
-            <div class="form-group mb-1">
-              <label class="col-form-label">Tanggal Planning Close</label>
-              <div class="">
-                <input type="text" name="plan_dt" id="plan_dt" class="form-control form-control-md" value="" required />
-              </div>
+            <div class="form-group text-center">
+              <label for="sig-canvas">Sign Here</label><br>
+              <canvas id="sig-canvas">
+                Browser Not Supported
+              </canvas>
             </div>
-            <div class="form-group mb-1">
-              <label class="col-form-label">Ide Improvement</label>
-              <div class="">
-                <input type="text" name="improve" id="improve" class="form-control form-control-md" rows="3" value=""
-                  required />
-              </div>
-            </div>
-            <div class="form-group mb-1">
-              <label class="col-form-label">PIC</label>
-              <div class="">
-                <input type="text" name="pic" id="pic" class="form-control form-control-md" value="" required />
-              </div>
-            </div>
-            <input type="hidden" name="docno" id="docno" value="" required />
           </div>
+
           <div class="modal-footer">
-            <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-outline-primary">Submit</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-secondary" onclick="clearCanvas()">Clear</button>
+            <button type="button" class="btn btn-primary" onclick="submitTTD()">Submit</button>
           </div>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
+    <canvas id='blank' style='display:none'></canvas>
   </div>
   <?php include 'common/t_js.php'; ?>
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
+  <script src="vendors/ega/js/esign.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script>
     $(document).ready(function () {
       $("#data-table-x").DataTable({
@@ -232,49 +238,39 @@ and open the template in the editor.
       });
     });
 
-    function openPlan(docno, grup) {
-      Swal.fire({
-        title: "Are you sure?",
-        text: "You won't be able to revert this!",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonColor: "#3085d6",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "Yes, sign it!"
-      }).then((result) => {
-        if (result.isConfirmed) {
-          $.ajax({
-            type: "POST",
-            url: "?action=api_approve",
-            dataType: "json",
-            data: {
-              docno: docno,
-              grup: grup
-            }, success(data) {
-              if (data.status == true) {
-                Swal.fire({
-                  title: "Signed!",
-                  text: "Plan signed successfully!.",
-                  icon: "success"
-                }).then((res) => {
-                  window.location = "?action=<?= $action ?>";
-                });
-              } else {
-                Swal.fire({
-                  icon: "error",
-                  title: "Oops...",
-                  text: data.message,
-                });
-              }
-            }
-          });
-        }
-      });
-    }
-
     function openModal(empid) {
       $("#empid").val(empid);
       $("#modal_delete").modal("show");
+    }
+
+    var canvas = document.getElementById("sig-canvas");
+    var sigText = document.getElementById("sig-dataUrl");
+
+    function openModalCek(id,grup) {
+      $("#id").val(id);
+      $("#grup").val(grup);
+      $('#modal_cek').modal("show");
+    }
+
+    function submitTTD() {
+      processCanvas();
+      console.log(document.getElementById('blank').toDataURL());
+      if (canvas.toDataURL() == document.getElementById('blank').toDataURL()) {
+        alert("Sign Required");
+        canvas.focus();
+      } else {
+        $("#form_cek").submit();
+      }
+    }
+
+    function processCanvas() {
+      var dataUrl = canvas.toDataURL();
+      sigText.value = dataUrl;
+    }
+
+    function clearCanvas() {
+      canvas.width = canvas.width;
+      sigText.value = "";
     }
 
     $('input[type="file"]').change(function (e) {
