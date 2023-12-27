@@ -42,9 +42,9 @@ class Report {
     LEFT JOIN emte.m_type1 m ON b.respn = m.type1 AND m.colgrp = 'act_resp'
     LEFT JOIN emte.m_type1 n ON b.kprev = n.type1 AND n.colgrp = 'act_koprv'
     LEFT JOIN emte.m_type1 o ON b.dom_cause = o.type1 AND o.colgrp = 'act_dcaus'
-    WHERE TO_CHAR(a.crt_dy, 'MM-YYYY') = '$month'
+    WHERE TO_CHAR(a.crt_dt, 'MM-YYYY') = '$month'
     GROUP BY a.req_id, b.act_id, c.name1, d.name1, e.name1, f.name1, g.name1, l.name1, m.name1, n.name1, o.name1
-    ORDER BY a.crt_dy ASC ";
+    ORDER BY a.crt_dt ASC ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

@@ -168,11 +168,7 @@ and open the template in the editor.
                               class="material-icons">folder_open</i> Browse File</a>
                           <input type="hidden" name="foto_ktp_ori" value="<?php echo $data["data"]["ttd"]; ?>">
                           <input class="form-control" type="file" accept="image/*" id="foto_ktp" name="foto_ktp"
-                                 style="opacity:0;height:0;" <?php
-                                 if (empty($data["data"]["ttd"])) {
-                                   echo "required='required'";
-                                 }
-                                 ?>>
+                                 style="opacity:0;height:0;" >
                         </div>
 
                       </div>
