@@ -1,7 +1,7 @@
 <?php
 class Report
 {
-    public function reportList($date_from, $date_to, $color)
+    public function reportList($date_from, $date_to, $plant, $line, $color)
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -15,6 +15,13 @@ class Report
         if ($date_from != "*" && $date_to != "*") {
             $sql .= " AND TO_CHAR(a.close_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
         }
+        if ($plant != "*") {
+            $sql .= " AND a.plant = '$plant' ";
+        }
+        if ($line != "*") {
+            $sql .= " AND a.loc_code like '%$line%' ";
+        }
+        $sql .= " order by a.docno desc";
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

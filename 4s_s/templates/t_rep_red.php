@@ -184,32 +184,16 @@ and open the template in the editor.
               <div class="col"><input type="text" name="date_to" class="form-control datepicker"
                   value="<?php echo $date_to; ?>"></div>
             </div>
-            <!-- <div class="row my-2">
-              <div class="col-4"><label class="col-form-label">Shift</label></div>
-              <div class="col"><select name="shift" id="shift" class="form-control select2" style="width: 300px">
-                  <option value="" selected>Pilih Shift</option>
-                  <?php
-                  foreach ($data_shift as $shift) {
-                    ?>
-                    <option value="<?php echo $shift["seq"]; ?>" <?= ($shift["seq"] == $_GET["shift"]) ? 'selected' : '' ?>>
-                      <?php echo $shift["pval1"]; ?>
-                    </option>
-                    <?php
-                  }
-                  ?>
-                </select></div>
-            </div>
             <div class="row my-2">
-              <div class="col-4"><label class="col-form-label">Part Name</label></div>
+              <div class="col-4"><label class="col-form-label">Plant</label></div>
               <div class="col">
-                <select name="partname" id="partname" class="form-control select2" style="width: 300px">
-                  <option value="" selected>Pilih Part Name</option>
+                <select name="plant" id="plant" class="form-control select2" style="width: 300px">
+                  <option value="" selected>Pilih Plant</option>
                   <?php
-                  foreach ($data_part as $row) {
+                  foreach ($data["plant"] as $plant) {
                     ?>
-                    <option value="<?php echo $row["partno"]; ?>" <?= ($row["partno"] == $_GET["partname"]) ? 'selected' : '' ?>>
-                      <?= $row["partno"] ?> -
-                      <?php echo $row["name1"]; ?>
+                    <option value="<?php echo $plant["plant_id"]; ?>" <?= ($plant["plant_id"] == $_GET["plant"]) ? 'selected' : '' ?>>
+                      <?php echo $plant["desc1"]; ?>
                     </option>
                     <?php
                   }
@@ -218,16 +202,12 @@ and open the template in the editor.
               </div>
             </div>
             <div class="row my-2">
-              <div class="col-4"><label class="col-form-label">Part Name</label></div>
+              <div class="col-4"><label class="col-form-label">Line</label></div>
               <div class="col">
-                <select name="status" id="status" class="form-control select2" style="width: 300px">
-                  <option value="" selected>All</option>
-                  <option value="C">Completed</option>
-                  <option value="N">On Progress</option>
-
+                <select name="line" id="line" class="form-control select2" style="width: 300px">
                 </select>
               </div>
-            </div> -->
+            </div>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Cancel</button>
@@ -250,97 +230,10 @@ and open the template in the editor.
           "<'row'<'col-sm-12'tr>>" +
           "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
         buttons: [{
-          extend: 'excelHtml5',
-          title: "report_tag_merah",
           className: 'btn btn-pale-green btn-sm',
-          text: '<i class="material-icons">download</i>Download Excel',
-          customize: function (xlsx) {
-
-            //copy _createNode function from source
-            function _createNode(doc, nodeName, opts) {
-              var tempNode = doc.createElement(nodeName);
-
-              if (opts) {
-                if (opts.attr) {
-                  $(tempNode).attr(opts.attr);
-                }
-
-                if (opts.children) {
-                  $.each(opts.children, function (key, value) {
-                    tempNode.appendChild(value);
-                  });
-                }
-
-                if (opts.text !== null && opts.text !== undefined) {
-                  tempNode.appendChild(doc.createTextNode(opts.text));
-                }
-              }
-
-              return tempNode;
-            }
-
-            var sheet = xlsx.xl.worksheets['sheet1.xml'];
-            var mergeCells = $('mergeCells', sheet);
-            mergeCells[0].children[0].remove(); // remove merge cell 1st row
-
-            var rows = $('row', sheet);
-            rows[0].children[0].remove(); // clear header cell
-
-            // create new cell
-            rows[0].appendChild(_createNode(sheet, 'c', {
-              attr: {
-                t: 'inlineStr',
-                r: 'G1', //address of new cell
-                s: 51 // center style - https://www.datatables.net/reference/button/excelHtml5
-              },
-              children: {
-                row: _createNode(sheet, 'is', {
-                  children: {
-                    row: _createNode(sheet, 't', {
-                      text: 'PIC Dept'
-                    })
-                  }
-                })
-              }
-            }));
-
-
-            // set new cell merged
-            mergeCells[0].appendChild(_createNode(sheet, 'mergeCell', {
-              attr: {
-                ref: 'G1:J1' // merge address
-              }
-            }));
-
-            mergeCells.attr('count', mergeCells.attr('count') + 1);
-
-            // create new cell
-            rows[0].appendChild(_createNode(sheet, 'c', {
-              attr: {
-                t: 'inlineStr',
-                r: 'L1', //address of new cell
-                s: 51 // center style - https://www.datatables.net/reference/button/excelHtml5
-              },
-              children: {
-                row: _createNode(sheet, 'is', {
-                  children: {
-                    row: _createNode(sheet, 't', {
-                      text: 'Sign Leader'
-                    })
-                  }
-                })
-              }
-            }));
-
-
-            // set new cell merged
-            mergeCells[0].appendChild(_createNode(sheet, 'mergeCell', {
-              attr: {
-                ref: 'L1:N1' // merge address
-              }
-            }));
-
-            mergeCells.attr('count', mergeCells.attr('count') + 1);
+          text: '<i class="material-icons">download</i> Download Excel',
+          action: function () {
+            window.location.href = "?action=<?= $action ?>&date_from=<?= $_GET["date_from"] ?>&date_to=<?= $_GET["date_to"] ?>&plant=<?= $_GET["plant"] ?>&line=<?= $_GET["line"] ?>&excel=true"
           }
         },
         {
@@ -352,6 +245,29 @@ and open the template in the editor.
         }
         ]
       });
+
+      $("#plant").change(function () {
+        getLine($("#plant").val())
+      })
+
+      function getLine(line) {
+        console.log(line)
+        $.ajax({
+          type: "GET",
+          url: "?action=api_get_line",
+          dataType: "json",
+          data: {
+            "plant": line,
+          }, success: function (data) {
+            console.log(data)
+            let html = "";
+            $.each(data, function (index, val) {
+              html += "<option value='" + val.line1 + "'>" + val.line1 + "</option>";
+            });
+            $("#line").html(html);
+          }
+        })
+      }
 
       $(".datepicker").flatpickr({
         altInput: true,

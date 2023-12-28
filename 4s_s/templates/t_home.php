@@ -61,7 +61,7 @@ and open the template in the editor.
                       </div>
                       <div class="col-6">
                         <div id="title" class="text-ega-blue text-center">
-                          <h4 class='mb-3' style="font-weight: 700; ">DASHBOARD PRODUCTION DIGITALIZATION</h4>
+                          <h4 class='mb-3' style="font-weight: 700; ">4S+S ABNORMALITY CONTROL</h4>
                         </div>
                       </div>
                       <div class="col-3">

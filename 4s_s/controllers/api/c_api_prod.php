@@ -11,4 +11,10 @@ if ($action == "api_get_loc") {
   $data = $mach->getLoc($param["plant"], $param["line"]);
   echo json_encode($data);
 }
+if ($action == "api_get_line") {
+  $mach = new Mach();
+  $param = $_GET;
+  $data = $mach->getLine($param["plant"]);
+  echo json_encode($data);
+}
 ?>
