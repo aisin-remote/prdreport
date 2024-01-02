@@ -70,14 +70,13 @@ and open the template in the editor.
                         <div class="form-group mb-1">
                           <label class="col-form-label">No. TAG</label>
                           <div class="">
-                            <input type="text" name="notag" id="notag" class="form-control form-control-md" value=""
-                              required />
+                            <input type="text" name="notag" id="notag" class="form-control form-control-md" value="" />
                           </div>
                         </div>
                         <div class="form-group mb-1">
                           <label class="col-form-label">Warna TAG</label>
                           <div class="">
-                            <select name="color" id="color" class="form-control form-control-md">
+                            <select name="color" id="color" class="form-control form-control-md" required>
                               <option value="">Pilih Warna TAG</option>
                               <option value="biru">Biru</option>
                               <option value="merah">Merah</option>
@@ -107,7 +106,7 @@ and open the template in the editor.
                         <div class="form-group mb-1" id="merah">
                           <label class="col-form-label">Departement</label>
                           <div class="">
-                            <select name="dept" id="dept" class="form-control form-control-md">
+                            <select name="dept" id="dept" class="form-control form-control-md" required>
                               <option value="">Pilih Departement</option>
                               <?php
                               foreach ($data["dept"] as $row) {
@@ -132,7 +131,7 @@ and open the template in the editor.
                           <div class="col-6">
                             <label class="col-form-label">Line</label>
                             <div class="">
-                              <select name="line" id="line" class="form-control form-control-md">
+                              <select name="line" id="line" class="form-control form-control-md" required>
                                 <option value="">Pilih Line</option>
                                 <?php
                                 foreach ($data["line"] as $row) {
@@ -149,7 +148,7 @@ and open the template in the editor.
                           <div class="col-6">
                             <label class="col-form-label">Mesin</label>
                             <div class="">
-                              <select name="loc" id="loc" class="form-control form-control-md">
+                              <select name="loc" id="loc" class="form-control form-control-md" required>
                               </select>
                             </div>
                           </div>
@@ -168,13 +167,14 @@ and open the template in the editor.
                               value="" required />
                           </div>
                         </div>
-                        <button type="submit" name="btn_save" id="btn_save" value="save"
-                          class="btn mt-2 w-100 btn-pale-green">Save
+                        <button name="btn_save" id="btn_save" value="save" class="btn mt-2 w-100 btn-pale-green">Save
                           & Create TAG</button>
                         <input type="hidden" name="plant" id="plant" class="form-control form-control-md"
                           value="<?= $_GET["id"] ?>" />
-                        <input type="hidden" name="lat" id="lat" class="form-control form-control-md" value="" />
-                        <input type="hidden" name="long" id="long" class="form-control form-control-md" value="" />
+                        <input type="hidden" name="lat" id="lat" class="form-control form-control-md" value=""
+                          required />
+                        <input type="hidden" name="long" id="long" class="form-control form-control-md" value=""
+                          required />
                       </div>
                     </div>
                   </div>
@@ -310,7 +310,7 @@ and open the template in the editor.
       dataArray.push({
         "latitude": parseFloat(coords.latitude),
         "longitude": parseFloat(coords.longitude),
-        "flag": "media/images/mark.png"
+        "flag": "media/images/green.gif"
       })
       console.log(dataArray);
       imageSeries.data = dataArray;
@@ -325,33 +325,20 @@ and open the template in the editor.
    * ---------------------------------------
    */
 
-    // $("#save").click(function () {
-    //     $("button").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
-    //     $("button").attr("disabled", "disabled");
-    // });
+    $("#btn_save").click(function () {
+      $("#btn_save").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
+      $("#btn_save").attr("disabled", "disabled");
 
-    function insertMap() {
-      $.ajax({
-        type: "POST",
-        url: "?action=api_insert_map",
-        data: {
-          "locid": $("#locid").val(),
-          "desc": $("#desc").val(),
-          "line": $("#line").val(),
-          "lat": $("#lat").val(),
-          "long": $("#long").val()
-        },
-        dataType: "json",
-        success: function (data) {
-          $("button").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
-          $("button").attr("disabled", "disabled");
-          $("#modal_map").modal("hide");
-          if (data.status == true) {
-            window.location.href = '?action=<?= $action ?>';
-          }
-        }
-      })
-    }
+      if (!$("#lat").val() || !$("#long").val() || !$("#notag").val() || !$("#color").val() || !$("#date").val() || !$("#img").val() || !$("#dept").val() || !$("#finder").val() || !$("#line").val() || !$("#loc").val() || !$("#abnormal").val() || !$("#area").val()) {
+        $("#btn_save").html("Save & Create TAG");
+        $("#btn_save").removeAttr("disabled");
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: "Form tidak boleh ada yang kosong!"
+        });
+      }
+    });
 
     $("#partname").change(function () {
       $("#btn_save").removeAttr("disabled");

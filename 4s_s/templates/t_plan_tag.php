@@ -183,7 +183,7 @@ and open the template in the editor.
       $("#data-table-x").DataTable({
         stateSave: true,
         order: [
-          [0, 'desc']
+          [1, 'desc']
         ],
         dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
           "<'row'<'col-sm-12'tr>>" +
@@ -195,7 +195,7 @@ and open the template in the editor.
           text: '<i class="material-icons">download</i>Download Excel',
         },
         {
-          className: 'btn btn-primary btn-sm ml-1',
+          className: 'btn btn-pale-green btn-sm ml-1',
           text: '<i class="material-icons">print</i> Print',
           action: printQrCode,
         }]

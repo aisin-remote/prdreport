@@ -51,6 +51,7 @@ and open the template in the editor.
                       <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Plant</label>
                       <div class="col-lg-3 col-md-5 col-sm-12">
                         <select class="form-control" name="plant" id="plant">
+                          <option value="">Pilih Plant</option>
                           <?php
                           foreach ($data["plant"] as $plant) {
                             ?>

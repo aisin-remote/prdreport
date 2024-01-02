@@ -4,7 +4,7 @@ if ($action == "api_dashboard_tag") {
     $mach = $_GET["mach"];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "select * from tag.t_abnormal
-    where status in ('N', 'P') and plant = '$mach' ";
+    where status in ('N', 'P') and plant = '$mach' --and to_char(abnormal_dt, 'YYYY') = to_char(current_timestamp, 'YYYY') ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

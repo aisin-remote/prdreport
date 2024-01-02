@@ -73,7 +73,7 @@ and open the template in the editor.
                       </div>
                     </div>
                   </div>
-                  <div class="d-flex justify-content-end pt-0 mb-2" id="tab-button">
+                  <div class="pt-0 mb-2" id="tab-button">
                     <?php
                     foreach ($data["plant"] as $plant) {
                       ?>
@@ -85,10 +85,10 @@ and open the template in the editor.
                     ?>
                   </div>
                   <div class="row col-lg-12 col-md-8">
-                    <div class="col-lg-6 col-md-4">
+                    <div class="col-lg-6 col-md-12">
                       <div id="chartdiv1"></div>
                     </div>
-                    <div class="col-lg-6 col-md-4">
+                    <div class="col-lg-6 col-md-12">
                       <div id="chart"></div>
                     </div>
                   </div>

@@ -92,8 +92,8 @@ and open the template in the editor.
                               . "<td class=''>" . $list["line1"] . "</td>"
                               . "<td class=''>" . $list["loc"] . "</td>"
                               . "<td class='text-center'>"
-                              . "<a href='?action=$action&id=" . $list["plant"] . "&id1=" . $list["line1"] . "&id2=" . $list["loc"] . "' class='btn btn-outline-dark btn-xs mr-1'><i class='material-icons'>edit</i> Edit</a>"
-                              . "<a href='?action=$action&delete=" . $list["plant"] . "&delete1=" . $list["line1"] . "&delete2=" . $list["loc"] . "' class='btn btn-outline-dark btn-xs'><i class='material-icons'>delete</i> Delete</a>"
+                              . "<a href='?action=$action&id=" . $list["plant"] . "&id1=" . $list["line1"] . "&id2=" . $list["loc"] . "' class='btn btn-outline-secondary btn-sm mr-1'><i class='material-icons'>edit</i></a>"
+                              . "<a href='?action=$action&delete=" . $list["plant"] . "&delete1=" . $list["line1"] . "&delete2=" . $list["loc"] . "' class='btn btn-outline-danger btn-sm'><i class='material-icons'>delete</i></a>"
                               . "</td>"
                               . "</tr>";
                           }

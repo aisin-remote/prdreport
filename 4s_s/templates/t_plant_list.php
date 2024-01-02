@@ -92,8 +92,8 @@ and open the template in the editor.
                               . "<td class=''>" . $list["desc1"] . "</td>"
                               . "<td class=''><a class='view-image btn btn-sm btn-primary' href='data:image/jpg;base64," . $list["img"] . "'>View Image</a></td>"
                               . "<td class='text-center'>"
-                              . "<a href='?action=$action&id=" . $list["plant_id"] . "' class='btn btn-outline-dark btn-xs mr-1'><i class='material-icons'>edit</i> Edit</a>"
-                              . "<a href='?action=$action&delete=" . $list["plant_id"] . "' class='btn btn-outline-dark btn-xs'><i class='material-icons'>delete</i> Delete</a>"
+                              . "<a href='?action=$action&id=" . $list["plant_id"] . "' class='btn btn-outline-secondary btn-sm mr-1'><i class='material-icons'>edit</i> </a>"
+                              . "<a href='?action=$action&delete=" . $list["plant_id"] . "' class='btn btn-outline-danger btn-sm'><i class='material-icons'>delete</i> </a>"
                               . "</td>"
                               . "</tr>";
                           }
