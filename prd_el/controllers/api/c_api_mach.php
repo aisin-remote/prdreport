@@ -1,4 +1,5 @@
 <?php
+
 if ($action == "mach_stats") {
   $line_id = $_REQUEST["line_id"];
   $line = new Line();
@@ -37,12 +38,11 @@ if ($action == "mach_stats") {
   // // die();
   // if ($line_st == 5) {
   //   $conn->exec("UPDATE m_prd_mach SET stats = 5 WHERE line_id = '$line_id' ");
-  // } 
+  // }
   // else {
   //   $conn->exec("UPDATE m_prd_mach SET stats = 0 WHERE line_id = '$line_id' ");
   // }
   // }
-
   // if (isset($_GET["mach"])) {
   //   $mach = $_GET["mach"];
   //   foreach ($lines as $row) {
@@ -111,8 +111,8 @@ if ($action == "api_mach_status") {
   //           where c.pid = 'SHIFT' AND a.line_id = '$line_id' AND a.prd_dt = '$now' AND TO_CHAR(TO_TIMESTAMP(b.real_dt||' '||b.time_start,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' ";
   $query = "SELECT a.*, b.* from t_prd_daily_i a
             inner join m_param b on a.shift = b.seq and b.pid = 'SHIFT'
-            WHERE a.line_id = '$line_id' 
-            AND TO_CHAR(a.real_dt,'YYYY-MM-DD') = '$now'  
+            WHERE a.line_id = '$line_id'
+            AND TO_CHAR(a.real_dt,'YYYY-MM-DD') = '$now'
             AND TO_CHAR(TO_TIMESTAMP(a.real_dt||' '||a.time_start,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' ";
   $stmt = $conn->prepare($query);
   $header["head"] = [];
@@ -133,8 +133,10 @@ if ($action == "api_mach_status") {
     }
   }
 
-  $query_prev = "select *, to_char(date1, 'DD/MM/YYYY') as prev_dt from emte.t_prev 
-                where line_code = (select name1 from m_prd_line where line_id = '$line_id') and stats = 'N' ";
+  $query_prev = "select prev_id, date1, mach_name, to_char(date1, 'DD/MM/YYYY') as prev_dt, est_time, sum(1) from emte.t_prev
+                 where line_code = (select name1 from m_prd_line where line_id = '$line_id') and stats = 'N'
+                 group by 1,2,3,4,5
+                 order by prev_id asc ";
   $stmt = $conn->prepare($query_prev);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -264,19 +266,19 @@ if ($action == "api_confirmation_preventive") {
     $curl = curl_init();
 
     $headers = [
-      "Content-Type: application/json",
-      "User-Agent: PostmanRuntime/7.31.1",
-      "Accept: appication/json",
-      "Connection: keep-alive"
+        "Content-Type: application/json",
+        "User-Agent: PostmanRuntime/7.31.1",
+        "Accept: appication/json",
+        "Connection: keep-alive"
     ];
 
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
 
     if ($type == "C") {
       $data1 = array(
-        'preventive_id' => floatval($prev_id),
-        'date_time' => $date,
-        'is_confirm' => 1,
+          'preventive_id' => floatval($prev_id),
+          'date_time' => $date,
+          'is_confirm' => 1,
       );
       $postdata = json_encode($data1);
       curl_setopt($curl, CURLOPT_URL, $url);
@@ -286,17 +288,17 @@ if ($action == "api_confirmation_preventive") {
       curl_setopt($curl, CURLOPT_TIMEOUT, 30);
       curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
       curl_setopt(
-        $curl,
-        CURLOPT_POSTFIELDS,
-        $postdata
+              $curl,
+              CURLOPT_POSTFIELDS,
+              $postdata
       );
       curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
       curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
     } else if ($type == "R") {
       $data1 = array(
-        'preventive_id' => floatval($prev_id),
-        'date_time' => $date,
-        'is_confirm' => 0,
+          'preventive_id' => floatval($prev_id),
+          'date_time' => $date,
+          'is_confirm' => 0,
       );
       $postdata = json_encode($data1);
       curl_setopt($curl, CURLOPT_URL, $url);
@@ -306,9 +308,9 @@ if ($action == "api_confirmation_preventive") {
       curl_setopt($curl, CURLOPT_TIMEOUT, 30);
       curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
       curl_setopt(
-        $curl,
-        CURLOPT_POSTFIELDS,
-        $postdata
+              $curl,
+              CURLOPT_POSTFIELDS,
+              $postdata
       );
       curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
       curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
@@ -318,9 +320,9 @@ if ($action == "api_confirmation_preventive") {
     $param_log = [];
     $param_log["api_url"] = $url;
     $param_log["api_body"] = json_encode(array(
-      'preventive_id' => floatval($prev_id),
-      'date_time' => $date,
-      'is_confirm' => $type,
+        'preventive_id' => floatval($prev_id),
+        'date_time' => $date,
+        'is_confirm' => $type,
     ));
     $param_log["api_response"] = $result;
     $param_log["crt_by"] = $crt_by;
@@ -360,5 +362,4 @@ if ($action == "api_confirmation_preventive") {
   // }
   // echo json_encode($return);
 }
-
 ?>
