@@ -276,7 +276,7 @@ if ($action == "api_confirmation_preventive") {
 
     if ($type == "C") {
       $data1 = array(
-          'preventive_id' => floatval($prev_id),
+          'preventive_id' => intval($prev_id),
           'date_time' => $date,
           'is_confirm' => 1,
       );
