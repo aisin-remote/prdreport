@@ -52,7 +52,7 @@ and open the template in the editor.
                           <th>Line Code</th>
                           <th>Machine</th>
                           <th class='text-center'>Date</th>
-                          <th class='text-center'>Time</th>
+                          <th class='text-center'>Est. Time</th>
                           <th class='text-center'>Status</th>
                           <th class='text-center'>Reschedule Date</th>
                           <th class='text-center'>Reschedule Time</th>
@@ -67,7 +67,7 @@ and open the template in the editor.
                             . "<td>" . $list["line_code"] . "</td>"
                             . "<td>" . $list["mach_name"] . "</td>"
                             . "<td class='text-center'>" . $list["tanggal"] . "</td>"
-                            . "<td class='text-center'>" . $list["jam"] . "</td>"
+                            . "<td class='text-center'>" . $list["est_time"] . "</td>"
                             . "<td class='text-center'>" . $list["status"] . "</td>"
                             . "<td class='text-center'>" . $list["tanggal2"] . "</td>"
                             . "<td class='text-center'>" . $list["jam2"] . "</td>"

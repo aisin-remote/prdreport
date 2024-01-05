@@ -319,11 +319,7 @@ if ($action == "api_confirmation_preventive") {
     $result = curl_exec($curl);
     $param_log = [];
     $param_log["api_url"] = $url;
-    $param_log["api_body"] = json_encode(array(
-        'preventive_id' => floatval($prev_id),
-        'date_time' => $date,
-        'is_confirm' => $type,
-    ));
+    $param_log["api_body"] = $postdata;
     $param_log["api_response"] = $result;
     $param_log["crt_by"] = $crt_by;
     $prod->insertApiLog($param_log);
