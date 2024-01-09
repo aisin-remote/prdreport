@@ -78,54 +78,54 @@ if ($action == "user") {
         }
       }
 
-      $photo = $_FILES["foto_ktp"];
+      // $photo = $_FILES["foto_ktp"];
 
-      if (empty($photo)) {
-        $param["foto_ktp"] = $_POST["foto_ktp_ori"];
-      }
+      // if (empty($photo)) {
+      //   $param["foto_ktp"] = $_POST["foto_ktp_ori"];
+      // }
 
-      if (!empty($photo["tmp_name"])) {
-        $outputImage = "media/foto_ktp.jpg";
-        if (file_exists($outputImage)) {
-          unlink($outputImage);
-        }
-        if ($photo["type"] == "image/jpeg" || $photo["type"] == "image/jpg" || $photo["type"] == "image/png") {
-          $maxDim = 800;
-          $img64 = "";
-          $file_name = $photo["tmp_name"];
-          list($width, $height, $type, $attr) = getimagesize($file_name);
-          if ($width > $maxDim || $height > $maxDim) {
-            $target_filename = $file_name;
-            $ratio = $width / $height;
-            if ($ratio > 1) {
-              $new_width = $maxDim;
-              $new_height = $maxDim / $ratio;
-            } else {
-              $new_width = $maxDim * $ratio;
-              $new_height = $maxDim;
-            }
-            $src = imagecreatefromstring(file_get_contents($file_name));
-            $dst = imagecreatetruecolor($new_width, $new_height);
-            imagecopyresampled($dst, $src, 0, 0, 0, 0, $new_width, $new_height, $width, $height);
-            imagedestroy($src);
-            imagejpeg($dst, $outputImage, 60); // adjust format as needed
-            imagedestroy($dst);
-            $img64 = base64_encode(file_get_contents($outputImage));
-            unlink($outputImage);
-          } else {
-            $file_name = $photo["tmp_name"];
-            $src = imagecreatefromstring(file_get_contents($file_name));
-            imagejpeg($src, $outputImage, 60);
-            imagedestroy($src);
-            $img64 = base64_encode(file_get_contents($outputImage));
-            unlink($outputImage);
-          }
-          $param["foto_ktp"] = $img64;
-        } else {
-          $go_save = false;
-          $message = "Gambar harus dalam format JPEG atau PNG";
-        }
-      }
+      // if (!empty($photo["tmp_name"])) {
+      //   $outputImage = "media/foto_ktp.jpg";
+      //   if (file_exists($outputImage)) {
+      //     unlink($outputImage);
+      //   }
+      //   if ($photo["type"] == "image/jpeg" || $photo["type"] == "image/jpg" || $photo["type"] == "image/png") {
+      //     $maxDim = 800;
+      //     $img64 = "";
+      //     $file_name = $photo["tmp_name"];
+      //     list($width, $height, $type, $attr) = getimagesize($file_name);
+      //     if ($width > $maxDim || $height > $maxDim) {
+      //       $target_filename = $file_name;
+      //       $ratio = $width / $height;
+      //       if ($ratio > 1) {
+      //         $new_width = $maxDim;
+      //         $new_height = $maxDim / $ratio;
+      //       } else {
+      //         $new_width = $maxDim * $ratio;
+      //         $new_height = $maxDim;
+      //       }
+      //       $src = imagecreatefromstring(file_get_contents($file_name));
+      //       $dst = imagecreatetruecolor($new_width, $new_height);
+      //       imagecopyresampled($dst, $src, 0, 0, 0, 0, $new_width, $new_height, $width, $height);
+      //       imagedestroy($src);
+      //       imagejpeg($dst, $outputImage, 60); // adjust format as needed
+      //       imagedestroy($dst);
+      //       $img64 = base64_encode(file_get_contents($outputImage));
+      //       unlink($outputImage);
+      //     } else {
+      //       $file_name = $photo["tmp_name"];
+      //       $src = imagecreatefromstring(file_get_contents($file_name));
+      //       imagejpeg($src, $outputImage, 60);
+      //       imagedestroy($src);
+      //       $img64 = base64_encode(file_get_contents($outputImage));
+      //       unlink($outputImage);
+      //     }
+      //     $param["foto_ktp"] = $img64;
+      //   } else {
+      //     $go_save = false;
+      //     $message = "Gambar harus dalam format JPEG atau PNG";
+      //   }
+      // }
 
       if ($id == "0") {
         $param["crt_by"] = $_SESSION[LOGIN_SESSION];

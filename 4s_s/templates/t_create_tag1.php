@@ -106,7 +106,7 @@ and open the template in the editor.
                         <div class="form-group mb-1" id="merah">
                           <label class="col-form-label">Departement</label>
                           <div class="">
-                            <select name="dept" id="dept" class="form-control form-control-md" required>
+                            <select name="dept" id="dept" class="form-control form-control-md">
                               <option value="">Pilih Departement</option>
                               <?php
                               foreach ($data["dept"] as $row) {
@@ -167,7 +167,7 @@ and open the template in the editor.
                               value="" required />
                           </div>
                         </div>
-                        <button name="btn_save" id="btn_save" value="save" class="btn mt-2 w-100 btn-pale-green">Save
+                        <button type="submit" name="btn_save" id="btn_save" value="save" class="btn mt-2 w-100 btn-pale-green">Save
                           & Create TAG</button>
                         <input type="hidden" name="plant" id="plant" class="form-control form-control-md"
                           value="<?= $_GET["id"] ?>" />
@@ -241,8 +241,10 @@ and open the template in the editor.
 
     $("#color").change(function () {
       if ($("#color").val() == "merah") {
+        $("#dept").attr("required","required");
         $("#merah").show();
       } else {
+        $("#dept").removeAttr("required");
         $("#merah").hide();
       }
     })
@@ -257,7 +259,7 @@ and open the template in the editor.
     var chart1 = am4core.create("mapdiv", am4maps.MapChart);
     chart1.geodata = am4geodata_worldLow;
     chart1.projection = new am4maps.projections.Miller();
-    chart1.seriesContainer.draggable = false;
+    chart1.seriesContainer.draggable = true;
     chart1.seriesContainer.resizable = false;
 
     // Create map polygon series
@@ -325,20 +327,20 @@ and open the template in the editor.
    * ---------------------------------------
    */
 
-    $("#btn_save").click(function () {
-      $("#btn_save").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
-      $("#btn_save").attr("disabled", "disabled");
+    // $("#btn_save").click(function () {
+    //   $("#btn_save").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
+    //   $("#btn_save").attr("disabled", "disabled");
 
-      if (!$("#lat").val() || !$("#long").val() || !$("#notag").val() || !$("#color").val() || !$("#date").val() || !$("#img").val() || !$("#dept").val() || !$("#finder").val() || !$("#line").val() || !$("#loc").val() || !$("#abnormal").val() || !$("#area").val()) {
-        $("#btn_save").html("Save & Create TAG");
-        $("#btn_save").removeAttr("disabled");
-        Swal.fire({
-          icon: "error",
-          title: "Oops...",
-          text: "Form tidak boleh ada yang kosong!"
-        });
-      }
-    });
+    //   if (!$("#lat").val() || !$("#long").val() || !$("#notag").val() || !$("#color").val() || !$("#date").val() || !$("#img").val() || !$("#finder").val() || !$("#line").val() || !$("#loc").val() || !$("#abnormal").val() || !$("#area").val()) {
+    //     $("#btn_save").html("Save & Create TAG");
+    //     $("#btn_save").removeAttr("disabled");
+    //     Swal.fire({
+    //       icon: "error",
+    //       title: "Oops...",
+    //       text: "Form tidak boleh ada yang kosong!"
+    //     });
+    //   }
+    // });
 
     $("#partname").change(function () {
       $("#btn_save").removeAttr("disabled");

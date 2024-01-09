@@ -11,9 +11,9 @@ class Report
         left join mach.m_user c on c.usrid = a.signb_by
         left join mach.m_user d on d.usrid = a.signc_by
         left join tag.m_plant e on e.plant_id = a.plant
-        where status = 'C' and tag = '$color' ";
+        where a.tag = '$color' ";
         if ($date_from != "*" && $date_to != "*") {
-            $sql .= " AND TO_CHAR(a.close_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
+            $sql .= " AND TO_CHAR(a.abnormal_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
         }
         if ($plant != "*") {
             $sql .= " AND a.plant = '$plant' ";

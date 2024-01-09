@@ -155,7 +155,7 @@ and open the template in the editor.
                         </div>
                       </div>
                     </div>
-                    <div class="form-group row">
+                    <!-- <div class="form-group row">
                       <label for="date2" class="col-lg-2 col-form-label">Sign Image</label>
                       <div class="col-lg-4">
                         <a class="btn btn-primary text-white" onclick="openFile()"><i
@@ -167,15 +167,15 @@ and open the template in the editor.
                           } ?>>
                       </div>
 
-                    </div>
-                    <div class="form-group row">
+                    </div> -->
+                    <!-- <div class="form-group row">
                       <label class="col-form-label col-lg-2 col-md-3 col-sm-12"></label>
                       <div class="col-lg-4 col-md-6 col-sm-12">
                         <img id="ktp_output" class="cropit-preview" src="<?php if (!empty($data["data"]["ttd"])) {
                           echo "data:image/jpeg;base64," . $data["data"]["ttd"];
                         } ?>">
                       </div>
-                    </div>
+                    </div> -->
                   </div>
                 </div>
               </div>

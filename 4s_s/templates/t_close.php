@@ -107,6 +107,7 @@ and open the template in the editor.
                               $ttda = "";
                               $ttdb = "";
                               $ttdc = "";
+                              $tr_color = "";
                               if (!empty($list["signa_dt"]) && !empty($list["signb_dt"]) && !empty($list["signb_dt"])) {
                                 $btn_close = "";
                               } else {
@@ -129,10 +130,15 @@ and open the template in the editor.
                               } else {
                                 $ttdc = "";
                               }
+                              if ($list["tag"] == "biru") {
+                                $tr_color = "table-primary";
+                              } else {
+                                $tr_color = "table-danger";
+                              }
                               echo "<tr>"
                                 . "<td class=''>" . $list["docno"] . "</td>"
                                 . "<td class='text-left text-nowrap'>" . $list["abnormal"] . "</td>"
-                                . "<td class=''>" . ucfirst($list["tag"]) . "</td>"
+                                . "<td class='" . $tr_color . "'>" . ucfirst($list["tag"]) . "</td>"
                                 . "<td class=''>" . $list["dept_id"] . "</td>"
                                 . "<td class=''>" . $list["date1"] . "</td>"
                                 . "<td class=''>" . $list["finder"] . "</td>"

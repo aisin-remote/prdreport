@@ -75,7 +75,7 @@ and open the template in the editor.
                     </div>
 
                     <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Description</label>
+                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Map Image</label>
                       <div class="col-lg-3 col-md-5 col-sm-12">
                         <div class="input-group">
                           <div class="custom-file">

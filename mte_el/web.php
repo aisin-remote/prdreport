@@ -27,10 +27,44 @@ if (!isset($_SESSION[LOGIN_SESSION])) {
   //check license
   $class_license = new License();
   $cek_license = $class_license->isSoftwareActivated();
+  //cek berapa item yang belum di sign
+  $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+  $sql = "select count(*) as cnt from emte.t_rpr_act where cek_prd_ttd is null;";
+  $badge_prd = 0;
+  $stmt = $conn->prepare($sql);
+  if ($stmt->execute()) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $badge_prd = $row["cnt"];
+    }
+  }
+  $sql = "select count(*) as cnt from emte.t_rpr_act where cek_qas_ttd is null;";
+  $badge_qas = 0;
+  $stmt = $conn->prepare($sql);
+  if ($stmt->execute()) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $badge_qas = $row["cnt"];
+    }
+  }
+  $sql = "select count(*) as cnt from emte.t_rpr_act where cek_mte_ttd is null;";
+  $badge_mte = 0;
+  $stmt = $conn->prepare($sql);
+  if ($stmt->execute()) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $badge_mte = $row["cnt"];
+    }
+  }
+
+  $sql = "select count(*) as cnt from emte.t_rpr_act where emp_jp_ttd is null;";
+  $badge_jp = 0;
+  $stmt = $conn->prepare($sql);
+  if ($stmt->execute()) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $badge_jp = $row["cnt"];
+    }
+  }
 }
 
 foreach (glob(CONTROLLER_PATH . "/*.php") as $filename) {
   include $filename;
 }
-
 ?>

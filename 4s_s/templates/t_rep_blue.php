@@ -56,6 +56,8 @@ and open the template in the editor.
                     <table class="table table-sm table-striped text-center" id="data-table-x">
                       <thead>
                         <tr>
+                          <th class="align-middle pl-2" rowspan="2"><input id='checkAll' type='checkbox'
+                              style='height: 18px; width: 18px;' /></th>
                           <th class="text-nowrap align-middle" rowspan="2">Document No.</th>
                           <th class="text-nowrap align-middle" rowspan="2">Temuan 4S</th>
                           <th class="text-nowrap align-middle" rowspan="2">Tanggal Temuan</th>
@@ -66,6 +68,7 @@ and open the template in the editor.
                           <th class="text-nowrap align-middle" rowspan="2">PIC</th>
                           <th class="text-nowrap align-middle" colspan="3">Sign Leader</th>
                           <th class="text-nowrap align-middle" rowspan="2">Tanggal Close</th>
+                          <th class="text-nowrap align-middle" rowspan="2">Status</th>
                           <th class="text-nowrap align-middle" rowspan="2">Comment Atasan</th>
                         </tr>
                         <tr>
@@ -80,6 +83,9 @@ and open the template in the editor.
                             $ttda = "";
                             $ttdb = "";
                             $ttdc = "";
+                            $status = "";
+                            $date1 = new DateTime($list["plan_dt"]);
+                            $date2 = new DateTime("now");
 
                             if (!empty($list["signa"])) {
                               $ttda = "<img width='70' height='50' alt='" . $list["signa_by"] . "' src='" . $list["signa"] . "'></img>";
@@ -98,20 +104,32 @@ and open the template in the editor.
                             } else {
                               $ttdc = "";
                             }
+
+                            if ($list["status"] == "N") {
+                              $status = "New";
+                            } else if ($list["status"] == "P" && ($date2 < $date1)) {
+                              $status = "Progress";
+                            } else if ($list["status"] == "C") {
+                              $status = "Closed";
+                            } else if ($list["status"] == "P" && ($date2 > $date1)) {
+                              $status = "Delay";
+                            }
                             echo "<tr>"
+                              . "<td class='align-middle chkbox pl-2'><input name='chk_id[]' type='checkbox' value='" . $list["docno"] . "' style='height: 18px; width: 18px;' /></td>"
                               . "<td class=''>" . $list["docno"] . "</td>"
                               . "<td class='text-left text-nowrap'>" . $list["abnormal"] . "</td>"
                               . "<td class=''>" . $list["date1"] . "</td>"
                               . "<td class=''>" . $list["finder"] . "</td>"
                               . "<td class=''>" . $list['desc1'] . "</td>"
-                              . "<td class=''>" . $list['loc_code'] . "</td>"
+                              . "<td class='text-nowrap'>" . $list['loc_code'] . "</td>"
                               . "<td class=' text-nowrap'>" . $list['improve'] . "</td>"
                               . "<td class=''>" . $list['pic'] . "</td>"
                               . "<td class='text-center'>" . $ttda . "</td>"
                               . "<td class='text-center'>" . $ttdb . "</td>"
                               . "<td class='text-center'>" . $ttdc . "</td>"
                               . "<td class=''>" . $list['date2'] . "</td>"
-                              . "<td class='text-left'>" . $list['comment1'] . "</td>"
+                              . "<td class='text-left'>" . $status . "</td>"
+                              . "<td class='text-left text-nowrap'>" . $list['comment1'] . "</td>"
                               . "</tr>";
                           }
                         }
@@ -201,7 +219,7 @@ and open the template in the editor.
           className: 'btn btn-pale-green btn-sm',
           text: '<i class="material-icons">download</i> Download Excel',
           action: function () {
-              window.location.href = "?action=<?= $action ?>&date_from=<?= $_GET["date_from"] ?>&date_to=<?= $_GET["date_to"] ?>&plant=<?= $_GET["plant"] ?>&line=<?= $_GET["line"] ?>&excel=true"
+            window.location.href = "?action=<?= $action ?>&date_from=<?= $_GET["date_from"] ?>&date_to=<?= $_GET["date_to"] ?>&plant=<?= $_GET["plant"] ?>&line=<?= $_GET["line"] ?>&excel=true"
           }
         },
         {
@@ -210,8 +228,17 @@ and open the template in the editor.
           action: function () {
             $('#modal_filter').modal("show");
           }
+        },
+        {
+          className: 'btn btn-pale-green btn-sm',
+          text: '<i class="material-icons">print</i> Print',
+          action: printQrCode,
         }
         ]
+      });
+
+      $("#checkAll").change(function () {
+        $("input[type='checkbox']").prop("checked", this.checked);
       });
 
       $(".datepicker").flatpickr({
@@ -251,6 +278,16 @@ and open the template in the editor.
         }
       });
     });
+
+    function printQrCode() {
+      let arr = [];
+      let checkboxes = document.querySelectorAll("input[name='chk_id[]']:checked");
+      for (let i = 0; i < checkboxes.length; i++) {
+        arr.push(checkboxes[i].value)
+      }
+      var data_cb = arr.join(";");
+      window.open("?action=<?= $action ?>&print=true&docno=" + data_cb);
+    }
   </script>
 </body>
 

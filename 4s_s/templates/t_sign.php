@@ -110,6 +110,7 @@ and open the template in the editor.
                               $btn_signa = "";
                               $btn_signb = "";
                               $btn_signc = "";
+                              $tr_color = "";
                               if (empty($list["signa_by"])) {
                                 $btn_signa = "";
                               } else {
@@ -125,10 +126,15 @@ and open the template in the editor.
                               } else {
                                 $btn_signc = "disabled";
                               }
+                              if ($list["tag"] == "biru") {
+                                $tr_color = "table-primary";
+                              } else {
+                                $tr_color = "table-danger";
+                              }
                               echo "<tr>"
                                 . "<td class=''>" . $list["docno"] . "</td>"
                                 . "<td class='text-left text-nowrap'>" . $list["abnormal"] . "</td>"
-                                . "<td class=''>" . ucfirst($list["tag"]) . "</td>"
+                                . "<td class='" . $tr_color . "'>" . ucfirst($list["tag"]) . "</td>"
                                 . "<td class=''>" . $list["dept_id"] . "</td>"
                                 . "<td class=''>" . $list["date1"] . "</td>"
                                 . "<td class=''>" . $list["finder"] . "</td>"
@@ -147,11 +153,11 @@ and open the template in the editor.
                                 . "<td class='text-center'>"
                                 . "<button type='button' class='btn btn-sm btn-success' " . $btn_signc . " onclick='openModalCek(\"" . $list["docno"] . "\", \"c\")'><i class='material-icons'>done_outline</i></button>"
                                 . "</td>"
-                                . "<td class=''>" . $list['signa_by'] . "</td>"
+                                . "<td class=''><a class='view-image' href='" . $list["signa"] . "'>" . $list['signa_by'] . "</a></td>"
                                 . "<td class=''>" . $list['signadt'] . "</td>"
-                                . "<td class=''>" . $list['signb_by'] . "</td>"
+                                . "<td class=''><a class='view-image' href='" . $list["signb"] . "'>" . $list['signb_by'] . "</a></td>"
                                 . "<td class=''>" . $list['signbdt'] . "</td>"
-                                . "<td class=''>" . $list['signc_by'] . "</td>"
+                                . "<td class=''><a class='view-image' href='" . $list["signc"] . "'>" . $list['signc_by'] . "</a></td>"
                                 . "<td class=''>" . $list['signcdt'] . "</td>"
                                 . "</tr>";
                             }
@@ -194,6 +200,12 @@ and open the template in the editor.
               <canvas id="sig-canvas">
                 Browser Not Supported
               </canvas>
+            </div>
+            <div class="form-group mb-1">
+              <label class="col-form-label">Sign By</label>
+              <div class="">
+                <input type="text" name="signby" id="signby" class="form-control form-control-md" value="" required />
+              </div>
             </div>
           </div>
 
@@ -246,7 +258,7 @@ and open the template in the editor.
     var canvas = document.getElementById("sig-canvas");
     var sigText = document.getElementById("sig-dataUrl");
 
-    function openModalCek(id,grup) {
+    function openModalCek(id, grup) {
       $("#id").val(id);
       $("#grup").val(grup);
       $('#modal_cek').modal("show");

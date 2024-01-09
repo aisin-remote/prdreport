@@ -95,16 +95,22 @@ and open the template in the editor.
                           if (!empty($data["list"])) {
                             foreach ($data["list"] as $list) {
                               $btn_approve = "";
+                              $tr_color = "";
                               if ($list["status"] == "N") {
                                 $btn_approve = "";
                               } else {
                                 $btn_approve = "disabled";
                               }
+                              if ($list["tag"] == "biru") {
+                                $tr_color = "table-primary";
+                              } else {
+                                $tr_color = "table-danger";
+                              }
                               echo "<tr>"
                                 . "<td class='align-middle chkbox pl-2'><input name='chk_id[]' type='checkbox' value='" . $list["docno"] . "' style='height: 18px; width: 18px;' /></td>"
                                 . "<td class=''>" . $list["docno"] . "</td>"
                                 . "<td class='text-left'>" . $list["abnormal"] . "</td>"
-                                . "<td class=''>" . ucfirst($list["tag"]) . "</td>"
+                                . "<td class='" . $tr_color . "'>" . ucfirst($list["tag"]) . "</td>"
                                 . "<td class=''>" . $list["dept_id"] . "</td>"
                                 . "<td class=''>" . $list["date1"] . "</td>"
                                 . "<td class=''>" . $list["finder"] . "</td>"

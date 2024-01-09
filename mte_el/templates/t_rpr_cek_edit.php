@@ -685,7 +685,7 @@ and open the template in the editor.
               </div>
             </div>
             <hr>
-            <h6>Departement Pelaksana</h6>
+            <h6>Departement Request</h6>
             <div class="form-group row">
               <label class="col-form-label col-lg-3 col-md-5 col-sm-12">Departement Request</label>
               <div class="col-lg-3 col-md-5 col-sm-12">

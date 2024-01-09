@@ -4,13 +4,16 @@ if ($action == "r_blue") {
     $template["menu"] = "Report TAG Biru";
     $rep = new Report();
     $plnt = new Plants();
+    $tag = new Tag();
 
-    $date_from = date('Ym') . "01";
+    $date_from = "*";
+    // $date_from = date('Ym') . "01";
     if (!empty($_GET["date_from"])) {
         $date_from = $_GET["date_from"];
     }
 
-    $date_to = date('Ym') . "31";
+    $date_to = "*";
+    // $date_to = date('Ym') . "31";
     if (!empty($_GET["date_to"])) {
         $date_to = $_GET["date_to"];
     }
@@ -26,6 +29,16 @@ if ($action == "r_blue") {
     }
 
     $data["list"] = $rep->reportList($date_from, $date_to, $plant, $line, 'biru');
+
+    if (isset($_GET["print"])) {
+        $data_tag = explode(";", $_REQUEST["docno"]);
+
+        // $data_pallet = $class->rawPalletHdr("*", "*", $data_pallet_no, "export");
+        // $list_pallet = $class2->getRawPallet($data_pallet_no);
+        $list_tag = $tag->getListByDocno($data_tag);
+        require(TEMPLATE_PATH . "/t_tag_print.php");
+        die();
+    }
 
     if (isset($_GET["excel"])) {
         require_once 'vendor/autoload.php';
@@ -161,13 +174,16 @@ if ($action == "r_red") {
     $template["menu"] = "Report TAG Merah";
     $rep = new Report();
     $plnt = new Plants();
+    $tag = new Tag();
 
-    $date_from = date('Ym') . "01";
+    // $date_from = date('Ym') . "01";
+    $date_from = "*";
     if (!empty($_GET["date_from"])) {
         $date_from = $_GET["date_from"];
     }
 
-    $date_to = date('Ym') . "31";
+    // $date_to = date('Ym') . "31";
+    $date_to = "*";
     if (!empty($_GET["date_to"])) {
         $date_to = $_GET["date_to"];
     }
@@ -183,6 +199,16 @@ if ($action == "r_red") {
     }
 
     $data["list"] = $rep->reportList($date_from, $date_to, $plant, $line, 'merah');
+
+    if (isset($_GET["print"])) {
+        $data_tag = explode(";", $_REQUEST["docno"]);
+
+        // $data_pallet = $class->rawPalletHdr("*", "*", $data_pallet_no, "export");
+        // $list_pallet = $class2->getRawPallet($data_pallet_no);
+        $list_tag = $tag->getListByDocno($data_tag);
+        require(TEMPLATE_PATH . "/t_tag_print.php");
+        die();
+    }
 
     if (isset($_GET["excel"])) {
         require_once 'vendor/autoload.php';

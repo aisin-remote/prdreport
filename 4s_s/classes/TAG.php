@@ -165,16 +165,16 @@ class Tag
     return $return;
   }
 
-  public function approve($id, $grup, $ttd)
+  public function approve($id, $grup, $ttd, $signby)
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     if ($grup == "a") {
-      $sql = "update tag.t_abnormal set signa_dt = current_timestamp, signa_by = '" . $_SESSION[LOGIN_SESSION] . "', signa = '$ttd' where docno = '" . $id . "' ";
+      $sql = "update tag.t_abnormal set signa_dt = current_timestamp, signa_by = '" . $signby . "', signa = '$ttd' where docno = '" . $id . "' ";
     } else if ($grup == "b") {
-      $sql = "update tag.t_abnormal set signb_dt = current_timestamp, signb_by = '" . $_SESSION[LOGIN_SESSION] . "', signb = '$ttd' where docno = '" . $id . "' ";
+      $sql = "update tag.t_abnormal set signb_dt = current_timestamp, signb_by = '" . $signby . "', signb = '$ttd' where docno = '" . $id . "' ";
     } else {
-      $sql = "update tag.t_abnormal set signc_dt = current_timestamp, signc_by = '" . $_SESSION[LOGIN_SESSION] . "', signc = '$ttd' where docno = '" . $id . "' ";
+      $sql = "update tag.t_abnormal set signc_dt = current_timestamp, signc_by = '" . $signby . "', signc = '$ttd' where docno = '" . $id . "' ";
     }
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {

@@ -360,3 +360,9 @@ could not connect to server: Network is unreachable (0x00002743/10051)
 	Is the server running on host "5.181.217.2" and accepting
 	TCP/IP connections on port 5432?
 [27-Dec-2023 14:24:21 Asia/Jakarta] ERROR:  value too long for type character varying(25)
+[28-Dec-2023 12:09:43 Asia/Jakarta] Argument 1 passed to PhpOffice\PhpSpreadsheet\Worksheet\ColumnDimension::setWidth() must be of the type float, string given, called in C:\xampp\htdocs\aiia_prod_report\4s_s\controllers\c_report.php on line 38
+[28-Dec-2023 13:18:46 Asia/Jakarta] A Worksheet has already been assigned. Drawings can only exist on one \PhpOffice\PhpSpreadsheet\Worksheet.
+[28-Dec-2023 13:25:35 Asia/Jakarta] File media/2312220002_A.jpeg does not exist
+[28-Dec-2023 13:42:41 Asia/Jakarta] File media/2312220002_A.jpeg does not exist
+[28-Dec-2023 14:45:38 Asia/Jakarta] A Worksheet has already been assigned. Drawings can only exist on one \PhpOffice\PhpSpreadsheet\Worksheet.
+[09-Jan-2024 10:21:36 Asia/Jakarta] Call to a member function getListByDocno() on null

@@ -24,7 +24,7 @@ class User
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT a.*, (select string_agg(roleid, ' , ') from mach.m_user_role where usrid = a.usrid and app_id = '" . APP . "') as roles FROM m_user a";
+    $sql = "SELECT a.*, (select string_agg(roleid, ' , ') from mach.m_user_role where usrid = a.usrid and app_id = '" . APP . "') as roles FROM mach.m_user a";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -98,8 +98,8 @@ class User
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "INSERT INTO mach.m_user (usrid,usrpw,name1,phone,stats,crt_by,crt_dt,lifnr, ttd) "
-        . "values (:usrid,:usrpw,:name1,:phone,'A',:crt_by,CURRENT_TIMESTAMP,:lifnr,:ttd)";
+      $sql = "INSERT INTO mach.m_user (usrid,usrpw,name1,phone,stats,crt_by,crt_dt,lifnr) "
+        . "values (:usrid,:usrpw,:name1,:phone,'A',:crt_by,CURRENT_TIMESTAMP,:lifnr)";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":usrid", strtoupper($data["usrid"]), PDO::PARAM_STR);
       $stmt->bindValue(":usrpw", password_hash($data["usrpw"], PASSWORD_DEFAULT), PDO::PARAM_STR);
@@ -107,7 +107,6 @@ class User
       $stmt->bindValue(":phone", $data["phone"], PDO::PARAM_STR);
       $stmt->bindValue(":crt_by", strtoupper($data["crt_by"]), PDO::PARAM_STR);
       $stmt->bindValue(":lifnr", $data["lifnr"], PDO::PARAM_STR);
-      $stmt->bindValue(":ttd", $data["foto_ktp"], PDO::PARAM_STR);
 
       if ($stmt->execute()) {
         $return["status"] = true;

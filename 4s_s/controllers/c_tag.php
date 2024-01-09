@@ -141,8 +141,9 @@ if ($action == "t_sign") {
     $id = $_POST["id"];
     $grup = $_POST["grup"];
     $sign = $_POST["cek_ttd"];
+    $signby = $_POST["signby"];
 
-    $save = $tag->approve($id, $grup, $sign);
+    $save = $tag->approve($id, $grup, $sign, $signby);
     if ($save["status"] == true) {
       header("Location: ?action=" . $action . "&success=Sign%20Data%20Saved");
     } else {
