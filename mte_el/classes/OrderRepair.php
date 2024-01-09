@@ -723,6 +723,39 @@ class OrderRepair {
     $conn = null;
     return $return;
   }
+
+  public function delete($id) {
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT act_id FROM emte.t_rpr_act WHERE req_id = '$id'";
+    $stmt = $conn->prepare($sql);
+    $act_id = null;
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $act_id = $row["act_id"];
+      }
+    }
+    $conn->setAttribute(PDO::ATTR_EMULATE_PREPARES, 1);
+    if (!empty($act_id)) {
+      $sql = "DELETE FROM emte.t_rpr_act_cls WHERE act_id = '$act_id';"
+              . "DELETE FROM emte.t_rpr_act_spr WHERE act_id = '$act_id';"
+              . "DELETE FROM emte.t_rpr_act WHERE act_id = '$act_id';"
+              . "DELETE FROM emte.t_rpr_req WHERE req_id = '$id';";
+    } else {
+      //delete req only
+      $sql = "DELETE FROM emte.t_rpr_req WHERE req_id = '$id'";
+    }
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      $return["status"] = true;
+    } else {
+      $error = $stmt->errorInfo();
+      $return["status"] = false;
+      $return["message"] = trim(str_replace("\n", " ", $error[2]));
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
 }
 
 ?>

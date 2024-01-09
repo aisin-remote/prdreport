@@ -119,6 +119,14 @@ if ($action == "t_rpr_act") {
       } else {
         header("Location: ?action=" . $action . "&id=" . $id . "&error=" . $save["message"]);
       }
+    } else if (isset($_GET["delete"])) {
+      $save = array();
+      $save = $class->delete($id);
+      if ($save["status"] == true) {
+        header("Location: ?action=" . $action . "&success=Data%20Deleted");
+      } else {
+        header("Location: ?action=" . $action . "&error=" . $save["message"]);
+      }
     } else {
       if ($act_id > 0) {
         //sudah ada data

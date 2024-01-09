@@ -60,6 +60,7 @@ and open the template in the editor.
                           <th>Waktu Terjadinya Kerusakan</th>
                           <th>Waktu Request Repair</th>
                           <th>Status</th>
+                          <th>Delete</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -73,6 +74,7 @@ and open the template in the editor.
                             . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["prob_dt"] . "</u></a></td>"
                             . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["req_dt"] . "</u></a></td>"
                             . "<td>" . $list["stats_tx"] . "</td>"
+                            . "<td class='text-center'><a href='?action=$action&id=" . $list["req_id"] . "&delete=true' class='btn btn-danger btn-xs'><i class='material-icons'>delete</i></a></td>"
                             . "</tr>";
                           }
                         }
