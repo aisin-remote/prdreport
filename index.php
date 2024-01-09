@@ -86,6 +86,16 @@
             <a href="prd_ma">
               <h4 class="link"><i class="material-icons-outlined">settings</i> PRODUCTION</h4>
             </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 mt-4">
+        <div class="card bg-transparent border-secondary h-100">
+          <div class="card-body ">
+            <div class="card-title font-weight-bold py-0">
+              <h3>CONTINUOUS IMPROVEMENT</h3>
+            </div>
+            <hr class="bg-secondary">
             <a href="4s_s">
               <h4 class="link"><i class="material-icons-outlined">fact_check</i> 4S+S ABNORMAL CONTROL</h4>
             </a>
@@ -96,7 +106,7 @@
 
   </div>
 
-  <div class="car-img d-none d-lg-block"></div>
+  <!-- <div class="car-img d-none d-lg-block"></div> -->
   <footer class="footer mt-auto py-0">
     <div class="container text-center">
       <span>2022 &copy; PT. Aisin Indonesia Automotive</span>

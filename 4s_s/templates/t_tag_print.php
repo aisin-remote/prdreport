@@ -68,8 +68,8 @@
       }
 
       .qrcode {
-        height: 50mm;
-        width: 50mm;
+        height: 30mm;
+        width: 30mm;
       }
 
       .qrcode-text {
@@ -152,8 +152,9 @@
             </div>
             <div class="col-4">
               <div class="card">
-                <div class="card-body height">
-                  <h5 class="text-center">No</h5><br>
+                <div class="card-body">
+                  <h5 class="text-center">No</h5>
+                  <img class='qrcode' src='qrcode.php?data=<?= $row["docno"] ?>'>
                   <h5 class="text-center font-weight-bold"><?= $row["docno"] ?></h5>
                 </div>
               </div>
