@@ -293,7 +293,6 @@
               </button>
               <button type="button" onclick="handleRe()" class="btn btn-r btn-primary col-5">
                 <h5>Reschedule</h5>
-                =======
                 <div class="modal-footer">
                   <button type="button" onclick="handleOK()" class="btn btn-block btn-success btn-lg">
                     <h5>Submit</h5>
@@ -699,72 +698,68 @@
                               html += "<option value='" + row.prev_id + "'>" + row.prev_id + " - " + row.mach_name + " - " + row.prev_dt + " - Est. Time " + (row.est_time == "null" ? 0 : row.est_time) + "</option>"
                             });
                             $("#previd1").html(html);
+                          });
+                      });
+                    }
+                    function modalPrev(prev_id) {
+                      $("#previd").val(prev_id);
+                      $("#modal_prev").modal("show");
+                      $("#modal_prev").on("shown.bs.modal", function () {
+                        $(".icon").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>');
+                        $("#previd1").attr("disabled");
+                        $.getJSON(
+                          "?action=api_mach_status", {
+                            line_id: '<?= $_GET["line_id"] ?>',
+                            shift: $("#shift").text().trim(),
+                          },
+                          function (data) {
+                            $(".icon").html('');
+                            $("#previd1").removeAttr("disabled");
+                            var html = "";
+                            $.each(data.prev, function (index, row) {
+                              html += "<option value='" + row.prev_id + "'>" + row.prev_id + " - " + row.mach_name + " - " + row.prev_dt + " - Est. Time : " + row.est_time + "</option>"
+                            });
+                            $("#previd1").html(html);
                           })
                       })
                     }
 
-                    === === =
-                    function modalPrev(prev_id)
-                    {
-                    $("#previd").val(prev_id);
-                      $("#modal_prev").modal("show");
-                      $("#modal_prev").on("shown.bs.modal", function () {
-                    $(".icon").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>');
-                      $("#previd1").attr("disabled");
-                      $.getJSON(
-                        "?action=api_mach_status", {
-                        line_id: '<?= $_GET["line_id"] ?>',
-                          shift: $("#shift").text().trim(),
-                        },
-                        function (data) {
-                        $(".icon").html('');
-                          $("#previd1").removeAttr("disabled");
-                          var html = "";
-                          $.each(data.prev, function (index, row) {
-                          html += "<option value='" + row.prev_id + "'>" + row.prev_id + " - " + row.mach_name + " - " + row.prev_dt + " - Est. Time : " + row.est_time + "</option>"
-                          });
-                          $("#previd1").html(html);
-                        })
-                    })
-                    }
-                    >>> >>> > 1b813296a624be1921436a438c9a4959f6d04269
-
-                      function handleConf() {
+                    function handleConf() {
                       $(".btn-c").attr("disabled", "disabled");
-                        $(".btn-c").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
-                        $(".btn-r").attr("disabled", "disabled");
-                        $(".btn-r").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
-                        let date1 = $("#date1").val()
-                        $.post("?action=api_confirmation_preventive", {
+                      $(".btn-c").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+                      $(".btn-r").attr("disabled", "disabled");
+                      $(".btn-r").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+                      let date1 = $("#date1").val()
+                      $.post("?action=api_confirmation_preventive", {
                         type: "C",
-                          prev_id: $("#previd1").val(),
-                          line_id: '<?= $_GET["line_id"] ?>',
-                          date: date1
-                        }, function (data) {
+                        prev_id: $("#previd1").val(),
+                        line_id: '<?= $_GET["line_id"] ?>',
+                        date: date1
+                      }, function (data) {
                         $(".btn-c").removeAttr("disabled");
-                          $(".btn-c").html("<h5>Confirm</h5>");
-                          $(".btn-r").removeAttr("disabled");
-                          $(".btn-r").html("<h5>Reschedule</h5>");
-                          console.log(data)
-                          $("#modal_prev").modal("hide")
-                        });
-                      }
+                        $(".btn-c").html("<h5>Confirm</h5>");
+                        $(".btn-r").removeAttr("disabled");
+                        $(".btn-r").html("<h5>Reschedule</h5>");
+                        console.log(data)
+                        $("#modal_prev").modal("hide")
+                      });
+                    }
 
                     function handleRe() {
-                    $(".btn-c").attr("disabled", "disabled");
+                      $(".btn-c").attr("disabled", "disabled");
                       $(".btn-c").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
                       $(".btn-r").attr("disabled", "disabled");
                       $(".btn-r").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
                       let date_now = new Date();
                       let date1 = $("#date1").val()
                       $.post("?action=api_confirmation_preventive", {
-                      type: "R",
+                        type: "R",
                         prev_id: $("#previd1").val(),
                         line_id: '<?= $_GET["line_id"] ?>',
                         date: date1,
                         now: date_now.toISOString().slice(0, 10).replace(/-/g, "")
                       }, function (data) {
-                      $(".btn-c").removeAttr("disabled");
+                        $(".btn-c").removeAttr("disabled");
                         $(".btn-c").html("<h5>Confirm</h5>");
                         $(".btn-r").removeAttr("disabled");
                         $(".btn-r").html("<h5>Reschedule</h5>");
@@ -774,71 +769,71 @@
                     }
 
                     function cek_cb(id, machid) {
-                    if ($("#" + id + "_" + machid).is(":checked")) {
-                    // if (id == 4) {
-                    //     $.post("?action=api_update_stats", {
-                    //         mach_id: machid,
-                    //         andon_id: id,
-                    //         line_id: '<?= $_GET["line_id"] ?>',
-                    //         btn_on: 1,
-                    //     }, function (data) {
-                    //         // window.location.reload();
-                    //         console.log(data)
-                    //     });
-                    // }
-                    $.post("?action=api_update_stats", {
-                    mach_id: machid,
-                      andon_id: id,
-                      line_id: '<?= $_GET["line_id"] ?>',
-                      btn_on: 1,
-                    }, function (data) {
-                    // window.location.reload();
-                    console.log(data)
-                      $("#" + machid).modal("hide");
-                    });
-                      if (id < 4) {
-                    $("#4_" + machid).prop("checked", false);
-                      $("#4_" + machid).bootstrapToggle('off');
-                    }
-                    } else {
-                    $.post("?action=api_update_stats", {
-                    mach_id: machid,
-                      andon_id: id,
-                      line_id: '<?= $_GET["line_id"] ?>',
-                      btn_on: 0,
-                    }, function (data) {
-                    // window.location.reload();
-                    console.log(data)
-                      $("#" + machid).modal("hide");
-                    });
-                    }
+                      if ($("#" + id + "_" + machid).is(":checked")) {
+                        // if (id == 4) {
+                        //     $.post("?action=api_update_stats", {
+                        //         mach_id: machid,
+                        //         andon_id: id,
+                        //         line_id: '<?= $_GET["line_id"] ?>',
+                        //         btn_on: 1,
+                        //     }, function (data) {
+                        //         // window.location.reload();
+                        //         console.log(data)
+                        //     });
+                        // }
+                        $.post("?action=api_update_stats", {
+                          mach_id: machid,
+                          andon_id: id,
+                          line_id: '<?= $_GET["line_id"] ?>',
+                          btn_on: 1,
+                        }, function (data) {
+                          // window.location.reload();
+                          console.log(data)
+                          $("#" + machid).modal("hide");
+                        });
+                        if (id < 4) {
+                          $("#4_" + machid).prop("checked", false);
+                          $("#4_" + machid).bootstrapToggle('off');
+                        }
+                      } else {
+                        $.post("?action=api_update_stats", {
+                          mach_id: machid,
+                          andon_id: id,
+                          line_id: '<?= $_GET["line_id"] ?>',
+                          btn_on: 0,
+                        }, function (data) {
+                          // window.location.reload();
+                          console.log(data)
+                          $("#" + machid).modal("hide");
+                        });
+                      }
                     }
 
                     function updateQty() {
-                    $.getJSON(
-                      "?action=api_get_ib", {
-                      line_id: $("#line_id").val(),
-                        shift: $("#shift_hidden").val(),
-                        date: <?= date("Ymd") ?>
-                      },
-                      function (data) {
-                      console.log(data)
-                        $("#qtyok").html(data?.totalok && $("#cctime").text().trim() != 0 ? data.totalok.toLocaleString() : 0);
-                        $("#qtyng").html(data?.totalng && $("#cctime").text().trim() != 0 ? data.totalng.toLocaleString() : 0);
-                        // console.log(data)
-                      }
-                    );
+                      $.getJSON(
+                        "?action=api_get_ib", {
+                          line_id: $("#line_id").val(),
+                          shift: $("#shift_hidden").val(),
+                          date: <?= date("Ymd") ?>
+                        },
+                        function (data) {
+                          console.log(data)
+                          $("#qtyok").html(data?.totalok && $("#cctime").text().trim() != 0 ? data.totalok.toLocaleString() : 0);
+                          $("#qtyng").html(data?.totalng && $("#cctime").text().trim() != 0 ? data.totalng.toLocaleString() : 0);
+                          // console.log(data)
+                        }
+                      );
                     }
 
                     function dateTime() {
-                    const now = new Date();
+                      const now = new Date();
                       const date = now.toLocaleDateString('en-GB', {
-                      day: 'numeric',
+                        day: 'numeric',
                         month: 'numeric',
                         year: 'numeric',
                       }).replace(/\//g, '-');
                       const time = now.toLocaleTimeString('id-ID', {
-                      hour: 'numeric',
+                        hour: 'numeric',
                         minute: 'numeric',
                         second: 'numeric'
                       }).replace(/\./g, ':');
