@@ -206,7 +206,7 @@
                 <h5><i class="material-icons">remove</i></h5>
               </button>
             </div>
-<<<<<<< HEAD
+
             <?php
             foreach ($ng as $n) {
               if ($n["line_id"] == $_GET['line_id']) {
@@ -220,7 +220,7 @@
     </div>
     <!-- Modal Error Prd -->
     <div class="modal fade" id="nullprd" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
-      aria-hidden="true">
+         aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content bg-dark">
           <div class="modal-header">
@@ -240,7 +240,7 @@
     </div>
     <!-- Modal Error Qty -->
     <div class="modal fade" id="minusqty" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
-      aria-hidden="true">
+         aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content bg-dark">
           <div class="modal-header">
@@ -260,7 +260,7 @@
     </div>
     <!-- Modal -->
     <div class="modal fade" id="modal_prev" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
-      aria-hidden="true">
+         aria-hidden="true">
       <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
         <div class="modal-content bg-dark">
           <div class="modal-header">
@@ -281,7 +281,7 @@
               <label class="col-form-label col-4">Re-schedule Date</label>
               <div class="col-8">
                 <input type="text" id="date1" name="date1" class="form-control datepicker" maxlength="100" value=""
-                  readonly>
+                       readonly>
               </div>
             </div>
             <input type="hidden" id="previd" value="">
@@ -293,215 +293,181 @@
               </button>
               <button type="button" onclick="handleRe()" class="btn btn-r btn-primary col-5">
                 <h5>Reschedule</h5>
-=======
-            <div class="modal-footer">
-              <button type="button" onclick="handleOK()" class="btn btn-block btn-success btn-lg">
-                <h5>Submit</h5>
->>>>>>> 1b813296a624be1921436a438c9a4959f6d04269
-              </button>
+                =======
+                <div class="modal-footer">
+                  <button type="button" onclick="handleOK()" class="btn btn-block btn-success btn-lg">
+                    <h5>Submit</h5>
+                    >>>>>>> 1b813296a624be1921436a438c9a4959f6d04269
+                  </button>
+                </div>
             </div>
           </div>
         </div>
-      </div>
-      <!-- Modal -->
-      <div class="modal fade" id="productng" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
-           aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-          <div class="modal-content bg-dark">
-            <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLongTitle">Product NG</h5>
-              <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body">
-              <div class="d-flex justify-content-around mb-3">
-                <button onclick="increment('#quantityng')" class="btn btn-primary btn-lg">
-                  <h5><i class="material-icons">add</i></h5>
-                </button>
-                <input type="number" id="quantityng" value="1" min="1" class="form-control form-control-lg mx-2"
-                       step="1"></input>
-                <button onclick="decrement('#quantityng')" class="btn btn-danger btn-lg">
-                  <h5><i class="material-icons">remove</i></h5>
+        <!-- Modal -->
+        <div class="modal fade" id="productng" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
+             aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content bg-dark">
+              <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Product NG</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
                 </button>
               </div>
-              <?php
-              foreach ($ng as $n) {
-                if ($n["line_id"] == $_GET['line_id']) {
-                  echo "<button type='button' onclick='handleNG(\"" . $n["ng_type_id"] . "\")' class='text-center btn btn-primary mb-2 mx-1 text-white'>" . $n["name1"] . "</button>";
+              <div class="modal-body">
+                <div class="d-flex justify-content-around mb-3">
+                  <button onclick="increment('#quantityng')" class="btn btn-primary btn-lg">
+                    <h5><i class="material-icons">add</i></h5>
+                  </button>
+                  <input type="number" id="quantityng" value="1" min="1" class="form-control form-control-lg mx-2"
+                         step="1"></input>
+                  <button onclick="decrement('#quantityng')" class="btn btn-danger btn-lg">
+                    <h5><i class="material-icons">remove</i></h5>
+                  </button>
+                </div>
+                <?php
+                foreach ($ng as $n) {
+                  if ($n["line_id"] == $_GET['line_id']) {
+                    echo "<button type='button' onclick='handleNG(\"" . $n["ng_type_id"] . "\")' class='text-center btn btn-primary mb-2 mx-1 text-white'>" . $n["name1"] . "</button>";
+                  }
                 }
-              }
-              ?>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Modal Error Prd -->
-      <div class="modal fade" id="nullprd" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
-           aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-          <div class="modal-content bg-dark">
-            <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLongTitle" style="color: #FC2947">Warning!</h5>
-              <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body">
-              <h4 class="mx-3 mb-3" style="color: #FC2947">Please create production first!</h4>
-              <button type="button" class="btn float-right btn-success btn-lg" data-dismiss="modal">
-                OK
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Modal Error Qty -->
-      <div class="modal fade" id="minusqty" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
-           aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-          <div class="modal-content bg-dark">
-            <div class="modal-header">
-              <h5 class="modal-title " id="exampleModalLongTitle" style="color: #FC2947">Warning!</h5>
-              <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body">
-              <h4 class=" mx-3 mb-3" style="color: #FC2947">Quantity must be greater than 0!</h4>
-              <button type="button" class="btn float-right btn-success btn-lg" data-dismiss="modal">
-                OK
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Modal -->
-      <div class="modal fade" id="modal_prev" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
-           aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
-          <div class="modal-content bg-dark">
-            <div class="modal-header">
-              <div class="icon"></div>
-              <h5 class="modal-title" id="exampleModalLongTitle">Preventive Maintenance Confirmation</h5>
-              <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <div class="modal-body">
-              <div class="form-group row">
-                <label class="col-form-label col-4">Preventive</label>
-                <div class="col-8">
-                  <select name="previd1" id="previd1" class="form-control"></select>
-                </div>
+                ?>
               </div>
-              <div class="form-group row">
-                <label class="col-form-label col-4">Re-schedule Date</label>
-                <div class="col-8">
-                  <input type="text" id="date1" name="date1" class="form-control datepicker" maxlength="100" value=""
-                         readonly>
-                </div>
-              </div>
-              <input type="hidden" id="previd" value="">
             </div>
-            <div class="modal-footer">
-              <div class="col-12 row justify-content-around">
-                <button type="button" onclick="handleConf()" class="btn btn-c btn-success col-5">
-                  <h5>Confirm</h5>
+          </div>
+        </div>
+        <!-- Modal Error Prd -->
+        <div class="modal fade" id="nullprd" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
+             aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content bg-dark">
+              <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle" style="color: #FC2947">Warning!</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
                 </button>
-                <button type="button" onclick="handleRe()" class="btn btn-r btn-primary col-5">
-                  <h5>Reschedule</h5>
+              </div>
+              <div class="modal-body">
+                <h4 class="mx-3 mb-3" style="color: #FC2947">Please create production first!</h4>
+                <button type="button" class="btn float-right btn-success btn-lg" data-dismiss="modal">
+                  OK
                 </button>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-    <?php include 'common/t_js.php'; ?>
-    <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
-    <script>
-                  $(document).ready(function () {
-                    $(".datepicker").flatpickr({
-                      altInput: true,
-                      altFormat: 'd-m-Y',
-                      dateFormat: 'Ymd',
-                      disableMobile: "true",
-                      defaultDate: "today"
+        <!-- Modal Error Qty -->
+        <div class="modal fade" id="minusqty" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
+             aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content bg-dark">
+              <div class="modal-header">
+                <h5 class="modal-title " id="exampleModalLongTitle" style="color: #FC2947">Warning!</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <h4 class=" mx-3 mb-3" style="color: #FC2947">Quantity must be greater than 0!</h4>
+                <button type="button" class="btn float-right btn-success btn-lg" data-dismiss="modal">
+                  OK
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Modal -->
+        <div class="modal fade" id="modal_prev" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle"
+             aria-hidden="true">
+          <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content bg-dark">
+              <div class="modal-header">
+                <div class="icon"></div>
+                <h5 class="modal-title" id="exampleModalLongTitle">Preventive Maintenance Confirmation</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="form-group row">
+                  <label class="col-form-label col-4">Preventive</label>
+                  <div class="col-8">
+                    <select name="previd1" id="previd1" class="form-control"></select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-form-label col-4">Re-schedule Date</label>
+                  <div class="col-8">
+                    <input type="text" id="date1" name="date1" class="form-control datepicker" maxlength="100" value=""
+                           readonly>
+                  </div>
+                </div>
+                <input type="hidden" id="previd" value="">
+              </div>
+              <div class="modal-footer">
+                <div class="col-12 row justify-content-around">
+                  <button type="button" onclick="handleConf()" class="btn btn-c btn-success col-5">
+                    <h5>Confirm</h5>
+                  </button>
+                  <button type="button" onclick="handleRe()" class="btn btn-r btn-primary col-5">
+                    <h5>Reschedule</h5>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </section>
+        <?php include 'common/t_js.php'; ?>
+        <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
+        <script>
+                    $(document).ready(function () {
+                      $(".datepicker").flatpickr({
+                        altInput: true,
+                        altFormat: 'd-m-Y',
+                        dateFormat: 'Ymd',
+                        disableMobile: "true",
+                        defaultDate: "today"
+                      });
+                      updateDashboard();
+                      updateQty();
                     });
-                    updateDashboard();
-                    updateQty();
-                  });
 
-                  function increment(id) {
-                    $(id).val(parseInt($(id).val()) + 1);
-                  }
-
-                  function decrement(id) {
-                    if ($(id).val() > 1) {
-                      $(id).val(parseInt($(id).val()) - 1);
-                    } else {
-                      $(id).val(1);
+                    function increment(id) {
+                      $(id).val(parseInt($(id).val()) + 1);
                     }
-                  }
 
-                  function checkPrd(id) {
-                    if ($("#cctime").text().trim() == 0) {
-                      $("#nullprd").modal("show")
-                    } else {
-                      $(id).modal("show")
-                    }
-                  }
-
-                  function handleOK() {
-                    if ($("#cctime").text().trim() == 0) {
-                      // $("#alert").html('<div class="alert alert-danger alert-dismissible fade show" role="alert">Please create production first!<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>')
-                    } else {
-                      if ($("#quantityok").val() < 0) {
-                        $("#minusqty").modal("show")
-                        // $("#alert").html('<div class="alert alert-danger alert-dismissible fade show" role="alert">Quantity must be greater than 0!<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>')
+                    function decrement(id) {
+                      if ($(id).val() > 1) {
+                        $(id).val(parseInt($(id).val()) - 1);
                       } else {
-                        $.post("?action=api_post_ib", {
-                          ib_type: "P",
-                          line_id: $("#line_id").val(),
-                          qty: $("#quantityok").val(),
-                          crt_dt: <?= date("Ymd") ?>,
-                          shkzg: "C",
-                          shift: $("#shift_hidden").val(),
-                        }, function (data) {
-                          let isJson = true
-                          try {
-                            let result = JSON.parse(data)
-                          } catch (error) {
-                            isJson = false
-                          }
-
-                          if (isJson === false) {
-                            $("#alert").html('<div class="alert alert-danger alert-dismissible fade show" role="alert">' + data + '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>')
-                          } else {
-                            $("#alert").html("");
-                          }
-
-                          $("quantityok").val(1);
-                          $("#productok").modal("hide");
-                        });
+                        $(id).val(1);
                       }
                     }
-                  }
 
-                  function handleRev(type) {
-                    if ($("#cctime").text().trim() == 0) {
-                      $("#nullprd").modal("show")
-                      // $("#alert").html('<div class="alert alert-danger alert-dismissible fade show" role="alert">Please create production first!<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>')
-                    } else {
-                      if (type == 'ok') {
-                        if ($("#qtyok").text().trim() == 0) {
+                    function checkPrd(id) {
+                      if ($("#cctime").text().trim() == 0) {
+                        $("#nullprd").modal("show")
+                      } else {
+                        $(id).modal("show")
+                      }
+                    }
 
+                    function handleOK() {
+                      if ($("#cctime").text().trim() == 0) {
+                        // $("#alert").html('<div class="alert alert-danger alert-dismissible fade show" role="alert">Please create production first!<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>')
+                      } else {
+                        if ($("#quantityok").val() < 0) {
+                          $("#minusqty").modal("show")
+                          // $("#alert").html('<div class="alert alert-danger alert-dismissible fade show" role="alert">Quantity must be greater than 0!<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>')
                         } else {
-                          $.post("?action=api_update_rev", {
-                            rev: 'Y',
-                            type: 'P',
+                          $.post("?action=api_post_ib", {
+                            ib_type: "P",
                             line_id: $("#line_id").val(),
+                            qty: $("#quantityok").val(),
+                            crt_dt: <?= date("Ymd") ?>,
+                            shkzg: "C",
+                            shift: $("#shift_hidden").val(),
                           }, function (data) {
                             let isJson = true
                             try {
@@ -515,16 +481,85 @@
                             } else {
                               $("#alert").html("");
                             }
-                          })
-                        }
-                      } else {
-                        if ($("#qtyng").text().trim() == 0) {
 
+                            $("quantityok").val(1);
+                            $("#productok").modal("hide");
+                          });
+                        }
+                      }
+                    }
+
+                    function handleRev(type) {
+                      if ($("#cctime").text().trim() == 0) {
+                        $("#nullprd").modal("show")
+                        // $("#alert").html('<div class="alert alert-danger alert-dismissible fade show" role="alert">Please create production first!<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>')
+                      } else {
+                        if (type == 'ok') {
+                          if ($("#qtyok").text().trim() == 0) {
+
+                          } else {
+                            $.post("?action=api_update_rev", {
+                              rev: 'Y',
+                              type: 'P',
+                              line_id: $("#line_id").val(),
+                            }, function (data) {
+                              let isJson = true
+                              try {
+                                let result = JSON.parse(data)
+                              } catch (error) {
+                                isJson = false
+                              }
+
+                              if (isJson === false) {
+                                $("#alert").html('<div class="alert alert-danger alert-dismissible fade show" role="alert">' + data + '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>')
+                              } else {
+                                $("#alert").html("");
+                              }
+                            })
+                          }
                         } else {
-                          $.post("?action=api_update_rev", {
-                            rev: 'Y',
-                            type: 'N',
+                          if ($("#qtyng").text().trim() == 0) {
+
+                          } else {
+                            $.post("?action=api_update_rev", {
+                              rev: 'Y',
+                              type: 'N',
+                              line_id: $("#line_id").val(),
+                            }, function (data) {
+                              let isJson = true
+                              try {
+                                let result = JSON.parse(data)
+                              } catch (error) {
+                                isJson = false
+                              }
+
+                              if (isJson === false) {
+                                $("#alert").html('<div class="alert alert-danger alert-dismissible fade show" role="alert">' + data + '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>')
+                              } else {
+                                $("#alert").html("");
+                              }
+                            })
+                          }
+                        }
+                      }
+                    }
+
+                    function handleNG(type) {
+                      if ($("#cctime").text().trim() == 0) {
+                        // $("#alert").html('<div class="alert alert-danger alert-dismissible fade show" role="alert">Please create production first!<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>')
+                      } else {
+                        if ($("#quantityng").val() < 0) {
+                          $("#minusqty").modal("show")
+                          // $("#alert").html('<div class="alert alert-danger alert-dismissible fade show" role="alert">Quantity must be greater than 0!<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>')
+                        } else {
+                          $.post("?action=api_post_ib", {
+                            ib_type: "N",
                             line_id: $("#line_id").val(),
+                            qty: $("#quantityng").val(),
+                            crt_dt: <?= date("Ymd") ?>,
+                            ng_type: type,
+                            shkzg: "C",
+                            shift: $("#shift_hidden").val(),
                           }, function (data) {
                             let isJson = true
                             try {
@@ -538,314 +573,280 @@
                             } else {
                               $("#alert").html("");
                             }
-                          })
+                            $("#productng").modal("hide");
+                          });
                         }
                       }
                     }
-                  }
 
-                  function handleNG(type) {
-                    if ($("#cctime").text().trim() == 0) {
-                      // $("#alert").html('<div class="alert alert-danger alert-dismissible fade show" role="alert">Please create production first!<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>')
-                    } else {
-                      if ($("#quantityng").val() < 0) {
-                        $("#minusqty").modal("show")
-                        // $("#alert").html('<div class="alert alert-danger alert-dismissible fade show" role="alert">Quantity must be greater than 0!<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>')
-                      } else {
-                        $.post("?action=api_post_ib", {
-                          ib_type: "N",
-                          line_id: $("#line_id").val(),
-                          qty: $("#quantityng").val(),
-                          crt_dt: <?= date("Ymd") ?>,
-                          ng_type: type,
-                          shkzg: "C",
-                          shift: $("#shift_hidden").val(),
-                        }, function (data) {
-                          let isJson = true
-                          try {
-                            let result = JSON.parse(data)
-                          } catch (error) {
-                            isJson = false
-                          }
-
-                          if (isJson === false) {
-                            $("#alert").html('<div class="alert alert-danger alert-dismissible fade show" role="alert">' + data + '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>')
-                          } else {
-                            $("#alert").html("");
-                          }
-                          $("#productng").modal("hide");
-                        });
-                      }
-                    }
-                  }
-
-                  setInterval(updateDashboard, 3000);
-                  setInterval(isScw, 3000);
-                  setInterval(updateQty, 1000);
-                  setInterval(dateTime, 1000);
+                    setInterval(updateDashboard, 3000);
+                    setInterval(isScw, 3000);
+                    setInterval(updateQty, 1000);
+                    setInterval(dateTime, 1000);
 
 
-                  function updateDashboard() {
-                    $.getJSON(
-                      "?action=api_mach_status", {
-                        line_id: '<?= $_GET["line_id"] ?>',
-                        shift: $("#shift").text().trim(),
-                      },
-                      function (data) {
-                        var head = data.head
-                        var mach = data.mach
-                        var btn = data.btn
-                        var sts = data.status
-                        var buzz = data.buzz
-                        var prev = data.prev
-                        console.log(btn)
-                        $("#cctime").html(head?.cctime ? head?.cctime : 0);
-                        $("#shift").html(head?.shift ? head?.pval1 : "");
-                        $("#shift_hidden").val(head?.shift ? head?.shift : 0);
-                        if (head.cctime) {
-                          $("#prd-btn").html("");
-                        } else {
-                          $("#prd-btn").html("<a href='?action=api_prd_entry&line=<?= $result[0]["lineid"] ?>&shift=" + $("#shift_hidden").val() + "&date=<?= date('Ymd') ?>' class='btn btn-lg bg-red-blink text-white font-weight-bold'>Create Production</a>")
-                          $("#shift").html("")
-                        }
-
-                        // var scw = "";
-                        // $.each(mach, function (index, item) {
-                        //     if (item.line_id == "<?= $_GET["line_id"] ?>" && item.stats == 8) {
-                        //         console.log("scw");
-                        //         scw += "<button class='btn btn-lg bg-red-blink text-white font-weight-bold'>SCW</button>";
-                        //     }
-                        // });
-                        // $("#scw").html(scw);
-
-                        if ((buzz.buzzred > 0 || buzz.buzzgreen > 0 || buzz.buzzyellow > 0) && buzz.buzzjp == 1) {
-                          $("#buzzer").html("<button class='btn btn-lg bg-warning-blink text-white font-weight-bold' onclick='offBuzz(\"" + $("#line_id").val() + "\")'>Silent Buzzer</button>")
-                        } else {
-                          $("#buzzer").html("");
-                        }
-
-                        console.log(prev)
-
-                        if (typeof prev !== "undefined") {
-                          $("#prev").html("<button class='btn btn-lg bg-warning-blink text-white font-weight-bold' onclick='modalPrev(\"" + prev[0].auto_id + "\");'>Prev. Request</button>")
-                        } else {
-                          $("#prev").html("");
-                        }
-
-                        if (mach.length != 0) {
-                          var append_data = ""
-                          if (mach.length < 5) {
-                            var col = "col-3"
-                          } else {
-                            var col = "col-2"
-                          }
-                          $.each(mach, function (row, m) {
-                            append_data += "<div class='" + col + " mb-3'>";
-                            append_data += "<div class='card h-100'>";
-                            append_data += '<button type="button" data-toggle="modal" data-target="#' + m.mach_id + '" class="card-body ' + m.bgcolor + ' text-center ' + m.text_color + ' border border-secondary text-wrap"><h6>' + m.mach_name + '</h6></button>';
-                            append_data += "</div>";
-                            append_data += "</div>";
-                          })
-                          $("#list").html(append_data);
-                        }
-                      }
-                    );
-                  }
-
-                  function isScw() {
-                    $.getJSON("?action=api_get_andon_status", {
-                      line_id: '<?= $_GET["line_id"] ?>',
-                    }, function (data) {
-                      if (data.status == true) {
-                        console.log(data)
-                        if (data.data[0].andon_id == 8) {
-                          console.log("masuk scw")
-                          $("#scw").html("<button class='btn btn-lg bg-red-blink text-white font-weight-bold'>SCW</button>")
-                        } else {
-                          $("#scw").html("");
-                        }
-                      } else {
-                        $("#scw").html("");
-                      }
-                    });
-                  }
-
-                  function offBuzz(line_id) {
-                    $.post("?action=api_update_buzzjp", {
-                      line_id: line_id,
-                    }, function (data) {
-                      console.log(data)
-                      $("#prd-btn").html("");
-                    });
-                  }
-
-<<<<<<< HEAD
-    function modalPrev(prev_id) {
-      $("#previd").val(prev_id);
-      $("#modal_prev").modal("show");
-      $("#modal_prev").on("shown.bs.modal", function () {
-        $(".icon").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>');
-        $("#previd1").attr("disabled");
-        $.getJSON(
-          "?action=api_mach_status", {
-          line_id: '<?= $_GET["line_id"] ?>',
-          shift: $("#shift").text().trim(),
-        },
-          function (data) {
-            $(".icon").html('');
-            $("#previd1").removeAttr("disabled");
-            var html = "";
-            $.each(data.prev, function (index, row) {
-              html += "<option value='" + row.prev_id + "'>" + row.prev_id + " - " + row.mach_name + " - " + row.prev_dt + " - Est. Time " + (row.est_time == "null" ? 0 : row.est_time) + "</option>"
-            });
-            $("#previd1").html(html);
-          })
-      })
-    }
-=======
-                  function modalPrev(prev_id) {
-                    $("#previd").val(prev_id);
-                    $("#modal_prev").modal("show");
-                    $("#modal_prev").on("shown.bs.modal", function () {
-                      $(".icon").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>');
-                      $("#previd1").attr("disabled");
+                    function updateDashboard() {
                       $.getJSON(
                         "?action=api_mach_status", {
                           line_id: '<?= $_GET["line_id"] ?>',
                           shift: $("#shift").text().trim(),
                         },
                         function (data) {
-                          $(".icon").html('');
+                          var head = data.head
+                          var mach = data.mach
+                          var btn = data.btn
+                          var sts = data.status
+                          var buzz = data.buzz
+                          var prev = data.prev
+                          console.log(btn)
+                          $("#cctime").html(head?.cctime ? head?.cctime : 0);
+                          $("#shift").html(head?.shift ? head?.pval1 : "");
+                          $("#shift_hidden").val(head?.shift ? head?.shift : 0);
+                          if (head.cctime) {
+                            $("#prd-btn").html("");
+                          } else {
+                            $("#prd-btn").html("<a href='?action=api_prd_entry&line=<?= $result[0]["lineid"] ?>&shift=" + $("#shift_hidden").val() + "&date=<?= date('Ymd') ?>' class='btn btn-lg bg-red-blink text-white font-weight-bold'>Create Production</a>")
+                            $("#shift").html("")
+                          }
+
+                          // var scw = "";
+                          // $.each(mach, function (index, item) {
+                          //     if (item.line_id == "<?= $_GET["line_id"] ?>" && item.stats == 8) {
+                          //         console.log("scw");
+                          //         scw += "<button class='btn btn-lg bg-red-blink text-white font-weight-bold'>SCW</button>";
+                          //     }
+                          // });
+                          // $("#scw").html(scw);
+
+                          if ((buzz.buzzred > 0 || buzz.buzzgreen > 0 || buzz.buzzyellow > 0) && buzz.buzzjp == 1) {
+                            $("#buzzer").html("<button class='btn btn-lg bg-warning-blink text-white font-weight-bold' onclick='offBuzz(\"" + $("#line_id").val() + "\")'>Silent Buzzer</button>")
+                          } else {
+                            $("#buzzer").html("");
+                          }
+
+                          console.log(prev)
+
+                          if (typeof prev !== "undefined") {
+                            $("#prev").html("<button class='btn btn-lg bg-warning-blink text-white font-weight-bold' onclick='modalPrev(\"" + prev[0].auto_id + "\");'>Prev. Request</button>")
+                          } else {
+                            $("#prev").html("");
+                          }
+
+                          if (mach.length != 0) {
+                            var append_data = ""
+                            if (mach.length < 5) {
+                              var col = "col-3"
+                            } else {
+                              var col = "col-2"
+                            }
+                            $.each(mach, function (row, m) {
+                              append_data += "<div class='" + col + " mb-3'>";
+                              append_data += "<div class='card h-100'>";
+                              append_data += '<button type="button" data-toggle="modal" data-target="#' + m.mach_id + '" class="card-body ' + m.bgcolor + ' text-center ' + m.text_color + ' border border-secondary text-wrap"><h6>' + m.mach_name + '</h6></button>';
+                              append_data += "</div>";
+                              append_data += "</div>";
+                            })
+                            $("#list").html(append_data);
+                          }
+                        }
+                      );
+                    }
+
+                    function isScw() {
+                      $.getJSON("?action=api_get_andon_status", {
+                        line_id: '<?= $_GET["line_id"] ?>',
+                      }, function (data) {
+                        if (data.status == true) {
+                          console.log(data)
+                          if (data.data[0].andon_id == 8) {
+                            console.log("masuk scw")
+                            $("#scw").html("<button class='btn btn-lg bg-red-blink text-white font-weight-bold'>SCW</button>")
+                          } else {
+                            $("#scw").html("");
+                          }
+                        } else {
+                          $("#scw").html("");
+                        }
+                      });
+                    }
+
+                    function offBuzz(line_id) {
+                      $.post("?action=api_update_buzzjp", {
+                        line_id: line_id,
+                      }, function (data) {
+                        console.log(data)
+                        $("#prd-btn").html("");
+                      });
+                    }
+
+
+                    function modalPrev(prev_id) {
+                      $("#previd").val(prev_id);
+                      $("#modal_prev").modal("show");
+                      $("#modal_prev").on("shown.bs.modal", function () {
+                        $(".icon").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>');
+                        $("#previd1").attr("disabled");
+                        $.getJSON(
+                          "?action=api_mach_status", {
+                            line_id: '<?= $_GET["line_id"] ?>',
+                            shift: $("#shift").text().trim(),
+                          },
+                          function (data) {
+                            $(".icon").html('');
+                            $("#previd1").removeAttr("disabled");
+                            var html = "";
+                            $.each(data.prev, function (index, row) {
+                              html += "<option value='" + row.prev_id + "'>" + row.prev_id + " - " + row.mach_name + " - " + row.prev_dt + " - Est. Time " + (row.est_time == "null" ? 0 : row.est_time) + "</option>"
+                            });
+                            $("#previd1").html(html);
+                          })
+                      })
+                    }
+
+                    === === =
+                    function modalPrev(prev_id)
+                    {
+                    $("#previd").val(prev_id);
+                      $("#modal_prev").modal("show");
+                      $("#modal_prev").on("shown.bs.modal", function () {
+                    $(".icon").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>');
+                      $("#previd1").attr("disabled");
+                      $.getJSON(
+                        "?action=api_mach_status", {
+                        line_id: '<?= $_GET["line_id"] ?>',
+                          shift: $("#shift").text().trim(),
+                        },
+                        function (data) {
+                        $(".icon").html('');
                           $("#previd1").removeAttr("disabled");
                           var html = "";
                           $.each(data.prev, function (index, row) {
-                            html += "<option value='" + row.prev_id + "'>" + row.prev_id + " - " + row.mach_name + " - " + row.prev_dt + " - Est. Time : " + row.est_time + "</option>"
+                          html += "<option value='" + row.prev_id + "'>" + row.prev_id + " - " + row.mach_name + " - " + row.prev_dt + " - Est. Time : " + row.est_time + "</option>"
                           });
                           $("#previd1").html(html);
                         })
                     })
-                  }
->>>>>>> 1b813296a624be1921436a438c9a4959f6d04269
+                    }
+                    >>> >>> > 1b813296a624be1921436a438c9a4959f6d04269
 
-                  function handleConf() {
-                    $(".btn-c").attr("disabled", "disabled");
-                    $(".btn-c").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
-                    $(".btn-r").attr("disabled", "disabled");
-                    $(".btn-r").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
-                    let date1 = $("#date1").val()
-                    $.post("?action=api_confirmation_preventive", {
-                      type: "C",
-                      prev_id: $("#previd1").val(),
-                      line_id: '<?= $_GET["line_id"] ?>',
-                      date: date1
-                    }, function (data) {
-                      $(".btn-c").removeAttr("disabled");
-                      $(".btn-c").html("<h5>Confirm</h5>");
-                      $(".btn-r").removeAttr("disabled");
-                      $(".btn-r").html("<h5>Reschedule</h5>");
-                      console.log(data)
-                      $("#modal_prev").modal("hide")
-                    });
-                  }
-
-                  function handleRe() {
-                    $(".btn-c").attr("disabled", "disabled");
-                    $(".btn-c").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
-                    $(".btn-r").attr("disabled", "disabled");
-                    $(".btn-r").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
-                    let date_now = new Date();
-                    let date1 = $("#date1").val()
-                    $.post("?action=api_confirmation_preventive", {
-                      type: "R",
-                      prev_id: $("#previd1").val(),
-                      line_id: '<?= $_GET["line_id"] ?>',
-                      date: date1,
-                      now: date_now.toISOString().slice(0, 10).replace(/-/g, "")
-                    }, function (data) {
-                      $(".btn-c").removeAttr("disabled");
-                      $(".btn-c").html("<h5>Confirm</h5>");
-                      $(".btn-r").removeAttr("disabled");
-                      $(".btn-r").html("<h5>Reschedule</h5>");
-                      console.log(data)
-                      $("#modal_prev").modal("hide")
-                    });
-                  }
-
-                  function cek_cb(id, machid) {
-                    if ($("#" + id + "_" + machid).is(":checked")) {
-                      // if (id == 4) {
-                      //     $.post("?action=api_update_stats", {
-                      //         mach_id: machid,
-                      //         andon_id: id,
-                      //         line_id: '<?= $_GET["line_id"] ?>',
-                      //         btn_on: 1,
-                      //     }, function (data) {
-                      //         // window.location.reload();
-                      //         console.log(data)
-                      //     });
-                      // }
-                      $.post("?action=api_update_stats", {
-                        mach_id: machid,
-                        andon_id: id,
-                        line_id: '<?= $_GET["line_id"] ?>',
-                        btn_on: 1,
-                      }, function (data) {
-                        // window.location.reload();
-                        console.log(data)
-                        $("#" + machid).modal("hide");
-                      });
-                      if (id < 4) {
-                        $("#4_" + machid).prop("checked", false);
-                        $("#4_" + machid).bootstrapToggle('off');
+                      function handleConf() {
+                      $(".btn-c").attr("disabled", "disabled");
+                        $(".btn-c").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+                        $(".btn-r").attr("disabled", "disabled");
+                        $(".btn-r").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+                        let date1 = $("#date1").val()
+                        $.post("?action=api_confirmation_preventive", {
+                        type: "C",
+                          prev_id: $("#previd1").val(),
+                          line_id: '<?= $_GET["line_id"] ?>',
+                          date: date1
+                        }, function (data) {
+                        $(".btn-c").removeAttr("disabled");
+                          $(".btn-c").html("<h5>Confirm</h5>");
+                          $(".btn-r").removeAttr("disabled");
+                          $(".btn-r").html("<h5>Reschedule</h5>");
+                          console.log(data)
+                          $("#modal_prev").modal("hide")
+                        });
                       }
-                    } else {
-                      $.post("?action=api_update_stats", {
-                        mach_id: machid,
-                        andon_id: id,
+
+                    function handleRe() {
+                    $(".btn-c").attr("disabled", "disabled");
+                      $(".btn-c").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+                      $(".btn-r").attr("disabled", "disabled");
+                      $(".btn-r").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+                      let date_now = new Date();
+                      let date1 = $("#date1").val()
+                      $.post("?action=api_confirmation_preventive", {
+                      type: "R",
+                        prev_id: $("#previd1").val(),
                         line_id: '<?= $_GET["line_id"] ?>',
-                        btn_on: 0,
+                        date: date1,
+                        now: date_now.toISOString().slice(0, 10).replace(/-/g, "")
                       }, function (data) {
-                        // window.location.reload();
+                      $(".btn-c").removeAttr("disabled");
+                        $(".btn-c").html("<h5>Confirm</h5>");
+                        $(".btn-r").removeAttr("disabled");
+                        $(".btn-r").html("<h5>Reschedule</h5>");
                         console.log(data)
-                        $("#" + machid).modal("hide");
+                        $("#modal_prev").modal("hide")
                       });
                     }
-                  }
 
-                  function updateQty() {
+                    function cek_cb(id, machid) {
+                    if ($("#" + id + "_" + machid).is(":checked")) {
+                    // if (id == 4) {
+                    //     $.post("?action=api_update_stats", {
+                    //         mach_id: machid,
+                    //         andon_id: id,
+                    //         line_id: '<?= $_GET["line_id"] ?>',
+                    //         btn_on: 1,
+                    //     }, function (data) {
+                    //         // window.location.reload();
+                    //         console.log(data)
+                    //     });
+                    // }
+                    $.post("?action=api_update_stats", {
+                    mach_id: machid,
+                      andon_id: id,
+                      line_id: '<?= $_GET["line_id"] ?>',
+                      btn_on: 1,
+                    }, function (data) {
+                    // window.location.reload();
+                    console.log(data)
+                      $("#" + machid).modal("hide");
+                    });
+                      if (id < 4) {
+                    $("#4_" + machid).prop("checked", false);
+                      $("#4_" + machid).bootstrapToggle('off');
+                    }
+                    } else {
+                    $.post("?action=api_update_stats", {
+                    mach_id: machid,
+                      andon_id: id,
+                      line_id: '<?= $_GET["line_id"] ?>',
+                      btn_on: 0,
+                    }, function (data) {
+                    // window.location.reload();
+                    console.log(data)
+                      $("#" + machid).modal("hide");
+                    });
+                    }
+                    }
+
+                    function updateQty() {
                     $.getJSON(
                       "?action=api_get_ib", {
-                        line_id: $("#line_id").val(),
+                      line_id: $("#line_id").val(),
                         shift: $("#shift_hidden").val(),
                         date: <?= date("Ymd") ?>
                       },
                       function (data) {
-                        console.log(data)
+                      console.log(data)
                         $("#qtyok").html(data?.totalok && $("#cctime").text().trim() != 0 ? data.totalok.toLocaleString() : 0);
                         $("#qtyng").html(data?.totalng && $("#cctime").text().trim() != 0 ? data.totalng.toLocaleString() : 0);
                         // console.log(data)
                       }
                     );
-                  }
+                    }
 
-                  function dateTime() {
+                    function dateTime() {
                     const now = new Date();
-                    const date = now.toLocaleDateString('en-GB', {
+                      const date = now.toLocaleDateString('en-GB', {
                       day: 'numeric',
-                      month: 'numeric',
-                      year: 'numeric',
-                    }).replace(/\//g, '-');
-                    const time = now.toLocaleTimeString('id-ID', {
+                        month: 'numeric',
+                        year: 'numeric',
+                      }).replace(/\//g, '-');
+                      const time = now.toLocaleTimeString('id-ID', {
                       hour: 'numeric',
-                      minute: 'numeric',
-                      second: 'numeric'
-                    }).replace(/\./g, ':');
-                    ;
+                        minute: 'numeric',
+                        second: 'numeric'
+                      }).replace(/\./g, ':');
+                      ;
+                      $("#date").html(date);
+                      $("#time").html(time);
+                    }
+        </script>
+        </body>
 
-                    $("#date").html(date);
-                    $("#time").html(time);
-                  }
-    </script>
-  </body>
-
-</html>
+        </html>
