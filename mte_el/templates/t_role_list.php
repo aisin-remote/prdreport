@@ -9,7 +9,7 @@ and open the template in the editor.
     <?php include "common/t_css.php"; ?>
     <link href="vendors/ega/css/styles.css" rel="stylesheet" type="text/css"/>
   </head>
-  <body>		
+  <body>
     <?php include "common/t_nav_top.php"; ?>
     <div id="layoutSidenav">
       <?php include "common/t_nav_left.php"; ?>
@@ -20,10 +20,10 @@ and open the template in the editor.
               <li class="breadcrumb-item"><?php echo $template["group"]; ?></li>
               <li class="breadcrumb-item active"><?php echo $template["menu"]; ?></li>
             </ol>
-             <?php 
-            if(isset($_GET["success"])) {
+            <?php
+            if (isset($_GET["success"])) {
               echo '<div class="alert alert-success" alert-dismissible fade show" role="alert">
-                      '.$_GET["success"].'
+                      ' . $_GET["success"] . '
                       <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                       </button>
@@ -40,15 +40,23 @@ and open the template in the editor.
                         <tr>
                           <th>ID</th>
                           <th>Description</th>
+                          <th class='text-center'>Delete</th>
                         </tr>
                       </thead>
                       <tbody>
-                        <?php 
-                        if(!empty($data["list"])) {
-                          foreach($data["list"] as $list) {
+                        <?php
+                        if (!empty($data["list"])) {
+                          foreach ($data["list"] as $list) {
+                            $delete = "";
+                            if ($list["roleid"] == "ADMIN") {
+
+                            } else {
+                              $delete = "<a href='?action=$action&id=" . $list["roleid"] . "&delete=true' class='btn btn-danger btn-xs'><i class='material-icons'>delete</i></a>";
+                            }
                             echo "<tr>"
-                            . "<td><a href='?action=$action&id=".$list["roleid"]."'><u>".$list["roleid"]."</u></a></td>"
-                            . "<td>".$list["name1"]."</td>"
+                            . "<td><a href='?action=$action&id=" . $list["roleid"] . "'><u>" . $list["roleid"] . "</u></a></td>"
+                            . "<td>" . $list["name1"] . "</td>"
+                            . "<td class='text-center'>$delete</td>"
                             . "</tr>";
                           }
                         }
@@ -57,10 +65,10 @@ and open the template in the editor.
                     </table>
                   </div>
                 </div>
-              </div>              
+              </div>
             </div>
             <div class="row">
-              
+
             </div>
           </div>
         </main>
@@ -87,10 +95,10 @@ and open the template in the editor.
               exportOptions: {
                 columns: [0, 1]
               }
-            },{
+            }, {
               className: 'btn btn-primary btn-sm',
               text: '<i class="material-icons">add</i> New',
-              action: function() {
+              action: function () {
                 window.location.href = '?action=<?php echo $action ?>&id=0';
               }
             }
