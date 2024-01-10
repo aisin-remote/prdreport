@@ -296,7 +296,6 @@
                 <div class="modal-footer">
                   <button type="button" onclick="handleOK()" class="btn btn-block btn-success btn-lg">
                     <h5>Submit</h5>
-                    >>>>>>> 1b813296a624be1921436a438c9a4959f6d04269
                   </button>
                 </div>
             </div>
