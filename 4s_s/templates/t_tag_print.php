@@ -154,7 +154,9 @@
               <div class="card">
                 <div class="card-body">
                   <h5 class="text-center">No</h5>
-                  <img class='qrcode' src='qrcode.php?data=<?= $row["docno"] ?>'>
+                  <div class="d-flex justify-content-center">
+                    <img class='qrcode' src='qrcode.php?data=<?= $row["docno"] ?>'>
+                  </div>
                   <h5 class="text-center font-weight-bold"><?= $row["docno"] ?></h5>
                 </div>
               </div>
