@@ -181,24 +181,86 @@ if ($action == "api_get_qty") {
   // die();
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   $query = "select a.prd_dt, a.line_id, b.name1 as line_name, "
-          . "AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty, "
-          . "(select sum(ng_qty) as ng_qty FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id) "
-          . "from t_prd_daily_i a "
-          . "inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM' "
-          . "inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift "
-          . "where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' "
-          . "group by 1,2,3 UNION  "
-          . "select a.prd_dt, a.line_id, b.name1 as line_name,  "
-          . "AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty, "
-          . "(select sum(ng_qty) as ng_qty FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id) "
-          . "from mach.t_prd_daily_i a "
-          . "inner join mach.m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'MCH' "
-          . "inner join mach.t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift "
-          . "where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' "
-          . "group by 1,2,3";
+    . "AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty, "
+    . "(select sum(ng_qty) as ng_qty FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id) "
+    . "from t_prd_daily_i a "
+    . "inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM' "
+    . "inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift "
+    . "where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' "
+    . "group by 1,2,3 UNION  "
+    . "select a.prd_dt, a.line_id, b.name1 as line_name,  "
+    . "AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty, "
+    . "(select sum(ng_qty) as ng_qty FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id) "
+    . "from mach.t_prd_daily_i a "
+    . "inner join mach.m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'MCH' "
+    . "inner join mach.t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift "
+    . "where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' "
+    . "group by 1,2,3";
   $stmt = $conn->prepare($query);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $data[] = $row;
+    }
+    if (!empty($data)) {
+      $return["status"] = true;
+      $return["data"] = $data;
+    } else {
+      $return["status"] = false;
+      $return["message"] = "No data Found";
+    }
+  } else {
+    $return["status"] = false;
+    $error = $stmt->errorInfo();
+    $return["message"] = trim(str_replace("\n", " ", $error[2]));
+  }
+  $stmt = null;
+  $conn = null;
+  echo json_encode($return);
+}
+if ($action == "api_get_qty2") {
+  $return = array();
+  $prd_dt = $_REQUEST["date"];
+  $line_name = $_REQUEST["line"];
+  // echo $prd_dt;
+  // die();
+  $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+  $query = "select a.prd_dt, a.line_id, b.name1 as line_name, round((sum(a.prd_qty) * AVG(a.cctime) / 60 / sum(a.prd_time) * 100)::numeric, 2) as eff,
+  AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty,
+  (select sum(ng_qty) as ng_qty FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id),
+  (select coalesce(sum(ng_qty),0) as ng_ril FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id AND ng_type LIKE 'RIL%'), 
+  (select coalesce(sum(ng_qty),0) as ng_rol FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id AND ng_type LIKE 'ROL%')
+  from t_prd_daily_i a
+  inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM'
+  inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
+  where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' and b.name1 = '$line_name'
+  group by 1,2,3 UNION 
+  select a.prd_dt, a.line_id, b.name1 as line_name, round((sum(a.prd_qty) * AVG(a.cctime) / 60 / sum(a.prd_time) * 100)::numeric, 2) as eff,
+  AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty,
+  (select sum(ng_qty) as ng_qty FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id),
+  (select coalesce(sum(ng_qty),0) as ng_ril FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id AND ng_type LIKE 'RIL%'), 
+  (select coalesce(sum(ng_qty),0) as ng_rol FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id AND ng_type LIKE 'ROL%')
+  from mach.t_prd_daily_i a
+  inner join mach.m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'MCH'
+  inner join mach.t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
+  where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' and b.name1 = '$line_name'
+  group by 1,2,3";
+  $stmt = $conn->prepare($query);
+  if ($stmt->execute()) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $prd_qty = floatval($row["prd_qty"]);
+      $ng_qty = floatval($row["ng_qty"]);
+      $cctime = floatval($row["cctime"]);
+      $prd_time = floatval($row["prd_time"]);
+      $ril = $row["ng_ril"];
+      $rol = $row["ng_rol"];
+
+      $persen_ril = $ril * $cctime / 60 / $row["prd_time"] * 100;
+      $roundril = round($persen_ril, 2);
+      $persen_rol = $rol * $cctime / 60 / $row["prd_time"] * 100;
+      $roundrol = round($persen_rol, 2);
+
+      $row["ril%"] = $roundril;
+      $row["rol%"] = $roundrol;
       $data[] = $row;
     }
     if (!empty($data)) {
@@ -225,14 +287,14 @@ if ($action == "api_get_qty_dies") {
   // die();
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   $query = "select a.prd_dt, a.line_id, b.name1 as line_name, a.dies_id, d.name1 as dies_name, "
-          . "AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty, "
-          . "(select sum(ng_qty) as ng_qty FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id) "
-          . "from t_prd_daily_i a "
-          . "inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM' "
-          . "inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift "
-          . "inner join m_dm_dies_asset d ON d.dies_id::varchar = a.dies_id "
-          . "where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' "
-          . "group by 1,2,3,4,5";
+    . "AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty, "
+    . "(select sum(ng_qty) as ng_qty FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id) "
+    . "from t_prd_daily_i a "
+    . "inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM' "
+    . "inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift "
+    . "inner join m_dm_dies_asset d ON d.dies_id::varchar = a.dies_id "
+    . "where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' "
+    . "group by 1,2,3,4,5";
   $stmt = $conn->prepare($query);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
