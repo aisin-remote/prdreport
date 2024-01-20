@@ -308,6 +308,58 @@ and open the template in the editor.
                           ?>
                         </div>
                       </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">&nbsp;</label>
+                        <div class="col-lg-6 col-md-9 col-sm-12 pt-1">
+                          <input type="file" class="form-control-file" id="hndl_img2" name="hndl_img2" accept=".png,.jpg,.jpeg">
+                          <input type="hidden" name="hndl_imgx2" value="<?= $data["data"]["hndl_img2"] ?>">
+                        </div>
+                        <div class="col-lg-2 col-md-6 col-sm-12">
+                          <?php
+                          $view_hndl = (!empty($data["data"]["hndl_img2"])) ? "<a class='view_img btn btn-outline-primary text-nowrap btn-block' href='" . $data["data"]["hndl_img2"] . "'>View Foto</a>" : "";
+                          echo $view_hndl;
+                          ?>
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">&nbsp;</label>
+                        <div class="col-lg-6 col-md-9 col-sm-12 pt-1">
+                          <input type="file" class="form-control-file" id="hndl_img3" name="hndl_img3" accept=".png,.jpg,.jpeg">
+                          <input type="hidden" name="hndl_imgx3" value="<?= $data["data"]["hndl_img3"] ?>">
+                        </div>
+                        <div class="col-lg-2 col-md-6 col-sm-12">
+                          <?php
+                          $view_hndl = (!empty($data["data"]["hndl_img3"])) ? "<a class='view_img btn btn-outline-primary text-nowrap btn-block' href='" . $data["data"]["hndl_img3"] . "'>View Foto</a>" : "";
+                          echo $view_hndl;
+                          ?>
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">&nbsp;</label>
+                        <div class="col-lg-6 col-md-9 col-sm-12 pt-1">
+                          <input type="file" class="form-control-file" id="hndl_img4" name="hndl_img4" accept=".png,.jpg,.jpeg">
+                          <input type="hidden" name="hndl_imgx4" value="<?= $data["data"]["hndl_img4"] ?>">
+                        </div>
+                        <div class="col-lg-2 col-md-6 col-sm-12">
+                          <?php
+                          $view_hndl = (!empty($data["data"]["hndl_img4"])) ? "<a class='view_img btn btn-outline-primary text-nowrap btn-block' href='" . $data["data"]["hndl_img4"] . "'>View Foto</a>" : "";
+                          echo $view_hndl;
+                          ?>
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">&nbsp;</label>
+                        <div class="col-lg-6 col-md-9 col-sm-12 pt-1">
+                          <input type="file" class="form-control-file" id="hndl_img5" name="hndl_img5" accept=".png,.jpg,.jpeg">
+                          <input type="hidden" name="hndl_imgx5" value="<?= $data["data"]["hndl_img5"] ?>">
+                        </div>
+                        <div class="col-lg-2 col-md-6 col-sm-12">
+                          <?php
+                          $view_hndl = (!empty($data["data"]["hndl_img5"])) ? "<a class='view_img btn btn-outline-primary text-nowrap btn-block' href='" . $data["data"]["hndl_img5"] . "'>View Foto</a>" : "";
+                          echo $view_hndl;
+                          ?>
+                        </div>
+                      </div>
                       <hr>
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Responsibility</label>

@@ -473,9 +473,9 @@ class OrderRepair {
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
       $sql = "INSERT INTO emte.t_rpr_act(
-              req_id, stop6, pot_bhy, cpn_bhy, cond_act, reason_1, reason_2, hndl_typ, hndl_det, cf_qas, cf_mac, cek_prd, cek_qas, cek_mte, dom_cause, respn, kprev, dt_recv, dt_rprs, dt_rprf, ln_stop, no_stop, wk1_tm, wk1_mp, wk2_tm, wk2_mp, wk3_tm, wk3_mp, wk4_tm, wk4_mp, wk5_tm, wk5_mp, wk6_tm, wk6_mp, knprob, prev_ir, prev_ac, prev_dt, prev_apr, prev_div, prev_sec, emp_jp, emp_mp, wait_tm, hndl_img )
+              req_id, stop6, pot_bhy, cpn_bhy, cond_act, reason_1, reason_2, hndl_typ, hndl_det, cf_qas, cf_mac, cek_prd, cek_qas, cek_mte, dom_cause, respn, kprev, dt_recv, dt_rprs, dt_rprf, ln_stop, no_stop, wk1_tm, wk1_mp, wk2_tm, wk2_mp, wk3_tm, wk3_mp, wk4_tm, wk4_mp, wk5_tm, wk5_mp, wk6_tm, wk6_mp, knprob, prev_ir, prev_ac, prev_dt, prev_apr, prev_div, prev_sec, emp_jp, emp_mp, wait_tm, hndl_img, hndl_img2, hndl_img3, hndl_img4, hndl_img5 )
               VALUES (
-              :req_id, :stop6, :pot_bhy, :cpn_bhy, :cond_act, :reason_1, :reason_2, :hndl_typ, :hndl_det, :cf_qas, :cf_mac, :cek_prd, :cek_qas, :cek_mte, :dom_cause, :respn, :kprev, :dt_recv, :dt_rprs, :dt_rprf, :ln_stop, :no_stop, :wk1_tm, :wk1_mp, :wk2_tm, :wk2_mp, :wk3_tm, :wk3_mp, :wk4_tm, :wk4_mp, :wk5_tm, :wk5_mp, :wk6_tm, :wk6_mp, :knprob, :prev_ir, :prev_ac, :prev_dt, :prev_apr, :prev_div, :prev_sec, :emp_jp, :emp_mp, :wait_tm, :hndl_img)";
+              :req_id, :stop6, :pot_bhy, :cpn_bhy, :cond_act, :reason_1, :reason_2, :hndl_typ, :hndl_det, :cf_qas, :cf_mac, :cek_prd, :cek_qas, :cek_mte, :dom_cause, :respn, :kprev, :dt_recv, :dt_rprs, :dt_rprf, :ln_stop, :no_stop, :wk1_tm, :wk1_mp, :wk2_tm, :wk2_mp, :wk3_tm, :wk3_mp, :wk4_tm, :wk4_mp, :wk5_tm, :wk5_mp, :wk6_tm, :wk6_mp, :knprob, :prev_ir, :prev_ac, :prev_dt, :prev_apr, :prev_div, :prev_sec, :emp_jp, :emp_mp, :wait_tm, :hndl_img, :hndl_img2, :hndl_img3, :hndl_img4, :hndl_img5)";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":req_id", $param["req_id"], PDO::PARAM_STR);
       $stmt->bindValue(":stop6", $param["stop6"], PDO::PARAM_STR);
@@ -522,6 +522,10 @@ class OrderRepair {
       $stmt->bindValue(":emp_mp", $param["emp_mp"], PDO::PARAM_STR);
       $stmt->bindValue(":wait_tm", $param["wait_tm"], (!empty($param["wait_tm"])) ? PDO::PARAM_STR : PDO::PARAM_NULL);
       $stmt->bindValue(":hndl_img", $param["hndl_img"], PDO::PARAM_STR);
+      $stmt->bindValue(":hndl_img2", $param["hndl_img2"], PDO::PARAM_STR);
+      $stmt->bindValue(":hndl_img3", $param["hndl_img3"], PDO::PARAM_STR);
+      $stmt->bindValue(":hndl_img4", $param["hndl_img4"], PDO::PARAM_STR);
+      $stmt->bindValue(":hndl_img5", $param["hndl_img5"], PDO::PARAM_STR);
       if ($stmt->execute()) {
         $return["status"] = true;
         $act_id = $conn->lastInsertId();
@@ -555,7 +559,7 @@ class OrderRepair {
               . "wk3_tm = :wk3_tm, wk3_mp = :wk3_mp, wk4_tm = :wk4_tm, wk4_mp = :wk4_mp, wk5_tm = :wk5_tm, wk5_mp = :wk5_mp, "
               . "wk6_tm = :wk6_tm, wk6_mp = :wk6_mp, knprob = :knprob, prev_ir = :prev_ir, prev_ac = :prev_ac, prev_dt = :prev_dt, "
               . "prev_apr = :prev_apr, prev_div = :prev_div, prev_sec = :prev_sec, emp_jp = :emp_jp, emp_mp = :emp_mp, wait_tm = :wait_tm,"
-              . "hndl_img = :hndl_img "
+              . "hndl_img = :hndl_img, hndl_img2 = :hndl_img2, hndl_img3 = :hndl_img3, hndl_img4 = :hndl_img4, hndl_img5 = :hndl_img5 "
               . "WHERE act_id = :act_id AND req_id = :req_id ";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":act_id", $param["act_id"], PDO::PARAM_STR);
@@ -604,6 +608,10 @@ class OrderRepair {
       $stmt->bindValue(":emp_mp", $param["emp_mp"], PDO::PARAM_STR);
       $stmt->bindValue(":wait_tm", $param["wait_tm"], (!empty($param["wait_tm"])) ? PDO::PARAM_STR : PDO::PARAM_NULL);
       $stmt->bindValue(":hndl_img", $param["hndl_img"], PDO::PARAM_STR);
+      $stmt->bindValue(":hndl_img2", $param["hndl_img2"], PDO::PARAM_STR);
+      $stmt->bindValue(":hndl_img3", $param["hndl_img3"], PDO::PARAM_STR);
+      $stmt->bindValue(":hndl_img4", $param["hndl_img4"], PDO::PARAM_STR);
+      $stmt->bindValue(":hndl_img5", $param["hndl_img5"], PDO::PARAM_STR);
       if ($stmt->execute()) {
         $return["status"] = true;
         $act_id = $param["act_id"];

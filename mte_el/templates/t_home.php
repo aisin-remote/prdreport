@@ -81,12 +81,13 @@ and open the template in the editor.
                     var chart1_options = {
                       title: {
                         text: 'Activity Category',
-                        offsetX: 15
+                        align: 'center',
                       },
                       series: [],
                       labels: [],
                       chart: {
                         width: 400,
+                        height: 350,
                         type: 'pie',
                       },
                       dataLabels: {
@@ -99,7 +100,8 @@ and open the template in the editor.
                         pie: {
                           dataLabels: {
                             offset: -10
-                          }
+                          },
+                          offsetY: 20
                         }
                       },
                       responsive: [{
@@ -115,7 +117,7 @@ and open the template in the editor.
                         }],
                       legend: {
                         position: 'bottom',
-                        fontSize: '12px',
+                        fontSize: '12px'
                       }
                     };
                     var chart1 = new ApexCharts(document.querySelector("#chart_1"), chart1_options);
@@ -123,13 +125,14 @@ and open the template in the editor.
                     var chart2_options = {
                       title: {
                         text: 'Breakdown Time',
-                        offsetX: 15
+                        align: 'center',
                       },
                       series: [0, 0],
                       labels: ["Tidak Line Stop", "Line Stop"],
                       colors: ['#008FFB', '#FF4560'],
                       chart: {
                         width: 400,
+                        height: 350,
                         type: 'pie',
                       },
                       dataLabels: {
@@ -142,7 +145,8 @@ and open the template in the editor.
                         pie: {
                           dataLabels: {
                             offset: -10
-                          }
+                          },
+                          offsetY: 20
                         }
                       },
                       responsive: [{
@@ -158,7 +162,7 @@ and open the template in the editor.
                         }],
                       legend: {
                         position: 'bottom',
-                        fontSize: '12px',
+                        fontSize: '12px'
                       }
                     };
                     var chart2 = new ApexCharts(document.querySelector("#chart_2"), chart2_options);
@@ -174,7 +178,7 @@ and open the template in the editor.
                           data: [0, 0, 0, 0]
                         }],
                       chart: {
-                        height: 350,
+                        height: 340,
                         type: 'line'
                       },
                       plotOptions: {
@@ -190,7 +194,7 @@ and open the template in the editor.
                         width: [0, 4]
                       },
                       title: {
-                        text: 'Downtime vs Frequency'
+                        text: 'Downtime vs Freq'
                       },
                       dataLabels: {
                         enabled: true,

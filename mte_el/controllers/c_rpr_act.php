@@ -107,6 +107,158 @@ if ($action == "t_rpr_act") {
         $param["hndl_img"] = "data:image/jpeg;base64," . base64_encode(file_get_contents($outputImage));
         unlink($outputImage);
       }
+      
+      $param["hndl_img2"] = $_POST["hndl_imgx2"];
+      $photo = $_FILES["hndl_img2"];
+      $maxDim = 720;
+      if (!empty($photo["tmp_name"])) {
+        $outputImage = "media/foto_hndl2_" . $id . ".jpg";
+        if (file_exists($outputImage)) {
+          unlink($outputImage);
+        }
+        $file_name = $photo["tmp_name"];
+
+        list($width, $height, $type, $attr) = getimagesize($file_name);
+        $target_filename = $file_name;
+        $ratio = $width / $height;
+        if ($ratio > 1) {
+          //landscape
+          $new_width = $maxDim;
+          $new_height = $maxDim / $ratio;
+          $y = 0;
+          $x = ($width - $height) / 2;
+          $smallestSide = $height;
+        } else {
+          //portrait
+          $new_width = $maxDim * $ratio;
+          $new_height = $maxDim;
+          $x = 0;
+          $y = ($height - $width) / 2;
+          $smallestSide = $width;
+        }
+        $src = imagecreatefromstring(file_get_contents($file_name));
+        $dst = imagecreatetruecolor($new_width, $new_height);
+        imagecopyresampled($dst, $src, 0, 0, $x, $y, $new_width, $new_height, $smallestSide, $smallestSide);
+        imagedestroy($src);
+        imagejpeg($dst, $outputImage, 100); // adjust format as needed
+        imagedestroy($dst);
+        $param["hndl_img2"] = "data:image/jpeg;base64," . base64_encode(file_get_contents($outputImage));
+        unlink($outputImage);
+      }
+      
+      $param["hndl_img3"] = $_POST["hndl_imgx3"];
+      $photo = $_FILES["hndl_img3"];
+      $maxDim = 720;
+      if (!empty($photo["tmp_name"])) {
+        $outputImage = "media/foto_hndl3_" . $id . ".jpg";
+        if (file_exists($outputImage)) {
+          unlink($outputImage);
+        }
+        $file_name = $photo["tmp_name"];
+
+        list($width, $height, $type, $attr) = getimagesize($file_name);
+        $target_filename = $file_name;
+        $ratio = $width / $height;
+        if ($ratio > 1) {
+          //landscape
+          $new_width = $maxDim;
+          $new_height = $maxDim / $ratio;
+          $y = 0;
+          $x = ($width - $height) / 2;
+          $smallestSide = $height;
+        } else {
+          //portrait
+          $new_width = $maxDim * $ratio;
+          $new_height = $maxDim;
+          $x = 0;
+          $y = ($height - $width) / 2;
+          $smallestSide = $width;
+        }
+        $src = imagecreatefromstring(file_get_contents($file_name));
+        $dst = imagecreatetruecolor($new_width, $new_height);
+        imagecopyresampled($dst, $src, 0, 0, $x, $y, $new_width, $new_height, $smallestSide, $smallestSide);
+        imagedestroy($src);
+        imagejpeg($dst, $outputImage, 100); // adjust format as needed
+        imagedestroy($dst);
+        $param["hndl_img3"] = "data:image/jpeg;base64," . base64_encode(file_get_contents($outputImage));
+        unlink($outputImage);
+      }
+      
+      $param["hndl_img4"] = $_POST["hndl_imgx4"];
+      $photo = $_FILES["hndl_img4"];
+      $maxDim = 720;
+      if (!empty($photo["tmp_name"])) {
+        $outputImage = "media/foto_hndl4_" . $id . ".jpg";
+        if (file_exists($outputImage)) {
+          unlink($outputImage);
+        }
+        $file_name = $photo["tmp_name"];
+
+        list($width, $height, $type, $attr) = getimagesize($file_name);
+        $target_filename = $file_name;
+        $ratio = $width / $height;
+        if ($ratio > 1) {
+          //landscape
+          $new_width = $maxDim;
+          $new_height = $maxDim / $ratio;
+          $y = 0;
+          $x = ($width - $height) / 2;
+          $smallestSide = $height;
+        } else {
+          //portrait
+          $new_width = $maxDim * $ratio;
+          $new_height = $maxDim;
+          $x = 0;
+          $y = ($height - $width) / 2;
+          $smallestSide = $width;
+        }
+        $src = imagecreatefromstring(file_get_contents($file_name));
+        $dst = imagecreatetruecolor($new_width, $new_height);
+        imagecopyresampled($dst, $src, 0, 0, $x, $y, $new_width, $new_height, $smallestSide, $smallestSide);
+        imagedestroy($src);
+        imagejpeg($dst, $outputImage, 100); // adjust format as needed
+        imagedestroy($dst);
+        $param["hndl_img4"] = "data:image/jpeg;base64," . base64_encode(file_get_contents($outputImage));
+        unlink($outputImage);
+      }
+      
+      $param["hndl_img5"] = $_POST["hndl_imgx5"];
+      $photo = $_FILES["hndl_img5"];
+      $maxDim = 720;
+      if (!empty($photo["tmp_name"])) {
+        $outputImage = "media/foto_hndl5_" . $id . ".jpg";
+        if (file_exists($outputImage)) {
+          unlink($outputImage);
+        }
+        $file_name = $photo["tmp_name"];
+
+        list($width, $height, $type, $attr) = getimagesize($file_name);
+        $target_filename = $file_name;
+        $ratio = $width / $height;
+        if ($ratio > 1) {
+          //landscape
+          $new_width = $maxDim;
+          $new_height = $maxDim / $ratio;
+          $y = 0;
+          $x = ($width - $height) / 2;
+          $smallestSide = $height;
+        } else {
+          //portrait
+          $new_width = $maxDim * $ratio;
+          $new_height = $maxDim;
+          $x = 0;
+          $y = ($height - $width) / 2;
+          $smallestSide = $width;
+        }
+        $src = imagecreatefromstring(file_get_contents($file_name));
+        $dst = imagecreatetruecolor($new_width, $new_height);
+        imagecopyresampled($dst, $src, 0, 0, $x, $y, $new_width, $new_height, $smallestSide, $smallestSide);
+        imagedestroy($src);
+        imagejpeg($dst, $outputImage, 100); // adjust format as needed
+        imagedestroy($dst);
+        $param["hndl_img5"] = "data:image/jpeg;base64," . base64_encode(file_get_contents($outputImage));
+        unlink($outputImage);
+      }
       //end of gambar penanganan
       $save = [];
       if ($param["act_id"] > 0) {
