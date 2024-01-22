@@ -316,3 +316,55 @@ if ($action == "api_get_qty_dies") {
   $conn = null;
   echo json_encode($return);
 }
+
+if ($action == "api_get_qty3") {
+  $return = array();
+  $prd_dt = $_REQUEST["date"];
+  // echo $prd_dt;
+  // die();
+  $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+  $query = "select a.prd_dt as date, a.line_id, b.name1 as line, 
+            AVG(a.cctime) as cycle_time, sum(a.prd_time) as nett_operation, sum(a.prd_qty) as total_product_ok, 
+            (select sum(ng_qty) as total_product_ng FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id),
+            (select sum(stop_time) as planned_loss_time FROM t_prd_daily_stop s1 INNER JOIN m_prd_stop_reason_action b1 ON b1.srna_id = s1.stop_id AND b1.app_id = 'AISIN_PRD' WHERE s1.prd_dt = a.prd_dt AND s1.line_id = a.line_id AND b1.type2 = 'P'),
+            (select sum(stop_time) as unplanned_loss_time FROM t_prd_daily_stop s2 INNER JOIN m_prd_stop_reason_action b2 ON b2.srna_id = s2.stop_id AND b2.app_id = 'AISIN_PRD' WHERE s2.prd_dt = a.prd_dt AND s2.line_id = a.line_id AND b2.type2 = 'U')
+            from t_prd_daily_i a 
+            inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM' 
+            inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift 
+            where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' 
+            group by 1,2,3 UNION  
+            select a.prd_dt as date, a.line_id, b.name1 as line, 
+            AVG(a.cctime) as cycle_time, sum(a.prd_time) as nett_operation, sum(a.prd_qty) as total_product_ok,
+            (select sum(ng_qty) as ng_qty FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id),
+            (select sum(stop_time) as planned_loss_time FROM mach.t_prd_daily_stop s1 INNER JOIN m_prd_stop_reason_action b1 ON b1.srna_id = s1.stop_id AND b1.app_id = 'AISIN_MACH' WHERE s1.prd_dt = a.prd_dt AND s1.line_id = a.line_id AND b1.type2 = 'P'),
+            (select sum(stop_time) as unplanned_loss_time FROM mach.t_prd_daily_stop s2 INNER JOIN m_prd_stop_reason_action b2 ON b2.srna_id = s2.stop_id AND b2.app_id = 'AISIN_MACH' WHERE s2.prd_dt = a.prd_dt AND s2.line_id = a.line_id AND b2.type2 = 'U') 
+            from mach.t_prd_daily_i a 
+            inner join mach.m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'MCH' 
+            inner join mach.t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift 
+            where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' 
+            group by 1,2,3";
+  $stmt = $conn->prepare($query);
+  if ($stmt->execute()) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $data[] = $row;
+    }
+    if (!empty($data)) {
+      $return["status"] = "success";
+      $return["code"] = 200;
+      $return["message"] = "OK";
+      $return["data"] = $data;
+    } else {
+      $return["status"] = "failed";
+      $return["code"] = 404;
+      $return["message"] = "No data Found";
+      $return["data"] = [];
+    }
+  } else {
+    $return["status"] = false;
+    $error = $stmt->errorInfo();
+    $return["message"] = trim(str_replace("\n", " ", $error[2]));
+  }
+  $stmt = null;
+  $conn = null;
+  echo json_encode($return);
+}
