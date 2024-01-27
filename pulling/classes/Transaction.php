@@ -70,13 +70,13 @@ class Transaction {
     // echo $sql;
     // exit;
     $stmt = $conn->prepare($sql);
-    if ($stmt->execute()) {
+    try {
+      $stmt->execute();
       $return["status"] = true;
-    } else {
-      $error = $stmt->errorInfo();
+    } catch (Exception $ex) {
+      $error = $ex->getMessage();
       $return["status"] = false;
-      $return["message"] = trim(str_replace("\n", " ", $error[2]));
-      error_log($error[2]);
+      $return["message"] = trim(str_replace("\n", " ", $error));
     }
     $stmt = null;
     $conn = null;
@@ -92,13 +92,13 @@ class Transaction {
     // echo $sql;
     // exit;
     $stmt = $conn->prepare($sql);
-    if ($stmt->execute()) {
+    try {
+      $stmt->execute();
       $return["status"] = true;
-    } else {
-      $error = $stmt->errorInfo();
+    } catch (Exception $ex) {
+      $error = $ex->getMessage();
       $return["status"] = false;
-      $return["message"] = trim(str_replace("\n", " ", $error[2]));
-      error_log($error[2]);
+      $return["message"] = trim(str_replace("\n", " ", $error));
     }
     $stmt = null;
     $conn = null;
@@ -114,13 +114,13 @@ class Transaction {
     // echo $sql;
     // exit;
     $stmt = $conn->prepare($sql);
-    if ($stmt->execute()) {
+    try {
+      $stmt->execute();
       $return["status"] = true;
-    } else {
-      $error = $stmt->errorInfo();
+    } catch (Exception $ex) {
+      $error = $ex->getMessage();
       $return["status"] = false;
-      $return["message"] = trim(str_replace("\n", " ", $error[2]));
-      error_log($error[2]);
+      $return["message"] = trim(str_replace("\n", " ", $error));
     }
     $stmt = null;
     $conn = null;
@@ -156,7 +156,7 @@ class Transaction {
     if ($lddat_from !== "*" && $lddat_to !== "*") {
       $sql .= " AND TO_CHAR(a.lddat, 'YYYYMMDD') between '$lddat_from' AND '$lddat_to' ";
     }
-    
+
     if (!empty($fil_cust)) {
       $sql .= " AND a.lifnr = '$fil_cust' ";
     }
@@ -184,7 +184,6 @@ class Transaction {
     $conn = null;
     return $return;
   }
-
 }
 
 ?>

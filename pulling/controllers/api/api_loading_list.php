@@ -453,6 +453,29 @@ if ($action == "api_check_rfid_matnr") {
 }
 
 if ($action == "api_loading_list_set_delivered") {
-  
+  $class = new Transaction();
+  $return = [];
+  $extract_id[] = $_REQUEST["loading_list"];
+  $update = $class->updateStatus($extract_id);
+  if ($update["status"] == true) {
+    $update2 = $class->updateStatus2($extract_id);
+    if ($update2["status"] == true) {
+      $update3 = $class->updateStatus3($extract_id);
+      if ($update3["status"] == true) {
+        $return["status"] = true;
+        $return["message"] = "Loading List " . $_REQUEST["loading_list"] . " Status Updated - Delivered-";
+      } else {
+        $return["status"] = false;
+        $return["message"] = $update3["message"];
+      }
+    } else {
+      $return["status"] = false;
+      $return["message"] = $update2["message"];
+    }
+  } else {
+    $return["status"] = false;
+    $return["message"] = $update["message"];
+  }
+  echo json_encode($return);
 }
 ?>
