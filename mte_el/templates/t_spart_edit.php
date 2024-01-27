@@ -34,6 +34,7 @@ and open the template in the editor.
             ?>
             <form id="my_form" method="post" action="?action=<?php echo $action; ?>&id=<?php echo $id; ?>">
               <input type="hidden" name="save" value="save">
+              <input type="hidden" name="origin" value="<?= $data["data"]["origin"] ?>">
               <div class="row">
                 <div class="col-12">
                   <div class="card">

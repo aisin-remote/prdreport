@@ -9,6 +9,7 @@ $class = new SparePart();
 $myFile = dirname(__FILE__) . "/sync_master_sato_log.txt";
 $stock_sato = $class->getStockSato($_SESSION[LOGIN_SESSION]);
 if (!empty($stock_sato)) {
+  $class->deleteMasterSatoAll();
   $i = 0;
   foreach ($stock_sato as $row) {
     $param_ins = [];
@@ -19,6 +20,7 @@ if (!empty($stock_sato)) {
     $param_ins["meins"] = "PCS";
     $param_ins["dash"] = "";
     $param_ins["price"] = $row["Price_per_Pcs"];
+    $param_ins["origin"] = "SATO";
     $save = [];
     if ($class->isExist($row["id_item"]) > 0) {
       $save = $class->update($param_ins);

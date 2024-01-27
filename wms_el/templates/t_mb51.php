@@ -84,6 +84,7 @@ and open the template in the editor.
                             <th class="text-nowrap">S.Loc.</th>
                             <th class="text-nowrap">S.Loc. Desc</th>
                             <th class="text-nowrap">Material No</th>
+                            <th class="text-nowrap">Back No</th>
                             <th class="text-nowrap">Material Desc</th>
                             <th class="text-nowrap">Batch Number</th>
                             <th class='text-center text-nowrap'>Quantity</th>
@@ -113,6 +114,7 @@ and open the template in the editor.
                               . "<td class='text-center text-nowrap'>" . $list["ilgort"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["sloc_name"] . "</td>"
                               . "<td class='text-center text-nowrap'>" . $list["matnr"] . "</td>"
+                              . "<td class='text-center text-nowrap'>" . $list["backno"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["maktx"] . $backno . "</td>"
                               . "<td class='text-center text-nowrap'>" . $list["charg"] . "</td>"
                               . "<td class='text-right text-nowrap'>" . $list["menge"] . "</td>"
@@ -278,8 +280,8 @@ and open the template in the editor.
             [4, 'asc']
           ],
           dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
-            "<'row'<'col-sm-12'tr>>" +
-            "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+                  "<'row'<'col-sm-12'tr>>" +
+                  "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
           buttons: [{
               extend: 'excel',
               title: "Material Document List",

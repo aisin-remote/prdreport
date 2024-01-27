@@ -45,7 +45,7 @@ class Sparepart {
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "INSERT INTO emte.m_spart(part_id, name1, vendor, type1, meins, dash, price) VALUES (:part_id, :name1, :vendor, :type1, :meins, :dash, :price);";
+      $sql = "INSERT INTO emte.m_spart(part_id, name1, vendor, type1, meins, dash, price, origin) VALUES (:part_id, :name1, :vendor, :type1, :meins, :dash, :price, :origin);";
       $stmt = $conn->prepare($sql);
 
       $stmt->bindValue(":part_id", strtoupper($param["part_id"]), PDO::PARAM_STR);
@@ -55,6 +55,7 @@ class Sparepart {
       $stmt->bindValue(":meins", $param["meins"], PDO::PARAM_STR);
       $stmt->bindValue(":dash", $param["dash"], PDO::PARAM_STR);
       $stmt->bindValue(":price", $param["price"], PDO::PARAM_STR);
+      $stmt->bindValue(":origin", $param["origin"], PDO::PARAM_STR);
       if ($stmt->execute()) {
         $return["status"] = true;
         $return["message"] = "Sparepart " . $param["part_id"] . " saved";
@@ -190,6 +191,22 @@ class Sparepart {
     return $data;
   }
 
+  public function deleteMasterSatoAll() {
+    $return = [];
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "DELETE FROM emte.m_spart WHERE origin = 'SATO'";
+    $stmt = $conn->prepare($sql);
+    try {
+      $stmt->execute();
+      $return["status"] = true;
+    } catch (Exception $ex) {
+      $error = $ex->getMessage();
+      $return["status"] = false;
+      $return["message"] = trim(str_replace("\n", " ", $error));
+    }
+    return $return;
+  }
+
   public function insertApiLog($param = []) {
     $return = [];
     if (empty($param)) {
@@ -266,7 +283,8 @@ class Sparepart {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.* FROM emte.m_spart a "
-            . "WHERE 1 = 1 AND dash = 'X'";
+            . "INNER JOIN emte.m_spart_dash b ON b.part_id = a.part_id "
+            . "WHERE 1 = 1 ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

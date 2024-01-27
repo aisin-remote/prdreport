@@ -22,7 +22,7 @@ class MaterialDocument {
   public function getList($budat_from = null, $budat_to = null, $matnr = null, $werks = null, $lgort = null, $type = null, $matkl = null, $bwart = null, $shkzg = null, $is_delivery = null) {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT TO_CHAR(a.budat,'DD-MM-YYYY') as posting_date, TO_CHAR(a.crt_dt,'HH24:MI:SS') as posting_time, a.*, i.*, i.lgort as ilgort, b.*, b.name1 as maktx, c.name1 as plant_name, d.name1 as sloc_name "
+    $sql = "SELECT TO_CHAR(a.budat,'DD-MM-YYYY') as posting_date, TO_CHAR(a.crt_dt,'HH24:MI:SS') as posting_time, a.*, i.*, i.lgort as ilgort, b.*, b.name1 as maktx, b.backno, c.name1 as plant_name, d.name1 as sloc_name "
             . "FROM wms.t_mkpf a "
             . "INNER JOIN wms.t_mseg i ON i.mblnr = a.mblnr AND i.mjahr = a.mjahr "
             . "INNER JOIN wms.m_mara b ON b.matnr = i.matnr "

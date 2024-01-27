@@ -39,6 +39,7 @@ if ($action == "m_spart") {
       require( TEMPLATE_PATH . "/t_spart_edit.php" );
     }
   } else if (isset($_GET["refresh_from_sato"])) {
+    $class->deleteMasterSatoAll();
     $stock_sato = $class->getStockSato($_SESSION[LOGIN_SESSION]);
     if (!empty($stock_sato)) {
       $i = 0;
@@ -51,6 +52,7 @@ if ($action == "m_spart") {
         $param_ins["meins"] = "PCS";
         $param_ins["dash"] = "";
         $param_ins["price"] = $row["Price_per_Pcs"];
+        $param_ins["origin"] = "SATO";
         if ($class->isExist($row["id_item"]) > 0) {
           $class->update($param_ins);
         } else {
