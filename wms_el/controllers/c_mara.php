@@ -11,7 +11,7 @@ if ($action == "mara") {
       $param = $_POST;
       $param["crt_by"] = $_SESSION[LOGIN_SESSION];
       $param["chg_by"] = $_SESSION[LOGIN_SESSION];
-      if(empty($param["cctime"])) {
+      if (empty($param["cctime"])) {
         $param["cctime"] = 0;
       }
       $save = array();
@@ -77,12 +77,12 @@ if ($action == "mara") {
           $param["mtart"] = trim($row["A"]);
           $param["matkl"] = trim($row["B"]);
           $param["matnr"] = trim($row["C"]);
-          $param["ematn"] = trim($row["D"]);
+          $param["backno"] = trim($row["D"]);
           $param["name1"] = trim($row["E"]);
           $param["meins"] = trim($row["F"]);
           $param["cctime"] = trim($row["G"]);
           $param["lgort"] = trim($row["H"]);
-          if(empty($param["cctime"])) {
+          if (empty($param["cctime"])) {
             $param["cctime"] = 0;
           }
           $param["crt_by"] = $_SESSION[LOGIN_SESSION];
