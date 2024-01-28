@@ -1,4 +1,5 @@
 <?php
+
 if ($action == "daily_production_entry") {
   $template["group"] = "Production Entry";
   $template["menu"] = "Daily Production Entry";
@@ -91,7 +92,7 @@ if ($action == "daily_production_entry") {
             header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&error=" . $error);
             die();
           }
-          //step 2 
+          //step 2
           //tambahkan list baru dengan start time = dandori_time dan end_time = time_end
 
           $data_dies = $material->getById($_GET["dies_id"]);
@@ -140,16 +141,16 @@ if ($action == "daily_production_entry") {
       $line_name = $data_item_dtl["line_name"];
       $date_time_start = $data_item_dtl["prd_dt"] . "%20" . $data_item_dtl["time_start"];
       $date_time_end = $data_item_dtl["prd_dt"] . "%20" . $data_item_dtl["time_end"];
-      /*$data_scn = $class->getDataScan($line_name, $date_time_start, $date_time_end);*/
+      /* $data_scn = $class->getDataScan($line_name, $date_time_start, $date_time_end); */
 
       $data_item_dtl["scn_qty_ok"] = 0;
       $data_item_dtl["scn_qty_ng"] = 0;
-      /*if (!empty($data_scn["dcQty"])) {
+      /* if (!empty($data_scn["dcQty"])) {
         $data_item_dtl["scn_qty_ok"] = $data_scn["dcQty"];
-      }
-      if (!empty($data_scn["ngQty"])) {
+        }
+        if (!empty($data_scn["ngQty"])) {
         $data_item_dtl["scn_qty_ng"] = $data_scn["ngQty"];
-      }*/
+        } */
 
       $list_ng_type = $class->getNGType($line);
       $data_ng = $class->getNGList($line, $date, $shift, $seq);
@@ -211,8 +212,9 @@ if ($action == "daily_production_entry") {
         if (isset($_POST["save"])) {
           //mulai generate data
           $param = $_POST;
-          // print_r($param);
-          // die();
+//          $param["prd_dt"] = substr($param["prd_dt"], 0, 4) . "-" . substr($param["prd_dt"], 4, 2) . "-" . substr($param["prd_dt"], 6, 2);
+//          print_r($param);
+//          die();
           // $dies->updateZonaByLine($param["line_id"]);
           $save_header = $class->insertHeader($param);
           if ($save_header["status"] == true) {
@@ -220,24 +222,23 @@ if ($action == "daily_production_entry") {
             $curl = curl_init();
 
             curl_setopt_array(
-              $curl,
-              array(
-                CURLOPT_URL => 'http://trace-e/api/shift/' . $param["shift"],
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_ENCODING => '',
-                CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 0,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST => 'GET',
-              )
+                    $curl,
+                    array(
+                        CURLOPT_URL => 'http://trace-e/api/shift/' . $param["shift"],
+                        CURLOPT_RETURNTRANSFER => true,
+                        CURLOPT_ENCODING => '',
+                        CURLOPT_MAXREDIRS => 10,
+                        CURLOPT_TIMEOUT => 0,
+                        CURLOPT_FOLLOWLOCATION => true,
+                        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                        CURLOPT_CUSTOMREQUEST => 'GET',
+                    )
             );
 
             $response = curl_exec($curl);
 
             curl_close($curl);
             // echo $response;
-
             //insert item
             $cctime = $param["cctime"];
             $dies_id = $param["dies_id"];
