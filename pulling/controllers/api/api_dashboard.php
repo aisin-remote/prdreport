@@ -260,6 +260,7 @@ if ($action == "api_dashboard_pooling") {
   }
   $return["data_chart"] = $data_main;
   $return["data_abnormal"] = $data_abnormal;
+  $return["server_date"] = date("d-m-Y H:i");
 
   echo json_encode($return);
 }
@@ -504,6 +505,7 @@ if ($action == "api_dashboard_realtime") {
   }
   $return["data_chart"] = $data_main;
   $return["data_abnormal"] = $data_abnormal;
+  $return["server_date"] = date("d-m-Y H:i");
 
   echo json_encode($return);
   die();

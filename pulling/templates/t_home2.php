@@ -30,6 +30,7 @@ and open the template in the editor.
               <div class="card-body">
                 <div class="container-fluid">
                   <div class="d-flex justify-content-end pt-0 mb-2" id="tab-button">
+                    <div class="pt-1"><h5 id="tgl_jam" class="display-5 mx-3 text-primary mb-0"><?= date("d-m-Y H:i"); ?></h5></div>
                     <a href="?action=home" class="btn btn-sm btn-primary mr-2">Pershift</a>
                     <a href="?action=home_realtime" class="btn btn-sm btn-primary">Realtime</a>
                     <div class="custom-control custom-switch ml-5 pt-1">
@@ -288,60 +289,61 @@ and open the template in the editor.
                                 //console.log(current_time + " - " + lead_date_time);
                                 chart.clearAnnotations();
                                 chart.addXaxisAnnotation(
-                                  {
-                                    x: current_time,
-                                    borderColor: '#f05d5d',
-                                    label: {
-                                      style: {
-                                        color: '#f05d5d',
-                                      },
-                                      text: 'Current Time'
-                                    }
-                                  }
+                                        {
+                                          x: current_time,
+                                          borderColor: '#f05d5d',
+                                          label: {
+                                            style: {
+                                              color: '#f05d5d',
+                                            },
+                                            text: 'Current Time'
+                                          }
+                                        }
                                 );
                                 chart.addXaxisAnnotation(
-                                  {
-                                    x: lead_date_time,
-                                    borderColor: '#000000',
-                                    label: {
-                                      style: {
-                                        color: '#000000',
-                                      },
-                                      text: 'Lead Time'
-                                    }
-                                  }
+                                        {
+                                          x: lead_date_time,
+                                          borderColor: '#000000',
+                                          label: {
+                                            style: {
+                                              color: '#000000',
+                                            },
+                                            text: 'Lead Time'
+                                          }
+                                        }
                                 );
                               }
 
                               function updateDashboard() {
                                 $.getJSON(
-                                  "?action=api_dashboard_realtime",
-                                  {device_id: '<?= $_SERVER["REMOTE_ADDR"] ?>'},
-                                  function (data) {
-                                    //var data_per_jam = data.data_per_jam;
-                                    $("#lead_time").val(data.lead_time);
-                                    /*chart.updateSeries([{
-                                     name : "pulling",
-                                     data: data.data_chart
-                                     }]);*/
+                                        "?action=api_dashboard_realtime",
+                                        {device_id: '<?= $_SERVER["REMOTE_ADDR"] ?>'},
+                                        function (data) {
+                                          //var data_per_jam = data.data_per_jam;
+                                          $("#lead_time").val(data.lead_time);
+                                          /*chart.updateSeries([{
+                                           name : "pulling",
+                                           data: data.data_chart
+                                           }]);*/
 
-                                    chart.updateOptions({
-                                      series: data.data_chart
-                                    });
+                                          chart.updateOptions({
+                                            series: data.data_chart
+                                          });
 
-                                    var data_abnormal = data.data_abnormal;
-                                    //var append_data = "";
-                                    abn_tbl.clear();
-                                    $.each(data_abnormal, function (index, value) {
-                                      if (value.sts == "0") {
-                                      } else {
-                                        //append_data += "<tr><td>"+value.ldnum+"</td><td>"+value.status+"</td></tr>";
-                                        abn_tbl.row.add([value.customer, value.recv_area, value.ldnum, value.cycle, value.dtime, value.status]);
-                                      }
-                                    });
-                                    //$("#dt_abnormal").html(append_data);
-                                    abn_tbl.draw();
-                                  });
+                                          var data_abnormal = data.data_abnormal;
+                                          //var append_data = "";
+                                          abn_tbl.clear();
+                                          $.each(data_abnormal, function (index, value) {
+                                            if (value.sts == "0") {
+                                            } else {
+                                              //append_data += "<tr><td>"+value.ldnum+"</td><td>"+value.status+"</td></tr>";
+                                              abn_tbl.row.add([value.customer, value.recv_area, value.ldnum, value.cycle, value.dtime, value.status]);
+                                            }
+                                          });
+                                          //$("#dt_abnormal").html(append_data);
+                                          abn_tbl.draw();
+                                          $("#tgl_jam").html(data.server_date);
+                                        });
                               }
 
                               var elem = document.getElementById("fs");
