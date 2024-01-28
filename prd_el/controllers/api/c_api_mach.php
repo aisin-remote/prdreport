@@ -77,7 +77,7 @@ if ($action == "mach_stats") {
   }
 
   $ng = [];
-  $query = "SELECT * FROM m_prd_ng_type WHERE app_id = 'AISIN_ADN' ";
+  $query = "SELECT * FROM m_prd_ng_type WHERE app_id = 'AISIN_ADN' AND line_id = '$line_id' ";
   $stmt = $conn->prepare($query);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
