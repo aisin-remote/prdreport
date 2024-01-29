@@ -431,7 +431,7 @@ class Production {
               . ") "
               . "VALUES ("
               . "'" . $param["line_id"] . "', "
-              . "TO_DATE('" . $param["prd_dt"] . "','YYYYMMDD'), "
+              . "'" . $param["prd_dt"] . "', "
               . "'" . $param["shift"] . "', "
               . "'" . $param["prd_seq"] . "', "
               . "(select coalesce(max(stop_seq),0)+1 as stop_seq FROM t_prd_daily_stop where line_id = '" . $param["line_id"] . "' AND prd_dt = TO_DATE('" . $param["prd_dt"] . "','YYYYMMDD') AND shift = '" . $param["shift"] . "' AND prd_seq = '" . $param["prd_seq"] . "'), "
@@ -444,7 +444,7 @@ class Production {
               . "'" . $param["exe_empid"] . "', "
               . "'" . $param["remarks"] . "'"
               . "); ";
-      $stmt = $conn->prepare(trim($sql));
+      $stmt = $conn->prepare($sql);
 //      $stmt->bindValue(":line_id", $param["line_id"], PDO::PARAM_STR);
 //      $stmt->bindValue(":prd_dt", $param["prd_dt"], PDO::PARAM_STR);
 //      $stmt->bindValue(":shift", $param["shift"], PDO::PARAM_STR);
