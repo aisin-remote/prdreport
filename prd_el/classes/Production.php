@@ -434,7 +434,7 @@ class Production {
               . "'" . $param["prd_dt"] . "', "
               . "'" . $param["shift"] . "', "
               . "'" . $param["prd_seq"] . "', "
-              . "(select coalesce(max(stop_seq),0)+1 as stop_seq FROM t_prd_daily_stop where line_id = '" . $param["line_id"] . "' AND prd_dt = TO_DATE('" . $param["prd_dt"] . "','YYYYMMDD') AND shift = '" . $param["shift"] . "' AND prd_seq = '" . $param["prd_seq"] . "'), "
+              . "(select coalesce(max(stop_seq),0)+1 as stop_seq FROM t_prd_daily_stop where line_id = '" . $param["line_id"] . "' AND prd_dt = '" . $param["prd_dt"] . "' AND shift = '" . $param["shift"] . "' AND prd_seq = '" . $param["prd_seq"] . "'), "
               . "'" . $param["start_time"] . "', "
               . "'" . $param["end_time"] . "', "
               . "'" . $param["stop_time"] . "', "
@@ -554,7 +554,7 @@ class Production {
 
   public function getNGTypeList() {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT * FROM m_prd_ng_type WHERE app_id = 'AISIN_ADN' ";
+    $sql = "SELECT a.*, b.name1 as line_name FROM m_prd_ng_type a LEFT JOIN m_prd_line b ON b.line_id = a.line_id WHERE a.app_id = '" . APP . "' ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute() or die($stmt->errorInfo()[2])) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -568,11 +568,11 @@ class Production {
 
   public function getNGType($id) {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT * FROM m_prd_ng_type WHERE line_id = '$id'";
+    $sql = "SELECT * FROM m_prd_ng_type WHERE ng_type_id = '$id'";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute() or die($stmt->errorInfo()[2])) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-        $return[] = $row;
+        $return = $row;
       }
     }
     $stmt = null;
@@ -582,8 +582,8 @@ class Production {
 
   public function insertNGType($param) {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "INSERT INTO m_prd_ng_type (ng_type_id, ng_type_grp, name1, app_id)
-    values ('" . $param["ng_type_id"] . "', '" . $param["ng_type_grp"] . "', '" . $param["name1"] . "', 'AISIN_ADN')";
+    $sql = "INSERT INTO m_prd_ng_type (ng_type_id, ng_type_grp, name1, app_id, line_id)
+    values ('" . $param["ng_type_id"] . "', '" . $param["ng_type_grp"] . "', '" . $param["name1"] . "', '" . APP . "', '" . $param["line_id"] . "')";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       $return["status"] = true;
@@ -600,7 +600,7 @@ class Production {
 
   public function updateNGType($param) {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "UPDATE m_prd_ng_type SET ng_type_grp = '" . $param["ng_type_grp"] . "', name1 = '" . $param["name1"] . "' WHERE ng_type_id = '" . $param["ng_type_id"] . "' AND app_id = 'AISIN_ADN'";
+    $sql = "UPDATE m_prd_ng_type SET ng_type_grp = '" . $param["ng_type_grp"] . "', name1 = '" . $param["name1"] . "', line_id = '" . $param["line_id"] . "' WHERE ng_type_id = '" . $param["ng_type_id"] . "' AND app_id = '" . APP . "'";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       $return["status"] = true;
