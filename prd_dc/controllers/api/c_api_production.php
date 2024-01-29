@@ -329,7 +329,7 @@ if ($action == "api_get_qty3") {
             (select sum(stop_time) as planned_loss_time FROM t_prd_daily_stop s1 INNER JOIN m_prd_stop_reason_action b1 ON b1.srna_id = s1.stop_id AND b1.app_id = 'AISIN_PRD' WHERE s1.prd_dt = a.prd_dt AND s1.line_id = a.line_id AND b1.type2 = 'P'),
             (select sum(stop_time) as unplanned_loss_time FROM t_prd_daily_stop s2 INNER JOIN m_prd_stop_reason_action b2 ON b2.srna_id = s2.stop_id AND b2.app_id = 'AISIN_PRD' WHERE s2.prd_dt = a.prd_dt AND s2.line_id = a.line_id AND b2.type2 = 'U')
             from t_prd_daily_i a
-            inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM'
+            inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty IN ('DM','ECU')
             inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
             where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt'
             group by 1,2,3 UNION
