@@ -77,7 +77,30 @@ if ($action == "mach_stats") {
   }
 
   $ng = [];
+
+  $now = date("Y-m-d");
+  $jam_now = intval(date("H"));
+  $min_now = intval(date("i"));
+  $jam_end = str_pad($jam_now, 2, "0", STR_PAD_LEFT);
+
+  $query = "SELECT a.*, b.* from t_prd_daily_i a
+            inner join m_param b on a.shift = b.seq and b.pid = 'SHIFT'
+            WHERE a.line_id = '$line_id'
+            AND TO_CHAR(a.real_dt,'YYYY-MM-DD') = '$now'
+            AND TO_CHAR(TO_TIMESTAMP(a.real_dt||' '||a.time_start,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' ";
+
+  $stmt = $conn->prepare($query);
+  $matnr = null;
+  if ($stmt->execute() or die($stmt->errorInfo()[2])) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $matnr = $row["dies_id"];
+    }
+  }
+
   $query = "SELECT * FROM m_prd_ng_type WHERE app_id = 'AISIN_ADN' AND line_id = '$line_id' ";
+  if ($line_id == "E14") {
+    $query .= " AND fg_matnr = '$matnr'";
+  }
   $stmt = $conn->prepare($query);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

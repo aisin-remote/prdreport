@@ -181,7 +181,7 @@ class Production {
         $insertData[] = $row["cctime"];
         $insertData[] = $row["pln_qty"];
         $insertData[] = $row["prd_time"];
-        $insertData[] = date('Ymd', strtotime(date('Y-m-d') . '+' . $row["date_add"] . ' day'));
+        $insertData[] = date('Ymd', strtotime($row["prd_dt"] . '+' . $row["date_add"] . ' day'));
       }
 
       if (!empty($insertQuery)) {

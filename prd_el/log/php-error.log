@@ -1,2 +1,252 @@
 [29-Jan-2024 10:26:33 Asia/Jakarta] SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint "t_prd_daily_stop_pkey"
 DETAIL:  Key (line_id, prd_dt, shift, prd_seq, stop_seq)=(E11, 2024-01-29, 1, 200, 1) already exists. [INSERT INTO t_prd_daily_stop (line_id, prd_dt, shift, prd_seq, stop_seq, start_time, end_time, stop_time, qty_stc, stop_id,action_id, exe_empid, remarks ) VALUES ('E11', '2024-01-29', '1', '200', (select coalesce(max(stop_seq),0)+1 as stop_seq FROM t_prd_daily_stop where line_id = 'E11' AND prd_dt = TO_DATE('2024-01-29','YYYYMMDD') AND shift = '1' AND prd_seq = '200'), '07:05', '07:10', '5', '0', '1004', '', 'Array', 'trial'); ]
+[31-Jan-2024 00:51:47 Asia/Jakarta] SQLSTATE[22P02]: Invalid text representation: 7 ERROR:  invalid input syntax for type double precision: ""
+[31-Jan-2024 01:33:38 Asia/Jakarta] syntax error, unexpected token "}"
+[31-Jan-2024 01:33:39 Asia/Jakarta] syntax error, unexpected token "}"
+[31-Jan-2024 01:33:39 Asia/Jakarta] syntax error, unexpected token "}"
+[31-Jan-2024 01:33:40 Asia/Jakarta] syntax error, unexpected token "}"
+[31-Jan-2024 01:34:04 Asia/Jakarta] SQLSTATE[P0001]: Raise exception: 7 ERROR:  BILL OF MATERIAL NOT FOUND
+CONTEXT:  PL/pgSQL function f_auto_ng_gr() line 110 at RAISE
+SQL statement "INSERT INTO t_prd_daily_ng (line_id, prd_dt, shift, prd_seq, ng_seq, ng_type, ng_qty, crt_by, mblnr, mjahr) VALUES (new.line_id,var_prd_dt,var_shift,var_prd_seq,var_ng_seq,new.ng_type,new.qty,'AUTO',new.mblnr_gi,new.mjahr_gi)"
+PL/pgSQL function f_auto_inbound_prd() line 47 at SQL statement
+[31-Jan-2024 01:35:29 Asia/Jakarta] SQLSTATE[P0001]: Raise exception: 7 ERROR:  BILL OF MATERIAL NOT FOUND FOR MATERIAL <NULL>
+CONTEXT:  PL/pgSQL function f_auto_ng_gr() line 110 at RAISE
+SQL statement "INSERT INTO t_prd_daily_ng (line_id, prd_dt, shift, prd_seq, ng_seq, ng_type, ng_qty, crt_by, mblnr, mjahr) VALUES (new.line_id,var_prd_dt,var_shift,var_prd_seq,var_ng_seq,new.ng_type,new.qty,'AUTO',new.mblnr_gi,new.mjahr_gi)"
+PL/pgSQL function f_auto_inbound_prd() line 47 at SQL statement
+[31-Jan-2024 01:39:57 Asia/Jakarta] SQLSTATE[P0001]: Raise exception: 7 ERROR:  BILL OF MATERIAL NOT FOUND FOR MATERIAL <NULL>, LINE_ID E11, DATE 2024-01-30, TIME 01
+CONTEXT:  PL/pgSQL function f_auto_ng_gr() line 110 at RAISE
+SQL statement "INSERT INTO t_prd_daily_ng (line_id, prd_dt, shift, prd_seq, ng_seq, ng_type, ng_qty, crt_by, mblnr, mjahr) VALUES (new.line_id,var_prd_dt,var_shift,var_prd_seq,var_ng_seq,new.ng_type,new.qty,'AUTO',new.mblnr_gi,new.mjahr_gi)"
+PL/pgSQL function f_auto_inbound_prd() line 47 at SQL statement
+[31-Jan-2024 01:57:30 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:31 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:34 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:36 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:36 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:37 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:39 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:40 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:42 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:43 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:43 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:45 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:46 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:46 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:49 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:49 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:50 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:52 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:53 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:53 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:55 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:56 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:57:57 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:00 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:00 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:01 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:04 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:05 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:05 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:07 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:09 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:10 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:12 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:12 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:13 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:15 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:16 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:16 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:19 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:20 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:20 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:23 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:23 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:24 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:28 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:29 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:29 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:32 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:32 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:33 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:35 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:36 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:36 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:38 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:39 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:39 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:42 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:42 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:43 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:48 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:49 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:49 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:52 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:52 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:53 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:55 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:55 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:56 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:58 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:59 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:58:59 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:01 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:02 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:03 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:05 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:06 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:07 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:09 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:09 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:10 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:12 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:13 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:13 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:17 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:17 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:18 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:20 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:20 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:21 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:23 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:23 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:24 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:26 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:27 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:28 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:30 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:30 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:31 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:33 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:34 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:35 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:39 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:40 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:41 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:44 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:44 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:45 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:47 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:48 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:48 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:52 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:52 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:53 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:55 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:55 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:56 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:58 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:59 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 01:59:59 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:00 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:00 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:01 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:04 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:05 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:05 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:08 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:08 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:09 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:11 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:13 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:14 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:16 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:18 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:19 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:21 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:22 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:22 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:25 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:25 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:26 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:28 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:29 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:30 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:32 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:32 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:33 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:35 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:36 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:36 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:40 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:40 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:41 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:43 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:44 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:44 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:46 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:47 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:47 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:50 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:51 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:51 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:54 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:54 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:55 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:57 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:57 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:00:58 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:01:00 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:01:01 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:01:01 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:01:04 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:01:05 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:01:05 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:01:07 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:01:08 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:01:08 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:01:11 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:01:11 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:01:12 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:01:14 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:01:15 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:01:18 Asia/Jakarta] SQLSTATE[HY093]: Invalid parameter number: :shift
+[31-Jan-2024 02:03:02 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
+[31-Jan-2024 02:03:02 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
+[31-Jan-2024 02:03:03 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
+[31-Jan-2024 02:03:12 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
+[31-Jan-2024 02:03:13 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
+[31-Jan-2024 02:03:13 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
+[31-Jan-2024 02:03:16 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
+[31-Jan-2024 02:03:17 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
+[31-Jan-2024 02:03:17 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
+[31-Jan-2024 02:03:19 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
+[31-Jan-2024 02:03:20 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
+[31-Jan-2024 02:03:20 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
+[31-Jan-2024 02:03:22 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
+[31-Jan-2024 02:03:23 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
+[31-Jan-2024 02:03:23 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
+[31-Jan-2024 02:03:26 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
+[31-Jan-2024 02:03:26 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
+LINE 3:             where prd_dt, 'YYYYMMDD') =
+                                ^
