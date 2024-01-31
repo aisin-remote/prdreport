@@ -1,4 +1,5 @@
 <?php
+
 if ($action == "user") {
   $template["group"] = "Settings";
   $template["menu"] = "User";
@@ -136,6 +137,14 @@ if ($action == "user") {
         header("Location: ?action=" . $action . "&success=Data%20Saved");
       } else {
         header("Location: ?action=" . $action . "&id=" . $id . "&error=" . $save["message"]);
+      }
+    } if (isset($_GET["delete"])) {
+      $save = array();
+      $save = $class->delete($id);
+      if ($save["status"] == true) {
+        header("Location: ?action=" . $action . "&success=Data%20Deleted");
+      } else {
+        header("Location: ?action=" . $action . "&error=" . $save["message"]);
       }
     } else {
       $data["user_role"] = array();

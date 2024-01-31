@@ -250,3 +250,6 @@ LINE 3:             where prd_dt, 'YYYYMMDD') =
 [31-Jan-2024 02:03:26 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near ","
 LINE 3:             where prd_dt, 'YYYYMMDD') =
                                 ^
+[31-Jan-2024 14:33:35 Asia/Jakarta] SQLSTATE[42601]: Syntax error: 7 ERROR:  syntax error at or near "a"
+LINE 1: ...line_id = a.line_id WHERE a.app_id = 'AISIN_ADN'  a.line_id ...
+                                                             ^

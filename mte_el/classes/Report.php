@@ -22,7 +22,7 @@ class Report {
   public function getMonthlyProblemList($month) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT a.*, b.*, c.name1 as type_name, d.name1 as sctn_name, e.name1 as dept_name, f.name1 as time_name, g.name1 as stop_name, STRING_AGG(i.name1, ', ') as rclas_list, STRING_AGG(j.name1, ', ') as line_list, STRING_AGG(k.name1, ', ') as pic_list, l.name1 as handle_name, m.name1 as resp_name, n.name1 as kprev_name, TO_CHAR(b.dt_recv, 'DD-MM-YYYY HH24:MI:SS') as dt_recv, TO_CHAR(b.dt_rprs, 'HH24:MI') as dt_rprs, TO_CHAR(b.dt_rprf, 'HH24:MI') as dt_rprf, o.name1 as dom_name,
+    $sql = "SELECT a.*, b.*, c.name1 as type_name, d.name1 as sctn_name, e.name1 as dept_name, f.name1 as time_name, g.name1 as stop_name, STRING_AGG(i.name1, ', ') as rclas_list, STRING_AGG(j.name1, ', ') as line_list, STRING_AGG(k.name1, ', ') as pic_list, l.name1 as handle_name, m.name1 as resp_name, n.name1 as kprev_name, TO_CHAR(b.dt_recv, 'DD-MM-YYYY HH24:MI:SS') as dt_recv, b.dt_rprs, TO_CHAR(b.dt_rprs, 'HH24:MI') as tm_rprs, b.dt_rprf, TO_CHAR(b.dt_rprf, 'HH24:MI') as tm_rprf, o.name1 as dom_name,
     (select string_agg(name1, ', ') from emte.t_rpr_act_spr where act_id = b.act_id) as part_name,
     (select string_agg(ty_new, ', ') from emte.t_rpr_act_spr where act_id = b.act_id) as part_stats,
     (select string_agg(qty::varchar, ', ') from emte.t_rpr_act_spr where act_id = b.act_id) as part_qty,
@@ -54,21 +54,27 @@ class Report {
         $row["numbers_week"] = ceil(date("j", strtotime($row["prob_dt"])) / 7);
 
         //Hitung diff menit & jam
-        $start_time = $row["dt_rprs"];
-        $end_time = $row["dt_rprf"];
+        $start_time = strtotime($row["dt_rprs"]);
+        $end_time = strtotime($row["dt_rprf"]);
 
-        list($start_minutes, $start_seconds) = explode(":", $start_time);
-        list($end_minutes, $end_seconds) = explode(":", $end_time);
+//        list($start_minutes, $start_seconds) = explode(":", $start_time);
+//        list($end_minutes, $end_seconds) = explode(":", $end_time);
+//
+//        $start_total_seconds = (intval($start_minutes) * 60) + $start_seconds;
+//        $end_total_seconds = (intval($end_minutes) * 60) + $end_seconds;
+//        $time_difference = $end_total_seconds - $start_total_seconds;
+//
+//        $minutes = floor($time_difference / 60);
+//        $seconds = $time_difference % 60;
+//        $result_time = sprintf("%02d:%02d", $minutes, $seconds);
+        $time_difference = ($end_time - $start_time) / 60;
 
-        $start_total_seconds = (intval($start_minutes) * 60) + $start_seconds;
-        $end_total_seconds = (intval($end_minutes) * 60) + $end_seconds;
-        $time_difference = $end_total_seconds - $start_total_seconds;
-
-        $minutes = floor($time_difference / 60);
-        $seconds = $time_difference % 60;
-
-        $result_time = sprintf("%02d:%02d", $minutes, $seconds);
-
+        $difference = $end_time - $start_time;
+        $years = abs(floor($difference / 31536000));
+        $days = abs(floor(($difference - ($years * 31536000)) / 86400));
+        $hours = abs(floor($difference / 3600));
+        $mins = abs(floor(($difference - ($years * 31536000) - ($days * 86400) - ($hours * 3600)) / 60)); #floor($difference / 60);
+        $result_time = $hours . ":" . $mins;
         $row["diff_minutes"] = $time_difference;
         $row["diff_format"] = $result_time;
 

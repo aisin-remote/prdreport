@@ -552,9 +552,12 @@ class Production {
     return $return;
   }
 
-  public function getNGTypeList() {
+  public function getNGTypeList($line_id = null) {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, b.name1 as line_name FROM m_prd_ng_type a LEFT JOIN m_prd_line b ON b.line_id = a.line_id WHERE a.app_id = '" . APP . "' ";
+    if (!empty($line_id)) {
+      $sql .= " AND a.line_id = '$line_id' ";
+    }
     $stmt = $conn->prepare($sql);
     if ($stmt->execute() or die($stmt->errorInfo()[2])) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

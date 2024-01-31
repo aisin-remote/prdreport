@@ -368,4 +368,23 @@ class User {
     }
     return $return;
   }
+
+  public function delete($usrid) {
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $conn->setAttribute(PDO::ATTR_EMULATE_PREPARES, 1);
+    $sql = "DELETE FROM m_user WHERE usrid = '$usrid';"
+            . "DELETE FROM m_user_role WHERE usrid = '$usrid' AND app_id = '" . APP . "';";
+    $stmt = $conn->prepare($sql);
+    try {
+      $stmt->execute();
+      $return["status"] = true;
+    } catch (Exception $ex) {
+      $return["status"] = false;
+      $error = $ex->getMessage();
+      $return["message"] = trim(str_replace("\n", " ", $error));
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
 }
