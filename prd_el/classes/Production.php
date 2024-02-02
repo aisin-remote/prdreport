@@ -585,8 +585,8 @@ class Production {
 
   public function insertNGType($param) {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "INSERT INTO m_prd_ng_type (ng_type_id, ng_type_grp, name1, app_id, line_id)
-    values ('" . $param["ng_type_id"] . "', '" . $param["ng_type_grp"] . "', '" . $param["name1"] . "', '" . APP . "', '" . $param["line_id"] . "')";
+    $sql = "INSERT INTO m_prd_ng_type (ng_type_id, ng_type_grp, name1, app_id, line_id, ng_matnr, fg_matnr)
+    values ('" . $param["ng_type_id"] . "', '" . $param["ng_type_grp"] . "', '" . $param["name1"] . "', '" . APP . "', '" . $param["line_id"] . "', '" . $param["ng_matnr"] . "', '" . $param["fg_matnr"] . "')";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       $return["status"] = true;
@@ -603,7 +603,7 @@ class Production {
 
   public function updateNGType($param) {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "UPDATE m_prd_ng_type SET ng_type_grp = '" . $param["ng_type_grp"] . "', name1 = '" . $param["name1"] . "', line_id = '" . $param["line_id"] . "' WHERE ng_type_id = '" . $param["ng_type_id"] . "' AND app_id = '" . APP . "'";
+    $sql = "UPDATE m_prd_ng_type SET ng_type_grp = '" . $param["ng_type_grp"] . "', name1 = '" . $param["name1"] . "', line_id = '" . $param["line_id"] . "', ng_matnr = '" . $param["ng_matnr"] . "', fg_matnr = '" . $param["fg_matnr"] . "' WHERE ng_type_id = '" . $param["ng_type_id"] . "' AND app_id = '" . APP . "'";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       $return["status"] = true;

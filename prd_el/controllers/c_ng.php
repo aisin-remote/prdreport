@@ -4,6 +4,7 @@ if ($action == "ng") {
   $template["group"] = "Master Data";
   $template["menu"] = "NG";
   $ng = new Production();
+  $material = new Material();
 
   if (isset($_GET["id"])) {
     $id = $_GET["id"];
@@ -27,6 +28,8 @@ if ($action == "ng") {
     } else {
       $data["data"] = $ng->getNGType($id);
       $data["list_line"] = $ng->getListLine();
+      $data["mat_fg"] = $material->getListByType("FIN");
+      $data["mat_ng"] = $material->getListByType("BYP");
       require(TEMPLATE_PATH . "/t_ng_edit.php");
     }
   } else {

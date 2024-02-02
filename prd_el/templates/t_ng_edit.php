@@ -88,6 +88,46 @@ and open the template in the editor.
                       </div>
 
                       <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Part No. NG.</label>
+                        <div class="col-lg-4 col-md-5 col-sm-12">
+                          <select id="ng_matnr" name="ng_matnr" class="select2 form-control" data-live-search="true">
+                            <option value="">Please select Part No NG.</option>
+                            <?php
+                            if (!empty($data["mat_ng"])) {
+                              foreach ($data["mat_ng"] as $row) {
+                                $selected = "";
+                                if ($row["matnr"] == $data["data"]["ng_matnr"]) {
+                                  $selected = "selected";
+                                }
+                                echo '<option ' . $selected . ' value="' . $row["matnr"] . '">' . $row["matnr"] . ' - ' . $row["name1"] . '</option>';
+                              }
+                            }
+                            ?>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Part No. FG.</label>
+                        <div class="col-lg-4 col-md-5 col-sm-12">
+                          <select id="fg_matnr" name="fg_matnr" class="select2 form-control" data-live-search="true">
+                            <option value="">Please select Part No FG.</option>
+                            <?php
+                            if (!empty($data["mat_fg"])) {
+                              foreach ($data["mat_fg"] as $row) {
+                                $selected = "";
+                                if ($row["matnr"] == $data["data"]["fg_matnr"]) {
+                                  $selected = "selected";
+                                }
+                                echo '<option ' . $selected . ' value="' . $row["matnr"] . '">' . $row["matnr"] . ' - ' . $row["name1"] . '</option>';
+                              }
+                            }
+                            ?>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Description</label>
                         <div class="col-lg-6 col-md-5 col-sm-12">
                           <input type="text" name="name1" class="form-control" maxlength="100"

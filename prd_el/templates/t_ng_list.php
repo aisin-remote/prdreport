@@ -76,6 +76,8 @@ and open the template in the editor.
                             <th class="align-middle">Line</th>
                             <th class="align-middle">Group</th>
                             <th class="align-middle">Description</th>
+                            <th class="align-middle">Part No NG.</th>
+                            <th class="align-middle">Part No FG.</th>
                             <th class="text-center align-middle">Action</th>
                           </tr>
                         </thead>
@@ -88,6 +90,8 @@ and open the template in the editor.
                               . "<td class='align-middle'>" . $list["line_name"] . "</td>"
                               . "<td class='align-middle'>" . $list["ng_type_grp"] . "</td>"
                               . "<td class='align-middle'>" . $list["name1"] . "</td>"
+                              . "<td class='align-middle'>" . $list["ng_matnr"] . "</td>"
+                              . "<td class='align-middle'>" . $list["fg_matnr"] . "</td>"
                               . "<td class='text-center'>"
                               . "<a href='?action=$action&id=" . $list["ng_type_id"] . "' class='btn btn-outline-dark btn-xs text-center mb-1'><i class='material-icons'>edit</i> edit</a>"
                               . "</td>"
@@ -130,7 +134,15 @@ and open the template in the editor.
               exportOptions: {
                 columns: [0, 1, 2, 3]
               }
-            }, ]
+            },
+            {
+              className: 'btn btn-primary btn-sm',
+              text: '<i class="material-icons">add</i> New',
+              action: function () {
+                window.location.href = "?action=<?php echo $action ?>&id=0";
+              }
+            }
+          ]
         });
       });
     </script>
