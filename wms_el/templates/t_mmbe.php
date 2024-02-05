@@ -184,8 +184,17 @@ and open the template in the editor.
                   <div class="col-lg-10 col-md-9 col-sm-12">
                     <select name="type" class="form-control modal_select2" id="type">
                       <option value="">Please Select Type</option>
-                      <option value="RAW" <?= ($type == "RAW") ? "selected" : "" ?>>RAW</option>
-                      <option value="FIN" <?= ($type == "FIN") ? "selected" : "" ?>>Finish Goods</option>
+                      <?php
+                      if (!empty($data["mtarts"])) {
+                        foreach ($data["mtarts"] as $grp) {
+                          if ($grp["mtart"] == $type) {
+                            echo "<option value='" . $grp["mtart"] . "' selected>" . $grp["mtart"] . " - " . $grp["name1"] . "</option>";
+                          } else {
+                            echo "<option value='" . $grp["mtart"] . "'>" . $grp["mtart"] . " - " . $grp["name1"] . "</option>";
+                          }
+                        }
+                      }
+                      ?>
                     </select>
                   </div>
                 </div>
