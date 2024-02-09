@@ -19,7 +19,7 @@ and open the template in the editor.
       <?php include "common/t_nav_left.php"; ?>
       <div id="layoutSidenav_content">
         <main>
-          <div class="container-fluid mt-2 bg-white" id="fs">
+          <div class="container-fluid bg-white" id="fs">
             <div class="row mt-1">
               <div class="col-3">
                 <a id="logo" class="navbar-brand mb-3" href="mte_dc"><img src="media/images/logo.svg"
@@ -36,6 +36,27 @@ and open the template in the editor.
                   <button id="close-fs" type="button" class="btn btn-link" onclick="closeFullscreen()"><i
                       class="material-icons text-24px">fullscreen_exit</i></button>
                 </div>
+              </div>
+            </div>
+            <div class="row border-bottom">
+              <div class="col-12">
+                <table class="table mb-0">
+                  <tr>
+                    <td class="text-center"><label class="col-form-label"><b>Tahun</b></label></td>
+                    <td>
+                      <select class="select2 form-control" id="tahun" name="tahun">
+                        <?php
+                        $this_year = date("Y");
+                        $two_year_before = $this_year - 2;
+                        for ($this_year; $this_year >= $two_year_before; $this_year--) {
+                          echo "<option value='$this_year'>$this_year</option>";
+                        }
+                        ?>
+                      </select>
+                    </td>
+                    <td>&nbsp;</td>
+                  </tr>
+                </table>
               </div>
             </div>
             <div class="row">
@@ -224,76 +245,76 @@ and open the template in the editor.
                     });
                     function updateDashboard() {
                       $.getJSON(
-                        "?action=api_dashboard",
-                        {device_id: '<?= $_SERVER["REMOTE_ADDR"] ?>'},
-                        function (data) {
-                          var append_data = "";
-                          if (data.shown_spart) {
-                            $.each(data.shown_spart, function (index, value) {
-                              append_data += '<div class="col-md-4 col-xl-3">'
-                                + '<div class="card ' + value.color + ' order-card">'
-                                + '<div class="card-block mb-0 py-3">'
-                                + '<h6 class="m-b-20">' + value.name1 + '<br>' + value.part_type + '</h6>'
-                                + '<h2 class="text-right text-nowrap text-truncate"><i class="material-icons f-left">inventory_2</i><span>' + value.stock + '</span></h2>'
-                                + '<p class="mb-0">Minimum Stock<span class="f-right">' + value.min_stock + '</span></p>'
-                                + '</div>'
-                                + '</div>'
-                                + '</div>';
-                            });
-                          }
-                          $("#stock_dashboard").html(append_data);
-                          var data_chart1 = data.data_chart1;
-                          var chart1_series = [];
-                          var chart1_labels = [];
-                          if (data_chart1.length > 0) {
-                            $.each(data_chart1, function (index, value) {
-                              chart1_series.push(value.cnt);
-                              chart1_labels.push(value.name1);
-                            });
-                          }
-                          chart1.updateOptions({
-                            series: chart1_series,
-                            labels: chart1_labels
-                          });
+                              "?action=api_dashboard",
+                              {device_id: '<?= $_SERVER["REMOTE_ADDR"] ?>', tahun: $("#tahun").val()},
+                              function (data) {
+                                var append_data = "";
+                                if (data.shown_spart) {
+                                  $.each(data.shown_spart, function (index, value) {
+                                    append_data += '<div class="col-md-4 col-xl-3">'
+                                            + '<div class="card ' + value.color + ' order-card">'
+                                            + '<div class="card-block mb-0 py-3">'
+                                            + '<h6 class="m-b-20">' + value.name1 + '<br>' + value.part_type + '</h6>'
+                                            + '<h2 class="text-right text-nowrap text-truncate"><i class="material-icons f-left">inventory_2</i><span>' + value.stock + '</span></h2>'
+                                            + '<p class="mb-0">Minimum Stock<span class="f-right">' + value.min_stock + '</span></p>'
+                                            + '</div>'
+                                            + '</div>'
+                                            + '</div>';
+                                  });
+                                }
+                                $("#stock_dashboard").html(append_data);
+                                var data_chart1 = data.data_chart1;
+                                var chart1_series = [];
+                                var chart1_labels = [];
+                                if (data_chart1.length > 0) {
+                                  $.each(data_chart1, function (index, value) {
+                                    chart1_series.push(value.cnt);
+                                    chart1_labels.push(value.name1);
+                                  });
+                                }
+                                chart1.updateOptions({
+                                  series: chart1_series,
+                                  labels: chart1_labels
+                                });
 
-                          var data_chart2 = data.data_chart2;
-                          var chart2_series = [];
-                          var chart2_labels = [];
-                          if (data_chart2.length > 0) {
-                            $.each(data_chart2, function (index, value) {
-                              chart2_series.push(value.series);
-                              chart2_labels.push(value.labels);
-                            });
-                          }
-                          chart2.updateOptions({
-                            series: chart2_series,
-                            labels: chart2_labels
-                          });
+                                var data_chart2 = data.data_chart2;
+                                var chart2_series = [];
+                                var chart2_labels = [];
+                                if (data_chart2.length > 0) {
+                                  $.each(data_chart2, function (index, value) {
+                                    chart2_series.push(value.series);
+                                    chart2_labels.push(value.labels);
+                                  });
+                                }
+                                chart2.updateOptions({
+                                  series: chart2_series,
+                                  labels: chart2_labels
+                                });
 
-                          var data_chart3 = data.data_chart3;
-                          var chart_3_menit = [];
-                          var chart_3_freq = [];
-                          var chart_3_labels = [];
-                          if (data_chart3.length > 0) {
-                            $.each(data_chart3, function (index, value) {
-                              chart_3_menit.push(value.menit);
-                              chart_3_freq.push(value.freq);
-                              chart_3_labels.push(value.name1);
-                            });
-                          }
-                          chart3.updateOptions({
-                            series: [{
-                                name: 'Minutes',
-                                type: 'column',
-                                data: chart_3_menit
-                              }, {
-                                name: 'Frequency',
-                                type: 'line',
-                                data: chart_3_freq
-                              }],
-                            labels: chart_3_labels
-                          });
-                        });
+                                var data_chart3 = data.data_chart3;
+                                var chart_3_menit = [];
+                                var chart_3_freq = [];
+                                var chart_3_labels = [];
+                                if (data_chart3.length > 0) {
+                                  $.each(data_chart3, function (index, value) {
+                                    chart_3_menit.push(value.menit);
+                                    chart_3_freq.push(value.freq);
+                                    chart_3_labels.push(value.name1);
+                                  });
+                                }
+                                chart3.updateOptions({
+                                  series: [{
+                                      name: 'Minutes',
+                                      type: 'column',
+                                      data: chart_3_menit
+                                    }, {
+                                      name: 'Frequency',
+                                      type: 'line',
+                                      data: chart_3_freq
+                                    }],
+                                  labels: chart_3_labels
+                                });
+                              });
                     }
 
                     var div = document.querySelector('#title');

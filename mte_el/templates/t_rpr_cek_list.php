@@ -53,24 +53,24 @@ and open the template in the editor.
                   <div class="card-body">
                     <!-- Edit Here -->
                     <div class="table-responsive">
-                      <table class="table" id="data-table-x">
+                      <table class="table table-sm" id="data-table-x">
                         <thead class="bg-light text-uppercase">
                           <tr>
-                            <th>ID</th>
-                            <th>Kriteria</th>
-                            <th>Section</th>
-                            <th>Waktu Terjadinya Kerusakan</th>
-                            <th>Waktu Request Repair</th>
-                            <th>Sign Approve MTE</th>
-                            <th>Foto Approve MTE</th>
-                            <th>Sign PRD</th>
-                            <th>Foto PRD</th>
-                            <th>Sign QA</th>
-                            <th>Foto QA</th>
-                            <th>Sign MTE</th>
-                            <th>Foto MTE</th>
-                            <th>Status</th>
-                            <th class='text-center'>Check Sign</th>
+                            <th class='text-nowrap'>ID</th>
+                            <th class='text-nowrap'>Kriteria</th>
+                            <th class='text-nowrap'>Section</th>
+                            <th class='text-nowrap'>Waktu Terjadinya Kerusakan</th>
+                            <th class='text-nowrap'>Waktu Request Repair</th>
+                            <th class='text-nowrap'>Sign Approve MTE</th>
+                            <th class='text-nowrap'>Foto Approve MTE</th>
+                            <th class='text-nowrap'>Sign PRD</th>
+                            <th class='text-nowrap'>Foto PRD</th>
+                            <th class='text-nowrap'>Sign QA</th>
+                            <th class='text-nowrap'>Foto QA</th>
+                            <th class='text-nowrap'>Sign MTE</th>
+                            <th class='text-nowrap'>Foto MTE</th>
+                            <th class='text-nowrap'>Status</th>
+                            <th class='text-nowrap text-center'>Check Sign</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -89,21 +89,21 @@ and open the template in the editor.
                                 $img_apr_mte = (!empty($list["emp_jp_img"])) ? "<a class='view_img btn btn-outline-primary btn-xs text-nowrap' href='" . $list["emp_jp_img"] . "'>View Foto</a>" : "";
 
                                 echo "<tr>"
-                                . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["req_id"] . "</u></a></td>"
-                                . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["type1_tx"] . "</u></a></td>"
-                                . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["sctn1_tx"] . "</u></a></td>"
-                                . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["prob_dt"] . "</u></a></td>"
-                                . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["req_dt"] . "</u></a></td>"
-                                . "<td class='text-center'>" . $sign_apr_mte . "</td>"
-                                . "<td class='text-center'>" . $img_apr_mte . "</td>"
-                                . "<td class='text-center'>" . $sign_prd . "</td>"
-                                . "<td class='text-center'>" . $img_prd . "</td>"
-                                . "<td class='text-center'>" . $sign_qas . "</td>"
-                                . "<td class='text-center'>" . $img_qas . "</td>"
-                                . "<td class='text-center'>" . $sign_mte . "</td>"
-                                . "<td class='text-center'>" . $img_mte . "</td>"
-                                . "<td>" . $list["stats_tx"] . "</td>"
-                                . "<td class='text-center'>" . $btn_cek . "</td>"
+                                . "<td class='text-nowrap'><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["req_id"] . "</u></a></td>"
+                                . "<td class='text-nowrap'><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["type1_tx"] . "</u></a></td>"
+                                . "<td class='text-nowrap'><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["sctn1_tx"] . "</u></a></td>"
+                                . "<td class='text-nowrap'><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["prob_dt"] . "</u></a></td>"
+                                . "<td class='text-nowrap'><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["req_dt"] . "</u></a></td>"
+                                . "<td class='text-nowrap text-center'>" . $sign_apr_mte . "</td>"
+                                . "<td class='text-nowrap text-center'>" . $img_apr_mte . "</td>"
+                                . "<td class='text-nowrap text-center'>" . $sign_prd . "</td>"
+                                . "<td class='text-nowrap text-center'>" . $img_prd . "</td>"
+                                . "<td class='text-nowrap text-center'>" . $sign_qas . "</td>"
+                                . "<td class='text-nowrap text-center'>" . $img_qas . "</td>"
+                                . "<td class='text-nowrap text-center'>" . $sign_mte . "</td>"
+                                . "<td class='text-nowrap text-center'>" . $img_mte . "</td>"
+                                . "<td class='text-nowrap'>" . $list["stats_tx"] . "</td>"
+                                . "<td class='text-nowrap text-center'>" . $btn_cek . "</td>"
                                 . "</tr>";
                               }
                             }
@@ -252,8 +252,8 @@ and open the template in the editor.
                       [0, 'desc']
                     ],
                     dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
-                      "<'row'<'col-sm-12'tr>>" +
-                      "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+                            "<'row'<'col-sm-12'tr>>" +
+                            "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
                     buttons: [{
                         extend: 'excel',
                         title: "master_menu",

@@ -51,15 +51,15 @@ and open the template in the editor.
                 <div class="card">
                   <div class="card-body">
                     <!-- Edit Here -->
-                    <table class="table" id="data-table-x">
+                    <table class="table table-sm" id="data-table-x">
                       <thead class="bg-light text-uppercase">
                         <tr>
-                          <th>ID</th>
-                          <th>Kriteria</th>
-                          <th>Section</th>
-                          <th>Waktu Terjadinya Kerusakan</th>
-                          <th>Waktu Request Repair</th>
-                          <th>Status</th>
+                          <th class='text-nowrap'>ID</th>
+                          <th class='text-nowrap'>Kriteria</th>
+                          <th class='text-nowrap'>Section</th>
+                          <th class='text-nowrap'>Waktu Terjadinya Kerusakan</th>
+                          <th class='text-nowrap'>Waktu Request Repair</th>
+                          <th class='text-nowrap'>Status</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -67,12 +67,12 @@ and open the template in the editor.
                         if (!empty($data["list"])) {
                           foreach ($data["list"] as $list) {
                             echo "<tr>"
-                            . "<td><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["req_id"] . "</u></a></td>"
-                            . "<td>" . $list["type1_tx"] . "</td>"
-                            . "<td>" . $list["sctn1_tx"] . "</td>"
-                            . "<td>" . $list["prob_dt"] . "</td>"
-                            . "<td>" . $list["req_dt"] . "</td>"
-                            . "<td>" . $list["stats_tx"] . "</td>"
+                            . "<td class='text-nowrap'><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["req_id"] . "</u></a></td>"
+                            . "<td class='text-nowrap'>" . $list["type1_tx"] . "</td>"
+                            . "<td class='text-nowrap'>" . $list["sctn1_tx"] . "</td>"
+                            . "<td class='text-nowrap'>" . $list["prob_dt"] . "</td>"
+                            . "<td class='text-nowrap'>" . $list["req_dt"] . "</td>"
+                            . "<td class='text-nowrap'>" . $list["stats_tx"] . "</td>"
                             . "</tr>";
                           }
                         }
@@ -175,8 +175,8 @@ and open the template in the editor.
             [0, 'desc']
           ],
           dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
-            "<'row'<'col-sm-12'tr>>" +
-            "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+                  "<'row'<'col-sm-12'tr>>" +
+                  "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
           buttons: [{
               extend: 'excel',
               title: "master_menu",
