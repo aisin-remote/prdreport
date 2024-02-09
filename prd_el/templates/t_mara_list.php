@@ -9,7 +9,7 @@ and open the template in the editor.
     <?php include "common/t_css.php"; ?>
     <link href="vendors/ega/css/styles.css" rel="stylesheet" type="text/css"/>
   </head>
-  <body>		
+  <body>
     <?php include "common/t_nav_top.php"; ?>
     <div id="layoutSidenav">
       <?php include "common/t_nav_left.php"; ?>
@@ -20,20 +20,20 @@ and open the template in the editor.
               <li class="breadcrumb-item"><?php echo $template["group"]; ?></li>
               <li class="breadcrumb-item active"><?php echo $template["menu"]; ?></li>
             </ol>
-            <?php 
-            if(isset($_GET["success"])) {
+            <?php
+            if (isset($_GET["success"])) {
               echo '<div class="alert alert-success" alert-dismissible fade show" role="alert">
-                      '.$_GET["success"].'
+                      ' . $_GET["success"] . '
                       <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                       </button>
                     </div>';
             }
             ?>
-            <?php 
-            if(isset($_GET["error"])) {
+            <?php
+            if (isset($_GET["error"])) {
               echo '<div class="alert alert-danger" alert-dismissible fade show" role="alert">
-                      '.$_GET["error"].'
+                      ' . $_GET["error"] . '
                       <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                       </button>
@@ -47,7 +47,7 @@ and open the template in the editor.
                     <div class="row">
                       <div class="col-lg-6 col-sm-12">
                         <!-- filter placement -->
-                        
+
                       </div>
                       <div class="col-lg-6 col-sm-12">
                         <div class="d-flex justify-content-end">
@@ -58,7 +58,7 @@ and open the template in the editor.
                     </div>
                   </div>
                 </div>
-              </div>              
+              </div>
             </div>
             <div class="row">
               <div class="col-12">
@@ -81,20 +81,20 @@ and open the template in the editor.
                         </tr>
                       </thead>
                       <tbody>
-                        <?php 
-                        if(!empty($data["list"])) {
-                          foreach($data["list"] as $list) {
+                        <?php
+                        if (!empty($data["list"])) {
+                          foreach ($data["list"] as $list) {
                             echo "<tr>"
-                            . "<td>".$list["mtart"]." - ".$list["mat_type"]."</td>"
-                            . "<td>".$list["matkl"]." - ".$list["mat_group"]."</td>"
-                            . "<td>".$list["matnr"]."</td>"
-                            . "<td>".$list["ematn"]."</td>"
-                            . "<td>".$list["name1"]."</td>"                                 
-                            . "<td>".$list["backno"]."</td>"                                 
-                            . "<td>".$list["meins"]."</td>"                                
-                            . "<td class='text-center'>".$list["cctime"]."</td>"
-                            . "<td class='text-center'><a href='?action=$action&id=".$list["matnr"]."' class='btn btn-outline-secondary btn-xs'><i class='material-icons'>edit</i></a></td>"
-                            . "<td class='text-center'><a href='?action=$action&id=".$list["matnr"]."&delete=true' class='btn btn-outline-danger btn-xs'><i class='material-icons'>delete</i></a></td>"
+                            . "<td>" . $list["mtart"] . " - " . $list["mat_type"] . "</td>"
+                            . "<td>" . $list["matkl"] . " - " . $list["mat_group"] . "</td>"
+                            . "<td>" . $list["matnr"] . "</td>"
+                            . "<td>" . $list["ematn"] . "</td>"
+                            . "<td>" . $list["name1"] . "</td>"
+                            . "<td>" . $list["backno"] . "</td>"
+                            . "<td>" . $list["meins"] . "</td>"
+                            . "<td class='text-center'>" . $list["cctime"] . "</td>"
+                            . "<td class='text-center'><a href='?action=$action&id=" . $list["matnr"] . "' class='btn btn-outline-secondary btn-xs'><i class='material-icons'>edit</i></a></td>"
+                            . "<td class='text-center'><a href='?action=$action&id=" . $list["matnr"] . "&delete=true' class='btn btn-outline-danger btn-xs'><i class='material-icons'>delete</i></a></td>"
                             . "</tr>";
                           }
                         }
@@ -103,10 +103,10 @@ and open the template in the editor.
                     </table>
                   </div>
                 </div>
-              </div>              
+              </div>
             </div>
             <div class="row">
-              
+
             </div>
           </div>
         </main>
@@ -124,7 +124,7 @@ and open the template in the editor.
               </button>
             </div>
             <div class="modal-body">
-              <a href="media/template/template_material.xlsx">Download Template</a>
+              <a href="?action=<?= $action ?>&download_template=true">Download Template</a>
               <div class="input-group mb-3">
                 <div class="custom-file">
                   <input type="file" class="custom-file-input" id="excel" name="excel" accept=".xls, .xlsx">
@@ -150,28 +150,28 @@ and open the template in the editor.
             [0, 'desc']
           ],
           dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
-            "<'row'<'col-sm-12'tr>>" +
-            "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+                  "<'row'<'col-sm-12'tr>>" +
+                  "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
           buttons: [{
-            extend: 'excel',
-            title: "Material Master",
-            className: 'btn btn-pale-green btn-sm',
-            text: '<i class="material-icons">download</i>Download Excel',
-            exportOptions: {
-              columns: [0, 1, 2, 3, 4, 5]
-            }
-          },{
-            className: 'btn btn-outline-success btn-sm',
-            text: '<i class="material-icons">upload_file</i> Upload by Excel',
-            action: function() {
-              $('#modal_upload').modal("show");
+              extend: 'excel',
+              title: "Material Master",
+              className: 'btn btn-pale-green btn-sm',
+              text: '<i class="material-icons">download</i>Download Excel',
+              exportOptions: {
+                columns: [0, 1, 2, 3, 4, 5]
+              }
+            }, {
+              className: 'btn btn-outline-success btn-sm',
+              text: '<i class="material-icons">upload_file</i> Upload by Excel',
+              action: function () {
+                $('#modal_upload').modal("show");
 
-            }
-          } ]
+              }
+            }]
         });
       });
-      
-      $('input[type="file"]').change(function(e) {
+
+      $('input[type="file"]').change(function (e) {
         var fileName = e.target.files[0].name;
         $('.custom-file-label').html(fileName);
       });

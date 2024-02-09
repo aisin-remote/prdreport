@@ -57,6 +57,8 @@ class MaterialDocument {
       $sql .= " AND i.lifnr is not null ";
     }
 
+    $sql .= " ORDER BY a.crt_dt ASC";
+
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -96,7 +98,8 @@ class MaterialDocument {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "INSERT INTO wms.t_mseg (mblnr,mjahr,mblpo,matnr,bwart,shkzg,menge,werks,lgort,charg,ebeln,aufnr, vbeln, lifnr) "
-            . "VALUES (:mblnr,:mjahr,:mblpo,:matnr,:bwart,:shkzg,:menge,:werks,:lgort,:charg,:ebeln,:aufnr, '" . $param["vbeln"] . "','" . $param["lifnr"] . "')";
+            . "VALUES (:mblnr,:mjahr,:mblpo,:matnr,:bwart,:shkzg,:menge,:werks,:lgort,:charg,:ebeln,:aufnr, '" . $param[
+            "vbeln"] . "','" . $param["lifnr"] . "')";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":mblnr", $param["mblnr"], PDO::PARAM_STR);
     $stmt->bindValue(":mjahr", $param["mjahr"], PDO::PARAM_STR);
@@ -170,7 +173,15 @@ class MaterialDocument {
   public function isReversed($mblnr, $mjahr) {
     $return = 0;
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT count(*) as cnt FROM wms.t_mkpf WHERE xblnr = '$mblnr' AND mjahr = '$mjahr'";
+    $sql = "SELECT count(*) as cnt FROM wms.t_mkpf WHERE xblnr = '$mblnr' AND mjahr = '$mjahr
+
+
+
+
+
+
+
+     '";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

@@ -129,7 +129,7 @@ and open the template in the editor.
               </button>
             </div>
             <div class="modal-body">
-              <a href="media/template/template-bom.xls">Download Template</a>
+              <a href="?action=<?= $action ?>&download_template=true">Download Template</a>
               <div class="input-group mb-3">
                 <div class="custom-file">
                   <input type="file" class="custom-file-input" id="excel" name="excel" accept=".xls, .xlsx">

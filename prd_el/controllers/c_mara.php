@@ -81,6 +81,7 @@ if ($action == "mara") {
           $param["name1"] = trim($row["E"]);
           $param["meins"] = trim($row["F"]);
           $param["cctime"] = trim($row["G"]);
+          $param["lgort"] = trim($row["H"]);
           $param["crt_by"] = $_SESSION[LOGIN_SESSION];
           $param["chg_by"] = $_SESSION[LOGIN_SESSION];
 
@@ -102,6 +103,53 @@ if ($action == "mara") {
     }
     $message = "Upload Complete [$success] data success, [$fail] data failed, [$processed] data processed";
     header("Location: ?action=" . $action . "&success=$message");
+  } else if ($_GET["download_template"]) {
+    require_once 'vendor/autoload.php';
+    $spreadsheet = new PhpOffice\PhpSpreadsheet\Spreadsheet();
+    $spreadsheet->getActiveSheet()->setCellValue('A1', "Material Type");
+    $spreadsheet->getActiveSheet()->setCellValue('B1', "Material Group");
+    $spreadsheet->getActiveSheet()->setCellValue('C1', "Material Number");
+    $spreadsheet->getActiveSheet()->setCellValue('D1', "Back Number");
+    $spreadsheet->getActiveSheet()->setCellValue('E1', "Material Description");
+    $spreadsheet->getActiveSheet()->setCellValue('F1', "Unit of Measure");
+    $spreadsheet->getActiveSheet()->setCellValue('G1', "Cycle Time");
+    $spreadsheet->getActiveSheet()->setCellValue('H1', "Default Location");
+    $data_header = $class->getListMara();
+    if (!empty($data_header)) {
+      $exc_row = 2;
+      foreach ($data_header as $dt) {
+        $spreadsheet->getActiveSheet()->setCellValue('A' . $exc_row, $dt["mtart"]);
+        $spreadsheet->getActiveSheet()->setCellValue('B' . $exc_row, $dt["matkl"]);
+        $spreadsheet->getActiveSheet()->setCellValue('C' . $exc_row, $dt["matnr"]);
+        $spreadsheet->getActiveSheet()->setCellValue('D' . $exc_row, $dt["backno"]);
+        $spreadsheet->getActiveSheet()->setCellValue('E' . $exc_row, $dt["name1"]);
+        $spreadsheet->getActiveSheet()->setCellValue('F' . $exc_row, $dt["meins"]);
+        $spreadsheet->getActiveSheet()->setCellValue('G' . $exc_row, $dt["cctime"]);
+        $spreadsheet->getActiveSheet()->setCellValue('H' . $exc_row, $dt["lgort"]);
+        $exc_row++;
+      }
+
+
+      $spreadsheet->getActiveSheet()->getStyle('A1:H1')->getFont()->setBold(true);
+      $spreadsheet->getActiveSheet()->getStyle('A1:H1')->getFill()
+              ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
+              ->getStartColor()->setARGB('C6E0B4');
+      $spreadsheet->getActiveSheet()->getStyle('F2:H' . $exc_row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
+      foreach (range('A', 'H') as $columnID) {
+        $spreadsheet->getActiveSheet()->getColumnDimension($columnID)
+                ->setAutoSize(true);
+      }
+
+      $spreadsheet->getActiveSheet()->getStyle('A1:H' . $exc_row)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    }
+
+
+    header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    header('Content-Disposition: attachment;filename="template_material.xlsx"');
+    header('Cache-Control: max-age=0');
+    $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
+    $writer->save('php://output');
+    die();
   } else {
     $data["list"] = $class->getListMara();
     require( TEMPLATE_PATH . "/t_mara_list.php" );

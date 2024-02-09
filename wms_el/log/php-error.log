@@ -5,3 +5,5 @@ could not connect to server: Connection refused (0x0000274D/10061)
 	Is the server running on host "localhost" (127.0.0.1) and accepting
 	TCP/IP connections on port 5432?
 [03-Oct-2023 16:02:43 Asia/Jakarta] syntax error, unexpected token "if"
+[07-Feb-2024 11:40:51 Asia/Jakarta] could not find driver
+[07-Feb-2024 11:41:03 Asia/Jakarta] could not find driver

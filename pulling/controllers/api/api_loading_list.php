@@ -478,4 +478,51 @@ if ($action == "api_loading_list_set_delivered") {
   }
   echo json_encode($return);
 }
+
+if ($action == "api_rfid_set_delivered") {
+  $return = [];
+  $entityBody = file_get_contents('php://input');
+  $param = [];
+  try {
+    $param = json_decode($entityBody);
+  } catch (Exception $ex) {
+    echo json_encode($ex);
+  }
+  //mulai cek apakah ada yang di table detail
+  if (!empty($param)) {
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $i = 0;
+    $return["status"] = true;
+    foreach ($param as $prow) {
+      $ada = 0;
+      $sql = "SELECT COALESCE(COUNT(*),0) as cnt FROM t_io_ldlist_dtl WHERE kanban_e = '" . trim($prow) . "'";
+      $stmt = $conn->prepare($sql);
+      try {
+        $stmt->execute();
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+          $ada = $row["cnt"];
+        }
+      } catch (Exception $ex) {
+        $return["status"] = false;
+        $return["message"] = $ex->getMessage();
+        die();
+      }
+      if ($ada > 0) {
+        $sql = "UPDATE t_io_ldlist_dtl SET dstat = 'D', dstat_dats = CURRENT_TIMESTAMP WHERE kanban_e = '" . trim($prow) . "'";
+        $conn->exec($sql);
+        $return["data"][$i]["rfid"] = $prow;
+        $return["data"][$i]["status"] = "OK";
+      } else {
+        $return["data"][$i]["rfid"] = $prow;
+        $return["data"][$i]["status"] = "NG";
+      }
+      $i++;
+    }
+  } else {
+    $return["status"] = false;
+    $return["message"] = "Data Empty!";
+  }
+  header('Content-Type: application/json; charset=utf-8');
+  echo json_encode($return);
+}
 ?>
