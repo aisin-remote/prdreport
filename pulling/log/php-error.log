@@ -2,3 +2,4 @@
 [09-Feb-2024 13:07:05 Asia/Jakarta] SQLSTATE[22P02]: Invalid text representation: 7 ERROR:  invalid input syntax for type boolean: "D"
 LINE 1: UPDATE t_io_ldlist_dtl SET dstat = 'D' AND dstat_dats = CURR...
                                            ^
+[10-Feb-2024 10:00:04 Asia/Jakarta] SQLSTATE[08001]: [Microsoft][ODBC Driver 13 for SQL Server]Named Pipes Provider: Could not open a connection to SQL Server [53]. 
