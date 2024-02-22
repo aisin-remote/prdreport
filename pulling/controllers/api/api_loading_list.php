@@ -454,9 +454,16 @@ if ($action == "api_check_rfid_matnr") {
 
 if ($action == "api_loading_list_set_delivered") {
   $class = new Transaction();
+  $entityBody = file_get_contents('php://input');
+  $param = [];
+  try {
+    $param = json_decode($entityBody);
+    $s_ldlist = implode("','", $param);
+  } catch (Exception $ex) {
+    echo json_encode($ex);
+    die();
+  }
   $return = [];
-  $extract_id[] = $_REQUEST["loading_list"];
-  $s_ldlist = implode("','", $extract_id);
   $update = $class->updateStatus($s_ldlist);
   if ($update["status"] == true) {
     $update2 = $class->updateStatus2($s_ldlist);
