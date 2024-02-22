@@ -3,3 +3,4 @@
 LINE 1: UPDATE t_io_ldlist_dtl SET dstat = 'D' AND dstat_dats = CURR...
                                            ^
 [10-Feb-2024 10:00:04 Asia/Jakarta] SQLSTATE[08001]: [Microsoft][ODBC Driver 13 for SQL Server]Named Pipes Provider: Could not open a connection to SQL Server [53]. 
+[22-Feb-2024 18:02:38 Asia/Jakarta] implode(): Argument #2 ($array) must be of type ?array, stdClass given

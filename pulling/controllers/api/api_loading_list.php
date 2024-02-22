@@ -458,12 +458,30 @@ if ($action == "api_loading_list_set_delivered") {
   $param = [];
   try {
     $param = json_decode($entityBody);
-    $s_ldlist = implode("','", $param);
+    $s_pdsno = implode("','", $param);
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT ldnum FROM t_io_ldlist_h WHERE TRIM(pdsno) IN ('$s_pdsno')";
+    $stmt = $conn->prepare($sql);
+    $ldnums = [];
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $ldnums[] = $row["ldnum"];
+      }
+    }
+    $stmt = null;
+    $conn = null;
   } catch (Exception $ex) {
     echo json_encode($ex);
     die();
   }
+  if (empty($ldnums)) {
+    $return["status"] = false;
+    $return["message"] = "Loading List berdasarkan PDS No. ('$s_pdsno') tidak ditemukan";
+    echo json_encode($return);
+    die();
+  }
   $return = [];
+  $s_ldlist = implode("','", $ldnums);
   $update = $class->updateStatus($s_ldlist);
   if ($update["status"] == true) {
     $update2 = $class->updateStatus2($s_ldlist);
@@ -471,7 +489,7 @@ if ($action == "api_loading_list_set_delivered") {
       $update3 = $class->updateStatus3($s_ldlist);
       if ($update3["status"] == true) {
         $return["status"] = true;
-        $return["message"] = "Loading List " . $_REQUEST["loading_list"] . " Status Updated - Delivered-";
+        $return["message"] = "Loading List ('$s_ldlist') Status Updated - Delivered";
       } else {
         $return["status"] = false;
         $return["message"] = $update3["message"];
