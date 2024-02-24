@@ -505,7 +505,7 @@ if ($action == "api_loading_list_set_delivered") {
   echo json_encode($return);
 }
 
-if ($action == "api_rfid_set_delivered") {
+if ($action == "api_rfid_set_delivered_old") {
   $return = [];
   $entityBody = file_get_contents('php://input');
   $param = [];
@@ -550,5 +550,101 @@ if ($action == "api_rfid_set_delivered") {
   }
   header('Content-Type: application/json; charset=utf-8');
   echo json_encode($return);
+}
+
+if ($action == "api_rfid_set_delivered") {
+  $return = [];
+  $entityBody = file_get_contents('php://input');
+  $param = [];
+  try {
+    $param = json_decode($entityBody, true);
+  } catch (Exception $ex) {
+    echo json_encode($ex);
+  }
+  //mulai cek apakah ada yang di table detail
+  if (!empty($param)) {
+    header('Content-Type: application/json; charset=utf-8');
+    $pdsno = $param["delivery_orders"];
+    $rfids = $param["codes"];
+    $s_pdsno = implode("','", $pdsno);
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    //ambil jumlah quantity delivery order
+    $ldnums = [];
+    try {
+      $sql = "SELECT ldnum FROM t_io_ldlist_h WHERE TRIM(pdsno) IN ('$s_pdsno')";
+      $stmt = $conn->prepare($sql);
+      $stmt->execute();
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $ldnums[] = $row["ldnum"];
+      }
+    } catch (Exception $ex) {
+      echo json_encode($ex);
+      die();
+    }
+
+    if (!empty($ldnums)) {
+      //ambil quantity tiap2 ldnum
+      $s_ldnum = implode("','", $ldnums);
+      $ldnum_list = [];
+      try {
+        $sql = "SELECT i.ldnum, h.pdsno, SUM(i.menge) as total from t_io_ldlist_i i
+                INNER JOIN t_io_ldlist_h h ON h.ldnum = i.ldnum
+                WHERE TRIM(i.ldnum) IN ('$s_ldnum') group by i.ldnum, h.pdsno";
+        $stmt = $conn->prepare($sql);
+        $stmt->execute();
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+          $row["total"] = intval($row["total"]);
+          $ldnum_list[] = $row;
+        }
+      } catch (Exception $ex) {
+        echo json_encode($ex);
+        die();
+      }
+      if (!empty($ldnum_list)) {
+        $i = 0;
+        foreach ($ldnum_list as $lrow) {
+          $ldnum_list[$i]["OK"] = 0;
+          if (!empty($rfids)) {
+            foreach ($rfids as $lrow2) {
+              $cnt = 0;
+              $sql_cek = "SELECT COUNT(*) AS cnt FROM t_io_ldlist_dtl WHERE TRIM(ldnum) = TRIM('" . $lrow["ldnum"] . "') AND TRIM(kanban_e) = TRIM('" . $lrow2 . "')";
+              try {
+                $stmt = $conn->prepare($sql_cek);
+                $stmt->execute();
+                while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                  $cnt = intval($row["cnt"]);
+                }
+              } catch (Exception $ex) {
+                echo json_encode($ex);
+                die();
+              }
+              if ($cnt > 0) {
+                $sql_update = "UPDATE t_io_ldlist_dtl SET dstat = 'D', dstat_dats = CURRENT_TIMESTAMP WHERE TRIM(ldnum) = TRIM('" . $lrow["ldnum"] . "') AND TRIM(kanban_e) = TRIM('" . $lrow2 . "')";
+                try {
+                  $stmt = $conn->prepare($sql_update);
+                  $stmt->execute();
+                  $ldnum_list[$i]["OK"] += 1;
+                } catch (Exception $ex) {
+                  echo json_encode($ex);
+                  die();
+                }
+              }
+            }
+          }
+          $i++;
+        }
+        $return["status"] = true;
+        $return["data"] = $ldnum_list;
+      } else {
+        $return["status"] = false;
+        $return["message"] = "Loading List tidak ditemukan dari PDS No ['$s_pdsno']";
+      }
+    } else {
+      $return["status"] = false;
+      $return["message"] = "Loading List tidak ditemukan dari PDS No ['$s_pdsno']";
+    }
+
+    echo json_encode($return);
+  }
 }
 ?>
