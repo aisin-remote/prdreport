@@ -605,31 +605,41 @@ if ($action == "api_rfid_set_delivered") {
         foreach ($ldnum_list as $lrow) {
           $ldnum_list[$i]["OK"] = 0;
           if (!empty($rfids)) {
-            foreach ($rfids as $lrow2) {
-              $cnt = 0;
-              $sql_cek = "SELECT COUNT(*) AS cnt FROM t_io_ldlist_dtl WHERE TRIM(ldnum) = TRIM('" . $lrow["ldnum"] . "') AND TRIM(kanban_e) = TRIM('" . $lrow2 . "')";
-              try {
-                $stmt = $conn->prepare($sql_cek);
-                $stmt->execute();
-                while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                  $cnt = intval($row["cnt"]);
-                }
-              } catch (Exception $ex) {
-                echo json_encode($ex);
-                die();
-              }
-              if ($cnt > 0) {
-                $sql_update = "UPDATE t_io_ldlist_dtl SET dstat = 'D', dstat_dats = CURRENT_TIMESTAMP WHERE TRIM(ldnum) = TRIM('" . $lrow["ldnum"] . "') AND TRIM(kanban_e) = TRIM('" . $lrow2 . "')";
-                try {
-                  $stmt = $conn->prepare($sql_update);
-                  $stmt->execute();
-                  $ldnum_list[$i]["OK"] += 1;
-                } catch (Exception $ex) {
-                  echo json_encode($ex);
-                  die();
-                }
-              }
+            $sql_update = "UPDATE t_io_ldlist_dtl SET dstat = 'D', dstat_dats = CURRENT_TIMESTAMP WHERE TRIM(ldnum) = TRIM('" . $lrow["ldnum"] . "') AND TRIM(kanban_e) IN ('" . implode("','", $rfids) . "')";
+            try {
+              $stmt = $conn->prepare($sql_update);
+              $stmt->execute();
+              $affected_row = $stmt->rowCount();
+              $ldnum_list[$i]["OK"] = intval($affected_row);
+            } catch (Exception $ex) {
+              echo json_encode($ex);
+              die();
             }
+//            foreach ($rfids as $lrow2) {
+//              $cnt = 0;
+//              $sql_cek = "SELECT COUNT(*) AS cnt FROM t_io_ldlist_dtl WHERE TRIM(ldnum) = TRIM('" . $lrow["ldnum"] . "') AND TRIM(kanban_e) = TRIM('" . $lrow2 . "')";
+//              try {
+//                $stmt = $conn->prepare($sql_cek);
+//                $stmt->execute();
+//                while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+//                  $cnt = intval($row["cnt"]);
+//                }
+//              } catch (Exception $ex) {
+//                echo json_encode($ex);
+//                die();
+//              }
+//              if ($cnt > 0) {
+//                $sql_update = "UPDATE t_io_ldlist_dtl SET dstat = 'D', dstat_dats = CURRENT_TIMESTAMP WHERE TRIM(ldnum) = TRIM('" . $lrow["ldnum"] . "') AND TRIM(kanban_e) = TRIM('" . $lrow2 . "')";
+//                try {
+//                  $stmt = $conn->prepare($sql_update);
+//                  $stmt->execute();
+//                  $ldnum_list[$i]["OK"] += 1;
+//                } catch (Exception $ex) {
+//                  echo json_encode($ex);
+//                  die();
+//                }
+//              }
+//            }
           }
           $i++;
         }
