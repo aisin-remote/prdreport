@@ -3,7 +3,7 @@
 class Stock {
 
   //put your code here
-  public function getList($matnr = null, $werks = null, $lgort = null, $type = null, $matkl = null) {
+  public function getList($matnr = null, $werks = null, $lgort = null, $type = null, $matkl = null, $backno_like = null) {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, b.name1 as maktx, b.backno, c.name1 as plant_name, d.name1 as sloc_name FROM wms.t_mchb a "
@@ -25,6 +25,10 @@ class Stock {
     }
     if (!empty($matkl)) {
       $sql .= " AND b.matkl = '$matkl' ";
+    }
+
+    if (!empty($backno_like)) {
+      $sql .= " AND b.backno LIKE '$backno_like%'";
     }
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {

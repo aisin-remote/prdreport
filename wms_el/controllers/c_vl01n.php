@@ -1,5 +1,6 @@
-<?php 
-if($action == "vl01n") {
+<?php
+
+if ($action == "vl01n") {
   $template["group"] = "Transaction";
   $template["menu"] = "Outbond Delivery";
   $cMatDoc = new MaterialDocument();
@@ -7,12 +8,12 @@ if($action == "vl01n") {
   $cPlant = new Plant();
   $cSloc = new StoreLocation();
   $cMara = new Material();
-  if(isset($_POST["save"])) {
+  if (isset($_POST["save"])) {
     $mkpf = [];
     $mblnr = $cMatDoc->generateID();
     $mjahr = date("Y");
     $mkpf["mblnr"] = $mblnr;
-    $mkpf["mjahr"] = $mjahr;    
+    $mkpf["mjahr"] = $mjahr;
     $mkpf["budat"] = $_POST["budat"];
     $mkpf["crt_by"] = $_SESSION[LOGIN_SESSION];
     $matnr = $_POST["matnr"];
@@ -22,25 +23,25 @@ if($action == "vl01n") {
     $ebeln = $_POST["ebeln"];
     $vbeln = $_POST["vbeln"];
     $lifnr = $_POST["lifnr"];
-    if(empty($ebeln)) {
+    if (empty($ebeln)) {
       $ebeln = date("ymdHis");
     }
     $chargs = $_POST["charg"];
-    //insert header    
+    //insert header
     $save = $cMatDoc->insertHeader($mkpf);
-    if($save["status"] == true){
+    if ($save["status"] == true) {
       $mseg = [];
       $mchb = [];
       $batch_number = "";
       $i = 0;
-      foreach($matnr as $row) {
+      foreach ($matnr as $row) {
         //coba masukkan stok dulu
-        if(empty($chargs[$i])) {
-          $charg = $cStock->generateBatchNumber(); //batch number di generate otomatis by system
+        if (empty($chargs[$i])) {
+          $charg = $row; //batch number = material
         } else {
           $charg = $chargs[$i];
         }
-        
+
         $mchb["matnr"] = $row;
         $mchb["werks"] = $_POST["werks"];
         $mchb["lgort"] = $lgort[$i];
@@ -49,13 +50,13 @@ if($action == "vl01n") {
         $mchb["cinsm"] = 0; //QA Stock
         $mchb["chg_by"] = $_SESSION[LOGIN_SESSION];
         $mchb["crt_by"] = $_SESSION[LOGIN_SESSION];
-        
+
         $add_stock = $cStock->reduceStock($mchb);
         //setelah masukkan stok insert mseg
-        if($add_stock["status"] == true) {
+        if ($add_stock["status"] == true) {
           $mseg["mblnr"] = $mblnr;
           $mseg["mjahr"] = $mjahr;
-          $mseg["mblpo"] = $i+1;
+          $mseg["mblpo"] = $i + 1;
           $mseg["matnr"] = $mchb["matnr"];
           $mseg["bwart"] = "261";
           $mseg["shkzg"] = "D";
@@ -68,7 +69,7 @@ if($action == "vl01n") {
           $mseg["vbeln"] = $vbeln;
           $mseg["lifnr"] = $lifnr;
           $insert_mseg = $cMatDoc->insertItem($mseg);
-          if($insert_mseg["status"] == true) {
+          if ($insert_mseg["status"] == true) {
             //continue process
           } else {
             $cMatDoc->rollBackMaterialDocument($mblnr, $mjahr);
@@ -93,8 +94,8 @@ if($action == "vl01n") {
       header("Location: ?action=$action&error=$message");
       die();
     }
-  } 
-  
+  }
+
   $data["plants"] = $cPlant->getList();
   $data["materials"] = $cMara->getListByType("FIN");
   require( TEMPLATE_PATH . "/t_migo_gi_do.php" );
