@@ -163,7 +163,7 @@ and open the template in the editor.
                 echo "" . $_GET["id"] . "";
               } else {
                 echo "mach";
-              } ?>&id1=" + row.docno
+              } ?>&id1=" + row.docno + "",
             });
           });
 

@@ -32,6 +32,21 @@ class Role {
     $conn = null;
     return $return;
   }
+  public function getByUser($id) {
+    $return = array();
+    $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
+    $sql = "SELECT * FROM mach.m_user_role WHERE UPPER(usrid) = :id ";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(":id", strtoupper($id), PDO::PARAM_STR);
+    if($stmt->execute()) {
+      while($row = $stmt->fetch(PDO::FETCH_ASSOC)) { 
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
   
   public function insert($param = array()) {
     $return = array();
@@ -102,7 +117,7 @@ class Role {
       $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
       $sql = "INSERT INTO mach.m_role_menu (roleid, menuid, app_id) VALUES ";
       $arr_insert = array();
-      $userid = strtoupper($userid);
+      // $userid = strtoupper($userid);
       foreach($menus as $menu) {
         $arr_insert[] = "('$roleid','$menu','".APP."')";
       }

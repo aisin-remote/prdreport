@@ -36,7 +36,7 @@ class Tag
     $conn = null;
     return $return;
   }
-  public function getListByStats($status)
+  public function getListByStats($status, $dept)
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -44,9 +44,11 @@ class Tag
     from tag.t_abnormal a
     left join tag.m_dept b on b.dept_id = a.dept_id 
     left join tag.m_plant c on c.plant_id = a.plant
-    where a.status = :status";
+    where a.status = '$status' ";
+    if (!empty($dept)) {
+      $sql .= " and a.dept_id IN ('" . $dept . "')";
+    }
     $stmt = $conn->prepare($sql);
-    $stmt->bindValue(':status', $status);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $return[] = $row;
@@ -67,6 +69,21 @@ class Tag
     where a.docno = :docno";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(':docno', $docno);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  public function getByTag($tag)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select docno from tag.t_abnormal where no_tag = '$tag' ";
+    $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $return = $row;
@@ -139,12 +156,73 @@ class Tag
     $conn = null;
     return $return;
   }
+  public function updatePic($param)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "update tag.t_abnormal set dept_id = '" . $param["dept"] . "' where docno = '" . $param["docno"] . "' ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      $return["status"] = true;
+    } else {
+      $error = $stmt->errorInfo();
+      $return["status"] = false;
+      $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      error_log($error[2]);
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
+  public function updateStats($param)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "update tag.t_abnormal set status = '" . $param["status"] . "', signa_dt = null,signb_dt = null,signc_dt = null,signa_by = null,signb_by = null,signc_by = null,signa = null,signb = null,signc = null, remarks = '" . $param["remarks"] . "',close_by = null,close_dt = null where docno = '" . $param["docno"] . "' ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      $return["status"] = true;
+    } else {
+      $error = $stmt->errorInfo();
+      $return["status"] = false;
+      $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      error_log($error[2]);
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
 
   public function updateClose($param)
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "update tag.t_abnormal set status = :status, close_dt = :close_dt, comment1 = :comment1, close_by = :close_by, no_tag = null where docno = :docno ";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(":docno", $param["docno"], PDO::PARAM_STR);
+    $stmt->bindValue(":status", $param["status"], PDO::PARAM_STR);
+    $stmt->bindValue(":close_dt", $param["close_dt"], PDO::PARAM_STR);
+    $stmt->bindValue(":comment1", $param["comment1"], PDO::PARAM_STR);
+    $stmt->bindValue(":close_by", $_SESSION[LOGIN_SESSION], PDO::PARAM_STR);
+    $stmt->bindValue(":status", $param["status"], PDO::PARAM_STR);
+    if ($stmt->execute()) {
+      $return["status"] = true;
+    } else {
+      $error = $stmt->errorInfo();
+      $return["status"] = false;
+      $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      error_log($error[2]);
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  public function updateClose2($param)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "update tag.t_abnormal set status = :status where docno = :docno ";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":docno", $param["docno"], PDO::PARAM_STR);
     $stmt->bindValue(":status", $param["status"], PDO::PARAM_STR);
@@ -189,5 +267,23 @@ class Tag
     $conn = null;
     return $return;
   }
+
+  public function deletePlan($id)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "delete from tag.t_abnormal where docno = '$id' ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      $return["status"] = true;
+    } else {
+      $error = $stmt->errorInfo();
+      $return["status"] = false;
+      $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      error_log($error[2]);
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
 }
-?>

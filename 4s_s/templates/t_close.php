@@ -92,6 +92,7 @@ and open the template in the editor.
                             <th class="text-nowrap align-middle" rowspan="2">Close</th>
                             <th class="text-nowrap align-middle" rowspan="2">Close By</th>
                             <th class="text-nowrap align-middle" rowspan="2">Close Date</th>
+                            <th class="text-nowrap align-middle" rowspan="2">NG</th>
                           </tr>
                           <tr>
                             <th>Grup A</th>
@@ -143,7 +144,7 @@ and open the template in the editor.
                                 . "<td class=''>" . $list["date1"] . "</td>"
                                 . "<td class=''>" . $list["finder"] . "</td>"
                                 . "<td class=''>" . $list['desc1'] . "</td>"
-                                . "<td class=''>" . $list['loc_code'] . "</td>"
+                                . "<td class='text-nowrap'>" . $list['loc_code'] . "</td>"
                                 . "<td class=''>" . $list['pic'] . "</td>"
                                 . "<td class=' text-nowrap'>" . $list['improve'] . "</td>"
                                 . "<td class=''>" . $list['date2'] . "</td>"
@@ -156,6 +157,9 @@ and open the template in the editor.
                                 . "</td>"
                                 . "<td class=''>" . $list['close_by'] . "</td>"
                                 . "<td class=''>" . $list['closedt'] . "</td>"
+                                . "<td class='text-center'>"
+                                . "<button type='button' class='btn btn-sm btn-warning' onclick='openNG(\"" . $list["docno"] . "\")'><i class='material-icons'>sync_problem</i></button>"
+                                . "</td>"
                                 . "</tr>";
                             }
                           }
@@ -176,8 +180,7 @@ and open the template in the editor.
       <?php include 'common/t_footer.php'; ?>
     </div>
   </div>
-  <div class="modal fade" id="modal_close" data-backdrop="static" data-keyboard="false" tabindex="-1"
-    aria-labelledby="modal_close_label" aria-hidden="true">
+  <div class="modal fade" id="modal_close" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="modal_close_label" aria-hidden="true">
     <div class="modal-dialog">
       <form method="POST" action="?action=<?php echo $action; ?>&close=true" enctype="multipart/form-data">
         <div class="modal-content">
@@ -192,15 +195,13 @@ and open the template in the editor.
             <div class="form-group mb-1">
               <label class="col-form-label">Tanggal Close</label>
               <div class="">
-                <input type="text" name="close_dt" id="close_dt" class="form-control form-control-md" value=""
-                  required />
+                <input type="text" name="close_dt" id="close_dt" class="form-control form-control-md" value="" required />
               </div>
             </div>
             <div class="form-group mb-1">
               <label class="col-form-label">Comment Atasan</label>
               <div class="">
-                <input type="text" name="comment1" id="comment1" class="form-control form-control-md" rows="3" value=""
-                  required />
+                <input type="text" name="comment1" id="comment1" class="form-control form-control-md" rows="3" value="" required />
               </div>
             </div>
             <input type="hidden" name="docno" id="docno" value="" required />
@@ -213,10 +214,38 @@ and open the template in the editor.
       </form>
     </div>
   </div>
+  <div class="modal fade" id="modal_ng" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="modal_ng_label" aria-hidden="true">
+    <div class="modal-dialog">
+      <form method="POST" action="?action=<?php echo $action; ?>&ng=true" enctype="multipart/form-data">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h6 class="modal-title" id="modal_ng_label"><span class="material-icons">close</span>
+              Konfirmasi - <span id="docno2"></span></h6>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group mb-1">
+              <label class="col-form-label">Remarks</label>
+              <div class="">
+                <textarea type="text" name="remarks" id="remarks" class="form-control form-control-md" rows="3" value="" required></textarea>
+              </div>
+            </div>
+            <input type="hidden" name="docno" id="docno3" value="" required />
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-outline-primary">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
   <?php include 'common/t_js.php'; ?>
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
       $("#data-table-x").DataTable({
         stateSave: true,
         order: [
@@ -249,17 +278,23 @@ and open the template in the editor.
       $("#modal_close").modal("show");
     }
 
+    function openNG(docno) {
+      $("#docno2").html(docno);
+      $("#docno3").val(docno);
+      $("#modal_ng").modal("show");
+    }
+
     function openModal(empid) {
       $("#empid").val(empid);
       $("#modal_delete").modal("show");
     }
 
-    $('input[type="file"]').change(function (e) {
+    $('input[type="file"]').change(function(e) {
       var fileName = e.target.files[0].name;
       $('.custom-file-label').html(fileName);
     });
 
-    $('td').each(function () {
+    $('td').each(function() {
       if ($(this).html() == 'Active') {
         $(this).css('color', 'green');
       } else if ($(this).html() == 'Inactive') {

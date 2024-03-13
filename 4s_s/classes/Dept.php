@@ -31,6 +31,21 @@ class Dept
     $conn = null;
     return $return;
   }
+  public function getByUser($id)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT * FROM tag.m_user_dept where UPPER(userid) = '" . strtoupper($id) . "' ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
   public function insert($param)
   {
     $return = array();
