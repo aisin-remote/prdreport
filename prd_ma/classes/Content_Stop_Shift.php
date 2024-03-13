@@ -5,8 +5,7 @@ class ContentStopShift {
   public function getListShift() {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT DISTINCT shift_id FROM mach.m_prd_shift WHERE app_id = 'AISIN_MACH' "
-            . "ORDER BY shift_id ASC ";
+    $sql = "SELECT seq as shift_id, pval1 as shift_name FROM m_param WHERE pid = 'SHIFT' ORDER BY seq::int ASC";
 
     // echo $sql;
     // die();
@@ -97,7 +96,6 @@ class ContentStopShift {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM mach.m_prd_shift_stop WHERE shift_id = '$id' AND time_id = '$id2' AND srna_id = '$id3' AND app_id = 'AISIN_MACH' ";
     $stmt = $conn->prepare($sql);
-    $stmt->bindValue(":id", strtoupper($id), PDO::PARAM_STR);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $return = $row;
