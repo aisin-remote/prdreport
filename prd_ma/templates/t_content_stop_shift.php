@@ -139,6 +139,36 @@ and open the template in the editor.
             }, ]
         });
       });
+
+      function deleteContent(shift_id, time_id, srna_id, app_id) {
+        var cnf = confirm("Apakah anda yakin menghapus konten ini? [" + shift_id + "," + time_id + "," + srna_id + "," + app_id + "]");
+        if (cnf) {
+          $.ajax({
+            type: 'POST',
+            url: '?action=api_del_shift_time',
+            data: {
+              shift_id: shift_id,
+              time_id: time_id,
+              srna_id: srna_id,
+              app_id: app_id
+            },
+            success: function (response) {
+              // handle the response here
+              if (response.status == true) {
+                alert(response.message);
+                location.reload();
+              } else {
+                alert(response.message);
+              }
+            },
+            error: function (error) {
+              // handle the error here
+              console.log(error.responseText);
+            },
+            dataType: 'json'
+          });
+        }
+      }
     </script>
   </body>
 

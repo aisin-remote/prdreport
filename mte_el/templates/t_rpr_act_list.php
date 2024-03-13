@@ -57,6 +57,7 @@ and open the template in the editor.
                           <th class='text-nowrap'>ID</th>
                           <th class='text-nowrap'>Kriteria</th>
                           <th class='text-nowrap'>Section</th>
+                          <th class='text-nowrap'>Line Code</th>
                           <th class='text-nowrap'>Waktu Terjadinya Kerusakan</th>
                           <th class='text-nowrap'>Waktu Request Repair</th>
                           <th class='text-nowrap'>Status</th>
@@ -71,6 +72,7 @@ and open the template in the editor.
                             . "<td class='text-nowrap'><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["req_id"] . "</u></a></td>"
                             . "<td class='text-nowrap'><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["type1_tx"] . "</u></a></td>"
                             . "<td class='text-nowrap'><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["sctn1_tx"] . "</u></a></td>"
+                            . "<td class='text-nowrap'><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["line_code"] . "</u></a></td>"
                             . "<td class='text-nowrap'><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["prob_dt"] . "</u></a></td>"
                             . "<td class='text-nowrap'><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["req_dt"] . "</u></a></td>"
                             . "<td class='text-nowrap'>" . $list["stats_tx"] . "</td>"

@@ -26,16 +26,16 @@ if ($action == "mmbe_ng") {
     $lgort = $_GET["lgort"];
   }
   $type = 'BYP';
-  if (isset($_GET["type"])) {
-    $type = $_GET["type"];
-  }
+//  if (isset($_GET["type"])) {
+//    $type = $_GET["type"];
+//  }
   $matkl = null;
   if (isset($_GET["matkl"])) {
     $matkl = $_GET["matkl"];
   }
-  $data["mtarts"] = $cMara->getType();
+  $data["mtarts"] = $cMara->getType([$type]);
   $data["matkls"] = $cMara->getGroup();
-  $data["list"] = $class->getList($matnr, $werks, $lgort, $type, $matkl);
+  $data["list"] = $class->getList($matnr, $werks, $lgort, $type, $matkl, "NG");
   require( TEMPLATE_PATH . "/t_mmbe.php" );
 }
 ?>
