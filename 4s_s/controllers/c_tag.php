@@ -87,7 +87,7 @@ if ($action == "t_tag") {
             $dept = $param["dept"];
           }
           $message = "*PT. Aisin Indonesia Automotive*" . PHP_EOL
-            . "Yuhuu ada temuan baruu!?!?" . PHP_EOL
+            . "Temuan Abnormal Baru!" . PHP_EOL
             . "Line : " . $param["line"] . PHP_EOL
             . "Area : " . $param["area"] . PHP_EOL
             . "Tanggal : " . $param["date"] . PHP_EOL

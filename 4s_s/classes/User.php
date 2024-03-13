@@ -158,8 +158,12 @@ class User
       if ($stmt->execute()) {
         $return["status"] = true;
         $this->deleteUserRole($data["usrid"]);
+        $this->deleteUserDept($data["usrid"]);
         if (!empty($data["user_role"])) {
           $this->insertUserRole($data["usrid"], $data["user_role"]);
+        }
+        if (!empty($data["user_dept"])) {
+          $this->insertUserDept($data["usrid"], $data["user_dept"]);
         }
       } else {
         $return["status"] = false;
@@ -376,9 +380,6 @@ class User
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM tag.m_user_dept WHERE UPPER(userid) = '".strtoupper($id)."' ";
-    echo $sql;
-    echo $id;
-    die();
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

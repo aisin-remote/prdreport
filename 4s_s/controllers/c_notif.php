@@ -16,7 +16,7 @@ if ($action == "r_notif") {
         $date_to = $_GET["date_to"];
     }
 
-    $data["list"] = $class->reportListNotif($date_from,$date_to);
+    $data["list"] = $class->reportListNotif($date_from,$date_to, $filter_dept);
     require(TEMPLATE_PATH . "/t_notif.php");
 }
 ?>

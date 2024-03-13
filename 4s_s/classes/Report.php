@@ -32,7 +32,7 @@ class Report
         $conn = null;
         return $return;
     }
-    public function reportListNotif($date_from, $date_to)
+    public function reportListNotif($date_from, $date_to, $dept)
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -41,6 +41,9 @@ class Report
         where 1=1 ";
         if ($date_from != "*" && $date_to != "*") {
             $sql .= " AND TO_CHAR(find_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
+        }
+        if (!empty($dept)) {
+            $sql .= " and dept IN ('" . $dept . "')";
         }
         $sql .= " order by id desc";
         $stmt = $conn->prepare($sql);
@@ -54,4 +57,3 @@ class Report
         return $return;
     }
 }
-?>
