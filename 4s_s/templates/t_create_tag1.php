@@ -54,9 +54,9 @@ and open the template in the editor.
                     </div>';
           }
           ?>
-          <form id="my_form" method="post" enctype="multipart/form-data"
-            action="?action=<?php echo $action; ?>&id=<?= $_GET["id"] ?>">
+          <form id="my_form" method="post" enctype="multipart/form-data" action="?action=<?php echo $action; ?>&id=<?= $_GET["id"] ?>">
             <input type="hidden" name="save" value="post">
+            <button type="submit" name="btn_save" id="btn_save" value="save" hidden></button>
             <div class="row">
               <div class="col-12">
                 <div class="card mt-1">
@@ -68,12 +68,6 @@ and open the template in the editor.
                       </div>
                       <div class="col-6">
                         <div class="form-group mb-1">
-                          <label class="col-form-label">No. TAG</label>
-                          <div class="">
-                            <input type="text" name="notag" id="notag" class="form-control form-control-md" value="" />
-                          </div>
-                        </div>
-                        <div class="form-group mb-1">
                           <label class="col-form-label">Warna TAG</label>
                           <div class="">
                             <select name="color" id="color" class="form-control form-control-md" required>
@@ -84,10 +78,15 @@ and open the template in the editor.
                           </div>
                         </div>
                         <div class="form-group mb-1">
+                          <label class="col-form-label">No. TAG</label>
+                          <div class="">
+                            <input type="text" name="notag" id="notag" class="form-control form-control-md" value="" required/>
+                          </div>
+                        </div>
+                        <div class="form-group mb-1">
                           <label class="col-form-label">Tanggal Temuan</label>
                           <div class="">
-                            <input type="text" name="date" id="date" class="form-control form-control-md" value=""
-                              required />
+                            <input type="text" name="date" id="date" class="form-control form-control-md" value="" required />
                           </div>
                         </div>
                         <div class="form-group mb-1">
@@ -95,8 +94,7 @@ and open the template in the editor.
                           <div class="">
                             <div class="input-group">
                               <div class="custom-file">
-                                <input type="file" class="custom-file-input" id="img" name="img"
-                                  accept=".jpg, .jpeg, .png" required>
+                                <input type="file" class="custom-file-input" id="img" name="img" accept=".jpg, .jpeg, .png" required>
                                 <label class="custom-file-label excel-label" for="inputFile01">Choose
                                   file</label>
                               </div>
@@ -110,11 +108,11 @@ and open the template in the editor.
                               <option value="">Pilih Departement</option>
                               <?php
                               foreach ($data["dept"] as $row) {
-                                ?>
+                              ?>
                                 <option value="<?= $row["dept_id"] ?>">
                                   <?= $row["desc1"] ?>
                                 </option>
-                                <?php
+                              <?php
                               }
                               ?>
                             </select>
@@ -123,8 +121,7 @@ and open the template in the editor.
                         <div class="form-group mb-1">
                           <label class="col-form-label">Penemu</label>
                           <div class="">
-                            <input type="text" name="finder" id="finder" class="form-control form-control-md" value=""
-                              required />
+                            <input type="text" name="finder" id="finder" class="form-control form-control-md" value="" required />
                           </div>
                         </div>
                         <div class="row form-group mb-1">
@@ -135,11 +132,11 @@ and open the template in the editor.
                                 <option value="">Pilih Line</option>
                                 <?php
                                 foreach ($data["line"] as $row) {
-                                  ?>
+                                ?>
                                   <option value="<?= $row["line1"] ?>">
                                     <?= $row["line1"] ?>
                                   </option>
-                                  <?php
+                                <?php
                                 }
                                 ?>
                               </select>
@@ -148,7 +145,7 @@ and open the template in the editor.
                           <div class="col-6">
                             <label class="col-form-label">Mesin</label>
                             <div class="">
-                              <select name="loc" id="loc" class="form-control form-control-md" required>
+                              <select name="loc" id="loc" class="form-control form-control-md">
                               </select>
                             </div>
                           </div>
@@ -156,25 +153,20 @@ and open the template in the editor.
                         <div class="form-group mb-1">
                           <label class="col-form-label">Area</label>
                           <div class="">
-                            <input type="text" name="area" id="area" class="form-control form-control-md" value=""
-                              required />
+                            <input type="text" name="area" id="area" class="form-control form-control-md" value="" required />
                           </div>
                         </div>
                         <div class="form-group mb-1">
                           <label class="col-form-label">Temuan Abnormal</label>
                           <div class="">
-                            <input type="text" name="abnormal" id="abnormal" class="form-control form-control-md"
-                              value="" required />
+                            <input type="text" name="abnormal" id="abnormal" class="form-control form-control-md" value="" required />
                           </div>
                         </div>
-                        <button type="submit" name="btn_save" id="btn_save" value="save" class="btn mt-2 w-100 btn-pale-green">Save
+                        <button type="button" onclick="savefinding()" value="save" class="btn mt-2 w-100 btn-pale-green">Save
                           & Create TAG</button>
-                        <input type="hidden" name="plant" id="plant" class="form-control form-control-md"
-                          value="<?= $_GET["id"] ?>" />
-                        <input type="hidden" name="lat" id="lat" class="form-control form-control-md" value=""
-                          required />
-                        <input type="hidden" name="long" id="long" class="form-control form-control-md" value=""
-                          required />
+                        <input type="hidden" name="plant" id="plant" class="form-control form-control-md" value="<?= $_GET["id"] ?>" />
+                        <input type="hidden" name="lat" id="lat" class="form-control form-control-md" value="" required />
+                        <input type="hidden" name="long" id="long" class="form-control form-control-md" value="" required />
                       </div>
                     </div>
                   </div>
@@ -197,7 +189,7 @@ and open the template in the editor.
   <script>
     let dataArray = [];
 
-    $(document).ready(function () {
+    $(document).ready(function() {
       $("#merah").hide();
       $("#table-x").DataTable({
         dom: "<'row'<'col-sm-12 col-md-4 text-right'f>>" +
@@ -217,7 +209,7 @@ and open the template in the editor.
       });
     });
 
-    $("#line").change(function () {
+    $("#line").change(function() {
       getLine($("#line").val())
     })
 
@@ -229,9 +221,11 @@ and open the template in the editor.
         data: {
           "plant": '<?= $_GET["id"] ?>',
           "line": line
-        }, success: function (data) {
+        },
+        success: function(data) {
           let html = "";
-          $.each(data, function (index, val) {
+          html += "<option value=''>Pilih Mesin</option>"
+          $.each(data, function(index, val) {
             html += "<option value='" + val.loc + "'>" + val.loc + "</option>"
           });
           $("#loc").html(html);
@@ -239,9 +233,30 @@ and open the template in the editor.
       })
     }
 
-    $("#color").change(function () {
+    // $("#my_form").submit(function() {
+    //   if ($("#lat").val() == "" && $("#long").val() == "") {
+    //     alert("Mark pada peta terlebih dahulu!");
+    //     throw new Error("Mark pada peta terlebih dahulu!");
+    //   } else {
+    //     $(".btn").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
+    //     $(".btn").attr("disabled", "disabled");
+    //   }
+    // })
+
+    function savefinding() {
+      if ($("#lat").val() == "" && $("#long").val() == "") {
+        alert("Mark pada peta terlebih dahulu!");
+        throw new Error("Mark pada peta terlebih dahulu!");
+      } else {
+        $(".btn").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
+        $(".btn").attr("disabled", "disabled");
+        $("#btn_save").click();
+      }
+    }
+
+    $("#color").change(function() {
       if ($("#color").val() == "merah") {
-        $("#dept").attr("required","required");
+        $("#dept").attr("required", "required");
         $("#merah").show();
       } else {
         $("#dept").removeAttr("required");
@@ -250,10 +265,10 @@ and open the template in the editor.
     })
 
     /**
- * ---------------------------------------
- * Map Atas
- * ---------------------------------------
- */
+     * ---------------------------------------
+     * Map Atas
+     * ---------------------------------------
+     */
 
     // Create map instance
     var chart1 = am4core.create("mapdiv", am4maps.MapChart);
@@ -306,7 +321,7 @@ and open the template in the editor.
     // Add data for the three cities
     // imageSeries.data = dataArray;
 
-    chart1.seriesContainer.events.on("hit", function (ev) {
+    chart1.seriesContainer.events.on("hit", function(ev) {
       var coords = chart1.svgPointToGeo(ev.svgPoint);
       dataArray.splice(0, dataArray.length);
       dataArray.push({
@@ -322,10 +337,10 @@ and open the template in the editor.
     });
 
     /**
-   * ---------------------------------------
-   * End Map Atas
-   * ---------------------------------------
-   */
+     * ---------------------------------------
+     * End Map Atas
+     * ---------------------------------------
+     */
 
     // $("#btn_save").click(function () {
     //   $("#btn_save").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
@@ -342,23 +357,22 @@ and open the template in the editor.
     //   }
     // });
 
-    $("#partname").change(function () {
+    $("#partname").change(function() {
       $("#btn_save").removeAttr("disabled");
     });
 
-    $("#sign").change(function () {
+    $("#sign").change(function() {
       $("#btn_save").removeAttr("disabled");
     });
 
-    $("#rasio").change(function () {
+    $("#rasio").change(function() {
       $("#btn_save").removeAttr("disabled");
     });
 
-    $('#img').change(function (e) {
+    $('#img').change(function(e) {
       var fileName = e.target.files[0].name;
       $('.excel-label').html(fileName);
     });
-
   </script>
 </body>
 

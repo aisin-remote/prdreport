@@ -71,8 +71,6 @@ and open the template in the editor.
                 <div class="card mt-2">
                   <div class="card-body">
                     <!-- Edit Here -->
-
-
                     <div class="form-group row">
                       <label class="col-form-label col-lg-2 col-md-3 col-sm-12">User ID</label>
                       <div class="col-lg-3 col-md-5 col-sm-12">
@@ -116,6 +114,29 @@ and open the template in the editor.
                                  }
                                }
                                ?>><?php echo $val["roleid"] . " - " . $val["name1"]; ?></option>
+                            <?php
+                          }
+                          ?>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">User Department</label>
+                      <div class="col-lg-4 col-md-9 col-sm-12">
+                        <select name="dept[]" class="form-control select2" multiple="">
+                          <?php
+                          foreach ($data["dept"] as $val) {
+                            ?>
+                            <option value="<?php echo $val["dept_id"]; ?>" <?php
+                               if (!empty($data["user_dept"])) {
+                                 foreach ($data["user_dept"] as $val2) {
+                                   if ($val2 == $val["dept_id"]) {
+                                     echo "selected";
+                                     break;
+                                   }
+                                 }
+                               }
+                               ?>><?php echo $val["desc1"]; ?></option>
                             <?php
                           }
                           ?>

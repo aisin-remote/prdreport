@@ -24,7 +24,8 @@ class User
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT a.*, (select string_agg(roleid, ' , ') from mach.m_user_role where usrid = a.usrid and app_id = '" . APP . "') as roles FROM mach.m_user a";
+    $sql = "SELECT a.*, (select string_agg(roleid, ' , ') from mach.m_user_role where usrid = a.usrid and app_id = '" . APP . "') as roles,
+    (select string_agg(deptid, ' , ') from tag.m_user_dept where userid = a.usrid) as dept FROM mach.m_user a";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -113,6 +114,9 @@ class User
         if (!empty($data["user_role"])) {
           $this->insertUserRole($data["usrid"], $data["user_role"]);
         }
+        if (!empty($data["user_dept"])) {
+          $this->insertUserDept($data["usrid"], $data["user_dept"]);
+        }
       } else {
         $error = $stmt->errorInfo();
         $return["status"] = false;
@@ -154,8 +158,12 @@ class User
       if ($stmt->execute()) {
         $return["status"] = true;
         $this->deleteUserRole($data["usrid"]);
+        $this->deleteUserDept($data["usrid"]);
         if (!empty($data["user_role"])) {
           $this->insertUserRole($data["usrid"], $data["user_role"]);
+        }
+        if (!empty($data["user_dept"])) {
+          $this->insertUserDept($data["usrid"], $data["user_dept"]);
         }
       } else {
         $return["status"] = false;
@@ -229,6 +237,35 @@ class User
     }
     return $return;
   }
+  public function insertUserDept($userid, $data)
+  {
+    $return = array();
+    if (empty($userid) || empty($data)) {
+      $return["status"] = false;
+      $return["msg"] = "One of Parameter Empty";
+    } else {
+      $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+      $sql = "INSERT INTO tag.m_user_dept (userid, deptid) VALUES ";
+      $arr_insert = array();
+      $userid = strtoupper(trim($userid));
+      foreach ($data as $dept) {
+        $dept = trim($dept);
+        $arr_insert[] = "('$userid','$dept')";
+      }
+      $sql .= implode(",", $arr_insert);
+      $stmt = $conn->prepare($sql);
+      if ($stmt->execute()) {
+        $return["status"] = true;
+      } else {
+        $return["status"] = false;
+        $error = $stmt->errorInfo();
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      }
+      $stmt = null;
+      $conn = null;
+    }
+    return $return;
+  }
 
   public function deleteUserRole($userid)
   {
@@ -239,6 +276,28 @@ class User
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
       $sql = "DELETE FROM mach.m_user_role WHERE UPPER(usrid) = '" . strtoupper($userid) . "' AND app_id = '" . APP . "'";
+      $stmt = $conn->prepare($sql);
+      if ($stmt->execute()) {
+        $return["status"] = true;
+      } else {
+        $return["status"] = false;
+        $error = $stmt->errorInfo();
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      }
+      $stmt = null;
+      $conn = null;
+    }
+    return $return;
+  }
+  public function deleteUserDept($userid)
+  {
+    $return = array();
+    if (empty($userid)) {
+      $return["status"] = false;
+      $return["msg"] = "ID Empty";
+    } else {
+      $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+      $sql = "DELETE FROM tag.m_user_dept WHERE UPPER(userid) = '" . strtoupper($userid) . "' ";
       $stmt = $conn->prepare($sql);
       if ($stmt->execute()) {
         $return["status"] = true;
@@ -310,6 +369,21 @@ class User
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $return[] = $row["roleid"];
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  public function getUserDept($id)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT * FROM tag.m_user_dept WHERE UPPER(userid) = '".strtoupper($id)."' ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row["deptid"];
       }
     }
     $stmt = null;

@@ -21,16 +21,27 @@ if (!isset($_SESSION[LOGIN_SESSION])) {
   }
   if ($cek_auth == false) {
     $error = "You don't have Authorization to view $action Page, please call System Administrator";
-    require( TEMPLATE_PATH . "/t_error.php" );
+    require(TEMPLATE_PATH . "/t_error.php");
     die();
   }
   //check license
-  $class_license = new License();
-  $cek_license = $class_license->isSoftwareActivated();
+  // $class_license = new License();
+  // $cek_license = $class_license->isSoftwareActivated();
+  $role = new Role();
+  $userid = $_SESSION[LOGIN_SESSION];
+  $userRole = $role->getByUser($userid);
+  $userRoles = [];
+  foreach ($userRole as $row) {
+    $userRoles[] = $row["roleid"];
+  }
+
+  if (in_array('ADMIN', $userRoles)) {
+    $filter_dept = null;
+  } else {
+    $filter_dept = implode("','", $user->getUserDept($userid));
+  }
 }
 
 foreach (glob(CONTROLLER_PATH . "/*.php") as $filename) {
   include $filename;
 }
-
-?>

@@ -4,6 +4,7 @@ if ($action == "user") {
   $template["menu"] = "User";
   $class = new User();
   $role = new Role();
+  $dept = new Dept();
   $data["list"];
 
   if (isset($_GET['upload'])) {
@@ -60,6 +61,7 @@ if ($action == "user") {
     if (isset($_POST["save"])) {
       $param = $_POST;
       $param["user_role"] = $_POST["roles"];
+      $param["user_dept"] = $_POST["dept"];
       $param["user_device"] = $_POST["devices"];
       $save = array();
 
@@ -146,7 +148,9 @@ if ($action == "user") {
       } else {
         $data["data"] = $class->getById($id);
         $data["user_role"] = $class->getUserRole($id);
+        $data["user_dept"] = $class->getUserDept($id);
       }
+      $data["dept"] = $dept->getList();
       $data["role"] = $role->getList();
       require(TEMPLATE_PATH . "/t_user_edit.php");
     }

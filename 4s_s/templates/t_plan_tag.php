@@ -76,8 +76,7 @@ and open the template in the editor.
                       <table class="table table-sm table-striped text-center" id="data-table-x">
                         <thead>
                           <tr>
-                            <th class="align-middle pl-2"><input id='checkAll' type='checkbox'
-                                style='height: 18px; width: 18px;' /></th>
+                            <th class="align-middle pl-2"><input id='checkAll' type='checkbox' style='height: 18px; width: 18px;' /></th>
                             <th class="">Document No.</th>
                             <th class="">Temuan 4S</th>
                             <th class="">TAG</th>
@@ -87,7 +86,9 @@ and open the template in the editor.
                             <th class="">Plant</th>
                             <th class="">Area Temuan</th>
                             <th class="">Gambar Temuan</th>
-                            <th class="">Action</th>
+                            <th class="">Confirm</th>
+                            <th class="">NG</th>
+                            <!-- <th class="">Edit PIC</th> -->
                           </tr>
                         </thead>
                         <tbody>
@@ -96,6 +97,7 @@ and open the template in the editor.
                             foreach ($data["list"] as $list) {
                               $btn_approve = "";
                               $tr_color = "";
+                              $disable = "";
                               if ($list["status"] == "N") {
                                 $btn_approve = "";
                               } else {
@@ -103,8 +105,10 @@ and open the template in the editor.
                               }
                               if ($list["tag"] == "biru") {
                                 $tr_color = "table-primary";
+                                $disable = "disabled";
                               } else {
                                 $tr_color = "table-danger";
+                                $disabled = "";
                               }
                               echo "<tr>"
                                 . "<td class='align-middle chkbox pl-2'><input name='chk_id[]' type='checkbox' value='" . $list["docno"] . "' style='height: 18px; width: 18px;' /></td>"
@@ -120,6 +124,12 @@ and open the template in the editor.
                                 . "<td class='text-center'>"
                                 . "<button type='button' class='btn btn-sm btn-success " . $btn_approve . "' onclick='openPlan(\"" . $list["docno"] . "\")'><i class='material-icons'>done_outline</i></button>"
                                 . "</td>"
+                                . "<td class='text-center'>"
+                                . "<button type='button' class='btn btn-sm btn-danger' $disable onclick='openEdit(\"" . $list["docno"] . "\")'><i class='material-icons'>close</i></button>"
+                                . "</td>"
+                                // . "<td class='text-center'>"
+                                // . "<button type='button' class='btn btn-sm btn-primary " . $btn_approve . "' onclick='openEdit(\"" . $list["docno"] . "\")' $disable><i class='material-icons'>edit</i></button>"
+                                // . "</td>"
                                 . "</tr>";
                             }
                           }
@@ -140,8 +150,7 @@ and open the template in the editor.
       <?php include 'common/t_footer.php'; ?>
     </div>
   </div>
-  <div class="modal fade" id="modal_plan" data-backdrop="static" data-keyboard="false" tabindex="-1"
-    aria-labelledby="modal_plan_label" aria-hidden="true">
+  <div class="modal fade" id="modal_plan" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="modal_plan_label" aria-hidden="true">
     <div class="modal-dialog">
       <form method="POST" action="?action=<?php echo $action; ?>&plan=close" enctype="multipart/form-data">
         <div class="modal-content">
@@ -162,8 +171,7 @@ and open the template in the editor.
             <div class="form-group mb-1">
               <label class="col-form-label">Ide Improvement</label>
               <div class="">
-                <input type="text" name="improve" id="improve" class="form-control form-control-md" rows="3" value=""
-                  required />
+                <input type="text" name="improve" id="improve" class="form-control form-control-md" rows="3" value="" required />
               </div>
             </div>
             <div class="form-group mb-1">
@@ -182,10 +190,49 @@ and open the template in the editor.
       </form>
     </div>
   </div>
+  <div class="modal fade" id="modal_edit" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="modal_edit_label" aria-hidden="true">
+    <div class="modal-dialog">
+      <form method="POST" action="?action=<?php echo $action; ?>&edit=true">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h6 class="modal-title" id="modal_edit_label"><span class="material-icons">event</span>
+              Edit PIC - <span id="docno2"></span></h6>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group mb-1" id="merah">
+              <label class="col-form-label">Departement/PIC</label>
+              <div class="">
+                <select name="dept" id="dept" class="form-control form-control-md">
+                  <option value="">Pilih Departement</option>
+                  <?php
+                  foreach ($data["dept"] as $row) {
+                  ?>
+                    <option value="<?= $row["dept_id"] ?>">
+                      <?= $row["desc1"] ?>
+                    </option>
+                  <?php
+                  }
+                  ?>
+                </select>
+              </div>
+            </div>
+            <input type="hidden" name="docno" id="docnos2" value="" required />
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-outline-primary">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
   <?php include 'common/t_js.php'; ?>
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
       $("#data-table-x").DataTable({
         stateSave: true,
         order: [
@@ -195,21 +242,22 @@ and open the template in the editor.
           "<'row'<'col-sm-12'tr>>" +
           "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
         buttons: [{
-          extend: 'excel',
-          title: "Member/Operator List",
-          className: 'btn btn-primary btn-sm',
-          text: '<i class="material-icons">download</i>Download Excel',
-        },
-        {
-          className: 'btn btn-pale-green btn-sm ml-1',
-          text: '<i class="material-icons">print</i> Print',
-          action: printQrCode,
-        }]
+            extend: 'excel',
+            title: "Member/Operator List",
+            className: 'btn btn-primary btn-sm',
+            text: '<i class="material-icons">download</i>Download Excel',
+          },
+          {
+            className: 'btn btn-pale-green btn-sm ml-1',
+            text: '<i class="material-icons">print</i> Print',
+            action: printQrCode,
+          }
+        ]
       });
 
       $(".view-image").EZView();
 
-      $("#checkAll").change(function () {
+      $("#checkAll").change(function() {
         $("input[type='checkbox']").prop("checked", this.checked);
       });
 
@@ -227,12 +275,22 @@ and open the template in the editor.
       $("#modal_plan").modal("show");
     }
 
+    function openNG(docno) {
+      window.location.href = "?action=<?= $action ?>&ng=" + docno;
+    }
+
+    function openEdit(docno) {
+      $("#docno2").html(docno);
+      $("#docnos2").val(docno);
+      $("#modal_edit").modal("show");
+    }
+
     function openModal(empid) {
       $("#empid").val(empid);
       $("#modal_delete").modal("show");
     }
 
-    $('input[type="file"]').change(function (e) {
+    $('input[type="file"]').change(function(e) {
       var fileName = e.target.files[0].name;
       $('.custom-file-label').html(fileName);
     });
@@ -247,7 +305,7 @@ and open the template in the editor.
       window.open("?action=<?= $action ?>&print=true&docno=" + data_cb);
     }
 
-    $('td').each(function () {
+    $('td').each(function() {
       if ($(this).html() == 'Active') {
         $(this).css('color', 'green');
       } else if ($(this).html() == 'Inactive') {

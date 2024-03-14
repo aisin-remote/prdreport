@@ -155,7 +155,11 @@
                 <div class="card-body">
                   <h5 class="text-center">No</h5>
                   <div class="d-flex justify-content-center">
-                    <img class='qrcode' src='qrcode.php?data=<?= $row["docno"] ?>'>
+                    <?php
+                    $encode_data = $row["docno"];
+                    $qrcode_url = "http://5.181.217.2/qas/aisin/4s_s/?action=api_tag_dtl&id=mach&id1=$encode_data";
+                    ?>
+                    <img class='qrcode' src='qrcode.php?data=<?php echo urlencode($qrcode_url); ?>'>
                   </div>
                   <h5 class="text-center font-weight-bold"><?= $row["docno"] ?></h5>
                 </div>

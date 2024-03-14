@@ -65,7 +65,7 @@ and open the template in the editor.
                           <th class="text-nowrap align-middle" rowspan="2">Plant</th>
                           <th class="text-nowrap align-middle" rowspan="2">Area Temuan</th>
                           <th class="text-nowrap align-middle" rowspan="2">Ide Improvement</th>
-                          <th class="text-nowrap align-middle" colspan="4">PIC Dept</th>
+                          <th class="text-nowrap align-middle" colspan="7">PIC Dept</th>
                           <th class="text-nowrap align-middle" rowspan="2">PIC</th>
                           <th class="text-nowrap align-middle" colspan="3">Sign Leader</th>
                           <th class="text-nowrap align-middle" rowspan="2">Tanggal Close</th>
@@ -77,6 +77,9 @@ and open the template in the editor.
                           <th>ENG</th>
                           <th>ITD</th>
                           <th>OMD</th>
+                          <th>WS</th>
+                          <th>SFT</th>
+                          <th>UTIL</th>
                           <th>Grup A</th>
                           <th>Grup B</th>
                           <th>Grup C</th>
@@ -89,6 +92,9 @@ and open the template in the editor.
                             $eng = "";
                             $itd = "";
                             $omd = "";
+                            $ws = "";
+                            $sft = "";
+                            $util = "";
                             $ttda = "";
                             $ttdb = "";
                             $ttdc = "";
@@ -114,6 +120,21 @@ and open the template in the editor.
                               $omd = "<i class='material-icons'>check</i>";
                             } else {
                               $omd = "-";
+                            }
+                            if ($list["dept_id"] == "WS") {
+                              $ws = "<i class='material-icons'>check</i>";
+                            } else {
+                              $ws = "-";
+                            }
+                            if ($list["dept_id"] == "SFT") {
+                              $sft = "<i class='material-icons'>check</i>";
+                            } else {
+                              $sft = "-";
+                            }
+                            if ($list["dept_id"] == "UTIL") {
+                              $util = "<i class='material-icons'>check</i>";
+                            } else {
+                              $util = "-";
                             }
                             if (!empty($list["signa"])) {
                               $ttda = "<img width='70' height='50' src='" . $list["signa"] . "'></img>";
@@ -155,6 +176,9 @@ and open the template in the editor.
                               . "<td class=''>" . $eng . "</td>"
                               . "<td class=''>" . $itd . "</td>"
                               . "<td class=''>" . $omd . "</td>"
+                              . "<td class=''>" . $ws . "</td>"
+                              . "<td class=''>" . $sft . "</td>"
+                              . "<td class=''>" . $util . "</td>"
                               . "<td class=''>" . $list['pic'] . "</td>"
                               . "<td class='text-center'>" . $ttda . "</td>"
                               . "<td class='text-center'>" . $ttdb . "</td>"

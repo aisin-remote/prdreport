@@ -32,5 +32,28 @@ class Report
         $conn = null;
         return $return;
     }
+    public function reportListNotif($date_from, $date_to, $dept)
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "select *,to_char(find_dt, 'DD-MM-YYYY') as date 
+        from tag.t_notif
+        where 1=1 ";
+        if ($date_from != "*" && $date_to != "*") {
+            $sql .= " AND TO_CHAR(find_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
+        }
+        if (!empty($dept)) {
+            $sql .= " and dept IN ('" . $dept . "')";
+        }
+        $sql .= " order by id desc";
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $return[] = $row;
+            }
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
 }
-?>

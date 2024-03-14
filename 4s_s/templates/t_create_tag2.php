@@ -68,13 +68,6 @@ and open the template in the editor.
                       </div>
                       <div class="col-6">
                         <div class="form-group mb-1">
-                          <label class="col-form-label">No. TAG</label>
-                          <div class="">
-                            <input type="text" name="notag" id="notag" class="form-control form-control-md"
-                              value="<?= $data["data"]["no_tag"] ?>" readonly />
-                          </div>
-                        </div>
-                        <div class="form-group mb-1">
                           <label class="col-form-label">Warna TAG</label>
                           <div class="">
                             <select name="color" id="color" class="form-control form-control-md" disabled>
@@ -90,6 +83,13 @@ and open the template in the editor.
                                 echo "";
                               } ?>>Merah</option>
                             </select>
+                          </div>
+                        </div>
+                        <div class="form-group mb-1">
+                          <label class="col-form-label">No. TAG</label>
+                          <div class="">
+                            <input type="text" name="notag" id="notag" class="form-control form-control-md"
+                              value="<?= $data["data"]["no_tag"] ?>" readonly />
                           </div>
                         </div>
                         <div class="form-group mb-1">
@@ -253,7 +253,8 @@ and open the template in the editor.
         data: {
           "plant": '<?= $_GET["id"] ?>',
           "line": line
-        }, success: function (data) {
+        },
+        success: function (data) {
           let html = "";
           $.each(data, function (index, val) {
             html += "<option value='" + val.loc + "'>" + val.loc + "</option>"
@@ -272,10 +273,10 @@ and open the template in the editor.
     // })
 
     /**
- * ---------------------------------------
- * Map Atas
- * ---------------------------------------
- */
+     * ---------------------------------------
+     * Map Atas
+     * ---------------------------------------
+     */
 
     // Create map instance
     var chart1 = am4core.create("mapdiv", am4maps.MapChart);
@@ -329,10 +330,10 @@ and open the template in the editor.
     imageSeries.data = dataArray;
 
     /**
-   * ---------------------------------------
-   * End Map Atas
-   * ---------------------------------------
-   */
+     * ---------------------------------------
+     * End Map Atas
+     * ---------------------------------------
+     */
 
     // $("#save").click(function () {
     //     $("button").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
@@ -378,7 +379,6 @@ and open the template in the editor.
       var fileName = e.target.files[0].name;
       $('.excel-label').html(fileName);
     });
-
   </script>
 </body>
 

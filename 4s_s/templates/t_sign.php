@@ -132,15 +132,15 @@ and open the template in the editor.
                                 $tr_color = "table-danger";
                               }
                               echo "<tr>"
-                                . "<td class=''>" . $list["docno"] . "</td>"
+                                . "<td class='text-nowrap'>" . $list["docno"] . "</td>"
                                 . "<td class='text-left text-nowrap'>" . $list["abnormal"] . "</td>"
-                                . "<td class='" . $tr_color . "'>" . ucfirst($list["tag"]) . "</td>"
-                                . "<td class=''>" . $list["dept_id"] . "</td>"
-                                . "<td class=''>" . $list["date1"] . "</td>"
-                                . "<td class=''>" . $list["finder"] . "</td>"
-                                . "<td class=''>" . $list['desc1'] . "</td>"
-                                . "<td class=''>" . $list['loc_code'] . "</td>"
-                                . "<td class=''>" . $list['pic'] . "</td>"
+                                . "<td class='" . $tr_color . " text-nowrap'>" . ucfirst($list["tag"]) . "</td>"
+                                . "<td class='text-nowrap'>" . $list["dept_id"] . "</td>"
+                                . "<td class='text-nowrap'>" . $list["date1"] . "</td>"
+                                . "<td class='text-nowrap'>" . $list["finder"] . "</td>"
+                                . "<td class='text-nowrap'>" . $list['desc1'] . "</td>"
+                                . "<td class='text-nowrap'>" . $list['loc_code'] . "</td>"
+                                . "<td class='text-nowrap'>" . $list['pic'] . "</td>"
                                 . "<td class=' text-nowrap'>" . $list['improve'] . "</td>"
                                 . "<td class=''>" . $list['date2'] . "</td>"
                                 . "<td class=''><a class='view-image btn btn-sm btn-primary' href='data:image/jpg;base64," . $list["img"] . "'>View Image</a></td>"
@@ -179,8 +179,7 @@ and open the template in the editor.
       <?php include 'common/t_footer.php'; ?>
     </div>
   </div>
-  <div class="modal fade" id="modal_cek" tabindex="-1" data-backdrop="static" data-keyboard="false"
-    aria-labelledby="modal_spartLabel" aria-hidden="true">
+  <div class="modal fade" id="modal_cek" tabindex="-1" data-backdrop="static" data-keyboard="false" aria-labelledby="modal_spartLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
         <form id="form_cek" method="post" action="?action=<?= $action ?>&cek_ttd=true" enctype="multipart/form-data">
@@ -223,7 +222,7 @@ and open the template in the editor.
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script src="vendors/ega/js/esign.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
       $("#data-table-x").DataTable({
         stateSave: true,
         order: [
@@ -285,12 +284,12 @@ and open the template in the editor.
       sigText.value = "";
     }
 
-    $('input[type="file"]').change(function (e) {
+    $('input[type="file"]').change(function(e) {
       var fileName = e.target.files[0].name;
       $('.custom-file-label').html(fileName);
     });
 
-    $('td').each(function () {
+    $('td').each(function() {
       if ($(this).html() == 'Active') {
         $(this).css('color', 'green');
       } else if ($(this).html() == 'Inactive') {
