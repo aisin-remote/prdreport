@@ -74,6 +74,11 @@ if ($action == "daily_production_entry") {
           $r_time_dan = explode(":", $dandori_time);
           $min_time_dan = $r_time_dan[0] * 60 + $r_time_dan[1];
 
+          if ($min_time_dan < $min_time_start) {
+            $min_time_start = strtotime("1900-01-01 " . $time_start) / 60;
+            $min_time_dan = strtotime("1900-01-02 " . $dandori_time) / 60;
+          }
+
           $stop_time = 0;
           // print_r($data_stop);
           // die();
@@ -84,7 +89,7 @@ if ($action == "daily_production_entry") {
               $stop_time += 0;
             }
           }
-          $param_1["prd_time"] = ($min_time_dan - $min_time_start) - $stop_time;
+          $param_1["prd_time"] = round(($min_time_dan - $min_time_start) - $stop_time);
           $param_1["pln_qty"] = round(($param_1["prd_time"] * 60) / floatval($param_1["cctime"]), 0, PHP_ROUND_HALF_UP);
           $save1 = $class->updateItem($param_1);
           if ($save1["status"] == false) {
@@ -98,12 +103,17 @@ if ($action == "daily_production_entry") {
           $data_dies = $material->getById($_GET["dies_id"]);
           $r_time_end = explode(":", $time_end);
           $min_time_end = $r_time_end[0] * 60 + $r_time_end[1];
+
+          if ($min_time_end < $min_time_dan) {
+            $min_time_dan = strtotime("1900-01-01 " . $dandori_time) / 60;
+            $min_time_end = strtotime("1900-01-02 " . $time_end) / 60;
+          }
           $param_2 = $data_item_dtl;
           $param_2["dies_id"] = $_GET["dies_id"];
           $param_2["cctime"] = $data_dies["cctime"];
           $param_2["time_start"] = $dandori_time;
           $param_2["prd_seq"] = $seq;
-          $param_2["prd_time"] = $min_time_end - $min_time_dan;
+          $param_2["prd_time"] = round($min_time_end - $min_time_dan);
           $param_2["pln_qty"] = round(($param_2["prd_time"] * 60) / floatval($param_2["cctime"]), 0, PHP_ROUND_HALF_UP);
           // $save3 = $class->deleteStop($line, $date, $shift, $seq, null);
           $save2 = $class->appendItem($param_2);

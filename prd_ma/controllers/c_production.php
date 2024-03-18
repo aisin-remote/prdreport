@@ -131,6 +131,7 @@ if ($action == "daily_production_entry") {
           $min_time_start = strtotime(date("Y-m-d") . " " . $time_start); //$r_time_start[0] * 60 + $r_time_start[1];
           //$r_time_dan = explode(":", $dandori_time);
           $min_time_dan = strtotime(date("Y-m-d") . " " . $dandori_time);
+
           $prd_time = ($min_time_dan - $min_time_start) / 60;
           if ($prd_time < 0) {
             $min_time_dan = strtotime(date("Y-m-d") . " " . $dandori_time . " +1 day");
@@ -146,7 +147,7 @@ if ($action == "daily_production_entry") {
               $stop_time += 0;
             }
           }
-          $param_1["prd_time"] = $prd_time - $stop_time;
+          $param_1["prd_time"] = round($prd_time - $stop_time);
           $param_1["pln_qty"] = round(($param_1["prd_time"] * 60) / floatval($param_1["cctime"]), 0, PHP_ROUND_HALF_UP);
           $save1 = $class->updateItem($param_1);
           if ($save1["status"] == false) {
@@ -161,6 +162,7 @@ if ($action == "daily_production_entry") {
           $data_dies = $cls_dies->getDiesById($_GET["dies_id"]);
           $r_time_end = explode(":", $time_end);
           $min_time_end = strtotime(date("Y-m-d") . " " . $time_end);
+
           $prd_time = ($min_time_end - $min_time_dan) / 60;
           if ($prd_time < 0) {
             $min_time_end = strtotime(date("Y-m-d") . " " . $time_end . " +1 day ");
@@ -172,7 +174,7 @@ if ($action == "daily_production_entry") {
           $param_2["time_start"] = $dandori_time;
           $param_2["time_end"] = $time_end;
           $param_2["prd_seq"] = $seq;
-          $param_2["prd_time"] = $prd_time;
+          $param_2["prd_time"] = round($prd_time);
           $param_2["pln_qty"] = round(($param_2["prd_time"] * 60) / floatval($param_2["cctime"]), 0, PHP_ROUND_HALF_UP);
           if (empty($param_2["prd_qty"])) {
             $param_2["prd_qty"] = 0;
