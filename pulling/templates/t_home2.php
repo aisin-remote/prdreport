@@ -63,7 +63,7 @@ and open the template in the editor.
                       <div id="chart"></div>
                     </div>
                     <div class="col-12">
-                      <table class="table table-sm">
+                    <table class="table table-sm">
                         <tr>
                           <th colspan="4">Legend</th>
                         </tr>
@@ -71,27 +71,27 @@ and open the template in the editor.
                           <td style="background-color: #b5b5b5;">
                             <div style="width: 20px;"></div>
                           </td>
-                          <td>Order Open (On Progress Pulling)</td>
+                          <td>Progress Pulling</td>
                           <td style="background-color: #00E396;">
                             <div style="width: 20px;"></div>
                           </td>
-                          <td>Pulling Finish, Not Delivered</td>
+                          <td>Finish Pulling</td>
                         </tr>
                         <tr>
                           <td style="background-color: #FEB019;">
                             <div style="width: 20px;"></div>
                           </td>
-                          <td>Pulling Progress</td>
+                          <td>Delay Pulling</td>
                           <td style="background-color: #FF4560;">
                             <div style="width: 20px;"></div>
                           </td>
-                          <td>Delivery time has passed</td>
+                          <td>Delay Delivery</td>
                         </tr>
                         <tr>
                           <td style="background-color: #03adfc;">
                             <div style="width: 20px;"></div>
                           </td>
-                          <td>Delivered</td>
+                          <td>Finish Delivery</td>
                           <td style="background-color: #FFF;">
                             <div style="width: 20px;"></div>
                           </td>
