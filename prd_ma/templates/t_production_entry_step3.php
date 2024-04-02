@@ -636,8 +636,8 @@ and open the template in the editor.
                       noCalendar: true,
                       dateFormat: "H:i",
                       time_24hr: true,
-                      minTime: "<?php echo $data_item_dtl["time_start"] ?>",
-                      maxTime: "<?php echo $data_item_dtl["time_end"] ?>",
+//                      minTime: "<?php echo $data_item_dtl["time_start"] ?>",
+//                      maxTime: "<?php echo $data_item_dtl["time_end"] ?>",
                       defaultHour: "<?php echo explode(":", $data_item_dtl["time_start"])[0] ?>",
                       defaultMinute: "<?php echo explode(":", $data_item_dtl["time_start"])[1] ?>",
                       disableMobile: true,
@@ -654,8 +654,8 @@ and open the template in the editor.
                       noCalendar: true,
                       dateFormat: "H:i",
                       time_24hr: true,
-                      minTime: "<?php echo $data_item_dtl["time_start"] ?>",
-                      maxTime: "<?php echo $data_item_dtl["time_end"] ?>",
+//                      minTime: "<?php echo $data_item_dtl["time_start"] ?>",
+//                      maxTime: "<?php echo $data_item_dtl["time_end"] ?>",
                       defaultHour: "<?php echo explode(":", $data_item_dtl["time_end"])[0] ?>",
                       defaultMinute: "<?php echo explode(":", $data_item_dtl["time_end"])[1] ?>",
                       disableMobile: true,
@@ -718,7 +718,9 @@ and open the template in the editor.
                     if ($("#start_time").val().length > 0 && $("#end_time").val().length > 0) {
                       var start_time = new Date('1900-01-01 ' + $("#start_time").val());
                       var end_time = new Date('1900-01-01 ' + $("#end_time").val());
-                      if ($("#end_time").val() == "00:00") {
+                      var int_start_time = parseInt($("#start_time").val().replaceAll(":", ""));
+                      var int_end_time = parseInt($("#end_time").val().replaceAll(":", ""));
+                      if ($("#end_time").val() == "00:00" || (int_end_time < int_start_time)) {
                         end_time = new Date('1900-01-02 ' + $("#end_time").val());
                       }
                       var diff = Math.abs(end_time - start_time);
