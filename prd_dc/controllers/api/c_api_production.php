@@ -286,15 +286,17 @@ if ($action == "api_get_qty_dies") {
   // echo $prd_dt;
   // die();
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-  $query = "select a.prd_dt, a.line_id, b.name1 as line_name, a.dies_id, d.name1 as dies_name, "
-          . "AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty, "
-          . "(select sum(ng_qty) as ng_qty FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id) "
-          . "from t_prd_daily_i a "
-          . "inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM' "
-          . "inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift "
-          . "inner join m_dm_dies_asset d ON d.dies_id::varchar = a.dies_id "
-          . "where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' "
-          . "group by 1,2,3,4,5";
+  $query = "SELECT prd_dt, line_id, line_name, dies_id, dies_name, AVG(cctime) as cctime, SUM(prd_time) as prd_time, SUM(pln_qty) as pln_qty, SUM(ok_qty) as ok_qty, SUM(ng_qty) as ng_qty FROM (
+          select a.prd_dt, a.prd_seq, a.shift, a.line_id, b.name1 as line_name, a.dies_id, d.name1 as dies_name,
+          AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty,
+          (select sum(ng_qty) as ng_qty FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id AND shift = a.shift AND prd_seq = a.prd_seq)
+          from t_prd_daily_i a
+          inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM'
+          inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
+          inner join m_dm_dies_asset d ON d.dies_id::varchar = a.dies_id
+          where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt'
+          group by 1,2,3,4,5,6,7) t
+          group by 1,2,3,4,5";
   $stmt = $conn->prepare($query);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
