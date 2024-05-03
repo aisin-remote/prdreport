@@ -49,25 +49,6 @@ and open the template in the editor.
           ?>
           <div class="row">
             <div class="col-12">
-              <!-- <div class="card">
-                <div class="card-body">
-                  <div class="row">
-                    <div class="col-lg-6 col-sm-12">
-
-                    </div>
-                    <div class="col-lg-6 col-sm-12">
-                      <div class="d-flex justify-content-end">
-                        <a class="btn btn-primary" href="?action=<?php echo $action ?>&id=0"><span
-                            class="material-icons">add</span>New</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div> -->
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-12">
               <div class="card mt-2">
                 <div class="card-body">
                   <div class="table-responsive">
@@ -76,95 +57,86 @@ and open the template in the editor.
                       <table class="table table-sm table-striped text-center" id="data-table-x">
                         <thead>
                           <tr>
-                            <th class="text-nowrap align-middle" rowspan="2">Document No.</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Temuan 4S</th>
-                            <th class="text-nowrap align-middle" rowspan="2">TAG</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Dept</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Tanggal Temuan</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Penemu</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Plant</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Area Temuan</th>
-                            <th class="text-nowrap align-middle" rowspan="2">PIC</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Ide Improvement</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Tanggal Plan Close</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Gambar Temuan</th>
-                            <th class="text-nowrap align-middle" colspan="3">Sign Leader</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Close</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Close By</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Close Date</th>
-                            <th class="text-nowrap align-middle" rowspan="2">NG</th>
-                          </tr>
-                          <tr>
-                            <th>Grup A</th>
-                            <th>Grup B</th>
-                            <th>Grup C</th>
+                            <th class="text-nowrap align-middle">Document No.</th>
+                            <th class="text-nowrap align-middle">Temuan 4S</th>
+                            <th class="text-nowrap align-middle">TAG</th>
+                            <th class="text-nowrap align-middle">Dept</th>
+                            <th class="text-nowrap align-middle">Tanggal Temuan</th>
+                            <th class="text-nowrap align-middle">Penemu</th>
+                            <th class="text-nowrap align-middle">Plant</th>
+                            <th class="text-nowrap align-middle">Area Temuan</th>
+                            <th class="text-nowrap align-middle">PIC</th>
+                            <th class="text-nowrap align-middle">Ide Improvement</th>
+                            <th class="text-nowrap align-middle">Tanggal Plan Close</th>
+                            <th class="text-nowrap align-middle">Status</th>
+                            <th class="text-nowrap align-middle">Option</th>
+                            <!-- <th class="text-nowrap align-middle">Status</th> -->
+                            <!-- <th class="text-nowrap align-middle" rowspan="2">NG</th> -->
                           </tr>
                         </thead>
-                        <tbody>
+                        <!-- <tbody> -->
                           <?php
-                          if (!empty($data["list"])) {
-                            foreach ($data["list"] as $list) {
-                              $btn_close = "";
-                              $ttda = "";
-                              $ttdb = "";
-                              $ttdc = "";
-                              $tr_color = "";
-                              if (!empty($list["signa_dt"]) && !empty($list["signb_dt"]) && !empty($list["signb_dt"])) {
-                                $btn_close = "";
-                              } else {
-                                $btn_close = "disabled";
-                              }
-                              if (!empty($list["signa"])) {
-                                $ttda = "<img width='70' height='50' src='" . $list["signa"] . "'></img>";
-                              } else {
-                                $ttda = "";
-                              }
+                          // if (!empty($data["list"])) {
+                            // foreach ($data["list"] as $list) {
+                              // $btn_close = "";
+                              // $ttda = "";
+                              // $ttdb = "";
+                              // $ttdc = "";
+                              // $tr_color = "";
+                              // if (!empty($list["signa_dt"]) && !empty($list["signb_dt"]) && !empty($list["signb_dt"])) {
+                                // $btn_close = "";
+                              // } else {
+                                // $btn_close = "disabled";
+                              // }
+                              // if (!empty($list["signa"])) {
+                                // $ttda = "<img width='70' height='50' src='" . $list["signa"] . "'></img>";
+                              // } else {
+                                // $ttda = "";
+                              // }
 
-                              if (!empty($list["signb"])) {
-                                $ttdb = "<img width='70' height='50' src='" . $list["signb"] . "'></img>";
-                              } else {
-                                $ttdb = "";
-                              }
+                              // if (!empty($list["signb"])) {
+                                // $ttdb = "<img width='70' height='50' src='" . $list["signb"] . "'></img>";
+                              // } else {
+                                // $ttdb = "";
+                              // }
 
-                              if (!empty($list["signc"])) {
-                                $ttdc = "<img width='70' height='50' src='" . $list["signc"] . "'></img>";
-                              } else {
-                                $ttdc = "";
-                              }
-                              if ($list["tag"] == "biru") {
-                                $tr_color = "table-primary";
-                              } else {
-                                $tr_color = "table-danger";
-                              }
-                              echo "<tr>"
-                                . "<td class=''>" . $list["docno"] . "</td>"
-                                . "<td class='text-left text-nowrap'>" . $list["abnormal"] . "</td>"
-                                . "<td class='" . $tr_color . "'>" . ucfirst($list["tag"]) . "</td>"
-                                . "<td class=''>" . $list["dept_id"] . "</td>"
-                                . "<td class=''>" . $list["date1"] . "</td>"
-                                . "<td class=''>" . $list["finder"] . "</td>"
-                                . "<td class=''>" . $list['desc1'] . "</td>"
-                                . "<td class='text-nowrap'>" . $list['loc_code'] . "</td>"
-                                . "<td class=''>" . $list['pic'] . "</td>"
-                                . "<td class=' text-nowrap'>" . $list['improve'] . "</td>"
-                                . "<td class=''>" . $list['date2'] . "</td>"
-                                . "<td class=''><a class='view-image btn btn-sm btn-primary' href='data:image/jpg;base64," . $list["img"] . "'>View Image</a></td>"
-                                . "<td class='text-center'>" . $ttda . "</td>"
-                                . "<td class='text-center'>" . $ttdb . "</td>"
-                                . "<td class='text-center'>" . $ttdc . "</td>"
-                                . "<td class='text-center'>"
-                                . "<button type='button' class='btn btn-sm btn-success' " . $btn_close . " onclick='openPlan(\"" . $list["docno"] . "\")'><i class='material-icons'>done_outline</i></button>"
-                                . "</td>"
-                                . "<td class=''>" . $list['close_by'] . "</td>"
-                                . "<td class=''>" . $list['closedt'] . "</td>"
-                                . "<td class='text-center'>"
-                                . "<button type='button' class='btn btn-sm btn-warning' onclick='openNG(\"" . $list["docno"] . "\")'><i class='material-icons'>sync_problem</i></button>"
-                                . "</td>"
-                                . "</tr>";
-                            }
-                          }
+                              // if (!empty($list["signc"])) {
+                                // $ttdc = "<img width='70' height='50' src='" . $list["signc"] . "'></img>";
+                              // } else {
+                                // $ttdc = "";
+                              // }
+                              // if ($list["tag"] == "biru") {
+                                // $tr_color = "table-primary";
+                              // } else {
+                                // $tr_color = "table-danger";
+                              // }
+                              // echo "<tr>"
+                                // . "<td class=''>" . $list["docno"] . "</td>"
+                                // . "<td class='text-left text-nowrap'>" . $list["abnormal"] . "</td>"
+                                // . "<td class='" . $tr_color . "'>" . ucfirst($list["tag"]) . "</td>"
+                                // . "<td class=''>" . $list["dept_id"] . "</td>"
+                                // . "<td class=''>" . $list["date1"] . "</td>"
+                                // . "<td class=''>" . $list["finder"] . "</td>"
+                                // . "<td class=''>" . $list['desc1'] . "</td>"
+                                // . "<td class='text-nowrap'>" . $list['loc_code'] . "</td>"
+                                // . "<td class=''>" . $list['pic'] . "</td>"
+                                // . "<td class=' text-nowrap'>" . $list['improve'] . "</td>"
+                                // . "<td class=''>" . $list['date2'] . "</td>"
+                                // . "<td class=''>" . $list['status2'] . "</td>"
+                                // . "<td class='text-center d-flex text-nowrap'>"
+                                // . "<a href='?action=t_close&plant=" . $list["plant"] . "&close=" . $list["docno"] . "' class='btn btn-sm btn-success mr-2'><i class='fa-solid fa-timeline'></i> Proses</a>"
+                                // . "<a href='?action=t_sign&plant=" . $list["plant"] . "&sign=" . $list["docno"] . "' class='btn btn-sm btn-success mr-2'><i class='fa-solid fa-magnifying-glass'></i> Cek Leader</a>"
+                                // . "<a href='?action=t_spv&plant=" . $list["plant"] . "&spv=" . $list["docno"] . "' class='btn btn-sm btn-success'><i class='fa-solid fa-comment'></i> SPV Comment</a>"
+                                // . "</td>"
+                                // . "<td class=''>" . $list['status2'] . "</td>"
+                                // . "<td class='text-center'>"
+                                // . "<button type='button' class='btn btn-sm btn-warning' onclick='openNG(\"" . $list["docno"] . "\")'><i class='material-icons'>sync_problem</i></button>"
+                                // . "</td>"
+                                // . "</tr>";
+                            // }
+                          // }
                           ?>
-                        </tbody>
+                        <!-- </tbody> -->
                       </table>
                     </form>
                   </div>
@@ -186,22 +158,34 @@ and open the template in the editor.
         <div class="modal-content">
           <div class="modal-header">
             <h6 class="modal-title" id="modal_close_label"><span class="material-icons">event</span>
-              Closing TAG - <span id="docno1"></span></h6>
+              Finishing TAG - <span id="docno1"></span></h6>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
           <div class="modal-body">
-            <div class="form-group mb-1">
-              <label class="col-form-label">Tanggal Close</label>
+            <!-- <div class="form-group mb-1">
+              <label class="col-form-label">Tanggal Finish</label>
               <div class="">
                 <input type="text" name="close_dt" id="close_dt" class="form-control form-control-md" value="" required />
               </div>
-            </div>
-            <div class="form-group mb-1">
+            </div> -->
+            <!-- <div class="form-group mb-1">
               <label class="col-form-label">Comment Atasan</label>
               <div class="">
                 <input type="text" name="comment1" id="comment1" class="form-control form-control-md" rows="3" value="" required />
+              </div>
+            </div> -->
+            <div class="form-group mb-1">
+              <label class="col-form-label">Gambar Improvement</label>
+              <div class="">
+                <div class="input-group">
+                  <div class="custom-file">
+                    <input type="file" class="custom-file-input" id="img" name="img" accept=".jpg, .jpeg, .png" required>
+                    <label class="custom-file-label excel-label" for="inputFile01">Choose
+                      file</label>
+                  </div>
+                </div>
               </div>
             </div>
             <input type="hidden" name="docno" id="docno" value="" required />
@@ -214,40 +198,25 @@ and open the template in the editor.
       </form>
     </div>
   </div>
-  <div class="modal fade" id="modal_ng" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="modal_ng_label" aria-hidden="true">
-    <div class="modal-dialog">
-      <form method="POST" action="?action=<?php echo $action; ?>&ng=true" enctype="multipart/form-data">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h6 class="modal-title" id="modal_ng_label"><span class="material-icons">close</span>
-              Konfirmasi - <span id="docno2"></span></h6>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-              <span aria-hidden="true">&times;</span>
-            </button>
-          </div>
-          <div class="modal-body">
-            <div class="form-group mb-1">
-              <label class="col-form-label">Remarks</label>
-              <div class="">
-                <textarea type="text" name="remarks" id="remarks" class="form-control form-control-md" rows="3" value="" required></textarea>
-              </div>
-            </div>
-            <input type="hidden" name="docno" id="docno3" value="" required />
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-outline-primary">Submit</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
   <?php include 'common/t_js.php'; ?>
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script>
+    var table = "";
     $(document).ready(function() {
-      $("#data-table-x").DataTable({
+      table = $("#data-table-x").DataTable({
         stateSave: true,
+        ajax: {
+          url: '?action=api_dt_close_finding',
+          data: function (d) {
+            return $.extend({}, d, {
+              date_from: $("#date_from").val(),
+              date_to: $("#date_to").val(),
+              dept: '<?= $filter_dept ?>'
+            });
+          }
+        },
+        processing: true,
+        serverSide: true,
         order: [
           [0, 'desc']
         ],
@@ -279,9 +248,7 @@ and open the template in the editor.
     }
 
     function openNG(docno) {
-      $("#docno2").html(docno);
-      $("#docno3").val(docno);
-      $("#modal_ng").modal("show");
+      window.location.href = "?action=<?= $action ?>&ng=" + docno;
     }
 
     function openModal(empid) {
@@ -301,6 +268,11 @@ and open the template in the editor.
         $(this).css('color', 'red');
       }
     });
+
+    function applyFilter() {
+      table.draw();
+      $("#modal_filter").modal("hide");
+    }
   </script>
 </body>
 

@@ -6,14 +6,14 @@ if ($action == "r_blue") {
     $plnt = new Plants();
     $tag = new Tag();
 
-    $date_from = "*";
-    // $date_from = date('Ym') . "01";
+    // $date_from = "*";
+    $date_from = date('Ym') . "01";
     if (!empty($_GET["date_from"])) {
         $date_from = $_GET["date_from"];
     }
 
-    $date_to = "*";
-    // $date_to = date('Ym') . "31";
+    // $date_to = "*";
+    $date_to = date('Ymd');
     if (!empty($_GET["date_to"])) {
         $date_to = $_GET["date_to"];
     }
@@ -23,12 +23,7 @@ if ($action == "r_blue") {
         $plant = $_GET["plant"];
     }
 
-    $line = "*";
-    if (!empty($_GET["line"])) {
-        $line = $_GET["line"];
-    }
-
-    $data["list"] = $rep->reportList($date_from, $date_to, $plant, $line, 'biru');
+    $data["list"] = $rep->reportList($date_from, $date_to, $plant, 'biru', $filter_dept);
 
     if (isset($_GET["print"])) {
         $data_tag = explode(";", $_REQUEST["docno"]);
@@ -117,7 +112,7 @@ if ($action == "r_blue") {
             $spreadsheet->getActiveSheet()->setCellValue('G' . $i, $row["improve"]);
             $spreadsheet->getActiveSheet()->setCellValue('H' . $i, $row["pic"]);
             $spreadsheet->getActiveSheet()->setCellValue('L' . $i, $row["date2"]);
-            $spreadsheet->getActiveSheet()->setCellValue('M' . $i, $row["comment1"]);
+            $spreadsheet->getActiveSheet()->setCellValue('M' . $i, $row["remark_spv"]);
 
             $drawing = new \PhpOffice\PhpSpreadsheet\Worksheet\Drawing();
             $drawing1 = new \PhpOffice\PhpSpreadsheet\Worksheet\Drawing();
@@ -176,14 +171,14 @@ if ($action == "r_red") {
     $plnt = new Plants();
     $tag = new Tag();
 
-    // $date_from = date('Ym') . "01";
-    $date_from = "*";
+    $date_from = date('Ym') . "01";
+    // $date_from = "*";
     if (!empty($_GET["date_from"])) {
         $date_from = $_GET["date_from"];
     }
 
-    // $date_to = date('Ym') . "31";
-    $date_to = "*";
+    $date_to = date('Ymd');
+    // $date_to = "*";
     if (!empty($_GET["date_to"])) {
         $date_to = $_GET["date_to"];
     }
@@ -194,11 +189,11 @@ if ($action == "r_red") {
     }
 
     $line = "*";
-    if (!empty($_GET["line"])) {
-        $line = $_GET["line"];
+    if (!empty($_GET["dept"])) {
+        $dept = $_GET["dept"];
     }
 
-    $data["list"] = $rep->reportList($date_from, $date_to, $plant, $line, 'merah');
+    $data["list"] = $rep->reportList($date_from, $date_to, $plant, 'merah', $filter_dept);
 
     if (isset($_GET["print"])) {
         $data_tag = explode(";", $_REQUEST["docno"]);
@@ -328,7 +323,7 @@ if ($action == "r_red") {
             $spreadsheet->getActiveSheet()->setCellValue('K' . $i, $omd);
             $spreadsheet->getActiveSheet()->setCellValue('L' . $i, $row["pic"]);
             $spreadsheet->getActiveSheet()->setCellValue('P' . $i, $row["date2"]);
-            $spreadsheet->getActiveSheet()->setCellValue('Q' . $i, $row["comment1"]);
+            $spreadsheet->getActiveSheet()->setCellValue('Q' . $i, $row["remark_spv"]);
 
             $drawing = new \PhpOffice\PhpSpreadsheet\Worksheet\Drawing();
             $drawing1 = new \PhpOffice\PhpSpreadsheet\Worksheet\Drawing();

@@ -77,64 +77,64 @@ and open the template in the editor.
                         <thead>
                           <tr>
                             <th class="align-middle pl-2"><input id='checkAll' type='checkbox' style='height: 18px; width: 18px;' /></th>
-                            <th class="">Document No.</th>
-                            <th class="">Temuan 4S</th>
-                            <th class="">TAG</th>
-                            <th class="">Dept</th>
-                            <th class="">Tanggal Temuan</th>
-                            <th class="">Penemu</th>
-                            <th class="">Plant</th>
-                            <th class="">Area Temuan</th>
-                            <th class="">Gambar Temuan</th>
-                            <th class="">Confirm</th>
-                            <th class="">NG</th>
+                            <th class="text-nowrap">Document No.</th>
+                            <th class="text-nowrap">Temuan 4S</th>
+                            <th class="text-nowrap">TAG</th>
+                            <th class="text-nowrap">Dept</th>
+                            <th class="text-nowrap">Tanggal Temuan</th>
+                            <th class="text-nowrap">Penemu</th>
+                            <th class="text-nowrap">Plant</th>
+                            <th class="text-nowrap">Area Temuan</th>
+                            <th class="text-nowrap">Status</th>
+                            <th class="text-nowrap">Option</th>
+                            <!-- <th class="">Status</th> -->
                             <!-- <th class="">Edit PIC</th> -->
                           </tr>
                         </thead>
-                        <tbody>
+                        <!-- <tbody> -->
                           <?php
-                          if (!empty($data["list"])) {
-                            foreach ($data["list"] as $list) {
-                              $btn_approve = "";
-                              $tr_color = "";
-                              $disable = "";
-                              if ($list["status"] == "N") {
-                                $btn_approve = "";
-                              } else {
-                                $btn_approve = "disabled";
-                              }
-                              if ($list["tag"] == "biru") {
-                                $tr_color = "table-primary";
-                                $disable = "disabled";
-                              } else {
-                                $tr_color = "table-danger";
-                                $disabled = "";
-                              }
-                              echo "<tr>"
-                                . "<td class='align-middle chkbox pl-2'><input name='chk_id[]' type='checkbox' value='" . $list["docno"] . "' style='height: 18px; width: 18px;' /></td>"
-                                . "<td class=''>" . $list["docno"] . "</td>"
-                                . "<td class='text-left'>" . $list["abnormal"] . "</td>"
-                                . "<td class='" . $tr_color . "'>" . ucfirst($list["tag"]) . "</td>"
-                                . "<td class=''>" . $list["dept_id"] . "</td>"
-                                . "<td class=''>" . $list["date1"] . "</td>"
-                                . "<td class=''>" . $list["finder"] . "</td>"
-                                . "<td class=''>" . $list['desc1'] . "</td>"
-                                . "<td class=''>" . $list['loc_code'] . "</td>"
-                                . "<td class=''><a class='view-image btn btn-sm btn-primary' href='data:image/jpg;base64," . $list["img"] . "'>View Image</a></td>"
-                                . "<td class='text-center'>"
-                                . "<button type='button' class='btn btn-sm btn-success " . $btn_approve . "' onclick='openPlan(\"" . $list["docno"] . "\")'><i class='material-icons'>done_outline</i></button>"
-                                . "</td>"
-                                . "<td class='text-center'>"
-                                . "<button type='button' class='btn btn-sm btn-danger' $disable onclick='openEdit(\"" . $list["docno"] . "\")'><i class='material-icons'>close</i></button>"
-                                . "</td>"
+                          // if (!empty($data["list"])) {
+                            // foreach ($data["list"] as $list) {
+                              // $btn_approve = "";
+                              // $tr_color = "";
+                              // $disable = "";
+                              // if ($list["status"] == "N") {
+                                // $btn_approve = "";
+                              // } else {
+                                // $btn_approve = "disabled";
+                              // }
+                              // if ($list["tag"] == "biru") {
+                                // $tr_color = "table-primary";
+                                // $disable = "disabled";
+                              // } else {
+                                // $tr_color = "table-danger";
+                                // $disabled = "";
+                              // }
+                              // echo "<tr>"
+                                // . "<td class='align-middle chkbox pl-2'><input name='chk_id[]' type='checkbox' value='" . $list["docno"] . "' style='height: 18px; width: 18px;' /></td>"
+                                // . "<td class=''>" . $list["docno"] . "</td>"
+                                // . "<td class='text-left text-nowrap'>" . $list["abnormal"] . "</td>"
+                                // . "<td class='" . $tr_color . "'>" . ucfirst($list["tag"]) . "</td>"
+                                // . "<td class=''>" . $list["dept_id"] . "</td>"
+                                // . "<td class=''>" . $list["date1"] . "</td>"
+                                // . "<td class=''>" . $list["finder"] . "</td>"
+                                // . "<td class=''>" . $list['desc1'] . "</td>"
+                                // . "<td class='text-nowrap'>" . $list['loc_code'] . "</td>"
+                                // . "<td class='text-nowrap'>" . $list['status2'] . "</td>"
+                                // . "<td class='text-center d-flex text-nowrap'>"
+                                // . "<a href='?action=" . $action . "&plant=mach&proses=" . $list["docno"] . "' class='btn btn-sm btn-success mr-2'><i class='fa-solid fa-timeline'></i> Proses</a>"
+                                // . "<a href='?action=" . $action . "&plant=" . $list["plant"] . "&sign=" . $list["docno"] . "' class='btn btn-sm btn-success mr-2'><i class='fa-solid fa-magnifying-glass'></i> Cek Leader</a>"
+                                // . "<a href='?action=" . $action . "&plant=" . $list["plant"] . "&spv=" . $list["docno"] . "' class='btn btn-sm btn-success'><i class='fa-solid fa-comment'></i> SPV Comment</a>"
+                                // . "</td>"
+                                // . "<td class=''>" . $list['status2'] . "</td>"
                                 // . "<td class='text-center'>"
                                 // . "<button type='button' class='btn btn-sm btn-primary " . $btn_approve . "' onclick='openEdit(\"" . $list["docno"] . "\")' $disable><i class='material-icons'>edit</i></button>"
                                 // . "</td>"
-                                . "</tr>";
-                            }
-                          }
+                                // . "</tr>";
+                            // }
+                          // }
                           ?>
-                        </tbody>
+                        <!-- </tbody> -->
                       </table>
                     </form>
                   </div>
@@ -232,9 +232,22 @@ and open the template in the editor.
   <?php include 'common/t_js.php'; ?>
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script>
+    var table = "";
     $(document).ready(function() {
-      $("#data-table-x").DataTable({
+      table = $("#data-table-x").DataTable({
         stateSave: true,
+        ajax: {
+          url: '?action=api_dt_list_finding',
+          data: function (d) {
+            return $.extend({}, d, {
+              date_from: $("#date_from").val(),
+              date_to: $("#date_to").val(),
+              dept: '<?= $filter_dept ?>'
+            });
+          }
+        },
+        processing: true,
+        serverSide: true,
         order: [
           [1, 'desc']
         ],
@@ -242,10 +255,11 @@ and open the template in the editor.
           "<'row'<'col-sm-12'tr>>" +
           "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
         buttons: [{
-            extend: 'excel',
-            title: "Member/Operator List",
-            className: 'btn btn-primary btn-sm',
-            text: '<i class="material-icons">download</i>Download Excel',
+            className: 'btn btn-primary btn-sm ml-1',
+            text: '<i class="material-icons">download</i> Download Excel',
+            action: function () {
+              window.location.href = window.location.href + "&excel=true";
+            }
           },
           {
             className: 'btn btn-pale-green btn-sm ml-1',
@@ -312,6 +326,11 @@ and open the template in the editor.
         $(this).css('color', 'red');
       }
     });
+
+    function applyFilter() {
+      table.draw();
+      $("#modal_filter").modal("hide");
+    }
   </script>
 </body>
 

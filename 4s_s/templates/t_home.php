@@ -29,7 +29,7 @@ and open the template in the editor.
 
     #chart {
       width: 100%;
-      height: 500px;
+      height: 400px;
     }
   </style>
 </head>
@@ -89,6 +89,32 @@ and open the template in the editor.
                       <div id="chartdiv1"></div>
                     </div>
                     <div class="col-lg-6 col-md-12">
+                      <div class="card">
+                        <div class="card-body p-1">
+                          <table>
+                            <tbody>
+                              <tr>
+                                <td>Total Tag Biru</td>
+                                <td>&nbsp;</td>
+                                <td>:</td>
+                                <td id="tot_biru">0</td>
+                              </tr>
+                              <tr>
+                                <td>Total Tag Merah</td>
+                                <td>&nbsp;</td>
+                                <td>:</td>
+                                <td id="tot_merah">0</td>
+                              </tr>
+                              <tr>
+                                <td>Total Tag Balance</td>
+                                <td>&nbsp;</td>
+                                <td>:</td>
+                                <td id="tot_balance">0</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
                       <div id="chart"></div>
                     </div>
                   </div>
@@ -153,6 +179,9 @@ and open the template in the editor.
       dataChart = [];
       sumTemuan = [];
       sumFinish = [];
+      sumMerah = [];
+      sumBiru = [];
+      sumBalance = [];
       $.ajax({
         type: "GET",
         url: "?action=api_dashboard_tag",
@@ -180,22 +209,46 @@ and open the template in the editor.
             });
           });
 
-          let sumT = 0;
-          let sumF = 0;
-          data.charts.map(function (val, index) {
-            sumT += val.temuan;
-            sumF += val.finish;
-            sumTemuan.push(sumT);
-            sumFinish.push(sumF);
-            dataChart.push({
-              year: convertDateFormat(val.date),
-              temuan: parseInt(val.temuan),
-              finish: parseInt(val.finish),
-              balance: parseInt(val.temuan) - parseInt(val.finish),
-              progress: parseInt(val.progress),
-              delay: parseInt(val.delay),
-              total_temuan: parseInt(sumTemuan[index]),
-              total_finish: parseInt(sumFinish[index])
+          let arrBulan = [1,2,3,4,5,6,7,8,9,10,11,12];
+
+          arrBulan.map(function (row,idx) {
+            let sumT = 0;
+            let sumF = 0;
+            data.charts.map(function (val, index) {
+              sumT += val.temuan;
+              sumF += val.finish;
+              sumTemuan.push(sumT);
+              sumFinish.push(sumF);
+              let bulan = val.date.split("-")[0];
+              
+              if (parseInt(row) == parseInt(bulan)) {
+                sumMerah.push(val.tot_merah);
+                sumBiru.push(val.tot_biru);
+                sumBalance.push(val.tot_balance);
+                dataChart.push({
+                  year: convertDateFormat(val.date),
+                  temuan: parseInt(val.temuan),
+                  finish: parseInt(val.finish),
+                  balance: parseInt(val.temuan) - parseInt(val.finish),
+                  progress: parseInt(val.progress),
+                  delay: parseInt(val.delay),
+                  total_temuan: parseInt(sumTemuan[index]),
+                  total_finish: parseInt(sumFinish[index])
+                });
+              } else {
+                let date = new Date();
+                let my = row + "-" + date.getFullYear();
+                dataChart.push({
+                  year: convertDateFormat(my),
+                  temuan: 0,
+                  finish: 0,
+                  balance: 0,
+                  progress: 0,
+                  delay: 0,
+                  total_temuan: 0,
+                  total_finish: 0
+                });
+              }
             });
           });
         }
@@ -203,6 +256,25 @@ and open the template in the editor.
 
       imageSeries.data = dataArray;
       xAxis.data.setAll(dataChart);
+
+      let sumMerah1 = 0;
+      let sumBiru1 = 0;
+      let sumBalance1 = 0;
+
+      // calculate sum using forEach() method
+      sumMerah.forEach(num => {
+        sumMerah1 += num;
+      });
+      sumBiru.forEach(num => {
+        sumBiru1 += num;
+      });
+      sumBalance.forEach(num => {
+        sumBalance1 += num;
+      });
+
+      $("#tot_merah").html(sumMerah1);
+      $("#tot_biru").html(sumBiru1);
+      $("#tot_balance").html(sumBalance1);
 
       legend.data.setAll(chart.series.values);
       chart.appear(1000, 100);

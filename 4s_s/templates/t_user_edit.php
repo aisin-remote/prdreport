@@ -123,7 +123,7 @@ and open the template in the editor.
                     <div class="form-group row">
                       <label class="col-form-label col-lg-2 col-md-3 col-sm-12">User Department</label>
                       <div class="col-lg-4 col-md-9 col-sm-12">
-                        <select name="dept[]" class="form-control select2" multiple="">
+                        <select name="dept[]" class="form-control select2" required>
                           <?php
                           foreach ($data["dept"] as $val) {
                             ?>

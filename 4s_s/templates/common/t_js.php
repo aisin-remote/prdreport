@@ -4,6 +4,7 @@
     <script src="vendors/bootstrap/js/bs-custom-file-input.min.js" type="text/javascript"></script>  
     <script src="vendors/bootstrap/js/bootstrap-select.min.js" type="text/javascript"></script>
     <script src="vendors/bootstrap/js/bootstrap4-toggle.min.js" type="text/javascript"></script>
+    <script src="vendors/fontawesome/js/all.min.js" type="text/javascript"></script>
     
     <script src="vendors/datatable/datatables.min.js" type="text/javascript"></script>
     <script src="vendors/datatable/dataTables.buttons.min.js" type="text/javascript"></script>

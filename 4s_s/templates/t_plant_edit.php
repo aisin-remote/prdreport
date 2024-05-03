@@ -44,7 +44,8 @@ and open the template in the editor.
                     </div>';
           }
           ?>
-          <form method="post" enctype="multipart/form-data" action="?action=<?php echo $action; ?>&id=<?php echo $id; ?>">
+          <form method="post" enctype="multipart/form-data"
+            action="?action=<?php echo $action; ?>&id=<?php echo $id; ?>">
 
             <div class="row">
               <div class="col-12">
@@ -92,9 +93,14 @@ and open the template in the editor.
                     <div class="form-group row">
                       <label class="col-form-label col-lg-2 col-md-3 col-sm-12"></label>
                       <div class="col-lg-4 col-md-6 col-sm-12">
-                        <img id="ktp_output" class="cropit-preview" src="<?php if (!empty($data["data"]["img"])) {
+                        <?php if (!empty($data["data"]["img"])) {
+                          echo "<img id='ktp_output' class='cropit-preview' src='data:image/jpeg;base64," . $data["data"]["img"] . "'>";
+                        } else {
+                          echo "<img id='ktp_output' class='cropit-preview'>";
+                        } ?>
+                        <!-- <img id="ktp_output" class="cropit-preview" src="<?php if (!empty($data["data"]["img"])) {
                           echo "data:image/jpeg;base64," . $data["data"]["img"];
-                        } ?>">
+                        } ?>"> -->
                       </div>
                     </div>
 

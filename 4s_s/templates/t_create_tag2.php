@@ -67,74 +67,55 @@ and open the template in the editor.
                         <div id="mapdiv"></div>
                       </div>
                       <div class="col-6">
-                        <div class="form-group mb-1">
-                          <label class="col-form-label">Warna TAG</label>
-                          <div class="">
-                            <select name="color" id="color" class="form-control form-control-md" disabled>
-                              <option value="">Pilih Warna TAG</option>
-                              <option value="biru" <?php if ($data["data"]["tag"] == "biru") {
-                                echo "selected";
-                              } else {
-                                echo "";
-                              } ?>>Biru</option>
-                              <option value="merah" <?php if ($data["data"]["tag"] == "merah") {
-                                echo "selected";
-                              } else {
-                                echo "";
-                              } ?>>Merah</option>
-                            </select>
+                        <div class="row">
+                          <div class="form-group col-6 mb-1">
+                            <label class="col-form-label">Warna TAG</label>
+                            <div class="">
+                              <select name="color" id="color" class="form-control form-control-md" disabled>
+                                <option value="">Pilih Warna TAG</option>
+                                <option value="biru" <?php if ($data["data"]["tag"] == "biru") {
+                                  echo "selected";
+                                } else {
+                                  echo "";
+                                } ?>>Biru</option>
+                                <option value="merah" <?php if ($data["data"]["tag"] == "merah") {
+                                  echo "selected";
+                                } else {
+                                  echo "";
+                                } ?>>Merah</option>
+                              </select>
+                            </div>
                           </div>
-                        </div>
-                        <div class="form-group mb-1">
-                          <label class="col-form-label">No. TAG</label>
-                          <div class="">
-                            <input type="text" name="notag" id="notag" class="form-control form-control-md"
-                              value="<?= $data["data"]["no_tag"] ?>" readonly />
-                          </div>
-                        </div>
-                        <div class="form-group mb-1">
-                          <label class="col-form-label">Tanggal Temuan</label>
-                          <div class="">
-                            <input type="text" name="date" id="date" class="form-control form-control-md"
-                              value="<?= $data["data"]["date1"] ?>" readonly />
-                          </div>
-                        </div>
-                        <div class="form-group mb-1">
-                          <label class="col-form-label">Gambar Temuan</label>
-                          <div class="">
-                            <a class='view-image btn btn-sm btn-primary'
-                              href='data:image/jpg;base64,<?= $data["data"]["img"] ?>'>View Image</a>
-                          </div>
-                        </div>
-                        <div class="form-group mb-1" id="merah">
-                          <label class="col-form-label">Departement</label>
-                          <div class="">
-                            <select name="dept" id="dept" class="form-control form-control-md" disabled>
-                              <?php
-                              if ($data["data"]["tag"] == "biru") {
-                                ?>
-                                <option value="">Production</option>
+                          <div class="form-group col-6 mb-1" id="merah">
+                            <label class="col-form-label">Dept.</label>
+                            <div class="">
+                              <select name="dept" id="dept" class="form-control form-control-md" disabled>
                                 <?php
-                              } else {
-                                ?>
-                                <option value="">Pilih Departement</option>
-                                <?php
-                                foreach ($data["dept"] as $row) {
+                                if ($data["data"]["tag"] == "biru") {
                                   ?>
-                                  <option value="<?= $row["dept_id"] ?>" <?php if ($row["dept_id"] == $data["data"]["dept_id"]) {
-                                      echo "selected";
-                                    } else {
-                                      echo "";
-                                    } ?>>
-                                    <?= $row["desc1"] ?>
-                                  </option>
+                                  <option value="">Production</option>
+                                  <?php
+                                } else {
+                                  ?>
+                                  <option value="">Pilih Dept.</option>
+                                  <?php
+                                  foreach ($data["dept"] as $row) {
+                                    ?>
+                                    <option value="<?= $row["dept_id"] ?>" <?php if ($row["dept_id"] == $data["data"]["dept_id"]) {
+                                        echo "selected";
+                                      } else {
+                                        echo "";
+                                      } ?>>
+                                      <?= $row["desc1"] ?>
+                                    </option>
+                                    <?php
+                                  }
+                                  ?>
                                   <?php
                                 }
                                 ?>
-                                <?php
-                              }
-                              ?>
-                            </select>
+                              </select>
+                            </div>
                           </div>
                         </div>
                         <div class="form-group mb-1">
@@ -144,8 +125,38 @@ and open the template in the editor.
                               value="<?= $data["data"]["finder"] ?>" readonly />
                           </div>
                         </div>
+                        <div class="row">
+                          <div class="form-group col-6 mb-1">
+                            <label class="col-form-label">No. TAG</label>
+                            <div class="">
+                              <input type="text" name="notag" id="notag" class="form-control form-control-md"
+                                value="<?= $data["data"]["no_tag"] ?>" readonly />
+                            </div>
+                          </div>
+                          <div class="form-group col-6 mb-1">
+                            <label class="col-form-label">Tanggal Temuan</label>
+                            <div class="">
+                              <input type="text" name="date" id="date" class="form-control form-control-md"
+                                value="<?= $data["data"]["date1"] ?>" readonly />
+                            </div>
+                          </div>
+                        </div>
+                        <div class="form-group mb-1">
+                          <label class="col-form-label">Temuan Abnormal</label>
+                          <div class="">
+                            <input type="text" name="abnormal" id="abnormal" class="form-control form-control-md"
+                              value="<?= $data["data"]["abnormal"] ?>" readonly />
+                          </div>
+                        </div>
+                        <div class="form-group mb-1">
+                          <label class="col-form-label">Gambar Temuan</label>
+                          <div class="">
+                            <a class='view-image btn btn-sm btn-primary'
+                              href='data:image/jpg;base64,<?= $data["data"]["img"] ?>'>View Image</a>
+                          </div>
+                        </div>
                         <div class="row form-group mb-1">
-                          <div class="col-6">
+                          <div class="col-4">
                             <label class="col-form-label">Line</label>
                             <div class="">
                               <select name="line" id="line" class="form-control form-control-md" disabled>
@@ -166,7 +177,16 @@ and open the template in the editor.
                               </select>
                             </div>
                           </div>
-                          <div class="col-6">
+                          <div class="col-4">
+                            <label class="col-form-label">&nbsp;</label>
+                            <div class="">
+                              <select name="type" id="type" class="form-control form-control-md" disabled>
+                                <option value="n" <?php if (empty($data["data"]["mach"])) {echo "selected";} else {echo "";} ?>>Non Mesin</option>
+                                <option value="m" <?php if (!empty($data["data"]["mach"])) {echo "selected";} else {echo "";} ?>>Mesin</option>
+                              </select>
+                            </div>
+                          </div>
+                          <div class="col-4">
                             <label class="col-form-label">Mesin</label>
                             <div class="">
                               <input type="text" name="finder" id="finder" class="form-control form-control-md"
@@ -179,13 +199,6 @@ and open the template in the editor.
                           <div class="">
                             <input type="text" name="area" id="area" class="form-control form-control-md"
                               value="<?= $data["data"]["area"] ?>" readonly />
-                          </div>
-                        </div>
-                        <div class="form-group mb-1">
-                          <label class="col-form-label">Temuan Abnormal</label>
-                          <div class="">
-                            <input type="text" name="abnormal" id="abnormal" class="form-control form-control-md"
-                              value="<?= $data["data"]["abnormal"] ?>" readonly />
                           </div>
                         </div>
                         <!-- <button type="submit" name="btn_save" id="btn_save" value="save"

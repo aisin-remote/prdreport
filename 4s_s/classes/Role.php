@@ -20,7 +20,7 @@ class Role {
   public function getById($id) {
     $return = array();
     $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
-    $sql = "SELECT * FROM mach.m_role WHERE UPPER(roleid) = :id AND app_id = '".APP."'";
+    $sql = "SELECT * FROM mach.m_role WHERE UPPER(roleid) = :id AND app_id = 'AISIN_TAG'";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":id", strtoupper($id), PDO::PARAM_STR);
     if($stmt->execute()) {
@@ -85,7 +85,7 @@ class Role {
     } else {
       $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
       $sql = "UPDATE mach.m_role SET name1 = :name1, chg_by = :chg_by, chg_dt = CURRENT_TIMESTAMP "
-              . "WHERE roleid = :roleid AND app_id = '".APP."'";
+              . "WHERE roleid = :roleid AND app_id = 'AISIN_TAG'";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":roleid", strtoupper($param["roleid"]), PDO::PARAM_STR);
       $stmt->bindValue(":name1", $param["name1"], PDO::PARAM_STR);
@@ -119,7 +119,7 @@ class Role {
       $arr_insert = array();
       // $userid = strtoupper($userid);
       foreach($menus as $menu) {
-        $arr_insert[] = "('$roleid','$menu','".APP."')";
+        $arr_insert[] = "('$roleid','$menu','AISIN_TAG')";
       }
       $sql .= implode(",", $arr_insert);
       $stmt = $conn->prepare($sql);
@@ -143,7 +143,7 @@ class Role {
       $return["msg"] = "ID Empty";
     } else {
       $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
-      $sql = "DELETE FROM mach.m_role_menu WHERE roleid = '".strtoupper($roleid)."' AND app_id = '".APP."'";
+      $sql = "DELETE FROM mach.m_role_menu WHERE roleid = '".strtoupper($roleid)."' AND app_id = 'AISIN_TAG'";
       $stmt = $conn->prepare($sql);
       if($stmt->execute()) {
         $return["status"] = true;
@@ -161,7 +161,7 @@ class Role {
   public function getRoleMenu($id) {
     $return = array();
     $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
-    $sql = "SELECT * FROM mach.m_role_menu WHERE UPPER(roleid) = :id AND app_id = '".APP."'";
+    $sql = "SELECT * FROM mach.m_role_menu WHERE UPPER(roleid) = :id AND app_id = 'AISIN_TAG'";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":id", strtoupper($id), PDO::PARAM_STR);
     if($stmt->execute()) {

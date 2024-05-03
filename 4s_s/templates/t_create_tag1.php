@@ -67,26 +67,59 @@ and open the template in the editor.
                         <div id="mapdiv"></div>
                       </div>
                       <div class="col-6">
-                        <div class="form-group mb-1">
-                          <label class="col-form-label">Warna TAG</label>
-                          <div class="">
-                            <select name="color" id="color" class="form-control form-control-md" required>
-                              <option value="">Pilih Warna TAG</option>
-                              <option value="biru">Biru</option>
-                              <option value="merah">Merah</option>
-                            </select>
+                        <div class="row">
+                          <div class="form-group col-6 mb-1">
+                            <label class="col-form-label">Warna TAG</label>
+                            <div class="">
+                              <select name="color" id="color" class="form-control form-control-md" required>
+                                <option value="">Pilih Warna TAG</option>
+                                <option value="biru">Biru</option>
+                                <option value="merah">Merah</option>
+                              </select>
+                            </div>
+                          </div>
+                          <div class="form-group col-6 mb-1" id="merah">
+                            <label class="col-form-label">Dept.</label>
+                            <div class="">
+                              <select name="dept" id="dept" class="form-control form-control-md">
+                                <option value="">Pilih Dept.</option>
+                                <?php
+                                foreach ($data["dept"] as $row) {
+                                ?>
+                                  <option value="<?= $row["dept_id"] ?>">
+                                    <?= $row["desc1"] ?>
+                                  </option>
+                                <?php
+                                }
+                                ?>
+                              </select>
+                            </div>
                           </div>
                         </div>
                         <div class="form-group mb-1">
-                          <label class="col-form-label">No. TAG</label>
+                          <label class="col-form-label">Penemu</label>
                           <div class="">
-                            <input type="text" name="notag" id="notag" class="form-control form-control-md" value="" required/>
+                            <input type="text" name="finder" id="finder" class="form-control form-control-md" value="" required />
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="form-group col-6 mb-1">
+                            <label class="col-form-label">No. TAG</label>
+                            <div class="">
+                              <input type="text" name="notag" id="notag" class="form-control form-control-md" value="" required/>
+                            </div>
+                          </div>
+                          <div class="form-group col-6 mb-1">
+                            <label class="col-form-label">Tanggal Temuan</label>
+                            <div class="">
+                              <input type="text" name="date" id="date" class="form-control form-control-md" value="" required />
+                            </div>
                           </div>
                         </div>
                         <div class="form-group mb-1">
-                          <label class="col-form-label">Tanggal Temuan</label>
+                          <label class="col-form-label">Temuan Abnormal</label>
                           <div class="">
-                            <input type="text" name="date" id="date" class="form-control form-control-md" value="" required />
+                            <input type="text" name="abnormal" id="abnormal" class="form-control form-control-md" value="" required />
                           </div>
                         </div>
                         <div class="form-group mb-1">
@@ -101,31 +134,8 @@ and open the template in the editor.
                             </div>
                           </div>
                         </div>
-                        <div class="form-group mb-1" id="merah">
-                          <label class="col-form-label">Departement</label>
-                          <div class="">
-                            <select name="dept" id="dept" class="form-control form-control-md">
-                              <option value="">Pilih Departement</option>
-                              <?php
-                              foreach ($data["dept"] as $row) {
-                              ?>
-                                <option value="<?= $row["dept_id"] ?>">
-                                  <?= $row["desc1"] ?>
-                                </option>
-                              <?php
-                              }
-                              ?>
-                            </select>
-                          </div>
-                        </div>
-                        <div class="form-group mb-1">
-                          <label class="col-form-label">Penemu</label>
-                          <div class="">
-                            <input type="text" name="finder" id="finder" class="form-control form-control-md" value="" required />
-                          </div>
-                        </div>
                         <div class="row form-group mb-1">
-                          <div class="col-6">
+                          <div class="col-4">
                             <label class="col-form-label">Line</label>
                             <div class="">
                               <select name="line" id="line" class="form-control form-control-md" required>
@@ -142,7 +152,16 @@ and open the template in the editor.
                               </select>
                             </div>
                           </div>
-                          <div class="col-6">
+                          <div class="col-4">
+                            <label class="col-form-label">&nbsp;</label>
+                            <div class="">
+                              <select name="type" id="type" class="form-control form-control-md">
+                                <option value="n">Non Mesin</option>
+                                <option value="m">Mesin</option>
+                              </select>
+                            </div>
+                          </div>
+                          <div class="col-4">
                             <label class="col-form-label">Mesin</label>
                             <div class="">
                               <select name="loc" id="loc" class="form-control form-control-md">
@@ -154,12 +173,6 @@ and open the template in the editor.
                           <label class="col-form-label">Area</label>
                           <div class="">
                             <input type="text" name="area" id="area" class="form-control form-control-md" value="" required />
-                          </div>
-                        </div>
-                        <div class="form-group mb-1">
-                          <label class="col-form-label">Temuan Abnormal</label>
-                          <div class="">
-                            <input type="text" name="abnormal" id="abnormal" class="form-control form-control-md" value="" required />
                           </div>
                         </div>
                         <button type="button" onclick="savefinding()" value="save" class="btn mt-2 w-100 btn-pale-green">Save
@@ -190,7 +203,9 @@ and open the template in the editor.
     let dataArray = [];
 
     $(document).ready(function() {
-      $("#merah").hide();
+      // $("#merah").hide();
+      $("#loc").attr("disabled","disabled");
+      $("#dept").attr("disabled","disabled");
       $("#table-x").DataTable({
         dom: "<'row'<'col-sm-12 col-md-4 text-right'f>>" +
           "<'row'<'col-sm-12'tr>>" +
@@ -211,7 +226,15 @@ and open the template in the editor.
 
     $("#line").change(function() {
       getLine($("#line").val())
-    })
+    });
+
+    $("#type").change(function () {
+      if ($("#type").val() == "m") {
+        $("#loc").removeAttr("disabled");
+      } else {
+        $("#loc").attr("disabled","disabled");
+      }
+    });
 
     function getLine(line) {
       $.ajax({
@@ -248,8 +271,8 @@ and open the template in the editor.
         alert("Mark pada peta terlebih dahulu!");
         throw new Error("Mark pada peta terlebih dahulu!");
       } else {
-        $(".btn").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
-        $(".btn").attr("disabled", "disabled");
+        // $(".btn").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
+        // $(".btn").attr("disabled", "disabled");
         $("#btn_save").click();
       }
     }
@@ -257,10 +280,10 @@ and open the template in the editor.
     $("#color").change(function() {
       if ($("#color").val() == "merah") {
         $("#dept").attr("required", "required");
-        $("#merah").show();
+        $("#dept").removeAttr("disabled");
       } else {
         $("#dept").removeAttr("required");
-        $("#merah").hide();
+        $("#dept").attr("disabled","disabled");
       }
     })
 

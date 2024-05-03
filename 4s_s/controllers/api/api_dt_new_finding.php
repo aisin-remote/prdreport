@@ -1,0 +1,107 @@
+<?php
+
+if ($action == "api_dt_new_finding") {
+  $return = [];
+  $param = $_GET;
+  /*
+   * werks:
+    lgort:
+    stbin:
+    matnr:
+   */
+  if (!empty($param["dept"])) {
+    $dept = " and a.dept_id IN ('" . $param["dept"] . "')";
+  }
+  $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+  //get total record
+  $manual_filter = "";
+  // $param["date_from"] = date('Ym') . "01";
+  // $param["date_to"] = date('Ymd');
+  if (!empty($param["date_from"]) && !empty($param["date_to"])) {
+    $manual_filter .= " AND TO_CHAR(a.abnormal_dt, 'YYYYMMDD') BETWEEN '" . $param["date_from"] . "' AND '" . $param["date_to"] . "' ";
+  }
+  $sql = "SELECT count(a.*) AS cnt FROM tag.t_abnormal a WHERE a.status = 'N' $dept $manual_filter";
+  $stmt = $conn->prepare($sql);
+  $return["draw"] = intval($param["draw"]);
+  try {
+    $stmt->execute();
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $return["recordsTotal"] = $row["cnt"];
+    }
+  } catch (Exception $ex) {
+    echo "<pre>";
+    print_r($ex);
+    echo "</pre>";
+    die();
+  }
+
+  //get filtered data
+  $limit = intval($param["length"]);
+  $offset = $param["start"];
+  $order_by = $param["order"][0]["column"] + 1;
+  $order_clause = $param["order"][0]["dir"];
+  $search = $param["search"]["value"];
+  $search_string = "";
+  $limit_offset_string = " LIMIT $limit OFFSET $offset ";
+  if (!empty($search)) {
+    $search_string = " AND ( a.docno ILIKE '%$search%' OR a.abnormal ILIKE '%$search%' OR a.tag ILIKE '%$search%' OR a.dept_id ILIKE '%$search%' OR a.finder ILIKE '%$search%' OR b.desc1 ILIKE '%$search%' OR a.status2 ILIKE '%$search%' ) ";
+  }
+  //get record filtered before limit and offset
+  $sql = "SELECT count(a.*) as cnt FROM tag.t_abnormal a 
+        left join tag.m_plant b on b.plant_id = a.plant
+        WHERE a.status = 'N' $dept $manual_filter $search_string";
+  $stmt = $conn->prepare($sql);
+  try {
+    $stmt->execute();
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $return["recordsFiltered"] = $row["cnt"];
+    }
+  } catch (Exception $ex) {
+    echo "<pre>";
+    print_r($ex);
+    echo "</pre>";
+    die();
+  }
+
+  $sql = "SELECT "
+          . "a.docno as \"0\", "
+          . "a.abnormal as \"1\", "
+          . "a.tag as \"2\", "
+          . "a.dept_id as \"3\", "
+          . "to_char(a.abnormal_dt, 'DD-MM-YYYY') as \"4\", "
+          . "a.finder as \"5\", "
+          . "c.desc1 as \"6\", "
+          . "a.loc_code as \"7\", "
+          . "a.status2 as \"8\", "
+          . "a.plant "
+          . "FROM tag.t_abnormal a "
+          . "left join tag.m_dept b on b.dept_id = a.dept_id " 
+          . "left join tag.m_plant c on c.plant_id = a.plant "
+          . "WHERE a.status = 'N' $dept $manual_filter $search_string "
+          . "ORDER BY $order_by $order_clause $limit_offset_string ";
+
+  $stmt = $conn->prepare($sql);
+  $data = [];
+  try {
+    $stmt->execute();
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      if ($row["2"] == "biru") {
+        $row["2"] = "<span class='text-primary'>".ucfirst($row["2"])."</span>";
+      } else {
+        $row["2"] = "<span class='text-danger'>".ucfirst($row["2"])."</span>";
+      }
+      $row["9"] = "<a href='?action=t_new&plant=" . $row["plant"] . "&acc=" . $row["0"] . "' class='btn btn-sm btn-primary'>Proses</a>";
+      $data[] = $row;
+    }
+  } catch (Exception $ex) {
+    echo "<pre>";
+    print_r($ex);
+    echo "</pre>";
+    die();
+  }
+  $return["data"] = $data;
+  $return["sql"] = $sql;
+  $data = [];
+
+  echo json_encode($return);
+}

@@ -77,55 +77,25 @@ and open the template in the editor.
                       <table class="table table-sm table-striped text-center" id="data-table-x">
                         <thead>
                           <tr>
-                            <th class="text-nowrap align-middle" rowspan="2">Document No.</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Temuan 4S</th>
-                            <th class="text-nowrap align-middle" rowspan="2">TAG</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Dept</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Tanggal Temuan</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Penemu</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Plant</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Area Temuan</th>
-                            <th class="text-nowrap align-middle" rowspan="2">PIC</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Ide Improvement</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Tanggal Plan Close</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Gambar Temuan</th>
-                            <th class="text-nowrap align-middle" colspan="3">Sign Leader</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Sign Grup A By</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Sign Grup A Date</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Sign Grup B By</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Sign Grup B Date</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Sign Grup C By</th>
-                            <th class="text-nowrap align-middle" rowspan="2">Sign Grup C Date</th>
-                          </tr>
-                          <tr>
-                            <th>Grup A</th>
-                            <th>Grup B</th>
-                            <th>Grup C</th>
+                            <th class="text-nowrap align-middle">Document No.</th>
+                            <th class="text-nowrap align-middle">Temuan 4S</th>
+                            <th class="text-nowrap align-middle">TAG</th>
+                            <th class="text-nowrap align-middle">Dept</th>
+                            <th class="text-nowrap align-middle">Tanggal Temuan</th>
+                            <th class="text-nowrap align-middle">Penemu</th>
+                            <th class="text-nowrap align-middle">Plant</th>
+                            <th class="text-nowrap align-middle">Area Temuan</th>
+                            <th class="text-nowrap align-middle">PIC</th>
+                            <th class="text-nowrap align-middle">Ide Improvement</th>
+                            <th class="text-nowrap align-middle">Tanggal Plan Close</th>
+                            <th class="text-nowrap align-middle">Sign</th>
                           </tr>
                         </thead>
                         <tbody>
                           <?php
                           if (!empty($data["list"])) {
                             foreach ($data["list"] as $list) {
-                              $btn_signa = "";
-                              $btn_signb = "";
-                              $btn_signc = "";
                               $tr_color = "";
-                              if (empty($list["signa_by"])) {
-                                $btn_signa = "";
-                              } else {
-                                $btn_signa = "disabled";
-                              }
-                              if (empty($list["signb_by"])) {
-                                $btn_signb = "";
-                              } else {
-                                $btn_signb = "disabled";
-                              }
-                              if (empty($list["signc_by"])) {
-                                $btn_signc = "";
-                              } else {
-                                $btn_signc = "disabled";
-                              }
                               if ($list["tag"] == "biru") {
                                 $tr_color = "table-primary";
                               } else {
@@ -143,22 +113,9 @@ and open the template in the editor.
                                 . "<td class='text-nowrap'>" . $list['pic'] . "</td>"
                                 . "<td class=' text-nowrap'>" . $list['improve'] . "</td>"
                                 . "<td class=''>" . $list['date2'] . "</td>"
-                                . "<td class=''><a class='view-image btn btn-sm btn-primary' href='data:image/jpg;base64," . $list["img"] . "'>View Image</a></td>"
-                                . "<td class='text-center'>"
-                                . "<button type='button' class='btn btn-sm btn-success' " . $btn_signa . " onclick='openModalCek(\"" . $list["docno"] . "\", \"a\")'><i class='material-icons'>done_outline</i></button>"
+                                . "<td class='text-center d-flex text-nowrap'>"
+                                . "<a href='?action=$action&plant=" . $list["plant"] . "&sign=" . $list["docno"] . "' class='btn btn-sm btn-success mr-2'><i class='fa-solid fa-signature'></i> Sign</a>"
                                 . "</td>"
-                                . "<td class='text-center'>"
-                                . "<button type='button' class='btn btn-sm btn-success' " . $btn_signb . " onclick='openModalCek(\"" . $list["docno"] . "\", \"b\")'><i class='material-icons'>done_outline</i></button>"
-                                . "</td>"
-                                . "<td class='text-center'>"
-                                . "<button type='button' class='btn btn-sm btn-success' " . $btn_signc . " onclick='openModalCek(\"" . $list["docno"] . "\", \"c\")'><i class='material-icons'>done_outline</i></button>"
-                                . "</td>"
-                                . "<td class=''><a class='view-image' href='" . $list["signa"] . "'>" . $list['signa_by'] . "</a></td>"
-                                . "<td class=''>" . $list['signadt'] . "</td>"
-                                . "<td class=''><a class='view-image' href='" . $list["signb"] . "'>" . $list['signb_by'] . "</a></td>"
-                                . "<td class=''>" . $list['signbdt'] . "</td>"
-                                . "<td class=''><a class='view-image' href='" . $list["signc"] . "'>" . $list['signc_by'] . "</a></td>"
-                                . "<td class=''>" . $list['signcdt'] . "</td>"
                                 . "</tr>";
                             }
                           }
@@ -179,7 +136,8 @@ and open the template in the editor.
       <?php include 'common/t_footer.php'; ?>
     </div>
   </div>
-  <div class="modal fade" id="modal_cek" tabindex="-1" data-backdrop="static" data-keyboard="false" aria-labelledby="modal_spartLabel" aria-hidden="true">
+  <div class="modal fade" id="modal_cek" tabindex="-1" data-backdrop="static" data-keyboard="false"
+    aria-labelledby="modal_spartLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
         <form id="form_cek" method="post" action="?action=<?= $action ?>&cek_ttd=true" enctype="multipart/form-data">
@@ -188,7 +146,7 @@ and open the template in the editor.
           <input type="hidden" name="save_ttd" id="save_ttd" value="true">
           <input type="hidden" id="sig-dataUrl" name="cek_ttd">
           <div class="modal-header">
-            <h5 class="modal-title" id="modal_spartLabel">Sign</h5>
+            <h5 class="modal-title" id="modal_spartLabel">Sign Group <span id="leader"></span></h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
             </button>
@@ -204,6 +162,12 @@ and open the template in the editor.
               <label class="col-form-label">Sign By</label>
               <div class="">
                 <input type="text" name="signby" id="signby" class="form-control form-control-md" value="" required />
+              </div>
+            </div>
+            <div class="form-group mb-1" id="remarks">
+              <label class="col-form-label">Remarks</label>
+              <div class="">
+                <input type="text" name="remarkspv" class="form-control form-control-md" value="" required />
               </div>
             </div>
           </div>
@@ -222,7 +186,7 @@ and open the template in the editor.
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script src="vendors/ega/js/esign.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
       $("#data-table-x").DataTable({
         stateSave: true,
         order: [
@@ -258,6 +222,12 @@ and open the template in the editor.
     var sigText = document.getElementById("sig-dataUrl");
 
     function openModalCek(id, grup) {
+      if (grup == "spv") {
+        $("#remarks").show();
+      } else {
+        $("#remarks").hide();
+      }
+      $("#leader").html(grup.toUpperCase());
       $("#id").val(id);
       $("#grup").val(grup);
       $('#modal_cek').modal("show");
@@ -284,12 +254,12 @@ and open the template in the editor.
       sigText.value = "";
     }
 
-    $('input[type="file"]').change(function(e) {
+    $('input[type="file"]').change(function (e) {
       var fileName = e.target.files[0].name;
       $('.custom-file-label').html(fileName);
     });
 
-    $('td').each(function() {
+    $('td').each(function () {
       if ($(this).html() == 'Active') {
         $(this).css('color', 'green');
       } else if ($(this).html() == 'Inactive') {
