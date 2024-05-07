@@ -286,9 +286,11 @@ if ($action == "api_get_qty_dies") {
   // echo $prd_dt;
   // die();
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-  $query = "SELECT prd_dt, line_id, line_name, dies_id, dies_name, AVG(cctime) as cctime, SUM(prd_time) as prd_time, SUM(pln_qty) as pln_qty, SUM(ok_qty) as ok_qty, SUM(ng_qty) as ng_qty FROM (
+  $query = "SELECT prd_dt, line_id, line_name, dies_id, dies_name, AVG(cctime) as cctime,
+          SUM(prd_time) as prd_time, SUM(pln_qty) as pln_qty, SUM(ok_qty) as ok_qty, SUM(wip) as wip, SUM(ng_qty) as ng_qty FROM (
           select a.prd_dt, a.prd_seq, a.shift, a.line_id, b.name1 as line_name, a.dies_id, d.name1 as dies_name,
           AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty,
+          SUM(a.wip) as wip,
           (select sum(ng_qty) as ng_qty FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id AND shift = a.shift AND prd_seq = a.prd_seq)
           from t_prd_daily_i a
           inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM'
