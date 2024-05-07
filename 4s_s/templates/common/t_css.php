@@ -22,7 +22,7 @@
 <style>
   .dropdown-menu {
     max-height: 280px;
-    max-width: 200px;
+    width: 400px;
     overflow-y: auto;
   }
 </style>

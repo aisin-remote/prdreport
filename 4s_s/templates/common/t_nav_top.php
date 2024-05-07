@@ -22,14 +22,11 @@
             <?php
               foreach ($data["notif"] as $notif) {
             ?>
-              <p class="font-weight-light mb-1" style="font-size: 10px">
+              <p class="font-weight-light mb-1 mx-2" style="font-size: 10px">
               <?= $notif["date1"] ?>
             </p>
-            <p class="mb-1" style="font-size: 15px">
+            <p class="mb-1 mx-2" style="font-size: 12px">
               <?= $notif["remarks"] ?>
-            </p>
-            <p class="font-weight-light mb-1" style="font-size: 10px">
-              <?= $notif["username"] ?>
             </p>
             <hr>
             <?php
