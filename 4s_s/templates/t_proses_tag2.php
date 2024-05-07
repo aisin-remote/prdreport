@@ -269,7 +269,7 @@ and open the template in the editor.
                 </div>
                 <div class="col-6">
                   <button type="button" onclick='openFinish("<?= $data["data"]["docno"] ?>")' value="save"
-                    class="btn mt-2 w-100 btn-pale-green">Finish</button>
+                    class="btn mt-2 w-100 btn-pale-green" <?= (($data["data"]["status"] == "F") ? "disabled" : "") ?>>Finish</button>
                 </div>
               </div>
               <?php
@@ -362,7 +362,7 @@ and open the template in the editor.
             <div class="modal-content">
               <div class="modal-header">
                 <h6 class="modal-title" id="modal_update_label"><i class="fa-solid fa-calendar-days"></i>
-                  Ide Improvement - <span id="docno2"></span></h6>
+                  Update Improvement - <span id="docno2"></span></h6>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                   <span aria-hidden="true">&times;</span>
                 </button>
@@ -432,13 +432,14 @@ and open the template in the editor.
             <div class="modal-content">
               <div class="modal-header">
                 <h6 class="modal-title" id="modal_finish_label"><i class="fa-solid fa-calendar-days"></i>
-                  Ide Improvement - <span id="docno4"></span></h6>
+                  Finish Improvement - <span id="docno4"></span></h6>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                   <span aria-hidden="true">&times;</span>
                 </button>
               </div>
-              <div class="modal-body">
-                <div class="row">
+              <div class="modal-body text-center">
+                <h5>Apakah anda yakin ingin menyelesaikan temuan ini?</h5>
+                <!-- <div class="row">
                   <div class="form-group col-6 mb-1">
                     <label class="col-form-label">Tanggal Planning Close</label>
                     <div class="">
@@ -482,7 +483,8 @@ and open the template in the editor.
                         href='data:image/jpg;base64,<?= $data["data"]["img2"] ?>'>View Image</a>
                     </div>
                   </div>
-                </div>
+                </div> -->
+                <input type="hidden" name="imgx" id="imgx" value="<?= $data["data"]["img2"] ?>" />
                 <input type="hidden" name="docno" id="docno5" value="" />
               </div>
               <div class="modal-footer">
@@ -551,8 +553,13 @@ and open the template in the editor.
       //   altFormat: "d-m-Y",
       //   dateFormat: "Y-m-d"
       // });
+      let yearNow = new Date().getFullYear();
+      let yearNext = yearNow + 1;
+      console.log(yearNext);
       $("#plan_dt").flatpickr({
         defaultDate: "today",
+        minDate: "today",
+        maxDate: yearNext + "-03-31",
         altInput: true,
         altFormat: "d-m-Y",
         dateFormat: "Y-m-d"

@@ -1,7 +1,7 @@
 <?php
 if ($action == "m_mach") {
   $template["group"] = "Master Data";
-  $template["menu"] = "Mesin";
+  $template["menu"] = "Area";
   $plant = new Plants();
   $mach = new Mach();
 

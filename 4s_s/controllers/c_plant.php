@@ -1,7 +1,7 @@
 <?php
 if ($action == "m_plant") {
   $template["group"] = "Master Data";
-  $template["menu"] = "Plant";
+  $template["menu"] = "Worksite";
   $plant = new Plants();
 
   if (isset($_GET["id"])) {

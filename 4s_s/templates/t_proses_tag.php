@@ -223,11 +223,11 @@ and open the template in the editor.
             <div class="row mb-3">
               <div class="col-6">
                 <button type="button" name="btn_save" id="btn_save" value="save"
-                  class="btn mt-2 w-100 btn-pale-green mr-2"
-                  onclick='openPlan()'>Terima</button>
+                  class="btn mt-2 w-100 btn-pale-green mr-2" onclick='openPlan()'>Terima</button>
               </div>
               <div class="col-6">
-                <button type="button" name="btn_save" id="btn_save" value="save" class="btn mt-2 w-100 btn-danger" onclick='openConf("<?= $data["data"]["docno"] ?>")'>Tolak</button>
+                <button type="button" name="btn_save" id="btn_save" value="save" class="btn mt-2 w-100 btn-danger"
+                  onclick='openConf("<?= $data["data"]["docno"] ?>")'>Tolak</button>
               </div>
             </div>
             <div class="row">
@@ -291,13 +291,30 @@ and open the template in the editor.
             <div class="modal-content">
               <div class="modal-header">
                 <h6 class="modal-title" id="modal_conf_label"><i class="fa-regular fa-circle-xmark"></i>
-                  Decline - <span id="docno2"></span></h6>
+                  Alasan Tolak</h6>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                   <span aria-hidden="true">&times;</span>
                 </button>
               </div>
               <div class="modal-body">
-                <h6>Apakah anda yakin menolak temuan ini?</h6>
+                <div class="form-group mb-1">
+                  <label class="col-form-label">Alasan</label>
+                  <div class="">
+                    <select name="alasan" id="alasan" class="form-control select2" style="width: 100%" required>
+                      <option value="">Pilih Alasan</option>
+                      <option value="TIDAK ADA BUDGET">TIDAK ADA BUDGET</option>
+                      <option value="SALAH PIC">SALAH PIC</option>
+                      <option value="dll">LAINNYA</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group mb-1">
+                  <label class="col-form-label">Alasan Lainnya</label>
+                  <div class="">
+                    <textarea type="text" name="remarks" id="remarks" class="form-control form-control-md" rows="3"
+                      value="" required></textarea>
+                  </div>
+                </div>
                 <input type="hidden" name="docno" id="docnos2" value="" required />
               </div>
               <div class="modal-footer">
@@ -323,6 +340,7 @@ and open the template in the editor.
     }];
 
     $(document).ready(function () {
+      $("#remarks").attr("readonly","readonly");
       // $("#merah").hide();
       $("#table-x").DataTable({
         dom: "<'row'<'col-sm-12 col-md-4 text-right'f>>" +
@@ -347,6 +365,14 @@ and open the template in the editor.
         dateFormat: "Y-m-d"
       });
     });
+
+    $("#alasan").on("change", function () {
+      if (this.value == "dll") {
+        $("#remarks").removeAttr("readonly");
+      } else {
+        $("#remarks").attr("readonly","readonly");
+      }
+    })
 
     $("#line").change(function () {
       getLine($("#line").val())

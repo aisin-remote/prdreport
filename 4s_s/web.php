@@ -5,7 +5,7 @@ if (!isset($_SESSION[LOGIN_SESSION])) {
 } else {
   $user = new User();
   $notif = new Notif();
-  $_SESSION["notif"] = $notif->getListByUser(strtoupper($_SESSION[LOGIN_SESSION]));
+  $data["notif"] = $notif->getListByUser(strtoupper($_SESSION[LOGIN_SESSION]));
   $_SESSION["USERMENU"] = $user->getMenuByUser($_SESSION[LOGIN_SESSION]);
   $_SESSION["MENUGROUP"] = $user->getMenuGroupByUser($_SESSION[LOGIN_SESSION]);
   //$_SESSION["LIFNR"] = $user->getVendorID($_SESSION[LOGIN_SESSION]);

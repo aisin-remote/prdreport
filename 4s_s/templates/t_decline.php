@@ -85,6 +85,7 @@ and open the template in the editor.
                             <th class="">Penemu</th>
                             <th class="">Plant</th>
                             <th class="">Area Temuan</th>
+                            <th class="">Alasan</th>
                             <th class="">Edit</th>
                             <!-- <th class="">Status</th> -->
                             <!-- <th class="">Edit PIC</th> -->
@@ -97,10 +98,10 @@ and open the template in the editor.
                               $tr_color = "";
                               $disable = "";
                               if ($list["tag"] == "biru") {
-                                $tr_color = "table-primary";
+                                $tr_color = "text-primary";
                                 $disable = "disabled";
                               } else {
-                                $tr_color = "table-danger";
+                                $tr_color = "text-danger";
                                 $disabled = "";
                               }
                               echo "<tr>"
@@ -113,6 +114,7 @@ and open the template in the editor.
                                 . "<td class=''>" . $list["finder"] . "</td>"
                                 . "<td class=''>" . $list['desc1'] . "</td>"
                                 . "<td class=''>" . $list['loc_code'] . "</td>"
+                                . "<td class=''>" . $list['remarks'] . "</td>"
                                 . "<td class='text-center'>"
                                 . "<a href='?action=" . $action . "&plant=" . $list["plant"] . "&edit=" . $list["docno"] . "' type='button' class='btn btn-sm btn-success'><i class='fa-solid fa-pen-to-square'></i></a>"
                                 . "</td>"
@@ -225,6 +227,10 @@ and open the template in the editor.
     $(document).ready(function() {
       $("#data-table-x").DataTable({
         stateSave: true,
+        "aoColumnDefs": [{
+          'bSortable': false,
+          'aTargets': [8]
+        }],
         order: [
           [0, 'desc']
         ],
@@ -233,7 +239,7 @@ and open the template in the editor.
           "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
         buttons: [{
             extend: 'excel',
-            title: "Member/Operator List",
+            title: "Kirim ulang temuan List",
             className: 'btn btn-primary btn-sm',
             text: '<i class="material-icons">download</i>Download Excel',
           },

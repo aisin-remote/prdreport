@@ -3,7 +3,7 @@ if ($action == "api_schedule_tv") {
     $dept = new Dept();
     $mach = new Mach();
 
-    $from = date("Ymd");
+    $from = date("Ymd", strtotime("-1 month"));
     $to = date("Ymd");
 
     $data["dept"] = $dept->getList();

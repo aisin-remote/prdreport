@@ -1,7 +1,7 @@
 <?php
 if ($action == "t_tag") {
-  $template["group"] = "Transaction";
-  $template["menu"] = "Create New TAG";
+  $template["group"] = "Temuan";
+  $template["menu"] = "Buat Tag";
   $dept = new Dept();
   $tag = new Tag();
   $plant = new Plants();
@@ -105,7 +105,7 @@ if ($action == "t_tag") {
             $send_wa = $wa->sendViaRuangWA($wa_no, $message);
             sleep(3);
           }
-          header("Location: ?action=" . $action . "&success=Data%20Saved!");
+          header("Location: ?action=" . $action . "&success=Temuan baru berhasil dibuat!");
         } else {
           header("Location: ?action=" . $action . "&error=" . $save["message"]);
         }
@@ -123,8 +123,8 @@ if ($action == "t_tag") {
 }
 
 if ($action == "t_decline") {
-  $template["group"] = "Transaction";
-  $template["menu"] = "Declined Finding";
+  $template["group"] = "Temuan";
+  $template["menu"] = "Kirim Ulang Temuan";
   $tag = new Tag();
   $dept = new Dept();
   $user = new User();
@@ -146,7 +146,7 @@ if ($action == "t_decline") {
   if (isset($_GET["edit"])) {
     $id = $_GET["plant"];
     $id1 = $_GET["edit"];
-    $template["group"] = "Transaction";
+    $template["group"] = "Temuan";
     $template["menu"] = "Kirim Ulang";
 
     if (isset($_POST["save"])) {
@@ -154,7 +154,7 @@ if ($action == "t_decline") {
       $param["docno"] = $_GET["edit"];
       $update = $tag->updatePic2($param);
       if ($update["status"] == true) {
-        header("Location:?action=t_decline&success=" . $param["docno"] . " change PIC successfully!");
+        header("Location:?action=t_decline&success=[" . $param["docno"] . "] Kirim ulang temuan berhasil!");
         die();
       } else {
         header("Location:?action=t_decline&error=" . $update["message"] . "");
@@ -173,13 +173,13 @@ if ($action == "t_decline") {
     require(TEMPLATE_PATH . "/t_update_tag.php");
   } else {
     $data["dept"] = $dept->getList();
-    // $data["list"] = $tag->getListByStats(["D"], "");
+    $data["list"] = $tag->getListByStats("","",["D"], "");
     $role = $user->getUserRole($_SESSION[LOGIN_SESSION]);
     require(TEMPLATE_PATH . "/t_decline.php");
   }
 }
 if ($action == "t_new") {
-  $template["group"] = "Transaction";
+  $template["group"] = "Temuan";
   $template["menu"] = "Temuan Baru";
   $tag = new Tag();
   $dept = new Dept();
@@ -198,7 +198,7 @@ if ($action == "t_new") {
       $param["status2"] = "Received";
       $update = $tag->update2($param);
       if ($update["status"] == true) {
-        header("Location:?action=t_new&success=" . $param["docno"] . " accept successfully!");
+        header("Location:?action=t_new&success=[" . $param["docno"] . "] Temuan berhasil diterima!");
       } else {
         header("Location:?action=t_new&error=Planned failed - " . $update["message"] . "");
       }
@@ -206,11 +206,15 @@ if ($action == "t_new") {
 
     if (isset($_GET["conf"])) {
       $param["docno"] = $id1;
+      $param = $_POST;
       $param["status"] = "D";
       $param["status2"] = "Declined";
+      if ($param["alasan"] == "dll") {
+        $param["alasan"] = $param["remarks"];
+      }
       $update = $tag->update2($param);
       if ($update["status"] == true) {
-        header("Location:?action=t_new&success=" . $param["docno"] . " decline successfully!");
+        header("Location:?action=t_new&success=[" . $param["docno"] . "] Temuan berhasil ditolak!");
       } else {
         header("Location:?action=t_new&error=Decline failed - " . $update["message"] . "");
       }
@@ -284,8 +288,8 @@ if ($action == "t_new") {
   }
 }
 if ($action == "t_plan_close") {
-  $template["group"] = "Transaction";
-  $template["menu"] = "Receive Finding";
+  $template["group"] = "Temuan";
+  $template["menu"] = "Lihat Temuan";
   $tag = new Tag();
   $dept = new Dept();
   $user = new User();
@@ -299,7 +303,7 @@ if ($action == "t_plan_close") {
     $param["status2"] = "Progress";
     $update = $tag->update($param);
     if ($update["status"] == true) {
-      header("Location:?action=t_plan_close&success=" . $param["docno"] . " planned successfully!");
+      header("Location:?action=t_plan_close&success=[" . $param["docno"] . "] Temuan berhasil diplanning!");
     } else {
       header("Location:?action=t_plan_close&error=Planned failed - " . $update["message"] . "");
     }
@@ -328,8 +332,8 @@ if ($action == "t_plan_close") {
   if (isset($_GET["proses"])) {
     $id = $_GET["plant"];
     $id1 = $_GET["proses"];
-    $template["group"] = "Transaction";
-    $template["menu"] = "Proses Finding - " . $id1;
+    $template["group"] = "Temuan";
+    $template["menu"] = "Lihat Temuan - " . $id1;
 
     if (isset($_GET["plan"])) {
       $param = $_POST;
@@ -410,7 +414,7 @@ if ($action == "t_plan_close") {
 
       $update = $tag->update3($param);
       if ($update["status"] == true) {
-        header("Location:?action=t_plan_close&plant=$id&proses=" . $param["docno"] . "&success=" . $param["docno"] . " update successfully!");
+        header("Location:?action=t_plan_close&plant=$id&proses=" . $param["docno"] . "&success=[" . $param["docno"] . "] Temuan berhasil diupdate!");
       } else {
         header("Location:?action=t_plan_close&plant=$id&proses=" . $param["docno"] . "&error=Update failed - " . $update["message"] . "");
       }
@@ -420,6 +424,9 @@ if ($action == "t_plan_close") {
       $param["status2"] = "Finish";
 
       $photo = $_FILES["img1"];
+      if (empty($photo["tmp_name"])) {
+        $param["img"] = $_POST["imgx"];
+      }
 
       if (!empty($photo["tmp_name"])) {
         $outputImage = "media/img.jpg";
@@ -466,7 +473,7 @@ if ($action == "t_plan_close") {
 
       $update = $tag->updateClose2($param);
       if ($update["status"] == true) {
-        header("Location:?action=t_plan_close&success=" . $param["docno"] . " finish successfully!");
+        header("Location:?action=t_plan_close&success=[" . $param["docno"] . "] Temuan berhasil diselesaikan!");
       } else {
         header("Location:?action=t_plan_close&error=Finish failed - " . $update["message"] . "");
       }
@@ -496,7 +503,7 @@ if ($action == "t_plan_close") {
 
       $save = $tag->approve($id2, $grup, $sign, $signby, $remarks);
       if ($save["status"] == true) {
-        header("Location: ?action=" . $action . "&plant=$id&sign=$id1&success=Sign%20Data%20Success");
+        header("Location: ?action=" . $action . "&plant=$id&sign=$id1&success=Tanda tangan berhasil!");
       } else {
         header("Location: ?action=" . $action . "&plant=$id&sign=$id1&error=" . $save["message"]);
       }
@@ -508,7 +515,7 @@ if ($action == "t_plan_close") {
       $param["docno"] = $id1;
       $save = $com->insertLdr($param);
       if ($save["status"] == true) {
-        header("Location: ?action=" . $action . "&plant=$id&sign=$id1&success=Insert comment success!");
+        header("Location: ?action=" . $action . "&plant=$id&sign=$id1&success=Tambah komen baru berhasil!");
       } else {
         header("Location: ?action=" . $action . "&plant=$id&sign=$id1&error=" . $save["message"]);
       }
@@ -527,7 +534,7 @@ if ($action == "t_plan_close") {
     $role = $user->getUserRole($_SESSION[LOGIN_SESSION]);
     require(TEMPLATE_PATH . "/t_proses_tag4.php");
   } else if (isset($_GET["spv"])) {
-    $template["group"] = "Transaction";
+    $template["group"] = "Temuan";
     $template["menu"] = "SPV Comment - " . $_GET["spv"];
     $id = $_GET["plant"];
     $id1 = $_GET["spv"];
@@ -537,7 +544,7 @@ if ($action == "t_plan_close") {
       $param["docno"] = $id1;
       $save = $com->insertSpv($param);
       if ($save["status"] == true) {
-        header("Location: ?action=" . $action . "&plant=$id&spv=$id1&success=Insert comment success!");
+        header("Location: ?action=" . $action . "&plant=$id&spv=$id1&success=Tambah komen baru berhasil!");
       } else {
         header("Location: ?action=" . $action . "&plant=$id&spv=$id1&error=" . $save["message"]);
       }
@@ -616,7 +623,7 @@ if ($action == "t_plan_close") {
 }
 
 if ($action == "t_sign") {
-  $template["group"] = "Transaction";
+  $template["group"] = "Temuan";
   $template["menu"] = "Sign Finding";
   $tag = new Tag();
   $dept = new Dept();
@@ -677,8 +684,8 @@ if ($action == "t_sign") {
 }
 
 if ($action == "t_close") {
-  $template["group"] = "Transaction";
-  $template["menu"] = "Finish Finding - PRD";
+  $template["group"] = "Temuan";
+  $template["menu"] = "Close Temuan";
   $tag = new Tag();
   $dept = new Dept();
   $plant = new Plants();
@@ -689,8 +696,8 @@ if ($action == "t_close") {
   if (isset($_GET["close"])) {
     $id = $_GET["plant"];
     $id1 = $_GET["close"];
-    $template["group"] = "Transaction";
-    $template["menu"] = "Finish Finding - PRD - " . $id1;
+    $template["group"] = "Temuan";
+    $template["menu"] = "Close Temuan - " . $id1;
 
     if (isset($_GET["confirm"])) {
       $param["status"] = "C";
@@ -699,7 +706,7 @@ if ($action == "t_close") {
 
       $update = $tag->updateClose($param);
       if ($update["status"] == true) {
-        header("Location:?action=t_close&success=" . $param["docno"] . " finish successfully!");
+        header("Location:?action=t_close&success=[" . $param["docno"] . "] Temuan berhasil dikonfirmasi!");
       } else {
         header("Location:?action=t_close&error=Finish failed - " . $update["message"] . "");
       }
@@ -710,7 +717,7 @@ if ($action == "t_close") {
 
       $update = $tag->updateStats($param);
       if ($update["status"] == true) {
-        header("Location:?action=t_close&plant=$id&progres=$id1&success=" . $param["docno"] . " update successfully!");
+        header("Location:?action=t_close&plant=$id&progres=$id1&success=[" . $param["docno"] . "] Temuan berhasil ditolak!");
       } else {
         header("Location:?action=t_close&plant=$id&progres=$id1&error=Update failed - " . $update["message"] . "");
       }
@@ -742,7 +749,7 @@ if ($action == "t_close") {
 
       $save = $tag->approve($id2, $grup, $sign, $signby, $remarks);
       if ($save["status"] == true) {
-        header("Location: ?action=" . $action . "&plant=$id&sign=$id1&success=Sign%20Data%20Success");
+        header("Location: ?action=" . $action . "&plant=$id&sign=$id1&success=Tanda tangan berhasil!");
       } else {
         header("Location: ?action=" . $action . "&plant=$id&sign=$id1&error=" . $save["message"]);
       }
@@ -754,7 +761,7 @@ if ($action == "t_close") {
       $param["docno"] = $id1;
       $save = $com->insertLdr($param);
       if ($save["status"] == true) {
-        header("Location: ?action=" . $action . "&plant=$id&sign=$id1&success=Insert comment success!");
+        header("Location: ?action=" . $action . "&plant=$id&sign=$id1&success=Tambah komen berhasil!");
       } else {
         header("Location: ?action=" . $action . "&plant=$id&sign=$id1&error=" . $save["message"]);
       }
@@ -773,7 +780,7 @@ if ($action == "t_close") {
     $role = $user->getUserRole($_SESSION[LOGIN_SESSION]);
     require(TEMPLATE_PATH . "/t_proses_tag4.php");
   } else if (isset($_GET["spv"])) {
-    $template["group"] = "Transaction";
+    $template["group"] = "Temuan";
     $template["menu"] = "SPV Comment - " . $_GET["spv"];
     $id = $_GET["plant"];
     $id1 = $_GET["spv"];
@@ -783,7 +790,7 @@ if ($action == "t_close") {
       $param["docno"] = $id1;
       $save = $com->insertSpv($param);
       if ($save["status"] == true) {
-        header("Location: ?action=" . $action . "&plant=$id&spv=$id1&success=Insert comment success!");
+        header("Location: ?action=" . $action . "&plant=$id&spv=$id1&success=Tambah komen berhasil!");
       } else {
         header("Location: ?action=" . $action . "&plant=$id&spv=$id1&error=" . $save["message"]);
       }
@@ -861,7 +868,7 @@ if ($action == "t_close") {
   }
 }
 if ($action == "t_close2") {
-  $template["group"] = "Transaction";
+  $template["group"] = "Temuan";
   $template["menu"] = "Finish Finding - PIC";
   $tag = new Tag();
   $dept = new Dept();
@@ -872,7 +879,7 @@ if ($action == "t_close2") {
   if (isset($_GET["progres"])) {
     $id = $_GET["plant"];
     $id1 = $_GET["progres"];
-    $template["group"] = "Transaction";
+    $template["group"] = "Temuan";
     $template["menu"] = "Finish Finding - PIC - " . $id1;
 
     if (isset($_GET["close"])) {
@@ -1011,7 +1018,7 @@ if ($action == "t_close2") {
   }
 }
 if ($action == "t_spv") {
-  $template["group"] = "Transaction";
+  $template["group"] = "Temuan";
   $template["menu"] = "SPV Comment";
   $tag = new Tag();
   $dept = new Dept();

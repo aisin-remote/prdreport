@@ -151,6 +151,10 @@ and open the template in the editor.
     $(document).ready(function () {
       table = $("#data-table-x").DataTable({
         stateSave: true,
+        "aoColumnDefs": [{
+          'bSortable': false,
+          'aTargets': [9]
+        }],
         ajax: {
           url: '?action=api_dt_new_finding',
           data: function (d) {

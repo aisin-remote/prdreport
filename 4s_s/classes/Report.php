@@ -13,7 +13,7 @@ class Report
         left join tag.m_plant e on e.plant_id = a.plant
 		left join tag.t_comment f on f.docno = a.docno and f.role = 'S'
 		left join tag.t_comment g on g.docno = a.docno and g.role = 'L'
-        where a.tag = '$color' ";
+        where a.tag = '$color' and a.status <> 'D' ";
         if (!empty($date_from) && !empty($date_to)) {
             $sql .= " AND TO_CHAR(a.abnormal_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
         }

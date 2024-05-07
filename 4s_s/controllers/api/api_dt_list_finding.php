@@ -38,7 +38,10 @@ if ($action == "api_dt_list_finding") {
   //get filtered data
   $limit = intval($param["length"]);
   $offset = $param["start"];
-  $order_by = $param["order"][0]["column"] + 1;
+  $order_by = $param["order"][0]["column"];
+  if (empty($order_by) || $order_by == 0) {
+    $order_by = 1;
+  }
   $order_clause = $param["order"][0]["dir"];
   $search = $param["search"]["value"];
   $search_string = "";

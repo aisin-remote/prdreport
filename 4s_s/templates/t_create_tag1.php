@@ -85,11 +85,13 @@ and open the template in the editor.
                                 <option value="">Pilih Dept.</option>
                                 <?php
                                 foreach ($data["dept"] as $row) {
+                                  if ($row["dept_id"] != "PRD") {
                                 ?>
                                   <option value="<?= $row["dept_id"] ?>">
                                     <?= $row["desc1"] ?>
                                   </option>
                                 <?php
+                                  }
                                 }
                                 ?>
                               </select>

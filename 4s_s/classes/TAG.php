@@ -40,7 +40,7 @@ class Tag
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "select a.docno,a.abnormal,a.tag,a.improve,a.pic,a.status2,a.dept_id,a.plant,a.finder,c.desc1,a.loc_code, to_char(a.abnormal_dt, 'DD-MM-YYYY') as date1, b.desc1 as dept_name, to_char(a.plan_dt, 'DD-MM-YYYY') as date2, c.desc1, to_char(a.signa_dt, 'DD-MM-YYYY') as signadt, to_char(a.signb_dt, 'DD-MM-YYYY') as signbdt, to_char(a.signc_dt, 'DD-MM-YYYY') as signcdt, to_char(a.close_dt, 'DD-MM-YYYY') as closedt
+    $sql = "select a.docno,a.abnormal,a.tag,a.improve,a.remarks,a.pic,a.status2,a.dept_id,a.plant,a.finder,c.desc1,a.loc_code, to_char(a.abnormal_dt, 'DD-MM-YYYY') as date1, b.desc1 as dept_name, to_char(a.plan_dt, 'DD-MM-YYYY') as date2, c.desc1, to_char(a.signa_dt, 'DD-MM-YYYY') as signadt, to_char(a.signb_dt, 'DD-MM-YYYY') as signbdt, to_char(a.signc_dt, 'DD-MM-YYYY') as signcdt, to_char(a.close_dt, 'DD-MM-YYYY') as closedt
     from tag.t_abnormal a
     left join tag.m_dept b on b.dept_id = a.dept_id 
     left join tag.m_plant c on c.plant_id = a.plant
@@ -162,10 +162,11 @@ class Tag
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "update tag.t_abnormal set status = :status, status2 = :status2 where docno = :docno ";
+    $sql = "update tag.t_abnormal set status = :status,remarks = :remarks, status2 = :status2 where docno = :docno ";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":docno", $param["docno"], PDO::PARAM_STR);
     $stmt->bindValue(":status", $param["status"], PDO::PARAM_STR);
+    $stmt->bindValue(":remarks", $param["alasan"], PDO::PARAM_STR);
     $stmt->bindValue(":status2", $param["status2"], PDO::PARAM_STR);
     if ($stmt->execute()) {
       $return["status"] = true;
@@ -228,7 +229,7 @@ class Tag
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "update tag.t_abnormal set dept_id = '" . $param["dept"] . "',status = 'N', status2 = 'Change PIC' where docno = '" . $param["docno"] . "' ";
+    $sql = "update tag.t_abnormal set dept_id = '" . $param["dept"] . "',status = 'N', status2 = 'Created', remarks = '' where docno = '" . $param["docno"] . "' ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       $return["status"] = true;
