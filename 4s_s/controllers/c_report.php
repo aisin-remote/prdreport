@@ -5,6 +5,18 @@ if ($action == "r_blue") {
     $rep = new Report();
     $plnt = new Plants();
     $tag = new Tag();
+    $notif = new Notif();
+
+    if (isset($_GET["read"])) {
+        $read = $notif->markRead($_SESSION[LOGIN_SESSION]);
+        if ($read["status"] == true) {
+            header("Location: ?action=" . $action);
+            die();
+        } else {
+            header("Location: ?action=" . $action . "&error=" . $read["message"]);
+            die();
+        }
+    }
 
     // $date_from = "*";
     $date_from = date('Ym') . "01";
@@ -23,7 +35,7 @@ if ($action == "r_blue") {
         $plant = $_GET["plant"];
     }
 
-    $data["list"] = $rep->reportList($date_from, $date_to, $plant, 'biru', $filter_dept);
+    $data["list"] = $rep->reportList($date_from, $date_to, $filter_plant, 'biru', $filter_dept);
 
     if (isset($_GET["print"])) {
         $data_tag = explode(";", $_REQUEST["docno"]);
@@ -31,7 +43,7 @@ if ($action == "r_blue") {
         // $data_pallet = $class->rawPalletHdr("*", "*", $data_pallet_no, "export");
         // $list_pallet = $class2->getRawPallet($data_pallet_no);
         $list_tag = $tag->getListByDocno($data_tag);
-        require(TEMPLATE_PATH . "/t_tag_print.php");
+        require (TEMPLATE_PATH . "/t_tag_print.php");
         die();
     }
 
@@ -162,7 +174,7 @@ if ($action == "r_blue") {
     }
 
     $data["plant"] = $plnt->getList();
-    require(TEMPLATE_PATH . "/t_rep_blue.php");
+    require (TEMPLATE_PATH . "/t_rep_blue.php");
 }
 if ($action == "r_red") {
     $template["group"] = "Report";
@@ -170,6 +182,18 @@ if ($action == "r_red") {
     $rep = new Report();
     $plnt = new Plants();
     $tag = new Tag();
+    $notif = new Notif();
+
+    if (isset($_GET["read"])) {
+        $read = $notif->markRead($_SESSION[LOGIN_SESSION]);
+        if ($read["status"] == true) {
+            header("Location: ?action=" . $action);
+            die();
+        } else {
+            header("Location: ?action=" . $action . "&error=" . $read["message"]);
+            die();
+        }
+    }
 
     $date_from = date('Ym') . "01";
     // $date_from = "*";
@@ -193,7 +217,7 @@ if ($action == "r_red") {
         $dept = $_GET["dept"];
     }
 
-    $data["list"] = $rep->reportList($date_from, $date_to, $plant, 'merah', $filter_dept);
+    $data["list"] = $rep->reportList($date_from, $date_to, $filter_plant, 'merah', $filter_dept);
 
     if (isset($_GET["print"])) {
         $data_tag = explode(";", $_REQUEST["docno"]);
@@ -201,7 +225,7 @@ if ($action == "r_red") {
         // $data_pallet = $class->rawPalletHdr("*", "*", $data_pallet_no, "export");
         // $list_pallet = $class2->getRawPallet($data_pallet_no);
         $list_tag = $tag->getListByDocno($data_tag);
-        require(TEMPLATE_PATH . "/t_tag_print.php");
+        require (TEMPLATE_PATH . "/t_tag_print.php");
         die();
     }
 
@@ -373,6 +397,6 @@ if ($action == "r_red") {
     }
 
     $data["plant"] = $plnt->getList();
-    require(TEMPLATE_PATH . "/t_rep_red.php");
+    require (TEMPLATE_PATH . "/t_rep_red.php");
 }
 ?>

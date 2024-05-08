@@ -124,6 +124,7 @@ and open the template in the editor.
                       <label class="col-form-label col-lg-2 col-md-3 col-sm-12">User Department</label>
                       <div class="col-lg-4 col-md-9 col-sm-12">
                         <select name="dept[]" class="form-control select2" required>
+                          <option value="">Pilih Department</option>
                           <?php
                           foreach ($data["dept"] as $val) {
                             ?>
@@ -131,6 +132,30 @@ and open the template in the editor.
                                if (!empty($data["user_dept"])) {
                                  foreach ($data["user_dept"] as $val2) {
                                    if ($val2 == $val["dept_id"]) {
+                                     echo "selected";
+                                     break;
+                                   }
+                                 }
+                               }
+                               ?>><?php echo $val["desc1"]; ?></option>
+                            <?php
+                          }
+                          ?>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">User Worksite</label>
+                      <div class="col-lg-4 col-md-9 col-sm-12">
+                        <select name="plant[]" class="form-control select2" required>
+                          <option value="">Pilih Worksite</option>
+                          <?php
+                          foreach ($data["plant"] as $val) {
+                            ?>
+                            <option value="<?php echo $val["plant_id"]; ?>" <?php
+                               if (!empty($data["user_plant"])) {
+                                 foreach ($data["user_plant"] as $val2) {
+                                   if ($val2 == $val["plant_id"]) {
                                      echo "selected";
                                      break;
                                    }

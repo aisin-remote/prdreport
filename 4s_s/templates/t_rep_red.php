@@ -233,7 +233,7 @@ and open the template in the editor.
               <div class="col"><input type="text" name="date_to" id="date_to" class="form-control datepicker"
                   value="<?php echo $date_to; ?>"></div>
             </div>
-            <div class="row my-2">
+            <!-- <div class="row my-2">
               <div class="col-4"><label class="col-form-label">Plant</label></div>
               <div class="col">
                 <select name="plant" id="plant" class="form-control select2" style="width: 300px">
@@ -249,7 +249,7 @@ and open the template in the editor.
                   ?>
                 </select>
               </div>
-            </div>
+            </div> -->
             <!-- <div class="row my-2">
               <div class="col-4"><label class="col-form-label">Line</label></div>
               <div class="col">
@@ -334,6 +334,11 @@ and open the template in the editor.
     $(document).ready(function () {
       table = $("#data-table-z").DataTable({
         stateSave: true,
+        "aoColumnDefs": [{
+          'bSortable': false,
+          'aTargets': [0, 8, 9, 10, 11, 12, 13, 14, 16,17,18, 21,22]
+        }],
+        order: [[1, 'desc']],
         ajax: {
           url: '?action=api_dt_rep_red',
           data: function (d) {
@@ -341,15 +346,13 @@ and open the template in the editor.
               date_from: $("#date_from").val(),
               date_to: $("#date_to").val(),
               plant: $("#plant").val(),
-              dept: '<?= $filter_dept ?>'
+              dept: '<?= $filter_dept ?>',
+              plant: '<?= $filter_plant ?>'
             });
           }
         },
         processing: true,
         serverSide: true,
-        order: [
-          [1, 'desc']
-        ],
         dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
           "<'row'<'col-sm-12'tr>>" +
           "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",

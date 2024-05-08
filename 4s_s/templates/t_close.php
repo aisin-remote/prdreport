@@ -215,7 +215,8 @@ and open the template in the editor.
             return $.extend({}, d, {
               date_from: $("#date_from").val(),
               date_to: $("#date_to").val(),
-              dept: '<?= $filter_dept ?>'
+              dept: '<?= $filter_dept ?>',
+              plant: '<?= $filter_plant ?>'
             });
           }
         },

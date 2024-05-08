@@ -39,8 +39,40 @@ if (!isset($_SESSION[LOGIN_SESSION])) {
 
   if (in_array('ADMIN', $userRoles)) {
     $filter_dept = null;
+    $filter_plant = null;
   } else {
     $filter_dept = implode("','", $user->getUserDept($userid));
+    $filter_plant = implode("','", $user->getUserPlant($userid));
+  }
+
+  $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+  $sql = "select count(*) as cnt from tag.t_abnormal where status = 'N' ";
+  if (!empty($filter_dept)) {
+    $sql .= " and dept_id IN ('" . $filter_dept . "') ";
+  }
+  if (!empty($filter_plant)) {
+    $sql .= " and plant IN ('" . $filter_plant . "') ";
+  }
+  $badge_new = 0;
+  $stmt = $conn->prepare($sql);
+  if ($stmt->execute()) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $badge_new = $row["cnt"];
+    }
+  }
+  $sql = "select count(*) as cnt from tag.t_abnormal where status IN ('R','P','F') ";
+  if (!empty($filter_dept)) {
+    $sql .= " and dept_id IN ('" . $filter_dept . "') ";
+  }
+  if (!empty($filter_plant)) {
+    $sql .= " and plant IN ('" . $filter_plant . "') ";
+  }
+  $badge_list = 0;
+  $stmt = $conn->prepare($sql);
+  if ($stmt->execute()) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $badge_list = $row["cnt"];
+    }
   }
 }
 

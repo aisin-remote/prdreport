@@ -21,19 +21,19 @@ and open the template in the editor.
               <li class="breadcrumb-item active"><?php echo $template["menu"]; ?></li>
             </ol>
             <?php 
-            if(isset($error)) {
+            if(isset($_GET["error"])) {
               echo '<div class="alert alert-danger" role="alert">
-                      Error : '.$error.'
+                      Error : '.$_GET["error"].'
                     </div>';
             }
             
-            if(isset($success)) {
+            if(isset($_GET["success"])) {
               echo '<div class="alert alert-success" role="alert">
-                      Success : '.$success.'
+                      Success : '.$_GET["success"].'
                     </div>';
             }
             ?>
-            <form method="post" action="?action=<?php echo $action; ?>">
+            <form method="post" action="?action=<?php echo $action; ?>&id=<?= $_GET["id"] ?>">
             <div class="row">
               <div class="col-12">
                 <div class="card">
@@ -79,6 +79,55 @@ and open the template in the editor.
                       <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Phone</label>
                       <div class="col-lg-4 col-md-6 col-sm-12">
                         <input type="text" name="phone" class="form-control" maxlength="255" value="<?php echo $data["data"]["phone"]; ?>">
+                      </div>
+                    </div>
+
+                    <div class="form-group row">
+                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">User Department</label>
+                      <div class="col-lg-4 col-md-9 col-sm-12">
+                        <select name="dept[]" class="form-control select2" disabled>
+                          <option value="">Pilih Department</option>
+                          <?php
+                          foreach ($data["dept"] as $val) {
+                            ?>
+                            <option value="<?php echo $val["dept_id"]; ?>" <?php
+                               if (!empty($data["user_dept"])) {
+                                 foreach ($data["user_dept"] as $val2) {
+                                   if ($val2 == $val["dept_id"]) {
+                                     echo "selected";
+                                     break;
+                                   }
+                                 }
+                               }
+                               ?>><?php echo $val["desc1"]; ?></option>
+                            <?php
+                          }
+                          ?>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">User Worksite</label>
+                      <div class="col-lg-4 col-md-9 col-sm-12">
+                        <select name="plant[]" class="form-control select2" disabled>
+                          <option value="">Pilih Worksite</option>
+                          <?php
+                          foreach ($data["plant"] as $val) {
+                            ?>
+                            <option value="<?php echo $val["plant_id"]; ?>" <?php
+                               if (!empty($data["user_plant"])) {
+                                 foreach ($data["user_plant"] as $val2) {
+                                   if ($val2 == $val["plant_id"]) {
+                                     echo "selected";
+                                     break;
+                                   }
+                                 }
+                               }
+                               ?>><?php echo $val["desc1"]; ?></option>
+                            <?php
+                          }
+                          ?>
+                        </select>
                       </div>
                     </div>
                     

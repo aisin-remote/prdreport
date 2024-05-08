@@ -12,6 +12,9 @@ if ($action == "api_dt_rep_red") {
   if (!empty($param["dept"])) {
     $dept = " and a.dept_id IN ('" . $param["dept"] . "')";
   }
+  if (!empty($param["plant"])) {
+    $plant = " and a.plant IN ('" . $param["plant"] . "')";
+  }
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   //get total record
   $manual_filter = "";
@@ -23,7 +26,7 @@ if ($action == "api_dt_rep_red") {
   if (!empty($param["plant"])) {
     $manual_filter .= " AND a.plant = '" . $param["plant"] . "' ";
   }
-  $sql = "SELECT count(a.*) AS cnt FROM tag.t_abnormal a left join tag.m_plant e on e.plant_id = a.plant WHERE a.tag = 'merah' $dept $manual_filter";
+  $sql = "SELECT count(a.*) AS cnt FROM tag.t_abnormal a left join tag.m_plant e on e.plant_id = a.plant WHERE a.tag = 'merah' $dept $plant $manual_filter";
   $stmt = $conn->prepare($sql);
   $return["draw"] = intval($param["draw"]);
   try {
@@ -41,7 +44,9 @@ if ($action == "api_dt_rep_red") {
   //get filtered data
   $limit = intval($param["length"]);
   $offset = $param["start"];
-  $order_by = $param["order"][0]["column"] + 1;
+  if (empty($order_by) || $order_by == 0) {
+    $order_by = 1;
+  }
   $order_clause = $param["order"][0]["dir"];
   $search = $param["search"]["value"];
   $search_string = "";
@@ -52,7 +57,7 @@ if ($action == "api_dt_rep_red") {
   //get record filtered before limit and offset
   $sql = "SELECT count(a.*) as cnt FROM tag.t_abnormal a 
         left join tag.m_plant e on e.plant_id = a.plant
-        WHERE a.tag = 'merah' $dept $manual_filter $search_string";
+        WHERE a.tag = 'merah' $dept $plant $manual_filter $search_string";
   $stmt = $conn->prepare($sql);
   try {
     $stmt->execute();
@@ -95,7 +100,7 @@ if ($action == "api_dt_rep_red") {
     . "left join tag.m_plant e on e.plant_id = a.plant "
     . "left join tag.t_comment f on f.docno = a.docno and f.role = 'S' "
     . "left join tag.t_comment g on g.docno = a.docno and g.role = 'L' "
-    . "WHERE a.tag = 'merah' $dept $manual_filter $search_string "
+    . "WHERE a.tag = 'merah' $dept $plant $manual_filter $search_string "
     . "group by 1,2,3,4,5,6,7,8,9,10,e.desc1 "
     . "ORDER BY $order_by $order_clause $limit_offset_string ";
 
@@ -196,8 +201,8 @@ if ($action == "api_dt_rep_red") {
       $row["18"] = "<span class='text-nowrap'>" . $ttdc . "</span";
       $row["19"] = "<span class='text-nowrap'>" . $row["19"] . "</span";
       $row["20"] = "<span class='text-nowrap'>" . $status . "</span";
-      $row["21"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openLdr(\"" . $row["ldr_com"] . "\")'>View Comment</button></span";
-      $row["22"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openSpv(\"" . $row["spv_com"] . "\")'>View Comment</button></span";
+      $row["21"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openLdr(\"" . $row["ldr_com"] . "\")'>View Comment</button></span>";
+      $row["22"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openSpv(\"" . $row["spv_com"] . "\")'>View Comment</button></span>";
 
       $data[] = $row;
     }

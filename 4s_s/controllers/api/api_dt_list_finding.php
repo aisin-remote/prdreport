@@ -12,6 +12,9 @@ if ($action == "api_dt_list_finding") {
   if (!empty($param["dept"])) {
     $dept = " and a.dept_id IN ('" . $param["dept"] . "')";
   }
+  if (!empty($param["plant"])) {
+    $plant = " and a.plant IN ('" . $param["plant"] . "')";
+  }
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   //get total record
   $manual_filter = "";
@@ -20,7 +23,7 @@ if ($action == "api_dt_list_finding") {
   if (!empty($param["date_from"]) && !empty($param["date_to"])) {
     $manual_filter .= " AND TO_CHAR(a.abnormal_dt, 'YYYYMMDD') BETWEEN '" . $param["date_from"] . "' AND '" . $param["date_to"] . "' ";
   }
-  $sql = "SELECT count(a.*) AS cnt FROM tag.t_abnormal a WHERE a.status in ('R','P','F') $dept $manual_filter";
+  $sql = "SELECT count(a.*) AS cnt FROM tag.t_abnormal a WHERE a.status in ('R','P','F') $dept $plant $manual_filter";
   $stmt = $conn->prepare($sql);
   $return["draw"] = intval($param["draw"]);
   try {
@@ -52,7 +55,7 @@ if ($action == "api_dt_list_finding") {
   //get record filtered before limit and offset
   $sql = "SELECT count(a.*) as cnt FROM tag.t_abnormal a 
         left join tag.m_plant b on b.plant_id = a.plant
-        WHERE a.status in ('R','P','F') $dept $manual_filter $search_string";
+        WHERE a.status in ('R','P','F') $dept $plant $manual_filter $search_string";
   $stmt = $conn->prepare($sql);
   try {
     $stmt->execute();
@@ -80,7 +83,7 @@ if ($action == "api_dt_list_finding") {
           . "FROM tag.t_abnormal a "
           . "left join tag.m_dept b on b.dept_id = a.dept_id " 
           . "left join tag.m_plant c on c.plant_id = a.plant "
-          . "WHERE a.status in ('R','P','F') $dept $manual_filter $search_string "
+          . "WHERE a.status in ('R','P','F') $dept $plant $manual_filter $search_string "
           . "ORDER BY $order_by $order_clause $limit_offset_string ";
 
   $stmt = $conn->prepare($sql);

@@ -36,7 +36,7 @@ class Tag
     $conn = null;
     return $return;
   }
-  public function getListByStats($date_from,$date_to,$status, $dept)
+  public function getListByStats($date_from,$date_to,$status, $dept, $plant)
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -50,6 +50,9 @@ class Tag
     }
     if (!empty($dept)) {
       $sql .= " and a.dept_id IN ('" . $dept . "') ";
+    }
+    if (!empty($plant)) {
+      $sql .= " and a.plant IN ('" . $plant . "') ";
     }
     $sql .= " order by a.docno desc";
     $stmt = $conn->prepare($sql);

@@ -16,6 +16,24 @@ class Plants
     $stmt = null;
     return $return;
   }
+  public function getList2($plant)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select * from tag.m_plant where 1=1 ";
+    if (!empty($plant)) {
+      $sql .= " and plant_id IN ('" . $plant . "') ";
+    }
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $conn = null;
+    $stmt = null;
+    return $return;
+  }
 
   public function getById($id)
   {

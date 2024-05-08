@@ -18,7 +18,7 @@ class Report
             $sql .= " AND TO_CHAR(a.abnormal_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
         }
         if (!empty($plant)) {
-            $sql .= " AND a.plant = '$plant' ";
+            $sql .= " AND a.plant IN ('" . $plant . "') ";
         }
         if (!empty($deptid)) {
             $sql .= " and a.dept_id IN ('" . $deptid . "')";

@@ -44,239 +44,247 @@ and open the template in the editor.
       ?>
       <div class="row">
         <div class="col-12 mt-4">
-
-          <h5 class="font-weight-bold mb-2">Finding Tag Biru</h5>
-          <div class="table-responsive mb-4">
-            <!-- Edit Here -->
-            <table class="table table-sm table-striped text-center" id="data-table-x1">
-              <thead>
-                <tr>
-                  <th class="text-nowrap align-middle" rowspan="2">Document No.</th>
-                  <th class="text-nowrap align-middle" rowspan="2">Temuan 4S</th>
-                  <th class="text-nowrap align-middle" rowspan="2">Tanggal Temuan</th>
-                  <th class="text-nowrap align-middle" rowspan="2">Penemu</th>
-                  <th class="text-nowrap align-middle" rowspan="2">Plant</th>
-                  <th class="text-nowrap align-middle" rowspan="2">Area Temuan</th>
-                  <th class="text-nowrap align-middle" rowspan="2">Ide Improvement</th>
-                  <th class="text-nowrap align-middle" rowspan="2">PIC</th>
-                  <th class="text-nowrap align-middle" colspan="3">Sign Leader</th>
-                  <th class="text-nowrap align-middle" rowspan="2">Tanggal Close</th>
-                  <th class="text-nowrap align-middle" rowspan="2">Status</th>
-                  <!-- <th class="text-nowrap align-middle" rowspan="2">Schedule</th> -->
-                  <th class="text-nowrap align-middle" rowspan="2">Comment Atasan</th>
-                </tr>
-                <tr>
-                  <th>Grup A</th>
-                  <th>Grup B</th>
-                  <th>Grup C</th>
-                </tr>
-              </thead>
-              <tbody class="">
-                <?php if (!empty($data["biru"])) {
-                  foreach ($data["biru"] as $list) {
-                    $ttda = "";
-                    $ttdb = "";
-                    $ttdc = "";
-                    $status = "";
-                    $date1 = new DateTime($list["plan_dt"]);
-                    $date2 = new DateTime("now");
-
-                    if (!empty($list["signa"])) {
-                      $ttda = "<img width='70' height='50' alt='" . $list["signa_by"] . "' src='" . $list["signa"] . "'></img>";
-                    } else {
-                      $ttda = "";
-                    }
-
-                    if (!empty($list["signb"])) {
-                      $ttdb = "<img width='70' height='50' alt='" . $list["signb_by"] . "' src='" . $list["signb"] . "'></img>";
-                    } else {
-                      $ttdb = "";
-                    }
-
-                    if (!empty($list["signc"])) {
-                      $ttdc = "<img width='70' height='50' alt='" . $list["signc_by"] . "' src='" . $list["signc"] . "'></img>";
-                    } else {
-                      $ttdc = "";
-                    }
-
-                    if ($list["status"] == "N") {
-                      $status = "New";
-                    } else if (($list["status"] == "P" || $list["status"] == "P1") && $date2 <= $date1) {
-                      $status = "Progress";
-                    } else if ($list["status"] == "C") {
-                      $status = "Closed";
-                    } else if (($list["status"] == "P" || $list["status"] == "P1") && $date2 > $date1) {
-                      $status = "Delay";
-                    }
-                    echo "<tr>"
-                      . "<td class=''>" . $list["docno"] . "</td>"
-                      . "<td class='text-left text-nowrap'>" . $list["abnormal"] . "</td>"
-                      . "<td class=''>" . $list["date1"] . "</td>"
-                      . "<td class=''>" . $list["finder"] . "</td>"
-                      . "<td class=''>" . $list['desc1'] . "</td>"
-                      . "<td class='text-nowrap'>" . $list['loc_code'] . "</td>"
-                      . "<td class=' text-nowrap'>" . $list['improve'] . "</td>"
-                      . "<td class=''>" . $list['pic'] . "</td>"
-                      . "<td class='text-center'>" . $ttda . "</td>"
-                      . "<td class='text-center'>" . $ttdb . "</td>"
-                      . "<td class='text-center'>" . $ttdc . "</td>"
-                      . "<td class=''>" . $list['date2'] . "</td>"
-                      . "<td class='text-left'>" . $status . "</td>"
-                      // . "<td class=''>"
-                      // . "<button type='button' class='btn btn-sm btn-primary' onclick='openSchedule1(\"" . $list["docno"] . "\",\"" . $list["date1"] . "\",\"" . $list["date2"] . "\")'><span class='material-icons'>date_range</span></button>"
-                      // . "</td>"
-                      . "<td class='text-left text-nowrap'>" . $list['comment1'] . "</td>"
-                      . "</tr>";
-                  }
-                }
+          <div class="card">
+            <div class="card-body">
+              <h5 class="font-weight-bold mb-2">Finding Tag Biru</h5>
+              <!-- Edit Here -->
+              <table class="table table-sm table-striped text-center" id="data-table-x1">
+                <thead>
+                  <tr>
+                    <th class="text-nowrap align-middle" rowspan="2">Document No.</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Temuan 4S</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Tanggal Temuan</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Penemu</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Plant</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Area Temuan</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Ide Improvement</th>
+                    <th class="text-nowrap align-middle" rowspan="2">PIC</th>
+                    <th class="text-nowrap align-middle" colspan="3">Sign Leader</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Tanggal Close</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Status</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Comment Leader</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Comment Atasan</th>
+                  </tr>
+                  <tr>
+                    <th>Grup A</th>
+                    <th>Grup B</th>
+                    <th>Grup C</th>
+                  </tr>
+                </thead>
+                <!-- <tbody class=""> -->
+                <?php
+                //if (!empty($data["biru"])) {
+                //  foreach ($data["biru"] as $list) {
+                //    $ttda = "";
+                //    $ttdb = "";
+                //    $ttdc = "";
+                //    $status = "";
+                //    $date1 = new DateTime($list["plan_dt"]);
+                //    $date2 = new DateTime("now");
+                //    if (!empty($list["signa"])) {
+                //      $ttda = "<img width='70' height='50' alt='" . $list["signa_by"] . "' src='" . $list["signa"] . "'></img>";
+                //    } else {
+                //      $ttda = "";
+                //    }
+                //    if (!empty($list["signb"])) {
+                //      $ttdb = "<img width='70' height='50' alt='" . $list["signb_by"] . "' src='" . $list["signb"] . "'></img>";
+                //    } else {
+                //      $ttdb = "";
+                //    }
+                //    if (!empty($list["signc"])) {
+                //      $ttdc = "<img width='70' height='50' alt='" . $list["signc_by"] . "' src='" . $list["signc"] . "'></img>";
+                //    } else {
+                //      $ttdc = "";
+                //    }
+                //    if ($list["status"] == "N") {
+                //      $status = "New";
+                //    } else if ($list["status"] == "P" || $list["status"] == "P" && ($date2 < $date1)) {
+                //      $status = "Progress";
+                //    } else if ($list["status"] == "C") {
+                //      $status = "Closed";
+                //    } else if ($list["status"] == "P" || $list["status"] == "P" && ($date2 > $date1)) {
+                //      $status = "Delay";
+                //    } else if ($list["status"] == "R") {
+                //      $status = "Received";
+                //    } else if ($list["status"] == "F") {
+                //      $status = "Finish";
+                //    }
+                //    echo "<tr>"
+                //      . "<td class=''>" . $list["docno"] . "</td>"
+                //      . "<td class='text-left text-nowrap'>" . $list["abnormal"] . "</td>"
+                //      . "<td class=''>" . $list["date1"] . "</td>"
+                //      . "<td class=''>" . $list["finder"] . "</td>"
+                //      . "<td class=''>" . $list['desc1'] . "</td>"
+                //      . "<td class='text-nowrap'>" . $list['loc_code'] . "</td>"
+                //      . "<td class=' text-nowrap'>" . $list['improve'] . "</td>"
+                //      . "<td class=''>" . $list['pic'] . "</td>"
+                //      . "<td class='text-center'>" . $ttda . "</td>"
+                //      . "<td class='text-center'>" . $ttdb . "</td>"
+                //      . "<td class='text-center'>" . $ttdc . "</td>"
+                //      . "<td class=''>" . $list['date2'] . "</td>"
+                //      . "<td class='text-left'>" . $status . "</td>"
+                //      // . "<td class=''>"
+                //      // . "<button type='button' class='btn btn-sm btn-primary' onclick='openSchedule1(\"" . $list["docno"] . "\",\"" . $list["date1"] . "\",\"" . $list["date2"] . "\")'><span class='material-icons'>date_range</span></button>"
+                //      // . "</td>"
+                //      . "<td class='text-left text-nowrap'><button class='btn btn-sm btn-primary' onclick='openLdr(\"" . $row["ldr_com"] . "\")'>View Comment</button></td>"
+                //      . "<td class='text-left text-nowrap'><button class='btn btn-sm btn-primary' onclick='openSpv(\"" . $row["spv_com"] . "\")'>View Comment</button></td>"
+                //      . "</tr>";
+                //  }
+                //}
                 ?>
-              </tbody>
-            </table>
+                <!-- </tbody> -->
+              </table>
+            </div>
           </div>
           <hr>
-          <h5 class="font-weight-bold mb-2">Finding Tag Merah</h5>
-          <div class="table-responsive">
-            <!-- Edit Here -->
-            <table class="table table-sm table-striped text-center" id="data-table-x2">
-              <thead>
-                <tr>
-                  <th class="text-nowrap align-middle" rowspan="2">Document No.</th>
-                  <th class="text-nowrap align-middle" rowspan="2">Temuan 4S</th>
-                  <th class="text-nowrap align-middle" rowspan="2">Tanggal Temuan</th>
-                  <th class="text-nowrap align-middle" rowspan="2">Penemu</th>
-                  <th class="text-nowrap align-middle" rowspan="2">Plant</th>
-                  <th class="text-nowrap align-middle" rowspan="2">Area Temuan</th>
-                  <th class="text-nowrap align-middle" rowspan="2">Ide Improvement</th>
-                  <th class="text-nowrap align-middle" colspan="7">PIC Dept</th>
-                  <th class="text-nowrap align-middle" rowspan="2">PIC</th>
-                  <th class="text-nowrap align-middle" colspan="3">Sign Leader</th>
-                  <th class="text-nowrap align-middle" rowspan="2">Tanggal Close</th>
-                  <th class="text-nowrap align-middle" rowspan="2">Status</th>
-                  <!-- <th class="text-nowrap align-middle" rowspan="2">Schedule</th> -->
-                  <th class="text-nowrap align-middle" rowspan="2">Comment Atasan</th>
-                </tr>
-                <tr>
-                  <th>MTE</th>
-                  <th>ENG</th>
-                  <th>ITD</th>
-                  <th>OMD</th>
-                  <th>WS</th>
-                  <th>SFT</th>
-                  <th>UTIL</th>
-                  <th>Grup A</th>
-                  <th>Grup B</th>
-                  <th>Grup C</th>
-                </tr>
-              </thead>
-              <tbody class="">
-                <?php if (!empty($data["merah"])) {
-                  foreach ($data["merah"] as $list) {
-                    $mte = "";
-                    $eng = "";
-                    $itd = "";
-                    $omd = "";
-                    $ws = "";
-                    $sft = "";
-                    $util = "";
-                    $ttda = "";
-                    $ttdb = "";
-                    $ttdc = "";
-                    $status = "";
-                    $date1 = new DateTime($list["plan_dt"]);
-                    $date2 = new DateTime("now");
-                    if ($list["dept_id"] == "MTE") {
-                      $mte = "<i class='material-icons'>check</i>";
-                    } else {
-                      $mte = "-";
-                    }
-                    if ($list["dept_id"] == "ENG") {
-                      $eng = "<i class='material-icons'>check</i>";
-                    } else {
-                      $eng = "-";
-                    }
-                    if ($list["dept_id"] == "ITD") {
-                      $itd = "<i class='material-icons'>check</i>";
-                    } else {
-                      $itd = "-";
-                    }
-                    if ($list["dept_id"] == "OMD") {
-                      $omd = "<i class='material-icons'>check</i>";
-                    } else {
-                      $omd = "-";
-                    }
-                    if ($list["dept_id"] == "WS") {
-                      $ws = "<i class='material-icons'>check</i>";
-                    } else {
-                      $ws = "-";
-                    }
-                    if ($list["dept_id"] == "SFT") {
-                      $sft = "<i class='material-icons'>check</i>";
-                    } else {
-                      $sft = "-";
-                    }
-                    if ($list["dept_id"] == "UTIL") {
-                      $util = "<i class='material-icons'>check</i>";
-                    } else {
-                      $util = "-";
-                    }
-                    if (!empty($list["signa"])) {
-                      $ttda = "<img width='70' height='50' src='" . $list["signa"] . "'></img>";
-                    } else {
-                      $ttda = "";
-                    }
-
-                    if (!empty($list["signb"])) {
-                      $ttdb = "<img width='70' height='50' src='" . $list["signb"] . "'></img>";
-                    } else {
-                      $ttdb = "";
-                    }
-
-                    if (!empty($list["signc"])) {
-                      $ttdc = "<img width='70' height='50' src='" . $list["signc"] . "'></img>";
-                    } else {
-                      $ttdc = "";
-                    }
-
-                    if ($list["status"] == "N") {
-                      $status = "New";
-                    } else if (($list["status"] == "P" || $list["status"] == "P1") && $date2 <= $date1) {
-                      $status = "Progress";
-                    } else if ($list["status"] == "C") {
-                      $status = "Closed";
-                    } else if (($list["status"] == "P" || $list["status"] == "P1") && $date2 > $date1) {
-                      $status = "Delay";
-                    }
-                    echo "<tr>"
-                      . "<td class=''>" . $list["docno"] . "</td>"
-                      . "<td class='text-left text-nowrap'>" . $list["abnormal"] . "</td>"
-                      . "<td class=''>" . $list["date1"] . "</td>"
-                      . "<td class=''>" . $list["finder"] . "</td>"
-                      . "<td class=''>" . $list['desc1'] . "</td>"
-                      . "<td class='text-nowrap'>" . $list['loc_code'] . "</td>"
-                      . "<td class=' text-nowrap'>" . $list['improve'] . "</td>"
-                      . "<td class=''>" . $mte . "</td>"
-                      . "<td class=''>" . $eng . "</td>"
-                      . "<td class=''>" . $itd . "</td>"
-                      . "<td class=''>" . $omd . "</td>"
-                      . "<td class=''>" . $ws . "</td>"
-                      . "<td class=''>" . $sft . "</td>"
-                      . "<td class=''>" . $util . "</td>"
-                      . "<td class=''>" . $list['pic'] . "</td>"
-                      . "<td class='text-center'>" . $ttda . "</td>"
-                      . "<td class='text-center'>" . $ttdb . "</td>"
-                      . "<td class='text-center'>" . $ttdc . "</td>"
-                      . "<td class=''>" . $list['date2'] . "</td>"
-                      . "<td class='text-left'>" . $status . "</td>"
-                      // . "<td class=''>"
-                      // . "<button type='button' class='btn btn-sm btn-primary' onclick='openSchedule1(\"" . $list["docno"] . "\",\"" . $list["date1"] . "\",\"" . $list["date2"] . "\")'><span class='material-icons'>date_range</span></button>"
-                      // . "</td>"
-                      . "<td class='text-left text-nowrap'>" . $list['comment1'] . "</td>"
-                      . "</tr>";
-                  }
-                }
+          <div class="card mb-2">
+            <div class="card-body">
+              <h5 class="font-weight-bold mb-2">Finding Tag Merah</h5>
+              <!-- Edit Here -->
+              <table class="table table-sm table-striped text-center" id="data-table-x2">
+                <thead>
+                  <tr>
+                    <th class="text-nowrap align-middle" rowspan="2">Document No.</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Temuan 4S</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Tanggal Temuan</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Penemu</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Plant</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Area Temuan</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Ide Improvement</th>
+                    <th class="text-nowrap align-middle" colspan="7">PIC Dept</th>
+                    <th class="text-nowrap align-middle" rowspan="2">PIC</th>
+                    <th class="text-nowrap align-middle" colspan="3">Sign Leader</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Tanggal Close</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Status</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Comment Leader</th>
+                    <th class="text-nowrap align-middle" rowspan="2">Comment Atasan</th>
+                  </tr>
+                  <tr>
+                    <th>MTE</th>
+                    <th>ENG</th>
+                    <th>ITD</th>
+                    <th>OMD</th>
+                    <th>WS</th>
+                    <th>SFT</th>
+                    <th>UTIL</th>
+                    <th>Grup A</th>
+                    <th>Grup B</th>
+                    <th>Grup C</th>
+                  </tr>
+                </thead>
+                <!-- <tbody class=""> -->
+                <?php
+                //if (!empty($data["merah"])) {
+                //  foreach ($data["merah"] as $list) {
+                //    $mte = "";
+                //    $eng = "";
+                //    $itd = "";
+                //    $omd = "";
+                //    $ws = "";
+                //    $sft = "";
+                //    $util = "";
+                //    $ttda = "";
+                //    $ttdb = "";
+                //    $ttdc = "";
+                //    $status = "";
+                //    $date1 = new DateTime($list["plan_dt"]);
+                //    $date2 = new DateTime("now");
+                //    if ($list["dept_id"] == "MTE") {
+                //      $mte = "<i class='material-icons'>check</i>";
+                //    } else {
+                //      $mte = "-";
+                //    }
+                //    if ($list["dept_id"] == "ENG") {
+                //      $eng = "<i class='material-icons'>check</i>";
+                //    } else {
+                //      $eng = "-";
+                //    }
+                //    if ($list["dept_id"] == "ITD") {
+                //      $itd = "<i class='material-icons'>check</i>";
+                //    } else {
+                //      $itd = "-";
+                //    }
+                //    if ($list["dept_id"] == "OMD") {
+                //      $omd = "<i class='material-icons'>check</i>";
+                //    } else {
+                //      $omd = "-";
+                //    }
+                //    if ($list["dept_id"] == "WS") {
+                //      $ws = "<i class='material-icons'>check</i>";
+                //    } else {
+                //      $ws = "-";
+                //    }
+                //    if ($list["dept_id"] == "SFT") {
+                //      $sft = "<i class='material-icons'>check</i>";
+                //    } else {
+                //      $sft = "-";
+                //    }
+                //    if ($list["dept_id"] == "UTIL") {
+                //      $util = "<i class='material-icons'>check</i>";
+                //    } else {
+                //      $util = "-";
+                //    }
+                //    if (!empty($list["signa"])) {
+                //      $ttda = "<img width='70' height='50' src='" . $list["signa"] . "'></img>";
+                //    } else {
+                //      $ttda = "";
+                //    }
+                //    if (!empty($list["signb"])) {
+                //      $ttdb = "<img width='70' height='50' src='" . $list["signb"] . "'></img>";
+                //    } else {
+                //      $ttdb = "";
+                //    }
+                //    if (!empty($list["signc"])) {
+                //      $ttdc = "<img width='70' height='50' src='" . $list["signc"] . "'></img>";
+                //    } else {
+                //      $ttdc = "";
+                //    }
+                //    if ($list["status"] == "N") {
+                //      $status = "New";
+                //    } else if ($list["status"] == "P" || $list["status"] == "P" && ($date2 < $date1)) {
+                //      $status = "Progress";
+                //    } else if ($list["status"] == "C") {
+                //      $status = "Closed";
+                //    } else if ($list["status"] == "P" || $list["status"] == "P" && ($date2 > $date1)) {
+                //      $status = "Delay";
+                //    } else if ($list["status"] == "R") {
+                //      $status = "Received";
+                //    } else if ($list["status"] == "F") {
+                //      $status = "Finish";
+                //    }
+                //    echo "<tr>"
+                //      . "<td class=''>" . $list["docno"] . "</td>"
+                //      . "<td class='text-left text-nowrap'>" . $list["abnormal"] . "</td>"
+                //      . "<td class=''>" . $list["date1"] . "</td>"
+                //      . "<td class=''>" . $list["finder"] . "</td>"
+                //      . "<td class=''>" . $list['desc1'] . "</td>"
+                //      . "<td class='text-nowrap'>" . $list['loc_code'] . "</td>"
+                //      . "<td class=' text-nowrap'>" . $list['improve'] . "</td>"
+                //      . "<td class=''>" . $mte . "</td>"
+                //      . "<td class=''>" . $eng . "</td>"
+                //      . "<td class=''>" . $itd . "</td>"
+                //      . "<td class=''>" . $omd . "</td>"
+                //      . "<td class=''>" . $ws . "</td>"
+                //      . "<td class=''>" . $sft . "</td>"
+                //      . "<td class=''>" . $util . "</td>"
+                //      . "<td class=''>" . $list['pic'] . "</td>"
+                //      . "<td class='text-center'>" . $ttda . "</td>"
+                //      . "<td class='text-center'>" . $ttdb . "</td>"
+                //      . "<td class='text-center'>" . $ttdc . "</td>"
+                //      . "<td class=''>" . $list['date2'] . "</td>"
+                //      . "<td class='text-left'>" . $status . "</td>"
+                //      // . "<td class=''>"
+                //      // . "<button type='button' class='btn btn-sm btn-primary' onclick='openSchedule1(\"" . $list["docno"] . "\",\"" . $list["date1"] . "\",\"" . $list["date2"] . "\")'><span class='material-icons'>date_range</span></button>"
+                //      // . "</td>"
+                //      . "<td class='text-left text-nowrap'><button class='btn btn-sm btn-primary' onclick='openLdr(\"" . $row["ldr_com"] . "\")'>View Comment</button></td>"
+                //      . "<td class='text-left text-nowrap'><button class='btn btn-sm btn-primary' onclick='openSpv(\"" . $row["spv_com"] . "\")'>View Comment</button></td>"
+                //      . "</tr>";
+                //  }
+                //}
                 ?>
-              </tbody>
-            </table>
+                <!-- </tbody> -->
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -285,13 +293,15 @@ and open the template in the editor.
       </div>
     </div>
   </main>
-  <div class="modal fade" id="modal_schedule" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="modal_schedule_label" aria-hidden="true">
+  <div class="modal fade" id="modal_schedule" data-backdrop="static" data-keyboard="false" tabindex="-1"
+    aria-labelledby="modal_schedule_label" aria-hidden="true">
     <div class="modal-dialog modal-lg">
       <form method="get" action="#">
         <input type="hidden" name="action" value="<?= $action ?>">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title" id="modal_schedule_label"><span class="material-icons">date_range</span> Schedule Action Improve - <span id="docno"></span></h5>
+            <h5 class="modal-title" id="modal_schedule_label"><span class="material-icons">date_range</span> Schedule
+              Action Improve - <span id="docno"></span></h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
             </button>
@@ -306,73 +316,133 @@ and open the template in the editor.
       </form>
     </div>
   </div>
+  <div class="modal fade" id="modal_ldr" data-backdrop="static" data-keyboard="false" tabindex="-1"
+    aria-labelledby="modal_ldr_label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal_ldr_label"><span class="material-icons">chat</span> Comment Leader
+          </h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <table class="table table-sm table-striped">
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Comment</th>
+              </tr>
+            </thead>
+            <tbody id="comldr">
+
+            </tbody>
+          </table>
+        </div>
+        <!-- <div class="modal-footer">
+            <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-pale-green" name="filter" value="filter">Apply Filter</button>
+          </div> -->
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal_spv" data-backdrop="static" data-keyboard="false" tabindex="-1"
+    aria-labelledby="modal_spv_label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal_spv_label"><span class="material-icons">chat</span> Comment Atasan</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <table class="table table-sm table-striped">
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Comment</th>
+              </tr>
+            </thead>
+            <tbody id="comspv">
+
+            </tbody>
+          </table>
+        </div>
+        <!-- <div class="modal-footer">
+            <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-pale-green" name="filter" value="filter">Apply Filter</button>
+          </div> -->
+      </div>
+    </div>
+  </div>
   <?php include 'common/t_js.php'; ?>
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script src="vendors/amchart/js/index.js"></script>
   <script src="vendors/amchart/js/xy.js"></script>
   <script src="vendors/amchart/js/animated.js"></script>
   <script>
-    $(document).ready(function() {
-      $("#data-table-x1").DataTable({
+    let table1 = "";
+    let table2 = "";
+    $(document).ready(function () {
+      table1 = $("#data-table-x1").DataTable({
         stateSave: true,
-        order: [
-          [0, 'desc']
-        ],
-        dom: "<'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6'f>>" +
+        scrollX: true,
+        scroller: true,
+        "aoColumnDefs": [{
+          'bSortable': false,
+          'aTargets': [8, 9, 10, 13, 14]
+        }],
+        order: [[0, 'desc']],
+        ajax: {
+          url: '?action=api_dt_rep_blue_pub',
+          data: function (d) {
+            return $.extend({}, d, {
+              date_from: $("#date_from").val(),
+              date_to: $("#date_to").val(),
+              plant: $("#plant").val(),
+              dept: '',
+              plant: '<?= $_GET["worksite"] ?>'
+            });
+          }
+        },
+        processing: true,
+        serverSide: true,
+        dom: "<'row'<'col-sm-12 col-md-2'l><'col-sm-12 col-md-10'f>>" +
           "<'row'<'col-sm-12'tr>>" +
           "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
-        // buttons: [{
-        //     className: 'btn btn-pale-green btn-sm',
-        //     text: '<i class="material-icons">download</i> Download Excel',
-        //     action: function() {
-        //       window.location.href = "?action=<?= $action ?>&date_from=<?= $_GET["date_from"] ?>&date_to=<?= $_GET["date_to"] ?>&plant=<?= $_GET["plant"] ?>&line=<?= $_GET["line"] ?>&excel=true"
-        //     }
-        //   },
-        //   {
-        //     className: 'btn btn-pale-green-outlined btn-sm',
-        //     text: '<i class="material-icons">filter_alt</i> Filter',
-        //     action: function() {
-        //       $('#modal_filter').modal("show");
-        //     }
-        //   },
-        //   {
-        //     className: 'btn btn-pale-green btn-sm',
-        //     text: '<i class="material-icons">print</i> Print',
-        //     action: printQrCode,
-        //   }
-        // ]
-      });
-      $("#data-table-x2").DataTable({
-        stateSave: true,
-        order: [
-          [0, 'desc']
-        ],
-        dom: "<'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6'f>>" +
-          "<'row'<'col-sm-12'tr>>" +
-          "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
-        // buttons: [{
-        //     className: 'btn btn-pale-green btn-sm',
-        //     text: '<i class="material-icons">download</i> Download Excel',
-        //     action: function() {
-        //       window.location.href = "?action=<?= $action ?>&date_from=<?= $_GET["date_from"] ?>&date_to=<?= $_GET["date_to"] ?>&plant=<?= $_GET["plant"] ?>&line=<?= $_GET["line"] ?>&excel=true"
-        //     }
-        //   },
-        //   {
-        //     className: 'btn btn-pale-green-outlined btn-sm',
-        //     text: '<i class="material-icons">filter_alt</i> Filter',
-        //     action: function() {
-        //       $('#modal_filter').modal("show");
-        //     }
-        //   },
-        //   {
-        //     className: 'btn btn-pale-green btn-sm',
-        //     text: '<i class="material-icons">print</i> Print',
-        //     action: printQrCode,
-        //   }
-        // ]
       });
 
-      $("#plant").change(function() {
+      table2 = $("#data-table-x2").DataTable({
+        stateSave: true,
+        scrollX: true,
+        scroller: true,
+        "aoColumnDefs": [{
+          'bSortable': false,
+          'aTargets': [7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 20, 21]
+        }],
+        order: [[0, 'desc']],
+        ajax: {
+          url: '?action=api_dt_rep_red_pub',
+          data: function (d) {
+            return $.extend({}, d, {
+              date_from: $("#date_from").val(),
+              date_to: $("#date_to").val(),
+              plant: $("#plant").val(),
+              dept: '',
+              plant: '<?= $_GET["worksite"] ?>'
+            });
+          }
+        },
+        processing: true,
+        serverSide: true,
+        dom: "<'row'<'col-sm-12 col-md-2'l><'col-sm-12 col-md-10'f>>" +
+          "<'row'<'col-sm-12'tr>>" +
+          "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+      });
+
+      $("#plant").change(function () {
         getLine($("#plant").val())
       });
 
@@ -387,10 +457,10 @@ and open the template in the editor.
           data: {
             "plant": line,
           },
-          success: function(data) {
+          success: function (data) {
             console.log(data)
             let html = "";
-            $.each(data, function(index, val) {
+            $.each(data, function (index, val) {
               html += "<option value='" + val.line1 + "'>" + val.line1 + "</option>";
             });
             $("#line").html(html);
@@ -404,7 +474,7 @@ and open the template in the editor.
         dateFormat: "Ymd"
       });
 
-      $('td').each(function() {
+      $('td').each(function () {
         if ($(this).html() == 'Completed') {
           $(this).css('color', 'green');
         } else if ($(this).html() == 'On Progress') {
@@ -412,6 +482,46 @@ and open the template in the editor.
         }
       });
     });
+
+    setInterval(function () {
+      table1.ajax.reload(null, false);
+      table2.ajax.reload(null, false);
+    }, 5000);
+
+    function openLdr(text) {
+      let comment = text.split(";");
+      console.log(comment);
+      let html = "";
+      let i = 1;
+      if (comment) {
+        comment.map(function (val) {
+          html += "<tr>" +
+            "<td>" + i + "</td>" +
+            "<td>" + val + "</td>"
+          "</tr>";
+          i++;
+        });
+        $("#comldr").html(html);
+      }
+      $("#modal_ldr").modal("show");
+    }
+    function openSpv(text) {
+      let comment = text.split(";");
+      console.log(comment);
+      let html = "";
+      let i = 1;
+      if (comment) {
+        comment.map(function (val) {
+          html += "<tr>" +
+            "<td>" + i + "</td>" +
+            "<td>" + val + "</td>"
+          "</tr>";
+          i++;
+        });
+        $("#comspv").html(html);
+      }
+      $("#modal_spv").modal("show");
+    }
 
     function openSchedule1(docno, start, end) {
       $("#docno").html(docno);
@@ -493,7 +603,7 @@ and open the template in the editor.
       series.data.setAll(data);
 
       // Add bullets
-      series.bullets.push(function() {
+      series.bullets.push(function () {
         return am5.Bullet.new(root, {
           locationX: 0,
           sprite: am5.Circle.new(root, {
@@ -503,7 +613,7 @@ and open the template in the editor.
         });
       });
 
-      series.bullets.push(function() {
+      series.bullets.push(function () {
         return am5.Bullet.new(root, {
           locationX: 1,
           sprite: am5.Circle.new(root, {
@@ -528,7 +638,7 @@ and open the template in the editor.
       series3.data.setAll(data);
 
       // Add bullets
-      series3.bullets.push(function() {
+      series3.bullets.push(function () {
         return am5.Bullet.new(root, {
           locationX: 0,
           sprite: am5.Circle.new(root, {

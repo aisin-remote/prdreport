@@ -8,6 +8,18 @@ if ($action == "t_tag") {
   $mach = new Mach();
   $bc = new BroadcastNumber();
   $wa = new Whatsapp();
+  $notif = new Notif();
+
+  if (isset($_GET["read"])) {
+    $read = $notif->markRead($_SESSION[LOGIN_SESSION]);
+    if ($read["status"] == true) {
+      header("Location: ?action=" . $action);
+      die();
+    } else {
+      header("Location: ?action=" . $action . "&error=" . $read["message"]);
+      die();
+    }
+  }
 
   if (isset($_GET["id"])) {
     $id = $_GET["id"];
@@ -117,7 +129,7 @@ if ($action == "t_tag") {
       }
     }
   } else {
-    $data["plant"] = $plant->getList();
+    $data["plant"] = $plant->getList2($filter_plant);
     require(TEMPLATE_PATH . "/t_create_tag.php");
   }
 }
@@ -130,6 +142,18 @@ if ($action == "t_decline") {
   $user = new User();
   $plant = new Plants();
   $mach = new Mach();
+  $notif = new Notif();
+
+  if (isset($_GET["read"])) {
+    $read = $notif->markRead($_SESSION[LOGIN_SESSION]);
+    if ($read["status"] == true) {
+      header("Location: ?action=" . $action);
+      die();
+    } else {
+      header("Location: ?action=" . $action . "&error=" . $read["message"]);
+      die();
+    }
+  }
 
   if (isset($_GET["plan"])) {
     $param = $_POST;
@@ -173,7 +197,7 @@ if ($action == "t_decline") {
     require(TEMPLATE_PATH . "/t_update_tag.php");
   } else {
     $data["dept"] = $dept->getList();
-    $data["list"] = $tag->getListByStats("","",["D"], "");
+    $data["list"] = $tag->getListByStats("","",["D"], "", $filter_plant);
     $role = $user->getUserRole($_SESSION[LOGIN_SESSION]);
     require(TEMPLATE_PATH . "/t_decline.php");
   }
@@ -186,6 +210,18 @@ if ($action == "t_new") {
   $user = new User();
   $plant = new Plants();
   $mach = new Mach();
+  $notif = new Notif();
+
+  if (isset($_GET["read"])) {
+    $read = $notif->markRead($_SESSION[LOGIN_SESSION]);
+    if ($read["status"] == true) {
+      header("Location: ?action=" . $action);
+      die();
+    } else {
+      header("Location: ?action=" . $action . "&error=" . $read["message"]);
+      die();
+    }
+  }
 
   if (isset($_GET["acc"])) {
     $id = $_GET["plant"];
@@ -238,7 +274,7 @@ if ($action == "t_new") {
     if (!empty($_GET["date_to"])) {
       $date_to = $_GET["date_to"];
     }
-    $data["list"] = $tag->getListByStats($date_from,$date_to,["N"], $filter_dept);
+    $data["list"] = $tag->getListByStats($date_from,$date_to,["N"], $filter_dept, $filter_plant);
     if (isset($_GET["excel"])) {
       require_once 'vendor/autoload.php';
       $spreadsheet = new PhpOffice\PhpSpreadsheet\Spreadsheet();
@@ -296,6 +332,18 @@ if ($action == "t_plan_close") {
   $plant = new Plants();
   $mach = new Mach();
   $com = new Comment();
+  $notif = new Notif();
+
+  if (isset($_GET["read"])) {
+    $read = $notif->markRead($_SESSION[LOGIN_SESSION]);
+    if ($read["status"] == true) {
+      header("Location: ?action=" . $action);
+      die();
+    } else {
+      header("Location: ?action=" . $action . "&error=" . $read["message"]);
+      die();
+    }
+  }
 
   if (isset($_GET["plan"])) {
     $param = $_POST;
@@ -572,7 +620,7 @@ if ($action == "t_plan_close") {
       $date_to = $_GET["date_to"];
     }
     $data["dept"] = $dept->getList();
-    $data["list"] = $tag->getListByStats($date_from,$date_to,["R", "P", "F"], $filter_dept);
+    $data["list"] = $tag->getListByStats($date_from,$date_to,["R", "P", "F"], $filter_dept, $filter_plant);
     $role = $user->getUserRole($_SESSION[LOGIN_SESSION]);
     if (isset($_GET["excel"])) {
       require_once 'vendor/autoload.php';
@@ -692,6 +740,18 @@ if ($action == "t_close") {
   $mach = new Mach();
   $user = new User();
   $com = new Comment();
+  $notif = new Notif();
+
+  if (isset($_GET["read"])) {
+    $read = $notif->markRead($_SESSION[LOGIN_SESSION]);
+    if ($read["status"] == true) {
+      header("Location: ?action=" . $action);
+      die();
+    } else {
+      header("Location: ?action=" . $action . "&error=" . $read["message"]);
+      die();
+    }
+  }
 
   if (isset($_GET["close"])) {
     $id = $_GET["plant"];
@@ -818,7 +878,7 @@ if ($action == "t_close") {
       $date_to = $_GET["date_to"];
     }
     $data["dept"] = $dept->getList();
-    $data["list"] = $tag->getListByStats($date_from,$date_to,["F"], $filter_dept);
+    $data["list"] = $tag->getListByStats($date_from,$date_to,["F"], $filter_dept, $filter_plant);
     $role = $user->getUserRole($_SESSION[LOGIN_SESSION]);
     if (isset($_GET["excel"])) {
       require_once 'vendor/autoload.php';
