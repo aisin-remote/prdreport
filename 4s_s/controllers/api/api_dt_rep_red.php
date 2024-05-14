@@ -10,7 +10,7 @@ if ($action == "api_dt_rep_red") {
     matnr:
    */
   if (!empty($param["dept"])) {
-    $dept = " and a.dept_id IN ('" . $param["dept"] . "')";
+    $dept = " and a.dept_id IN ('" . $param["dept"] . "') or h.deptid IN ('" . $param["dept"] . "')";
   }
   if (!empty($param["plant"])) {
     $plant = " and a.plant IN ('" . $param["plant"] . "')";
@@ -26,7 +26,7 @@ if ($action == "api_dt_rep_red") {
   if (!empty($param["plant"])) {
     $manual_filter .= " AND a.plant = '" . $param["plant"] . "' ";
   }
-  $sql = "SELECT count(a.*) AS cnt FROM tag.t_abnormal a left join tag.m_plant e on e.plant_id = a.plant WHERE a.tag = 'merah' $dept $plant $manual_filter";
+  $sql = "SELECT count(a.*) AS cnt FROM tag.t_abnormal a left join tag.m_plant e on e.plant_id = a.plant left join tag.m_user_dept h on h.userid = a.abnormal_by WHERE a.tag = 'merah' $dept $plant $manual_filter";
   $stmt = $conn->prepare($sql);
   $return["draw"] = intval($param["draw"]);
   try {
@@ -57,6 +57,7 @@ if ($action == "api_dt_rep_red") {
   //get record filtered before limit and offset
   $sql = "SELECT count(a.*) as cnt FROM tag.t_abnormal a 
         left join tag.m_plant e on e.plant_id = a.plant
+        left join tag.m_user_dept h on h.userid = a.abnormal_by
         WHERE a.tag = 'merah' $dept $plant $manual_filter $search_string";
   $stmt = $conn->prepare($sql);
   try {
@@ -100,6 +101,7 @@ if ($action == "api_dt_rep_red") {
     . "left join tag.m_plant e on e.plant_id = a.plant "
     . "left join tag.t_comment f on f.docno = a.docno and f.role = 'S' "
     . "left join tag.t_comment g on g.docno = a.docno and g.role = 'L' "
+    . "left join tag.m_user_dept h on h.userid = a.abnormal_by "
     . "WHERE a.tag = 'merah' $dept $plant $manual_filter $search_string "
     . "group by 1,2,3,4,5,6,7,8,9,10,e.desc1 "
     . "ORDER BY $order_by $order_clause $limit_offset_string ";
