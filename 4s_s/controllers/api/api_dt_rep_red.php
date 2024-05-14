@@ -10,7 +10,7 @@ if ($action == "api_dt_rep_red") {
     matnr:
    */
   if (!empty($param["dept"])) {
-    $dept = " and a.dept_id IN ('" . $param["dept"] . "') or h.deptid IN ('" . $param["dept"] . "')";
+    $dept = " and (a.dept_id IN ('" . $param["dept"] . "') or h.deptid IN ('" . $param["dept"] . "'))";
   }
   if (!empty($param["plant"])) {
     $plant = " and a.plant IN ('" . $param["plant"] . "')";
