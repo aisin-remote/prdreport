@@ -172,7 +172,7 @@ class LoadingList {
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
 
-      $sql_cek = "SELECT coalesce( max(trseq),0 ) as last_seq FROM t_io_ldlist_dtl WHERE ldnum = '$ldnum' AND ldseq = '$ldseq' ";
+      $sql_cek = "SELECT coalesce( max(trseq),0 ) as last_seq FROM t_io_ldlist_dtl WHERE ldnum = '$ldnum' ";
       $stmt = $conn->prepare($sql_cek);
       $last_seq = 0;
       if ($stmt->execute()) {
@@ -211,7 +211,7 @@ class LoadingList {
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
 
-      $sql_cek = "SELECT coalesce( max(trseq),0 ) as last_seq FROM t_io_ldlist_dtl WHERE ldnum = '$ldnum' AND ldseq = '$ldseq' ";
+      $sql_cek = "SELECT coalesce( max(trseq),0 ) as last_seq FROM t_io_ldlist_dtl WHERE ldnum = '$ldnum' ";
       $stmt = $conn->prepare($sql_cek);
       $last_seq = 0;
       if ($stmt->execute()) {
