@@ -79,7 +79,7 @@ if ($action == "r_inspection") {
             // $sheet->getActiveSheet()->getPageSetup()->setFitToWidth(1);
             // $sheet->getActiveSheet()->getPageSetup()->setFitToHeight(0);
             // $sheet->getActiveSheet()->getPageSetup()->setPrintArea("A1:Y65");
-
+            $sheet->getActiveSheet()->getProtection()->setSheet(true);
             header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
             header('Content-Disposition: attachment;filename="' . $id . '_' . $shift . '.xlsx"');
             header('Cache-Control: max-age=0');
