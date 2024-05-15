@@ -112,6 +112,10 @@ and open the template in the editor.
                                                     <th class="text-center w-25">No</th>
                                                     <th class="text-center">Description</th>
                                                     <th class="text-center">Field</th>
+                                                    <th class="text-center">Device</th>
+                                                    <th class="text-center">Min</th>
+                                                    <th class="text-center">Max</th>
+                                                    <th class="text-center">UoM</th>
                                                     <th class="text-center">Action</th>
                                                 </tr>
                                             </thead>
@@ -132,6 +136,26 @@ and open the template in the editor.
                                                                 <input type="text" name="desc[]"
                                                                     class="form-control form-control-sm"
                                                                     value="<?= $row["desc1"] ?>" />
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" name="dev1[]"
+                                                                    class="form-control form-control-sm"
+                                                                    value="<?= $row["dev1"] ?>" />
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" name="std_min[]"
+                                                                    class="form-control form-control-sm"
+                                                                    value="<?= $row["std_min"] ?>" />
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" name="std_max[]"
+                                                                    class="form-control form-control-sm"
+                                                                    value="<?= $row["std_max"] ?>" />
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" name="std_uom[]"
+                                                                    class="form-control form-control-sm"
+                                                                    value="<?= $row["std_uom"] ?>" />
                                                             </td>
                                                             <td>
                                                                 <input type="text" name="field[]"
@@ -157,6 +181,22 @@ and open the template in the editor.
                                                         </td>
                                                         <td>
                                                             <input type="text" name="desc[]"
+                                                                class="form-control form-control-sm" />
+                                                        </td>
+                                                        <td>
+                                                            <input type="text" name="dev1[]"
+                                                                class="form-control form-control-sm" />
+                                                        </td>
+                                                        <td>
+                                                            <input type="text" name="std_min[]"
+                                                                class="form-control form-control-sm" />
+                                                        </td>
+                                                        <td>
+                                                            <input type="text" name="std_max[]"
+                                                                class="form-control form-control-sm" />
+                                                        </td>
+                                                        <td>
+                                                            <input type="text" name="std_uom[]"
                                                                 class="form-control form-control-sm" />
                                                         </td>
                                                         <td>

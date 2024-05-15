@@ -29,6 +29,10 @@ if ($action == "api_insert_field") {
     $desc = $_POST["desc"];
     $field = $_POST["field"];
     $cellid = $_POST["cellid"];
+    $std_min = $_POST["std_min"];
+    $std_max = $_POST["std_max"];
+    $std_uom = $_POST["std_uom"];
+    $dev1 = $_POST["dev1"];
     $templ = new TempModel();
     $list_field = $templ->getListItemById($partno);
 
@@ -49,7 +53,7 @@ if ($action == "api_insert_field") {
 
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "INSERT INTO qas.m_tmpl_map (partno, grupid, cellid, desc1, cell_map) VALUES ('" . $partno . "', '" . $grupid . "', '" . $cellid . "', '" . $desc . "', '" . $field . "')";
+    $sql = "INSERT INTO qas.m_tmpl_map (partno, grupid, cellid, desc1, cell_map,std_min,std_max,std_uom,dev1) VALUES ('" . $partno . "', '" . $grupid . "', '" . $cellid . "', '" . $desc . "', '" . $field . "', '" . $std_min . "', '" . $std_max . "', '" . $std_uom . "', '" . $dev1 . "')";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
         $return["status"] = true;
@@ -156,7 +160,11 @@ if ($action == "api_insert_field_excel") {
 
                 $param["cellid"] = $row["A"];
                 $param["desc1"] = $row["B"];
-                $param["field"] = $row["C"];
+                $param["dev1"] = $row["C"];
+                $param["std_min"] = $row["D"];
+                $param["std_max"] = $row["E"];
+                $param["std_uom"] = $row["F"];
+                $param["field"] = $row["G"];
 
                 if ($class->mapIsExist($partno, $grupid, $row["cellid"])) {
                     $save = $class->updateMap($param, $partno, $grupid);

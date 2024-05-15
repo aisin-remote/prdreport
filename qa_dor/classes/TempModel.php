@@ -156,10 +156,9 @@ class TempModel
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "insert into qas.m_tmpl_map (partno, grupid, cellid, desc1, cell_map) values 
-        ('$partno', '$grupid', '" . $param["cellid"] . "', '" . $param["desc1"] . "', '" . $param["field"] . "')";
-        // echo $sql;
-        // die();
+        $sql = "insert into qas.m_tmpl_map (partno, grupid, cellid, desc1, cell_map,std_min,std_max,std_uom,dev1) values 
+        ('$partno', '$grupid', '" . $param["cellid"] . "', '" . $param["desc1"] . "', '" . $param["field"] . "', '" . $param["std_min"] . "', '" . $param["std_max"] . "', '" . $param["std_uom"] . "', '" . $param["dev1"] . "')";
+
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             $return["status"] = true;
@@ -227,12 +226,12 @@ class TempModel
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
         $conn->exec("DELETE from qas.m_tmpl_map where partno = '" . $param["partno"] . "' and grupid = '" . $param["grupid"] . "'");
-        $sql = "insert into qas.m_tmpl_map (partno, grupid, cellid, desc1, cell_map) values ";
+        $sql = "insert into qas.m_tmpl_map (partno, grupid, cellid, desc1, cell_map,std_min,std_max,std_uom,dev1) values ";
         $arr_insert = array();
         $i = 0;
         foreach ($param["field"] as $field) {
             if (!empty($field)) {
-                $arr_insert[] = "('" . $partno . "', '" . $grupid . "', " . $param["cellid"][$i] . ", '" . $param["desc"][$i] . "', '" . $field . "')";
+                $arr_insert[] = "('" . $partno . "', '" . $grupid . "', " . $param["cellid"][$i] . ", '" . $param["desc"][$i] . "', '" . $param["std_min"][$i] . "', '" . $param["std_max"][$i] . "', '" . $param["std_uom"][$i] . "', '" . $param["dev1"][$i] . "', '" . $field . "')";
                 $i++;
             }
         }

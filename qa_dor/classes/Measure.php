@@ -98,7 +98,7 @@ class Measure
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "select a.*, a.cellid, b.desc1, b.cell_map from qas.t_tmpl_map a
+        $sql = "select a.*,b.*, a.cellid, b.desc1, b.cell_map from qas.t_tmpl_map a
         left join qas.m_tmpl_map b on b.cellid = a.cellid and b.partno = a.partno and b.grupid = a.grupid  
         where a.doc_no = '$id' and a.grupid = '$grup' order by regexp_replace(b.cellid, '[^0-9]+', '', 'g')::integer, b.cellid asc ";
         $stmt = $conn->prepare($sql);
@@ -214,18 +214,18 @@ class Measure
         return $return;
     }
 
-    public function updateValue($id, $shift, $date, $grup, $operator, $value, $item_list, $doc_no)
+    public function updateValue($id, $shift, $date, $grup, $operator, $value, $item_list, $doc_no, $ind)
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
         $i = 0;
         foreach ($value as $row) {
             if (empty($row)) {
-                $sql = "update qas.t_tmpl_map set value = NULL where doc_no = '$doc_no' and grupid = '$grup' and cellid = '" . $item_list[$i]["cellid"] . "' ";
+                $sql = "update qas.t_tmpl_map set value = NULL, ind = NULL where doc_no = '$doc_no' and grupid = '$grup' and cellid = '" . $item_list[$i]["cellid"] . "' ";
                 $stmt = $conn->prepare($sql);
                 $stmt->execute();
             } else {
-                $sql = "update qas.t_tmpl_map set value = " . $row . " where doc_no = '$doc_no' and grupid = '$grup' and cellid = '" . $item_list[$i]["cellid"] . "' ";
+                $sql = "update qas.t_tmpl_map set value = " . $row . ", ind = '" . $ind[$i] . "' where doc_no = '$doc_no' and grupid = '$grup' and cellid = '" . $item_list[$i]["cellid"] . "' ";
                 $stmt = $conn->prepare($sql);
                 $stmt->execute();
             }

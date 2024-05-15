@@ -100,9 +100,7 @@ if ($action == "measure") {
                     $param = $_POST;
                     $header = $tmp->getHeaderById($id);
                     $item_list = $tmp->getItemById($grup, $param["partid"]);
-                    // print_r($param);
-                    // die();
-                    $save_value = $measure->updateValue($param["partid"], $shift, $date, $grup, $param["empid"], $param["value"], $item_list, $id);
+                    $save_value = $measure->updateValue($param["partid"], $shift, $date, $grup, $param["empid"], $param["value"], $item_list, $id, $param["result1"]);
                     if ($save_value["status"] == true) {
                         $map_list = $measure->getListMap($id);
                         $listitem = $measure->getListMapByGrup($id, $grup);
