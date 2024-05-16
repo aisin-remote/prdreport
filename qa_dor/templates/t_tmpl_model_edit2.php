@@ -191,6 +191,9 @@ and open the template in the editor.
 																		Description
 																	</th>
 																	<th>
+																		Category
+																	</th>
+																	<th>
 																		Device
 																	</th>
 																	<th>
@@ -224,6 +227,10 @@ and open the template in the editor.
 																				<td>
 																					<input type="text" name="desc" class="form-control form-control-sm"
 																						value="<?= $row["desc1"] ?>" readonly />
+																				</td>
+																				<td>
+																					<input type="text" name="cat" class="form-control form-control-sm"
+																						value="<?= $row["cat1"] ?>" readonly />
 																				</td>
 																				<td>
 																					<input type="text" name="dev1" class="form-control form-control-sm"
@@ -429,6 +436,13 @@ and open the template in the editor.
 						</div>
 					</div>
 
+					<div class="form-group">
+						<label class="col-form-label">Category</label>
+						<div class="">
+							<input type="text" name="cat" id="cat" class="form-control form-control-md" value="" required />
+						</div>
+					</div>
+
 					<div class="row">
 						<div class="col-4">
 							<div class="form-group">
@@ -545,6 +559,7 @@ and open the template in the editor.
 			var std_min = $("#std_min").val();
 			var std_max = $("#std_max").val();
 			var std_uom = $("#std_uom").val();
+			var cat = $("#cat").val();
 			var field = $("#field").val();
 			var partno = $("input[name=partid]").val();
 			var grupid = $("#grupid").val();
@@ -556,6 +571,7 @@ and open the template in the editor.
 			formData.append("std_min", std_min);
 			formData.append("std_max", std_max);
 			formData.append("std_uom", std_uom);
+			formData.append("cat", cat);
 			formData.append("field", field);
 			formData.append("partno", partno);
 			formData.append("grupid", grupid);
