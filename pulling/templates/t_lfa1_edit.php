@@ -9,7 +9,7 @@ and open the template in the editor.
     <?php include "common/t_css.php"; ?>
     <link href="vendors/ega/css/styles.css" rel="stylesheet" type="text/css"/>
   </head>
-  <body>		
+  <body>
     <?php include "common/t_nav_top.php"; ?>
     <div id="layoutSidenav">
       <?php include "common/t_nav_left.php"; ?>
@@ -20,60 +20,75 @@ and open the template in the editor.
               <li class="breadcrumb-item"><?php echo $template["group"]; ?></li>
               <li class="breadcrumb-item active"><?php echo $template["menu"]; ?></li>
             </ol>
-            <?php 
-            if(isset($_GET["error"])) {
+            <?php
+            if (isset($_GET["error"])) {
               echo '<div class="alert alert-danger" role="alert">
-                      Error : '.$_GET["error"].'
+                      Error : ' . $_GET["error"] . '
                     </div>';
             }
             ?>
             <form method="post" action="?action=<?php echo $action; ?>&id=<?php echo $id; ?>">
-            <div class="row">
-              <div class="col-12">
-                <div class="card">
-                  <div class="card-body">
-                    <div class="row">
-                      <div class="col-lg-6 col-sm-12">
-                        <!-- filter placement -->
-                        
-                      </div>
-                      <div class="col-lg-6 col-sm-12">
-                        <div class="d-flex justify-content-end">
-                          <!-- button placement -->
-                          <button type="submit" name="save" value="save" class="btn btn-template"><span class="material-icons">save</span> Save</button>
+              <div class="row">
+                <div class="col-12">
+                  <div class="card">
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-lg-6 col-sm-12">
+                          <!-- filter placement -->
+
+                        </div>
+                        <div class="col-lg-6 col-sm-12">
+                          <div class="d-flex justify-content-end">
+                            <!-- button placement -->
+                            <button type="submit" name="save" value="save" class="btn btn-template"><span class="material-icons">save</span> Save</button>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>              
-            </div>
-            <div class="row">
-              <div class="col-12">
-                <div class="card mt-2">
-                  <div class="card-body">
-                    <!-- Edit Here -->
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Customer No.</label>
-                      <div class="col-lg-3 col-md-5 col-sm-12">
-                        <input type="text" name="lifnr" class="form-control" maxlength="40" value="<?php echo $data["data"]["lifnr"]; ?>" <?php if(!empty($data["data"]["matnr"])) {echo "readonly";} else {echo "required";} ?>>
+              </div>
+              <div class="row">
+                <div class="col-12">
+                  <div class="card mt-2">
+                    <div class="card-body">
+                      <!-- Edit Here -->
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Customer No.</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input type="text" name="lifnr" class="form-control" maxlength="40" value="<?php echo $data["data"]["lifnr"]; ?>" <?php
+                          if (!empty($data["data"]["matnr"])) {
+                            echo "readonly";
+                          } else {
+                            echo "required";
+                          }
+                          ?>>
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Customer Name</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input type="text" name="name1" class="form-control" maxlength="255" value="<?php echo $data["data"]["name1"]; ?>">
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Full RFID</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <div class="custom-control custom-switch">
+                            <input type="checkbox" class="custom-control-input" id="customSwitch1" name="frfid" <?= ($data["data"]["frfid"] == "X") ? "checked" : "" ?>>
+                            <label class="custom-control-label" for="customSwitch1">Switch On/Off</label>
+                          </div>
+                        </div>
                       </div>
                     </div>
-                    
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Customer Name</label>
-                      <div class="col-lg-3 col-md-5 col-sm-12">
-                        <input type="text" name="name1" class="form-control" maxlength="255" value="<?php echo $data["data"]["name1"]; ?>">
-                      </div>
-                    </div>
-                    
                   </div>
                 </div>
-              </div>              
-            </div>
-            <div class="row">
-              
-            </div>
+              </div>
+              <div class="row">
+
+              </div>
             </form>
           </div>
         </main>
@@ -86,17 +101,17 @@ and open the template in the editor.
       $(document).ready(function () {
         checklabel("enable_alarm");
       });
-      
-      $('#enable_alarm').on("change",function(){
-        checklabel("enable_alarm");        
+
+      $('#enable_alarm').on("change", function () {
+        checklabel("enable_alarm");
       });
-      
+
       function checklabel(id) {
-        $("#fl-"+id).empty();
-        if($('#'+id).is(':checked')) {
-          $("#fl-"+id).append("Active");
+        $("#fl-" + id).empty();
+        if ($('#' + id).is(':checked')) {
+          $("#fl-" + id).append("Active");
         } else {
-          $("#fl-"+id).append("Inactive");
+          $("#fl-" + id).append("Inactive");
         }
       }
     </script>

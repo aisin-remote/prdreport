@@ -1,0 +1,112 @@
+<?php
+
+if ($action == "api_save_ldlist_rfid") {
+  $return = [];
+  $class = new LoadingList();
+  $cMat = new Material();
+  $cAvic = new Avicenna();
+  $cRfid = new KanbanRFID();
+
+  $ldnum = $_REQUEST["ldnum"];
+  $rfids = $_REQUEST["rfids"];
+  $pallet = $_REQUEST["pallet"];
+  $crtby = $_REQUEST["crtby"];
+  $arr_rfid = explode(";\n", $rfids);
+
+  //cek apakah loading list sudah penuh semua
+  $data_header = $class->getHeaderById($ldnum);
+  $return["menge"] = floatval($data_header["menge"]);
+  $return["wmeng"] = floatval($data_header["wmeng"]);
+  if (floatval($data_header["wmeng"]) >= floatval($data_header["menge"])) {
+    $data_itm = $class->getItemById($ldnum);
+    $return["itm"] = $data_itm;
+    $class->updateStatus($data_kanban["ldnum"], "C");
+    $return["status"] = false;
+    $return["message"] = "Loading List Sudah Terpenuhi";
+    echo json_encode($return);
+    die();
+  }
+
+
+  foreach ($arr_rfid as $rf) {
+    //cek apakah kode RFID sudah pernah di scan
+    $is_scanned = $class->isKanbanRFIDScanned($ldnum, $rf);
+    if ($is_scanned > 0) {
+      $return["status"] = false;
+      $return["message"] = "Loading List Sudah Terpenuhi";
+      echo json_encode($return);
+      die();
+    }
+
+    //cek apakah loading list item sudah penuh
+    $data_rfid = $cRfid->getById($rf);
+    $data_itm = $class->getItemByMatnr($ldnum, $data_rfid["matnr"]);
+
+    if (floatval($data_itm[0]["wmeng"]) >= floatval($data_itm[0]["menge"])) {
+      $return["itm"] = $data_itm;
+      $return["status"] = false;
+      $return["message"] = "Loading List [" . $data_itm[0]["ldnum"] . "], Item No [" . $data_itm[0]["ldseq"] . "], Part Number [" . $data_rfid["matnr"] . "]<BR>Quantity sudah terpenuhi!";
+      echo json_encode($return);
+      die();
+    }
+  }
+
+  //lanjut insert avicenna
+  $interlock = $cAvic->getInterlockAvicenna();
+  if ($interlock == "1") {
+    foreach ($arr_rfid as $rf) {
+      $param_avc = [];
+      $param_avc["kanban_serial"] = substr($rf, -4);
+      $param_avc["back_number"] = substr($rf, 11, 4);
+      $param_avc["cycle"] = $data_header["cycle1"];
+      $param_avc["customer"] = $data_header["lifnr"];
+      $param_avc["npk"] = $crtby;
+      $param_avc["access_token"] = $cAvic->getAuthToken($crtby);
+      $cAvic->insertAvicenna($param_avc);
+
+      $cAvic->hitApiRts("PULL", $param_avc["back_number"], $data_itm[0]["perpack"], $crtby);
+    }
+  }
+
+  //insert detail
+  $seq = 0;
+  $param_dtl = [];
+  foreach ($arr_rfid as $rf) {
+    $data_rfid = $cRfid->getById($rf);
+    $data_itm = $class->getItemByMatnr($ldnum, $data_rfid["matnr"]);
+    $param_dtl[$seq]["ldseq"] = $data_itm[0]['ldseq'];
+    $param_dtl[$seq]["kanban_i"] = $rf;
+    $param_dtl[$seq]["kanban_e"] = $rf;
+    $param_dtl[$seq]["matnr"] = $data_rfid["matnr"];
+    $param_dtl[$seq]["matn1"] = $data_rfid["matn1"];
+    $param_dtl[$seq]["crt_by"] = $crtby;
+    $param_dtl[$seq]["pallet_id"] = $pallet;
+    $param_dtl[$seq]["cycle1"] = $data_header["cycle1"];
+    $param_dtl[$seq]["kanban_i_srl"] = substr($rf, -4);
+    $param_dtl[$seq]["is_rfid"] = "X";
+    $seq++;
+  }
+
+  $insert_detail = $class->insertDetail2($ldnum, $param_dtl);
+  if ($insert_detail["status"] == true) {
+    //lanjut
+  } else {
+    $return = $insert_detail;
+    echo json_encode($return);
+    die();
+  }
+
+  //cek apakah semua qty sudah terpenuhi
+  $data_header = $class->getHeaderById($ldnum);
+  if (floatval($data_header["wmeng"]) >= floatval($data_header["menge"])) {
+    $class->updateStatus($data_kanban["ldnum"], "C");
+  }
+
+  $return["status"] = true;
+  $return["menge"] = floatval($data_header["menge"]);
+  $return["wmeng"] = floatval($data_header["wmeng"]);
+  $return["message"] = "Data Save OK [Server]";
+  echo json_encode($return);
+  die();
+}
+?>

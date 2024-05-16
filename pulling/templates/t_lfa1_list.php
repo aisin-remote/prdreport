@@ -9,7 +9,7 @@ and open the template in the editor.
     <?php include "common/t_css.php"; ?>
     <link href="vendors/ega/css/styles.css" rel="stylesheet" type="text/css"/>
   </head>
-  <body>		
+  <body>
     <?php include "common/t_nav_top.php"; ?>
     <div id="layoutSidenav">
       <?php include "common/t_nav_left.php"; ?>
@@ -27,7 +27,7 @@ and open the template in the editor.
                     <div class="row">
                       <div class="col-lg-6 col-sm-12">
                         <!-- filter placement -->
-                        
+
                       </div>
                       <div class="col-lg-6 col-sm-12">
                         <div class="d-flex justify-content-end">
@@ -38,7 +38,7 @@ and open the template in the editor.
                     </div>
                   </div>
                 </div>
-              </div>              
+              </div>
             </div>
             <div class="row">
               <div class="col-12">
@@ -51,18 +51,20 @@ and open the template in the editor.
                           <th class="text-center">Qr Code</th>
                           <th>Customer No.</th>
                           <th>Customer Name</th>
+                          <th class='text-center'>Full RFID</th>
                           <th class="text-center">Edit</th>
                         </tr>
                       </thead>
                       <tbody>
-                        <?php 
-                        if(!empty($data["list"])) {
-                          foreach($data["list"] as $list) {
+                        <?php
+                        if (!empty($data["list"])) {
+                          foreach ($data["list"] as $list) {
                             echo "<tr>"
-                            . "<td class='text-center'><a href='qrcode.php?code=".$list["lifnr"]."' target='_blank' class='btn btn-outline-primary btn-sm'><i class='material-icons'>qr_code_2</i></a></td>"
-                            . "<td>".$list["lifnr"]."</td>"
-                            . "<td>".$list["name1"]."</td>"
-                            . "<td class='text-center'><a href='?action=$action&id=".$list["lifnr"]."' class='btn btn-outline-primary btn-xs'><i class='material-icons'>edit</i> edit</a></td>"
+                            . "<td class='text-center'><a href='qrcode.php?code=" . $list["lifnr"] . "' target='_blank' class='btn btn-outline-primary btn-sm'><i class='material-icons'>qr_code_2</i></a></td>"
+                            . "<td>" . $list["lifnr"] . "</td>"
+                            . "<td>" . $list["name1"] . "</td>"
+                            . "<td class='text-center'>" . $list["frfid_text"] . "</td>"
+                            . "<td class='text-center'><a href='?action=$action&id=" . $list["lifnr"] . "' class='btn btn-outline-primary btn-xs'><i class='material-icons'>edit</i> edit</a></td>"
                             . "</tr>";
                           }
                         }
@@ -71,10 +73,10 @@ and open the template in the editor.
                     </table>
                   </div>
                 </div>
-              </div>              
+              </div>
             </div>
             <div class="row">
-              
+
             </div>
           </div>
         </main>
@@ -85,7 +87,7 @@ and open the template in the editor.
     <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
     <script>
       $(document).ready(function () {
-        
+
       });
     </script>
   </body>

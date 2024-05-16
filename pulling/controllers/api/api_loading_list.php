@@ -35,6 +35,7 @@ if ($action == "api_get_ldlist") {
     $return["data_itm"] = $data_itm;
     $return["master_barcode"] = $master_barcode;
     $return["rfid_list"] = $master_rfid;
+    $return["data_cust"] = $c_cust->getById($data_hdr["lifnr"]);
   } else {
     $data = $class->getLoadingListFromERP($ldnum);
     if (!empty($data)) {
@@ -110,6 +111,7 @@ if ($action == "api_get_ldlist") {
       $return["data_itm"] = $data_itm;
       $return["master_barcode"] = $master_barcode;
       $return["rfid_list"] = $master_rfid;
+      $return["data_cust"] = $c_cust->getById($data_hdr["lifnr"]);
     } else {
       $return["status"] = false;
       $return["message"] = "Loading [$ldnum] List tidak ditemukan!";
@@ -338,22 +340,20 @@ if ($action == "api_save_ldlist_s") {
     die();
   }
 
-  //update loading list item wmeng
-  $update_wmeng = $class->updateWmeng($data_kanban["ldnum"], $data_kanban["ldseq"], 1);
-  if ($update_wmeng["status"] == true) {
-    //lanjut
-  } else {
-    $return = $update_wmeng;
-    echo json_encode($return);
-    die();
-  }
-
+//  //update loading list item wmeng
+//  $update_wmeng = $class->updateWmeng($data_kanban["ldnum"], $data_kanban["ldseq"], 1);
+//  if ($update_wmeng["status"] == true) {
+//    //lanjut
+//  } else {
+//    $return = $update_wmeng;
+//    echo json_encode($return);
+//    die();
+//  }
   //cek apakah qty loading list item sudah tepenuhi
-  $data_detail = $class->getItemById($data_kanban["ldnum"], $data_kanban["ldseq"]);
-  if (floatval($data_detail[0]["wmeng"]) >= floatval($data_detail[0]["menge"])) {
-    $class->updateStatusItem($data_kanban["ldnum"], $data_kanban["ldseq"], "C");
-  }
-
+//  $data_detail = $class->getItemById($data_kanban["ldnum"], $data_kanban["ldseq"]);
+//  if (floatval($data_detail[0]["wmeng"]) >= floatval($data_detail[0]["menge"])) {
+//    $class->updateStatusItem($data_kanban["ldnum"], $data_kanban["ldseq"], "C");
+//  }
   //cek apakah semua qty sudah terpenuhi
   $data_header = $class->getHeaderById($data_kanban["ldnum"]);
   if (floatval($data_header["wmeng"]) >= floatval($data_header["menge"])) {

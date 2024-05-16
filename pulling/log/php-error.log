@@ -7,3 +7,146 @@ LINE 1: UPDATE t_io_ldlist_dtl SET dstat = 'D' AND dstat_dats = CURR...
 [24-Feb-2024 11:23:03 Asia/Jakarta] Cannot use object of type stdClass as array
 [24-Feb-2024 11:24:12 Asia/Jakarta] Cannot use object of type stdClass as array
 [24-Feb-2024 13:14:57 Asia/Jakarta] Cannot access offset of type string on string
+[10-May-2024 10:03:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:03:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:03:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:04:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:04:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:04:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:04:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:04:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:04:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:05:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:05:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:05:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:05:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:05:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:05:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:06:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:06:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:06:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:06:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:06:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:06:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:07:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:07:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:07:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:07:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:07:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:07:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:08:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:08:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:08:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:08:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:08:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:08:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:09:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:09:13 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:09:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:09:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:09:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:09:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:10:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:10:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:10:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:10:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:10:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:10:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:11:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:11:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:11:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:11:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:11:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:11:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:12:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:12:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:12:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:12:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:12:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:12:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:13:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:13:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:13:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:13:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:13:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:13:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:14:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:14:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:14:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:14:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:14:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:14:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:15:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:15:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:15:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:15:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:15:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:15:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:16:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:16:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:16:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:16:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:16:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:16:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:17:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:17:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:17:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:17:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:17:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:17:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:18:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:18:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:18:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:18:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:18:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:18:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:19:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:19:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:19:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:19:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:19:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:19:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:20:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:20:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:20:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:20:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:20:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:20:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:21:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:21:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:21:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:21:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:21:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:21:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:22:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:22:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:22:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:22:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:22:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:22:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:23:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:23:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:23:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:23:33 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:23:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:23:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:24:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:24:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:24:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:24:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:24:42 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:24:52 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:25:02 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:25:12 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:25:22 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 10:25:32 Asia/Jakarta] SQLSTATE[42S02]: [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Invalid object name 'tt_gig_sykmeisai'.
+[10-May-2024 12:32:01 Asia/Jakarta] SQLSTATE[08P01]: <<Unknown error>>: 7 ERROR:  bind message supplies 3 parameters, but prepared statement "pdo_stmt_00000001" requires 4
+[13-May-2024 09:42:27 Asia/Jakarta] SQLSTATE[42703]: Undefined column: 7 ERROR:  column "matnr" does not exist
+LINE 1: SELECT count(*) as cnt FROM m_io_lfa1 WHERE UPPER(matnr) = $...
+                                                          ^
+[13-May-2024 09:43:41 Asia/Jakarta] SQLSTATE[42703]: Undefined column: 7 ERROR:  column "matnr" does not exist
+LINE 1: SELECT count(*) as cnt FROM m_io_lfa1 WHERE UPPER(matnr) = $...
+                                                          ^
+[13-May-2024 09:44:43 Asia/Jakarta] SQLSTATE[42703]: Undefined column: 7 ERROR:  column "matnr" does not exist
+LINE 1: SELECT count(*) as cnt FROM m_io_lfa1 WHERE UPPER(matnr) = $...
+                                                          ^
