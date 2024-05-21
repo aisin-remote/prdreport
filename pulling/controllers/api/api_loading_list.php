@@ -274,10 +274,10 @@ if ($action == "api_save_ldlist_s") {
     $param_avc["cycle"] = $data_header["cycle1"];
     $param_avc["customer"] = $data_header["lifnr"];
     $param_avc["npk"] = $data_kanban["crt_by"];
-    $param_avc["access_token"] = $cAvic->getAuthToken($data_kanban["crt_by"]);
-    $cAvic->insertAvicenna($param_avc);
+    //$param_avc["access_token"] = $cAvic->getAuthToken($data_kanban["crt_by"]);
+    $cAvic->insertAvicenna2($param_avc);
 
-    $cAvic->hitApiRts("PULL", $param_avc["back_number"], $loading_list[0]["perpack"], $data_kanban["crt_by"]);
+    //$cAvic->hitApiRts("PULL", $param_avc["back_number"], $loading_list[0]["perpack"], $data_kanban["crt_by"]);
   }
   //end of insert avicenna
   //insert detail
