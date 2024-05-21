@@ -61,10 +61,10 @@ if ($action == "api_save_ldlist_rfid") {
       $param_avc["cycle"] = $data_header["cycle1"];
       $param_avc["customer"] = $data_header["lifnr"];
       $param_avc["npk"] = $crtby;
-      $param_avc["access_token"] = $cAvic->getAuthToken($crtby);
-      $cAvic->insertAvicenna($param_avc);
+      //$param_avc["access_token"] = $cAvic->getAuthToken($crtby);
+      $cAvic->insertAvicenna2($param_avc);
 
-      $cAvic->hitApiRts("PULL", $param_avc["back_number"], $data_itm[0]["perpack"], $crtby);
+      //$cAvic->hitApiRts("PULL", $param_avc["back_number"], $data_itm[0]["perpack"], $crtby);
     }
   }
 
