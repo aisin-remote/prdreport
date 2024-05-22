@@ -108,14 +108,16 @@ if ($action == "daily_production_entry") {
             $min_time_dan = strtotime("1900-01-01 " . $dandori_time) / 60;
             $min_time_end = strtotime("1900-01-02 " . $time_end) / 60;
           }
+          
           $param_2 = $data_item_dtl;
           $param_2["dies_id"] = $_GET["dies_id"];
-          $param_2["cctime"] = $data_dies["cctime"];
+          $param_2["cctime"] = ($data_dies["cctime"] < 1 || empty($data_dies["cctime"])) ? 60 : $data_dies["cctime"];
           $param_2["time_start"] = $dandori_time;
           $param_2["prd_seq"] = $seq;
           $param_2["prd_time"] = round($min_time_end - $min_time_dan);
           $param_2["pln_qty"] = round(($param_2["prd_time"] * 60) / floatval($param_2["cctime"]), 0, PHP_ROUND_HALF_UP);
           // $save3 = $class->deleteStop($line, $date, $shift, $seq, null);
+          $save3 = $class->dandoriUntilLastItem($param_2);
           $save2 = $class->appendItem($param_2);
           // $cek_data = $class->getPrdStop($line_id, date('Y-m-d', $date), $shift, $seq, null);
           // if ($cek_data["type2"] == "P") {
@@ -130,6 +132,11 @@ if ($action == "daily_production_entry") {
           //   $del = $class->updateTargetDailyI($line_id, $date, $shift, $seq, $prd_time, $pln_qty);
           // }
           //var_dump($param_2); die();
+          if ($save3["status"] == false) {
+            $error = $save3["message"];
+            header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&error=" . $error);
+            die();
+          }
           if ($save2["status"] == false) {
             $error = $save2["message"];
             header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&error=" . $error);
