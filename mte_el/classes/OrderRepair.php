@@ -764,6 +764,24 @@ class OrderRepair {
     $conn = null;
     return $return;
   }
+
+  public function getStaticDocumentNumber() {
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT pval1 FROM m_param WHERE pid = 'MTE_EL_FRMNO' AND seq = '1'";
+    $stmt = $conn->prepare($sql);
+    $docno = "";
+    try {
+      $stmt->execute();
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $docno = $row["pval1"];
+      }
+    } catch (Exception $ex) {
+      return $ex->getMessage();
+    }
+    $stmt = null;
+    $conn = null;
+    return $docno;
+  }
 }
 
 ?>

@@ -7,6 +7,7 @@ if ($action == "t_rpr_cek_qas") {
   $class = new OrderRepair();
   $cManPower = new ManPower();
   $cSPart = new Sparepart();
+  $frm_no = $class->getStaticDocumentNumber();
 
   if (isset($_POST["save_ttd"])) {
     $id = $_POST["id"];

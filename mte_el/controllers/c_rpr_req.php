@@ -8,6 +8,7 @@ if ($action == "t_rpr_req") {
   $whatsapp = new Whatsapp();
   $cNumber = new BroadcastNumber();
   $data = [];
+  $frm_no = $class->getStaticDocumentNumber();
   if (isset($_GET["id"])) {
     $id = $_GET["id"];
     if (isset($_POST["save"])) {

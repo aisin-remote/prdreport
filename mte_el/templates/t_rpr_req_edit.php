@@ -49,6 +49,9 @@ and open the template in the editor.
                   <div class="card mt-0">
                     <div class="card-body">
                       <!-- Edit Here -->
+                      <div class="d-flex justify-content-center border py-2">
+                        <b class="m-0">No. Form : <?= $frm_no ?></b>
+                      </div>
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Kriteria Pekerjaan</label>
                         <div class="col-lg-10 col-md-9 col-sm-12 pt-2">
@@ -354,16 +357,16 @@ and open the template in the editor.
         $("#mach_name").val("");
         $("#mach_vndr").val("");
         $.getJSON(
-          "?action=api_getmachbyline",
-          {device_id: '<?= $_SERVER["REMOTE_ADDR"] ?>', line_name: $("#line_code").val()},
-          function (data) {
-            $("#mach_id").empty();
-            var append_data = "<option value='' selected disabled>Select Machine</option>";
-            $.each(data, function (index, value) {
-              append_data += "<option value='" + value.mach_id + "'>" + value.line_name + " - " + value.mach_id + " - " + value.name1 + "</option>";
-            });
-            $("#mach_id").html(append_data);
-          }
+                "?action=api_getmachbyline",
+                {device_id: '<?= $_SERVER["REMOTE_ADDR"] ?>', line_name: $("#line_code").val()},
+                function (data) {
+                  $("#mach_id").empty();
+                  var append_data = "<option value='' selected disabled>Select Machine</option>";
+                  $.each(data, function (index, value) {
+                    append_data += "<option value='" + value.mach_id + "'>" + value.line_name + " - " + value.mach_id + " - " + value.name1 + "</option>";
+                  });
+                  $("#mach_id").html(append_data);
+                }
         );
       }
     </script>

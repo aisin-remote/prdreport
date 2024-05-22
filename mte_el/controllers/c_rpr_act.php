@@ -6,6 +6,7 @@ if ($action == "t_rpr_act") {
   $class = new OrderRepair();
   $cManPower = new ManPower();
   $cSPart = new Sparepart();
+  $frm_no = $class->getStaticDocumentNumber();
   if (isset($_GET["id"])) {
     $id = $_GET["id"];
     //cek if activity already created
@@ -107,7 +108,7 @@ if ($action == "t_rpr_act") {
         $param["hndl_img"] = "data:image/jpeg;base64," . base64_encode(file_get_contents($outputImage));
         unlink($outputImage);
       }
-      
+
       $param["hndl_img2"] = $_POST["hndl_imgx2"];
       $photo = $_FILES["hndl_img2"];
       $maxDim = 720;
@@ -145,7 +146,7 @@ if ($action == "t_rpr_act") {
         $param["hndl_img2"] = "data:image/jpeg;base64," . base64_encode(file_get_contents($outputImage));
         unlink($outputImage);
       }
-      
+
       $param["hndl_img3"] = $_POST["hndl_imgx3"];
       $photo = $_FILES["hndl_img3"];
       $maxDim = 720;
@@ -183,7 +184,7 @@ if ($action == "t_rpr_act") {
         $param["hndl_img3"] = "data:image/jpeg;base64," . base64_encode(file_get_contents($outputImage));
         unlink($outputImage);
       }
-      
+
       $param["hndl_img4"] = $_POST["hndl_imgx4"];
       $photo = $_FILES["hndl_img4"];
       $maxDim = 720;
@@ -221,7 +222,7 @@ if ($action == "t_rpr_act") {
         $param["hndl_img4"] = "data:image/jpeg;base64," . base64_encode(file_get_contents($outputImage));
         unlink($outputImage);
       }
-      
+
       $param["hndl_img5"] = $_POST["hndl_imgx5"];
       $photo = $_FILES["hndl_img5"];
       $maxDim = 720;

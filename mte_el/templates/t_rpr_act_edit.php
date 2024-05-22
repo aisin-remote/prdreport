@@ -46,6 +46,7 @@ and open the template in the editor.
                     </div>';
             }
             ?>
+
             <form id="my_form" method="post" action="?action=<?php echo $action; ?>&id=<?php echo $id; ?>" enctype="multipart/form-data">
               <div class="fab-wrapper">
                 <input id="fabCheckbox" type="checkbox" class="fab-checkbox" />
@@ -67,6 +68,9 @@ and open the template in the editor.
                   <div class="card mt-0">
                     <div class="card-body">
                       <!-- Edit Here -->
+                      <div class="d-flex justify-content-center border py-2">
+                        <b class="m-0">No. Form : <?= $frm_no ?></b>
+                      </div>
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">STOP 6</label>
                         <div class="col-lg-10 col-md-9 col-sm-12 pt-2">
@@ -962,8 +966,8 @@ and open the template in the editor.
                 searching: false,
                 paging: false,
                 dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
-                  "<'row'<'col-sm-12'tr>>" +
-                  "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+                        "<'row'<'col-sm-12'tr>>" +
+                        "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
                 buttons: [
                   {
                     className: 'btn btn-info btn-sm',
@@ -1077,19 +1081,19 @@ and open the template in the editor.
                       price = data.price;
                     }
                     table_spart.row
-                      .add([
-                        '<input class="form-control-plaintext" type="text" readonly id="part_id_' + part_id + '" name="part_id[]" value="' + part_id + '">',
-                        '<input class="form-control-plaintext" type="text" readonly id="name1_' + part_id + '" name="name1[' + part_id + ']" value="' + name1 + '">',
-                        '<p class="mb-0 pt-2">' + vendor + '</p>',
-                        '<p class="mb-0 pt-2">' + type1 + '</p>',
-                        baru,
-                        old,
-                        '<input class="form-control-plaintext text-right" type="number" name="part_qty[' + part_id + ']" value="' + qty + '">',
-                        '<p class="mb-0 pt-2 text-center">' + uom + '</p>',
-                        '<input readonly class="form-control-plaintext text-right" type="number" name="part_price[' + part_id + ']" value="' + price + '">',
-                        '<p class="mb-0 pt-2 text-center">' + del + '</p>'
-                      ])
-                      .draw(true);
+                            .add([
+                              '<input class="form-control-plaintext" type="text" readonly id="part_id_' + part_id + '" name="part_id[]" value="' + part_id + '">',
+                              '<input class="form-control-plaintext" type="text" readonly id="name1_' + part_id + '" name="name1[' + part_id + ']" value="' + name1 + '">',
+                              '<p class="mb-0 pt-2">' + vendor + '</p>',
+                              '<p class="mb-0 pt-2">' + type1 + '</p>',
+                              baru,
+                              old,
+                              '<input class="form-control-plaintext text-right" type="number" name="part_qty[' + part_id + ']" value="' + qty + '">',
+                              '<p class="mb-0 pt-2 text-center">' + uom + '</p>',
+                              '<input readonly class="form-control-plaintext text-right" type="number" name="part_price[' + part_id + ']" value="' + price + '">',
+                              '<p class="mb-0 pt-2 text-center">' + del + '</p>'
+                            ])
+                            .draw(true);
                     $('#modal_spart').modal('hide');
                     $("#btn-add-spart").removeAttr("disabled");
                     $("#btn-add-spart").html("Add");
@@ -1106,9 +1110,9 @@ and open the template in the editor.
 
               $('#data-table-x tbody').on('click', 'i.icon-delete', function () {
                 table_spart
-                  .row($(this).parents('tr'))
-                  .remove()
-                  .draw();
+                        .row($(this).parents('tr'))
+                        .remove()
+                        .draw();
               });
 
               function calculateWaktuKerja(col_no) {
