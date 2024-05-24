@@ -6,12 +6,11 @@ if ($action == "api_tag_dtl") {
     $mach = new Mach();
 
     $id = $_GET["id"];
-    $id1 = $_GET["id1"];
 
     $data["dept"] = $dept->getList();
-    $data["plant"] = $plant->getById($id);
-    $data["line"] = $mach->getLine($id);
-    $data["data"] = $tag->getById($id1);
+    $data["data"] = $tag->getById($id);
+    $data["plant"] = $plant->getById($data["data"]["plant"]);
+    $data["line"] = $mach->getLine($data["data"]["plant"]);
     $data["data"]["line"] = explode(" - ", $data["data"]["loc_code"])[0];
     $data["data"]["area"] = explode(" - ", $data["data"]["loc_code"])[1];
     $data["data"]["mach_temp"] = explode(" ", $data["data"]["area"]);

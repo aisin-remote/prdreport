@@ -36,14 +36,14 @@ and open the template in the editor.
             </li>
           </ol>
           <?php
-          if (isset($_GET["error"])) {
-            echo '<div class="alert alert-danger alert-dismissible fade show mb-1" role="alert">
-                      ' . $_GET["error"] . '
-                      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                      </button>
-                    </div>';
-          }
+          // if (isset($_GET["error"])) {
+          //   echo '<div class="alert alert-danger alert-dismissible fade show mb-1" role="alert">
+          //             ' . $_GET["error"] . '
+          //             <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+          //               <span aria-hidden="true">&times;</span>
+          //             </button>
+          //           </div>';
+          // }
 
           if (isset($_GET["success"])) {
             echo '<div class="alert alert-success alert-dismissible fade show mb-1" role="alert">
@@ -224,6 +224,14 @@ and open the template in the editor.
         altFormat: "d-m-Y",
         dateFormat: "Y-m-d"
       });
+
+      <?php
+      if (isset($_GET["error"])) {
+        ?>
+        alert('<?= $_GET["error"] ?>');
+        <?php
+      }
+      ?>
     });
 
     $("#line").change(function() {

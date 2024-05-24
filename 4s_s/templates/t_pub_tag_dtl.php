@@ -11,8 +11,8 @@ and open the template in the editor.
   <link href="vendors/ega/css/styles.css" rel="stylesheet" type="text/css" />
   <style>
     #mapdiv {
-      width: 500px;
-      height: 494px;
+      width: 350px;
+      height: 344px;
       margin: 0 auto;
       /* border: 1px solid #6e5332;
             border-radius: 10px; */
@@ -21,7 +21,7 @@ and open the template in the editor.
 </head>
 
 <body>
-  <?php include "common/t_nav_top.php"; ?>
+  <?php include "common/t_nav_top_dashboard.php"; ?>
   <main>
     <div class="container-fluid">
       <?php
@@ -50,11 +50,11 @@ and open the template in the editor.
           <div class="col-12 mt-3 mb-2">
 
             <!-- Edit Here -->
-            <div class="row">
-              <div class="col-lg-6 col-md-12 col-sm-12">
+            <!-- <div class="row"> -->
+              <!-- <div class="col-lg-6 col-md-12 col-sm-12"> -->
                 <div id="mapdiv"></div>
-              </div>
-              <div class="col-lg-6 col-md-12 col-sm-12">
+              <!-- </div> -->
+              <!-- <div class="col-lg-6 col-md-12 col-sm-12"> -->
                 <div class="row">
                   <div class="form-group col-6 mb-1">
                     <label class="col-form-label">Warna TAG</label>
@@ -205,8 +205,8 @@ and open the template in the editor.
                   value="<?= $_GET["id"] ?>" />
                 <input type="hidden" name="lat" id="lat" class="form-control form-control-md" value="" />
                 <input type="hidden" name="long" id="long" class="form-control form-control-md" value="" />
-              </div>
-            </div>
+              <!-- </div> -->
+            <!-- </div> -->
           </div>
         </div>
         <div class="row">
@@ -300,8 +300,8 @@ and open the template in the editor.
     var bgSeries = chart1.series.push(new am4maps.MapImageSeries());
     var bgImage = bgSeries.mapImages.template.createChild(am4core.Image);
     bgImage.propertyFields.href = "src";
-    bgImage.width = 500;
-    bgImage.height = 494;
+    bgImage.width = 350;
+    bgImage.height = 344;
     bgSeries.data = [{
       src: "data:image/jpeg;base64,<?= $data["plant"]["img"] ?>"
       // src: "media/images/map.jpg"
@@ -311,8 +311,8 @@ and open the template in the editor.
     imageSeries.toFront();
     var bgImage = imageSeries.mapImages.template.createChild(am4core.Image);
     bgImage.propertyFields.href = "src";
-    bgImage.width = 500;
-    bgImage.height = 494;
+    bgImage.width = 350;
+    bgImage.height = 344;
 
     // Create image
     var imageSeriesTemplate = imageSeries.mapImages.template;

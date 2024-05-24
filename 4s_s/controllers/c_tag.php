@@ -29,7 +29,7 @@ if ($action == "t_tag") {
       $data["dept"] = $dept->getList();
       $data["plant"] = $plant->getById($id);
       $data["line"] = $mach->getLine($id);
-      $data["data"] = $tag->getById($id1);
+      $data["data"] = $tag->getById1($id1);
       $data["data"]["line"] = explode(" - ", $data["data"]["loc_code"])[0];
       $data["data"]["area"] = explode(" - ", $data["data"]["loc_code"])[1];
       $data["data"]["mach_temp"] = explode(" ", $data["data"]["area"]);
@@ -95,7 +95,7 @@ if ($action == "t_tag") {
           }
           $save = $tag->insert($param, $dept);
         } else {
-          header("Location: ?action=" . $action . "&error=No Tag sudah ada!");
+          header("Location: ?action=" . $action . "&id=$id&error=No Tag sudah digunakan!");
           die();
         }
         if ($save["status"] == true) {
@@ -189,7 +189,7 @@ if ($action == "t_decline") {
     $data["dept"] = $dept->getList();
     $data["plant"] = $plant->getById($id);
     $data["line"] = $mach->getLine($id);
-    $data["data"] = $tag->getById($id1);
+    $data["data"] = $tag->getById1($id1);
     $data["data"]["line"] = explode(" - ", $data["data"]["loc_code"])[0];
     $data["data"]["area"] = explode(" - ", $data["data"]["loc_code"])[1];
     $data["data"]["mach_temp"] = explode(" ", $data["data"]["area"]);
@@ -197,7 +197,7 @@ if ($action == "t_decline") {
     require(TEMPLATE_PATH . "/t_update_tag.php");
   } else {
     $data["dept"] = $dept->getList();
-    $data["list"] = $tag->getListByStats("","",["D"], "", $filter_plant);
+    $data["list"] = $tag->getListByStats("","",["D"], $filter_dept, $filter_plant);
     $role = $user->getUserRole($_SESSION[LOGIN_SESSION]);
     require(TEMPLATE_PATH . "/t_decline.php");
   }
@@ -259,7 +259,7 @@ if ($action == "t_new") {
     $data["dept"] = $dept->getList();
     $data["plant"] = $plant->getById($id);
     $data["line"] = $mach->getLine($id);
-    $data["data"] = $tag->getById($id1);
+    $data["data"] = $tag->getById1($id1);
     $data["data"]["line"] = explode(" - ", $data["data"]["loc_code"])[0];
     $data["data"]["area"] = explode(" - ", $data["data"]["loc_code"])[1];
     $data["data"]["mach_temp"] = explode(" ", $data["data"]["area"]);
@@ -530,7 +530,7 @@ if ($action == "t_plan_close") {
     $data["dept"] = $dept->getList();
     $data["plant"] = $plant->getById($id);
     $data["line"] = $mach->getLine($id);
-    $data["data"] = $tag->getById($id1);
+    $data["data"] = $tag->getById1($id1);
     $data["data"]["planval"] = date("Y-m-d", strtotime($data["data"]["date2"]));
     $data["data"]["line"] = explode(" - ", $data["data"]["loc_code"])[0];
     $data["data"]["area"] = explode(" - ", $data["data"]["loc_code"])[1];
@@ -572,7 +572,7 @@ if ($action == "t_plan_close") {
     $data["dept"] = $dept->getList();
     $data["plant"] = $plant->getById($id);
     $data["line"] = $mach->getLine($id);
-    $data["data"] = $tag->getById($id1);
+    $data["data"] = $tag->getById1($id1);
     $data["comment"] = $com->getListLdr($id1);
     $data["data"]["planval"] = date("Y-m-d", strtotime($data["data"]["date2"]));
     $data["data"]["line"] = explode(" - ", $data["data"]["loc_code"])[0];
@@ -601,7 +601,7 @@ if ($action == "t_plan_close") {
     $data["dept"] = $dept->getList();
     $data["plant"] = $plant->getById($id);
     $data["line"] = $mach->getLine($id);
-    $data["data"] = $tag->getById($id1);
+    $data["data"] = $tag->getById1($id1);
     $data["comment"] = $com->getListSpv($id1);
     $data["data"]["planval"] = date("Y-m-d", strtotime($data["data"]["date2"]));
     $data["data"]["line"] = explode(" - ", $data["data"]["loc_code"])[0];
@@ -715,7 +715,7 @@ if ($action == "t_sign") {
     $data["dept"] = $dept->getList();
     $data["plant"] = $plant->getById($id);
     $data["line"] = $mach->getLine($id);
-    $data["data"] = $tag->getById($id1);
+    $data["data"] = $tag->getById1($id1);
     $data["comment"] = $com->getListLdr($id1);
     $data["data"]["planval"] = date("Y-m-d", strtotime($data["data"]["date2"]));
     $data["data"]["line"] = explode(" - ", $data["data"]["loc_code"])[0];
@@ -786,7 +786,7 @@ if ($action == "t_close") {
     $data["dept"] = $dept->getList();
     $data["plant"] = $plant->getById($id);
     $data["line"] = $mach->getLine($id);
-    $data["data"] = $tag->getById($id1);
+    $data["data"] = $tag->getById1($id1);
     $data["comldr"] = $com->getListLdr($id1);
     $data["comspv"] = $com->getListSpv($id1);
     $data["data"]["planval"] = date("Y-m-d", strtotime($data["data"]["date2"]));
@@ -830,7 +830,7 @@ if ($action == "t_close") {
     $data["dept"] = $dept->getList();
     $data["plant"] = $plant->getById($id);
     $data["line"] = $mach->getLine($id);
-    $data["data"] = $tag->getById($id1);
+    $data["data"] = $tag->getById1($id1);
     $data["comment"] = $com->getListLdr($id1);
     $data["data"]["planval"] = date("Y-m-d", strtotime($data["data"]["date2"]));
     $data["data"]["line"] = explode(" - ", $data["data"]["loc_code"])[0];
@@ -859,7 +859,7 @@ if ($action == "t_close") {
     $data["dept"] = $dept->getList();
     $data["plant"] = $plant->getById($id);
     $data["line"] = $mach->getLine($id);
-    $data["data"] = $tag->getById($id1);
+    $data["data"] = $tag->getById1($id1);
     $data["comment"] = $com->getListSpv($id1);
     $data["data"]["planval"] = date("Y-m-d", strtotime($data["data"]["date2"]));
     $data["data"]["line"] = explode(" - ", $data["data"]["loc_code"])[0];
@@ -1064,7 +1064,7 @@ if ($action == "t_close2") {
     $data["dept"] = $dept->getList();
     $data["plant"] = $plant->getById($id);
     $data["line"] = $mach->getLine($id);
-    $data["data"] = $tag->getById($id1);
+    $data["data"] = $tag->getById1($id1);
     $data["data"]["planval"] = date("Y-m-d", strtotime($data["data"]["date2"]));
     $data["data"]["line"] = explode(" - ", $data["data"]["loc_code"])[0];
     $data["data"]["area"] = explode(" - ", $data["data"]["loc_code"])[1];
@@ -1103,7 +1103,7 @@ if ($action == "t_spv") {
   $data["dept"] = $dept->getList();
   $data["plant"] = $plant->getById($id);
   $data["line"] = $mach->getLine($id);
-  $data["data"] = $tag->getById($id1);
+  $data["data"] = $tag->getById1($id1);
   $data["comment"] = $com->getListSpv($id1);
   $data["data"]["planval"] = date("Y-m-d", strtotime($data["data"]["date2"]));
   $data["data"]["line"] = explode(" - ", $data["data"]["loc_code"])[0];

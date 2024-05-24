@@ -44,12 +44,13 @@ class Tag
     from tag.t_abnormal a
     left join tag.m_dept b on b.dept_id = a.dept_id 
     left join tag.m_plant c on c.plant_id = a.plant
+    inner join tag.m_user_dept h on h.userid = a.abnormal_by
     where a.status IN ('" . implode("','", $status) . "') ";
     if (!empty($date_from) && !empty($date_to)) {
       $sql .= " AND TO_CHAR(a.abnormal_dt, 'YYYYMMDD') BETWEEN '$date_from' AND '$date_to' ";
     }
     if (!empty($dept)) {
-      $sql .= " and a.dept_id IN ('" . $dept . "') ";
+      $sql .= " and h.deptid IN ('" . $dept . "') ";
     }
     if (!empty($plant)) {
       $sql .= " and a.plant IN ('" . $plant . "') ";
@@ -73,9 +74,28 @@ class Tag
     from tag.t_abnormal a
     left join tag.m_dept b on b.dept_id = a.dept_id 
     left join tag.m_plant c on c.plant_id = a.plant
-    where a.docno = :docno or a.no_tag = :notag ";
+    where a.no_tag = :notag ";
     $stmt = $conn->prepare($sql);
-    $stmt->bindValue(':docno', $docno, PDO::PARAM_STR);
+    $stmt->bindValue(':notag', $docno, PDO::PARAM_STR);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  public function getById1($docno)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select a.*, to_char(a.abnormal_dt, 'DD-MM-YYYY') as date1, b.desc1 as dept_name, to_char(a.plan_dt, 'DD-MM-YYYY') as date2, c.desc1, to_char(a.signa_dt, 'DD-MM-YYYY') as signadt, to_char(a.signb_dt, 'DD-MM-YYYY') as signbdt, to_char(a.signc_dt, 'DD-MM-YYYY') as signcdt, to_char(a.close_dt, 'DD-MM-YYYY') as closedt
+    from tag.t_abnormal a
+    left join tag.m_dept b on b.dept_id = a.dept_id 
+    left join tag.m_plant c on c.plant_id = a.plant
+    where a.docno = :notag ";
+    $stmt = $conn->prepare($sql);
     $stmt->bindValue(':notag', $docno, PDO::PARAM_STR);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -90,7 +110,7 @@ class Tag
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "select docno from tag.t_abnormal where no_tag = '$tag' ";
+    $sql = "select docno from tag.t_abnormal where no_tag = '$tag' and status <> 'C' ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -270,7 +290,7 @@ class Tag
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "update tag.t_abnormal set status = :status, close_dt = current_timestamp, comment1 = :comment1, close_by = :close_by, no_tag = null, status2 = :status2 where docno = :docno ";
+    $sql = "update tag.t_abnormal set status = :status, close_dt = current_timestamp, comment1 = :comment1, close_by = :close_by, status2 = :status2 where docno = :docno ";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":docno", $param["docno"], PDO::PARAM_STR);
     $stmt->bindValue(":status", $param["status"], PDO::PARAM_STR);

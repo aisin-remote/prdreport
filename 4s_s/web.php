@@ -74,6 +74,20 @@ if (!isset($_SESSION[LOGIN_SESSION])) {
       $badge_list = $row["cnt"];
     }
   }
+  $sql = "select count(a.*) as cnt from tag.t_abnormal a inner join tag.m_user_dept h on h.userid = a.abnormal_by where a.status IN ('D') ";
+  if (!empty($filter_dept)) {
+    $sql .= " and h.deptid IN ('" . $filter_dept . "') ";
+  }
+  if (!empty($filter_plant)) {
+    $sql .= " and a.plant IN ('" . $filter_plant . "') ";
+  }
+  $badge_dec = 0;
+  $stmt = $conn->prepare($sql);
+  if ($stmt->execute()) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $badge_dec = $row["cnt"];
+    }
+  }
 }
 
 foreach (glob(CONTROLLER_PATH . "/*.php") as $filename) {

@@ -26,11 +26,13 @@
                     $badge = '<span class="badge badge-danger ml-1 align-item-end">' . $badge_new . '</span>';
                   } else if ($menu["menuid"] == "T_PLAN_CLOSE") {
                     $badge = '<span class="badge badge-danger ml-1 align-item-end">' . $badge_list . '</span>';
+                  } else if ($menu["menuid"] == "T_DECLINE") {
+                    $badge = '<span class="badge badge-danger ml-1 align-item-end">' . $badge_dec . '</span>';
                   }
                   if ($action == strtolower($menu["menuid"])) {
-                    echo '<a href="?action=' . $menu["menuid"] . '" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center active"><span class="text-nowrap">' . $menu["name1"] . '</span>'.$badge.'</a>';
+                    echo '<a href="?action=' . $menu["menuid"] . '" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center active"><span class="">' . $menu["name1"] . '</span>'.$badge.'</a>';
                   } else {
-                    echo '<a href="?action=' . $menu["menuid"] . '" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"><span class="text-nowrap">' . $menu["name1"] . '</span>'.$badge.'</a>';
+                    echo '<a href="?action=' . $menu["menuid"] . '" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"><span class="">' . $menu["name1"] . '</span>'.$badge.'</a>';
                   }
                 }
               }
