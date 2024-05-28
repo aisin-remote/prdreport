@@ -12,6 +12,12 @@ if ($action == "api_save_ldlist_rfid") {
   $pallet = $_REQUEST["pallet"];
   $crtby = $_REQUEST["crtby"];
   $arr_rfid = explode(";\n", $rfids);
+  if (empty($arr_rfid)) {
+    $return["status"] = false;
+    $return["message"] = "RFID data empty!";
+    echo json_encode($return);
+    die();
+  }
 
   //cek apakah loading list sudah penuh semua
   $data_header = $class->getHeaderById($ldnum);
@@ -27,8 +33,16 @@ if ($action == "api_save_ldlist_rfid") {
     die();
   }
 
-
+  $ln_no = 0;
   foreach ($arr_rfid as $rf) {
+    $ln_no++;
+    //cek apakah ada RFID yang kosong/tidak valid
+    if (empty($rf)) {
+      $return["status"] = false;
+      $return["message"] = "RFID data empty, line number [$ln_no]!";
+      echo json_encode($return);
+      die();
+    }
     //cek apakah kode RFID sudah pernah di scan
     $is_scanned = $class->isKanbanRFIDScanned($ldnum, $rf);
     if ($is_scanned > 0) {
