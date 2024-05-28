@@ -223,7 +223,7 @@ class LoadingList {
       } catch (Exception $ex) {
         $return["status"] = false;
         $return["message"] = $ex->getMessage();
-        $log->insertErrorQueryLog($sql_cek);
+        $log->insertErrorQueryLog($sql_cek, $ex->getMessage());
       }
 
       $sql = "INSERT INTO t_io_ldlist_dtl (ldnum, ldseq, trseq, kanban_i, kanban_e, matnr, matn1, crt_by, crt_dt, pallet_id, cycle1, kanban_i_srl, is_rfid) "
