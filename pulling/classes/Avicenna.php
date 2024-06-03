@@ -205,6 +205,86 @@ class Avicenna {
     //return $url;
   }
 
+  public function insertAvicenna3($param = []) {
+    $data = [];
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT * FROM m_param WHERE pid = 'AVICENNA_API' AND seq = '3' ";
+    $url = "";
+    $method = "";
+    $post = false;
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $url = $row["pval1"];
+        $method = $row["pval2"];
+        if ($method == "POST") {
+          $post = true;
+        }
+      }
+    }
+
+    $stmt = null;
+    $conn = null;
+
+    if (!empty($url)) {
+      $arr_url = [];
+      foreach ($param as $prm) {
+        $arr_url[] = str_replace(["{1}", "{2}", "{3}", "{4}", "{5}"], [$prm["kanban_serial"], $prm["back_number"], $prm["cycle"], $prm["customer"], $prm["npk"]], $url);
+      }
+
+      $mh = curl_multi_init();
+
+      $headers = [
+          "User-Agent: PostmanRuntime/7.31.1",
+          "Accept: appication/json",
+          "Connection: keep-alive"
+      ];
+      foreach ($arr_url as $i => $urlz) {
+
+        $curl_array[$i] = curl_init($urlz);
+
+        curl_setopt($curl_array[$i], CURLOPT_POST, $post);
+        curl_setopt($curl_array[$i], CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($curl_array[$i], CURLOPT_CONNECTTIMEOUT, 30);
+        curl_setopt($curl_array[$i], CURLOPT_TIMEOUT, 30);
+        curl_setopt($curl_array[$i], CURLOPT_HTTPHEADER, $headers);
+        curl_setopt($curl_array[$i], CURLOPT_SSL_VERIFYHOST, 0);
+        curl_setopt($curl_array[$i], CURLOPT_SSL_VERIFYPEER, 0);
+
+        curl_multi_add_handle($mh, $curl_array[$i]);
+      }
+
+      $running = NULL;
+
+      do {
+
+        usleep(10000);
+
+        curl_multi_exec($mh, $running);
+      } while ($running > 0);
+
+      foreach ($arr_url as $i => $urlz) {
+        $res[$urlz] = curl_multi_getcontent($curl_array[$i]);
+      }
+
+      foreach ($arr_url as $i => $urlz) {
+        curl_multi_remove_handle($mh, $curl_array[$i]);
+      }
+
+      curl_multi_close($mh);
+
+      $param_log = [];
+      $param_log["api_url"] = implode("|", $arr_url);
+      $param_log["api_body"] = "";
+      $param_log["api_response"] = implode("|", $res);
+      $param_log["crt_by"] = $param[0]["npk"];
+      //$this->insertApiLog($param_log);
+
+      $data = json_decode($res, 1);
+    }
+    return json_encode($data);
+  }
+
   public function insertApiLog($param = []) {
     $return = [];
     if (empty($param)) {
