@@ -101,7 +101,7 @@ if ($action == "api_dashboard_pooling") {
         //jika loading list complete, warna hijau
         if ($cek_ldlist["stats"] == "C") {
           $color = "#00E396";
-          if ($cek_ldlist["dstat"] != "D" && ( $js_time2 < $jam_now || $js_time2 < $jam_3p )) {
+          if ($cek_ldlist["dstat"] != "D" && ( $js_time2 < $jam_now/* || $js_time2 < $jam_3p */)) {
             $data_abnormal[$i]["ldnum"] = $row["ldnum"];
             $data_abnormal[$i]["cycle"] = $row["cycle"];
             $data_abnormal[$i]["sts"] = "1";
@@ -341,7 +341,7 @@ if ($action == "api_dashboard_realtime") {
         //jika loading list complete, warna hijau
         if ($cek_ldlist["stats"] == "C") {
           $color = "#00E396";
-          if ($cek_ldlist["dstat"] != "D" && ( $js_time2 < $jam_now || $js_time2 < $jam_3p )) {
+          if ($cek_ldlist["dstat"] != "D" && ( $js_time2 < $jam_now/* || $js_time2 < $jam_3p */)) {
             $data_abnormal[$i]["ldnum"] = $row["ldnum"];
             $data_abnormal[$i]["cycle"] = $row["cycle"];
             $data_abnormal[$i]["sts"] = "1";

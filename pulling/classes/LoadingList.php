@@ -204,6 +204,7 @@ class LoadingList {
   }
 
   public function insertDetail2($ldnum, $param = array()) {
+    $log = new ErrorLog();
     $return = array();
     if (empty($param)) {
       $return["status"] = false;
@@ -214,10 +215,15 @@ class LoadingList {
       $sql_cek = "SELECT coalesce( max(trseq),0 ) as last_seq FROM t_io_ldlist_dtl WHERE ldnum = '$ldnum' ";
       $stmt = $conn->prepare($sql_cek);
       $last_seq = 0;
-      if ($stmt->execute()) {
+      try {
+        $stmt->execute();
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-          $last_seq = $row["last_seq"];
+          $last_seq = intval($row["last_seq"]);
         }
+      } catch (Exception $ex) {
+        $return["status"] = false;
+        $return["message"] = $ex->getMessage();
+        $log->insertErrorQueryLog($sql_cek, $ex->getMessage());
       }
 
       $sql = "INSERT INTO t_io_ldlist_dtl (ldnum, ldseq, trseq, kanban_i, kanban_e, matnr, matn1, crt_by, crt_dt, pallet_id, cycle1, kanban_i_srl, is_rfid) "
@@ -229,12 +235,13 @@ class LoadingList {
       }
       $sql .= implode(",", $arr_insert);
       $stmt = $conn->prepare($sql);
-      if ($stmt->execute()) {
+      try {
+        $stmt->execute();
         $return["status"] = true;
-      } else {
+      } catch (Exception $ex) {
         $return["status"] = false;
-        $error = $stmt->errorInfo();
-        $return["message"] = "Loading List[" . $ldnum . "], Part No[" . $param[0]["matnr"] . "], " . trim(str_replace("\n", " ", $error[2]));
+        $return["message"] = $ex->getMessage() . " SQL = " . $sql;
+        $log->insertErrorQueryLog($sql, $ex->getMessage());
       }
       $stmt = null;
       $conn = null;
