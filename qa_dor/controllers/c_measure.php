@@ -100,7 +100,7 @@ if ($action == "measure") {
                     $param = $_POST;
                     $header = $tmp->getHeaderById($id);
                     $item_list = $tmp->getItemById($grup, $param["partid"]);
-                    $save_value = $measure->updateValue($param["partid"], $shift, $date, $grup, $param["empid"], $param["value"], $item_list, $id, $param["result1"]);
+                    $save_value = $measure->updateValue($param["partid"], $shift, $date, $grup, $param["empid"], $param["value"], $param["cellid1"], $id, $param["result1"], $param["deviasi1"]);
                     if ($save_value["status"] == true) {
                         $map_list = $measure->getListMap($id);
                         $listitem = $measure->getListMapByGrup($id, $grup);
@@ -212,6 +212,15 @@ if ($action == "measure") {
                         header("Location: ?action=" . $action . "&success=Data approved successfully");
                     } else {
                         header("Location: ?action=" . $action . "&error=Approve: " . $approve["message"]);
+                    }
+                }
+                if (isset($_GET["delete"])) {
+                    $id = $_GET["id"];
+                    $del = $measure->deleteHeader($id);
+                    if ($del["status"] == true) {
+                        header("Location: ?action=" . $action . "&success=Data deleted successfully");
+                    } else {
+                        header("Location: ?action=" . $action . "&error=Approve: " . $del["message"]);
                     }
                 }
 

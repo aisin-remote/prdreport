@@ -116,7 +116,26 @@ and open the template in the editor.
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script src="vendors/apexchart/apexcharts.min.js" type="text/javascript"></script>
   <script>
+    $(document).ready(function () {
+      // $("#tanggal").flatpickr({
+      //   // altInput: true,
+      //   plugins: [
+      //     new yearDropdownPlugin({
+      //       date: this.value,
+      //       yearStart: this.yearStart,
+      //       yearEnd: this.yearEnd
+      //     })
+      //   ],
+      //   wrap: true,
+      //   enableTime: false,
+      //   dateFormat: "d/m/Y",
+      //   minDate: this.min
+      // });
+      updateDashboard();
+    });
+
     setInterval(updateDashboard, 5000);
+
     const month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Des'];
     month.map((item, index) => {
       $("#month").append("<div class='col-6 mb-2'><a id='month-" + (index + 1) + "' class='btn btn-primary w-100 button-month py-3 " + ($("#bulan").val() == (index + 1) ? 'bg-success' : '') + "' onclick='filter(\"" + (index + 1) + "\")'>" + item + "</a></div>");
@@ -159,7 +178,7 @@ and open the template in the editor.
       tooltip: {
         y: {
           formatter: function (val) {
-            return val + " %"
+            return val.toFixed(1) + " %"
           }
         }
       }
@@ -168,23 +187,6 @@ and open the template in the editor.
     var chart = new ApexCharts(document.querySelector("#chart"), options);
     chart.render();
 
-    $(document).ready(function () {
-      // $("#tanggal").flatpickr({
-      //   // altInput: true,
-      //   plugins: [
-      //     new yearDropdownPlugin({
-      //       date: this.value,
-      //       yearStart: this.yearStart,
-      //       yearEnd: this.yearEnd
-      //     })
-      //   ],
-      //   wrap: true,
-      //   enableTime: false,
-      //   dateFormat: "d/m/Y",
-      //   minDate: this.min
-      // });
-      updateDashboard();
-    });
     var currentYear = new Date().getFullYear();
     var minYear = currentYear - 2019;
     for (var i = minYear; i >= 1; i--) {
@@ -226,6 +228,7 @@ and open the template in the editor.
                   return element.partno == item.partno;
                 });
                 if (found) {
+                  html += "<div class='col-2 mb-2'><a href='?action=measure&id=0&partno=" + item.partno + "' class='btn btn-info w-100 py-3 text-truncate'><small>" + item.partno + "</small></a></div>";
                   data_series.push(found.rasio ? found.rasio : 0);
                 } else {
                   html += "<div class='col-2 mb-2'><a href='?action=measure&id=0&partno=" + item.partno + "' class='btn btn-info w-100 py-3 text-truncate'><small>" + item.partno + "</small></a></div>";

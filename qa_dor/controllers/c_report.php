@@ -58,11 +58,11 @@ if ($action == "r_inspection") {
             $sheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($fileName);
 
             $sheet->getActiveSheet()->setCellValue('S1', 'Doc No    : ' . $id);
-            $sheet->getActiveSheet()->setCellValue('Q4', 'Inspection Date : ' . date_format(new DateTime($date), 'd-m-Y'));
-            $sheet->getActiveSheet()->setCellValue('Q5', 'Inspector             : ' . $header["inspector"]);
+            $sheet->getActiveSheet()->setCellValue('T4', date_format(new DateTime($date), 'd-m-Y'));
+            $sheet->getActiveSheet()->setCellValue('T5', $header["inspector"]);
 
             foreach ($cell as $row) {
-                $sheet->getActiveSheet()->setCellValue($row["cell_map"], $row["value"]);
+                $sheet->getActiveSheet()->setCellValue($row["cell_map"], $row["deviasi"]);
             }
 
             $drawing = new \PhpOffice\PhpSpreadsheet\Worksheet\Drawing();
@@ -75,11 +75,14 @@ if ($action == "r_inspection") {
             $drawing->setWorksheet($sheet->getActiveSheet());
 
             $sheet->getActiveSheet()->getStyle($header["sign_pos"])->getAlignment()->setHorizontal('center');
+            $sheet->getActiveSheet()->getStyle('T4')->getAlignment()->setHorizontal('left');
+            $sheet->getActiveSheet()->getStyle('T5')->getAlignment()->setHorizontal('left');
             // $sheet->getActiveSheet()->getPageSetup()->setFitToPage(true);
             // $sheet->getActiveSheet()->getPageSetup()->setFitToWidth(1);
             // $sheet->getActiveSheet()->getPageSetup()->setFitToHeight(0);
             // $sheet->getActiveSheet()->getPageSetup()->setPrintArea("A1:Y65");
             $sheet->getActiveSheet()->getProtection()->setSheet(true);
+
             header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
             header('Content-Disposition: attachment;filename="' . $id . '_' . $shift . '.xlsx"');
             header('Cache-Control: max-age=0');
@@ -120,4 +123,3 @@ if ($action == "r_inspection") {
         require(TEMPLATE_PATH . "/t_report.php");
     }
 }
-?>

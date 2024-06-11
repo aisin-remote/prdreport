@@ -66,6 +66,50 @@ if ($action == "api_insert_field") {
 
     echo json_encode($return);
 }
+if ($action == "api_edit_field") {
+    $partno = $_POST["partno"];
+    $grupid = $_POST["grup"];
+    $cellid = $_POST["cellid"];
+    $desc = $_POST["desc"];
+    $field = $_POST["field"];
+    $std_min = $_POST["std_min"];
+    $std_max = $_POST["std_max"];
+    $std_uom = $_POST["std_uom"];
+    $dev1 = $_POST["dev"];
+    $cat = $_POST["cat"];
+    // $templ = new TempModel();
+    // $list_field = $templ->getListItemById($partno);
+
+    // foreach ($list_field as $key => $value) {
+    //     if ($value["cellid"] == $cellid) {
+    //         $return["status"] = "false1";
+    //         $return["message"] = "Nomor already exist!";
+    //         echo json_encode($return);
+    //         die();
+    //     }
+    //     if ($value["cell_map"] == $field) {
+    //         $return["status"] = "false2";
+    //         $return["message"] = "Field already exist!";
+    //         echo json_encode($return);
+    //         die();
+    //     }
+    // }
+
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "update qas.m_tmpl_map set desc1 = '$desc', cell_map = '$field', std_min = '$std_min', std_max = '$std_max', std_uom = '$std_uom', dev1 = '$dev1', cat1 = '$cat' where partno = '$partno' and grupid = '$grupid' and cellid = '$cellid' ";
+    // $sql = "INSERT INTO qas.m_tmpl_map (partno, grupid, cellid, desc1, cell_map,std_min,std_max,std_uom,dev1,cat1) VALUES ('" . $partno . "', '" . $grupid . "', '" . $cellid . "', '" . $desc . "', '" . $field . "', '" . $std_min . "', '" . $std_max . "', '" . $std_uom . "', '" . $dev1 . "', '" . $cat . "')";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+        $return["status"] = true;
+        $return["message"] = "Data saved successfully";
+    } else {
+        $return["status"] = false;
+        $return["message"] = "Error: " . $sql . "<br>" . $conn->errorInfo()[2];
+    }
+
+    echo json_encode($return);
+}
 if ($action == "api_delete_grup") {
     $partno = $_POST["partno"];
     $grupid = $_POST["grupid"];

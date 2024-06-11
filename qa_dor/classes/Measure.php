@@ -28,7 +28,7 @@ class Measure
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
         $sql = "select a.*, b.* from qas.t_tmpl_i a
         left join qas.m_tmpl_i b on b.grupid = a.grupid and b.partno = a.partno
-        where a.doc_no = '$id' order by a.grupid::integer asc ";
+        where a.doc_no = '$id' order by regexp_replace(b.desc1, '[^0-9]+', '', 'g')::integer asc ";
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch()) {
@@ -214,18 +214,18 @@ class Measure
         return $return;
     }
 
-    public function updateValue($id, $shift, $date, $grup, $operator, $value, $item_list, $doc_no, $ind)
+    public function updateValue($id, $shift, $date, $grup, $operator, $value, $item_list, $doc_no, $ind, $deviasi)
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
         $i = 0;
         foreach ($value as $row) {
             if (empty($row)) {
-                $sql = "update qas.t_tmpl_map set value = NULL, ind = NULL where doc_no = '$doc_no' and grupid = '$grup' and cellid = '" . $item_list[$i]["cellid"] . "' ";
+                $sql = "update qas.t_tmpl_map set value = NULL, ind = NULL where doc_no = '$doc_no' and grupid = '$grup' and cellid = '" . $item_list[$i] . "' ";
                 $stmt = $conn->prepare($sql);
                 $stmt->execute();
             } else {
-                $sql = "update qas.t_tmpl_map set value = " . $row . ", ind = '" . $ind[$i] . "' where doc_no = '$doc_no' and grupid = '$grup' and cellid = '" . $item_list[$i]["cellid"] . "' ";
+                $sql = "update qas.t_tmpl_map set value = " . $row . ", ind = '" . $ind[$i] . "', deviasi = ".$deviasi[$i]." where doc_no = '$doc_no' and grupid = '$grup' and cellid = '" . $item_list[$i] . "' ";
                 $stmt = $conn->prepare($sql);
                 $stmt->execute();
             }
@@ -300,12 +300,29 @@ class Measure
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
         $sql = "update qas.t_tmpl_h set approval = 'Y', apr_by = '" . $_SESSION[LOGIN_SESSION] . "', apr_dt = current_timestamp, ttd = '" . $ttd . "', accur = '" . $accur . "' where status = 'C' and doc_no = '" . $id . "' ";
+        // die($sql);
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             $return["status"] = true;
         } else {
             $return["status"] = false;
-            $return["message"] = $stmt->errorInfo();
+            $return["message"] = $stmt->errorInfo()[2];
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
+
+    public function deleteHeader($id) {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "update qas.t_tmpl_h set del = 'X' where doc_no = '" . $id . "' ";
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            $return["status"] = true;
+        } else {
+            $return["status"] = false;
+            $return["message"] = $stmt->errorInfo()[2];
         }
         $stmt = null;
         $conn = null;

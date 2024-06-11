@@ -112,7 +112,8 @@ and open the template in the editor.
 										</div>
 										<div class="card mt-3">
 											<div class="card-header">
-												<div class="d-flex container-fluid align-items-center justify-content-between">
+												<div
+													class="d-flex container-fluid align-items-center justify-content-between">
 													<h6 class="mb-0">Field List -
 														<?= $data_grup[0]["desc1"] ?>
 													</h6>
@@ -121,7 +122,8 @@ and open the template in the editor.
 															href='data:image/jpg;base64,<?= $data_grup[0]["img"] ?>'>View
 															Image</a>
 														<input type="hidden" name="save" value="true">
-														<button name="btn_save" id="btn_save" value="save" class="btn btn-pale-green"
+														<button name="btn_save" id="btn_save" value="save"
+															class="btn btn-pale-green"
 															<?= ($data_header["approval"] == "Y") ? "disabled" : "" ?>>Save
 															Value</button>
 													</div>
@@ -141,23 +143,47 @@ and open the template in the editor.
 																			</td>
 																			<td class="align-middle"><?= $row["desc1"] ?>
 																			</td>
-																			<td class="align-middle text-center" width="8%"><?= $row["dev1"] ?>
+																			<td class="align-middle text-center" width="8%">
+																				<?= $row["dev1"] ?>
 																			</td>
-																			<td class="align-middle text-center" width="8%"><span
+																			<td class="align-middle text-center" width="8%">
+																				<span
 																					id="std_min_<?= $row["cellid"] ?>"><?= $row["std_min"] ?></span>
 																			</td>
-																			<td class="align-middle text-center" width="8%"><span
+																			<td class="align-middle text-center" width="8%">
+																				<span
 																					id="std_max_<?= $row["cellid"] ?>"><?= $row["std_max"] ?></span>
 																			</td>
-																			<td class="align-middle text-center" width="8%"><?= $row["std_uom"] ?>
+																			<td class="align-middle text-center" width="8%"
+																				id="std_uom_<?= $row["cellid"] ?>">
+																				<?= $row["std_uom"] ?>
 																			</td>
-																			<td class="" width="15%"><input type="number" step="any" onchange="judgement1('<?= $row["cellid"] ?>')"
-																					class="form-control form-control-sm" name="value[]" value="<?= $row["value"] ?>"
-																					id="actual_<?= $row["cellid"] ?>" autofocus <?= ($data_header["approval"] == "Y") ? "readonly" : "" ?> /></td>
-																			<td class='align-middle text-center <?php if ($row["ind"] == "OK") { echo "bg-success text-white"; } else if ($row["ind"] == "NG") { echo "bg-danger text-white"; } ?>' width="10%" id="judge_<?= $row["cellid"] ?>">
-																				<span id="result_<?= $row["cellid"] ?>"><?= $row["ind"] ?></span>
-																				</td>
-																				<textarea name="result1[]" id="result1_<?= $row["cellid"] ?>" hidden><?= $row["ind"] ?></textarea>
+																			<td class="" width="15%"><input type="number"
+																					step="any"
+																					onchange="judgement1('<?= $row["cellid"] ?>')"
+																					class="form-control form-control-sm text-right"
+																					name="value[]"
+																					value="<?= $row["value"] ?>"
+																					id="actual_<?= $row["cellid"] ?>"
+																					autofocus
+																					<?= ($data_header["approval"] == "Y") ? "readonly" : "" ?> /></td>
+																			<td class='align-middle text-center' width="8%">
+																				<span
+																					id="deviasi_<?= $row["cellid"] ?>"><?= $row["deviasi"] ?></span>
+																			</td>
+																			<td class='align-middle text-center <?php if ($row["ind"] == "OK") {
+																				echo "bg-success text-white";
+																			} else if ($row["ind"] == "NG") {
+																				echo "bg-danger text-white";
+																			} ?>' width="10%" id="judge_<?= $row["cellid"] ?>">
+																				<span
+																					id="result_<?= $row["cellid"] ?>"><?= $row["ind"] ?></span>
+																			</td>
+																			<textarea name="result1[]"
+																				id="result1_<?= $row["cellid"] ?>"
+																				hidden><?= $row["ind"] ?></textarea>
+																			<textarea name="cellid1[]" id="cellid1_<?= $row["cellid"] ?>" hidden><?= $row["cellid"] ?></textarea>
+																			<textarea name="deviasi1[]" id="deviasi1_<?= $row["cellid"] ?>" hidden><?= $row["deviasi"] ?></textarea>
 																		</tr>
 																		<?php
 																	}
@@ -166,7 +192,8 @@ and open the template in the editor.
 															</table>
 														</div>
 														<div class="col-4 text-center">
-															<img src="data:image/jpg;base64,<?= $data_grup[0]["img"] ?>" alt="" class="img-fluid">
+															<img src="data:image/jpg;base64,<?= $data_grup[0]["img"] ?>"
+																alt="" class="img-fluid">
 														</div>
 													</div>
 
@@ -259,8 +286,9 @@ and open the template in the editor.
 		function judgement1(itm_id) {
 			var std_max = parseFloat($("#std_max_" + itm_id).text());
 			var std_min = parseFloat($("#std_min_" + itm_id).text());
+			var std_uom = parseFloat($("#std_uom_" + itm_id).text());
 			var actual = parseFloat($("#actual_" + itm_id).val());
-
+			var deviasi = parseFloat(actual) - parseFloat(std_uom);
 			var result1 = "OK";
 			if (actual < std_min || actual > std_max) {
 				result1 = "NG";
@@ -271,6 +299,8 @@ and open the template in the editor.
 			}
 			$("#result_" + itm_id).html(result1);
 			$("#result1_" + itm_id).val(result1);
+			$("#deviasi_" + itm_id).text(deviasi.toFixed(1));
+			$("#deviasi1_" + itm_id).val(deviasi.toFixed(1));
 		}
 
 		var inputValue = $("#prd_dt").val();

@@ -34,7 +34,7 @@ class TempModel
     public function getGrupById($id)
     {
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "select * from qas.m_tmpl_i where partno = '" . $id . "' order by grupid asc";
+        $sql = "select * from qas.m_tmpl_i where partno = '" . $id . "' order by regexp_replace(desc1, '[^0-9]+', '', 'g')::integer asc";
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch()) {
@@ -49,7 +49,7 @@ class TempModel
     public function getGrup($id, $tmpid)
     {
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "select * from qas.m_tmpl_i where partno = '" . $tmpid . "' and grupid = '" . $id . "' order by grupid asc";
+        $sql = "select * from qas.m_tmpl_i where partno = '" . $tmpid . "' and grupid = '" . $id . "' order by regexp_replace(desc1, '[^0-9]+', '', 'g')::integer asc";
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch()) {
@@ -79,7 +79,7 @@ class TempModel
     public function getListItemById($id)
     {
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "select * from qas.m_tmpl_map where partno = '" . $id . "'";
+        $sql = "select * from qas.m_tmpl_map where partno = '" . $id . "' order by cellid asc";
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch()) {

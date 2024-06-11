@@ -1,20 +1,28 @@
 <?php
 if ($action == "api_dashboard") {
+    if (!empty($_REQUEST["month"])) {
+        $month = $_REQUEST["month"];
+        $year = $_REQUEST["year"];
+        $tanggal = $year . "-" . str_pad($month,2,'0',STR_PAD_LEFT);
+        $query = "to_char(prd_dt, 'YYYY-MM') = '$tanggal'";
+    } else {
+        $query = "to_char(prd_dt, 'YYYYMM') = to_char(current_timestamp, 'YYYYMM')";
+    }
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "select a.partno, b.name1, AVG(a.accur) as rasio, to_char(a.prd_dt, 'YYYYMM') as prd_month, a.doc_no 
-    from qas.t_tmpl_h a
+    $sql = "select a.partno, b.name1, to_char(a.prd_dt, 'YYYYMM') as prd_month, a.doc_no,
+    (select avg(accur) from qas.t_tmpl_h where partno = a.partno and $query) as rasio
+    from qas.t_tmpl_h a    
     left join qas.m_tmpl_h b on b.partno = a.partno
     where 1=1 ";
     if (!empty($_REQUEST["month"])) {
         $month = $_REQUEST["month"];
         $year = $_REQUEST["year"];
-        $tanggal = $year . "-" . $month;
+        $tanggal = $year . "-" . str_pad($month,2,'0',STR_PAD_LEFT);
         $sql .= " and to_char(a.prd_dt, 'YYYY-MM') = '$tanggal'";
     } else {
         $sql .= " and to_char(a.prd_dt, 'YYYYMM') = to_char(current_timestamp, 'YYYYMM')";
     }
-    $sql .= " group by 1,2,4,5";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -39,6 +47,8 @@ if ($action == "api_dashboard") {
             $return["head"][] = $row1;
         }
     }
+    $return["sql"][0] = $sql;
+    // $return["sql"][1] = $sql1;
     echo json_encode($return);
 }
 ?>

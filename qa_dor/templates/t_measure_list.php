@@ -110,6 +110,9 @@ and open the template in the editor.
                                                         if ($op_role == "ADMIN" || $op_role == "LEADER") {
                                                             echo "<a href='?action=measure&id=" . $list['doc_no'] . "&date=" . date_format(new DateTime($list["date"]), 'Ymd') . "&shift=" . $list['shift'] . "&approve=true' class='btn btn-sm btn-success ml-2 " . $disable . "'><i class='material-icons'>done_outline</i></a>";
                                                         }
+                                                        if ($op_role == "ADMIN") {
+                                                            echo "<a href='?action=measure&id=" . $list['doc_no'] . "&date=" . date_format(new DateTime($list["date"]), 'Ymd') . "&shift=" . $list['shift'] . "&delete=true' class='btn btn-sm btn-danger ml-2'><i class='material-icons'>delete</i></a>";
+                                                        }
                                                         echo "</td>"
                                                             . "</tr>";
                                                     }
