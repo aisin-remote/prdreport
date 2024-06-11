@@ -93,7 +93,7 @@ and open the template in the editor.
                               . "<td class=''>" . $list["loc"] . "</td>"
                               . "<td class='text-center'>"
                               . "<a href='?action=$action&id=" . $list["plant"] . "&id1=" . $list["line1"] . "&id2=" . $list["loc"] . "' class='btn btn-outline-secondary btn-sm mr-1'><i class='material-icons'>edit</i></a>"
-                              . "<a href='?action=$action&delete=" . $list["plant"] . "&delete1=" . $list["line1"] . "&delete2=" . $list["loc"] . "' class='btn btn-outline-danger btn-sm'><i class='material-icons'>delete</i></a>"
+                              . "<button type='button' onclick='modalDelete(\"".$list["plant"]."\",\"".$list["line1"]."\",\"".$list["loc"]."\")' class='btn btn-outline-danger btn-sm'><i class='material-icons'>delete</i></button>"
                               . "</td>"
                               . "</tr>";
                           }
@@ -124,7 +124,7 @@ and open the template in the editor.
         <form method="GET" action="" enctype="multipart/form-data">
           <div class="modal-header">
             <h5 class="modal-title" id="modal_upload_label"><span class="material-icons">delete</span> Delete Data
-              Member/Operator</h5>
+              Area</h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
             </button>
@@ -133,10 +133,13 @@ and open the template in the editor.
             <div class="input-group mb-3">
               <label class="custom-label" for="delete-confirmation">Apakah Anda yakin ingin menghapus data ini ?</label>
             </div>
+            <input type="hidden" id="plant" value="">
+            <input type="hidden" id="line" value="">
+            <input type="hidden" id="loc" value="">
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Cancel</button>
-            <a id="checkDelete" type="submit" class="btn btn-outline-danger">Delete</a>
+            <button type="button" class="btn btn-outline-danger" onclick="delData()">Delete</button>
           </div>
       </div>
       </form>
@@ -169,36 +172,17 @@ and open the template in the editor.
       $("#checkAll").change(function () {
         $("input[type='checkbox']").prop("checked", this.checked);
       });
-
-      $('#checkDelete').on('click', function () {
-        $.ajax({
-          type: "GET",
-          url: "?action=api_delete_material",
-          data: {
-            matnr: $('#empid').val()
-          },
-          success: function (response) {
-            var result = $.parseJSON(response);
-            var empid2 = $('#empid').val()
-            // console.log(empid2)
-            if (result.count > 0) {
-              var alertDiv = $('<div>')
-                .addClass('alert alert-danger mb-2')
-                .attr('role', 'alert')
-                .text("Tidak bisa dihapus!. Data ini sudah digunakan dalam transaksi produksi.");
-              $('#alert-container').append(alertDiv);
-              $('.alert').fadeOut(4000);
-            } else {
-              window.location.href = '<?php echo $action; ?>?id=' + empid2 + '&delete=delete';
-            }
-          }
-        });
-      });
     });
 
-    function openModal(empid) {
-      $("#empid").val(empid);
+    function modalDelete(plant,line,loc) {
+      $("#plant").val(plant);
+      $("#line").val(line);
+      $("#loc").val(loc);
       $("#modal_delete").modal("show");
+    }
+
+    function delData() {
+      window.location.href = "?action=<?= $action ?>&delete=" + $("#plant").val() + "&delete1=" + $("#line").val() + "&delete2=" + $("#loc").val();
     }
 
     $('td').each(function () {

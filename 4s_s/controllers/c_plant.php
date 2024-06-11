@@ -22,7 +22,7 @@ if ($action == "m_plant") {
           unlink($outputImage);
         }
         if ($photo["type"] == "image/jpeg" || $photo["type"] == "image/jpg" || $photo["type"] == "image/png") {
-          $maxDim = 800;
+          $maxDim = 1024;
           $img64 = "";
           $file_name = $photo["tmp_name"];
           list($width, $height, $type, $attr) = getimagesize($file_name);

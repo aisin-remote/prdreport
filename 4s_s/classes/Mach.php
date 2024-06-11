@@ -97,5 +97,20 @@ class Mach
     $stmt = null;
     return $return;
   }
+  public function delete($plant,$line,$loc) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "delete from tag.m_loc where plant = '$plant' and line1 = '$line' and loc = '$loc' ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      $return["status"] = true;
+    } else {
+      $return["status"] = false;
+      $return["message"] = $stmt->errorInfo()[2];
+    }
+    $conn = null;
+    $stmt = null;
+    return $return;
+  }
 }
 ?>

@@ -30,9 +30,21 @@ if ($action == "m_mach") {
       $data["data"] = $mach->getById($id, $id1, $id2);
       require(TEMPLATE_PATH . "/t_mach_edit.php");
     }
-  }
+  } else {
+    if (isset($_GET["delete"])) {
+      $plant = $_GET["delete"];
+      $line = $_GET["delete1"];
+      $loc = $_GET["delete2"];
 
-  $data["list"] = $mach->getList();
-  require(TEMPLATE_PATH . "/t_mach_list.php");
+      $save = $mach->delete($plant,$line,$loc);
+      if ($save["status"] == true) {
+        header("Location: ?action=" . $action . "&success=Data%20Deleted");
+      } else {
+        header("Location: ?action=" . $action . "&id=" . $id . "&error=" . $save["message"]);
+      }
+    }
+    $data["list"] = $mach->getList();
+    require(TEMPLATE_PATH . "/t_mach_list.php");
+  }
 }
 ?>

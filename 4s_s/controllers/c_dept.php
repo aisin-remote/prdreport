@@ -22,20 +22,20 @@ if ($action == "m_dept") {
     }
     $data["data"] = $dept->getById($id);
     require(TEMPLATE_PATH . "/t_dept_edit.php");
-  }
-
-  if (isset($_GET["delete"])) {
-    $delete = $_GET["delete"];
-
-    $save = $dept->delete($delete);
-    if ($save["status"] == true) {
-      header("Location: ?action=" . $action . "&success=Data%20Deleted!");
-    } else {
-      header("Location: ?action=" . $action . "&error=" . $save["message"]);
+  } else {
+    if (isset($_GET["delete"])) {
+      $delete = $_GET["delete"];
+  
+      $save = $dept->delete($delete);
+      if ($save["status"] == true) {
+        header("Location: ?action=" . $action . "&success=Data%20Deleted!");
+      } else {
+        header("Location: ?action=" . $action . "&error=" . $save["message"]);
+      }
     }
+  
+    $data["list"] = $dept->getList();
+    require(TEMPLATE_PATH . "/t_dept_list.php");
   }
-
-  $data["list"] = $dept->getList();
-  require(TEMPLATE_PATH . "/t_dept_list.php");
 }
 ?>
