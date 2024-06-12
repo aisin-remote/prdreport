@@ -98,10 +98,10 @@ if ($action == "api_dashboard_pooling") {
       $cek_ldlist = $cLdList->getHeaderById($row["ldnum"]);
       if (!empty($cek_ldlist)) {
         $color = "#b5b5b5";
-        //jika loading list complete, warna hijau
+        //jika loading list complete, warna merah
         if ($cek_ldlist["stats"] == "C") {
-          $color = "#00E396";
-          if ($cek_ldlist["dstat"] != "D" && ( $js_time2 < $jam_now/* || $js_time2 < $jam_3p */)) {
+          $color = "#FF4560";
+          if ($cek_ldlist["dstat"] != "D" && ( $js_time2 < $jam_now )) {
             $data_abnormal[$i]["ldnum"] = $row["ldnum"];
             $data_abnormal[$i]["cycle"] = $row["cycle"];
             $data_abnormal[$i]["sts"] = "1";
