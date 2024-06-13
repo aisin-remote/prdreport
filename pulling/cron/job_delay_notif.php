@@ -14,12 +14,12 @@ $conn_sql_srv->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 //get whatsapp group number
-$sql = "SELECT pval1 FROM m_param where pid = 'PULWAGRP' AND seq = '1'";
+$sql = "SELECT pval1 FROM m_param where pid = 'PULWAGRP' ORDER BY seq ASC";
 $stmt = $conn->prepare($sql);
-$wa_group = "";
+$wa_group = [];
 if ($stmt->execute() or die($sql)) {
   while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-    $wa_group = $row["pval1"];
+    $wa_group[] = $row["pval1"];
   }
 }
 
@@ -209,7 +209,10 @@ try {
             $msg,
             $single_message);
     if (!empty($wa_group)) {
-      $send_wa = $cWa->sendViaRuangWA($wa_group, $the_message);
+      foreach ($wa_group as $wgrp) {
+        $send_wa = $cWa->sendViaRuangWA($wgrp, $the_message);
+      }
+
       echo "SEND WA LDNUM : " . $row["ldnum"] . PHP_EOL;
       $ldnums[] = $row["ldnum"];
     }
@@ -250,7 +253,9 @@ try {
 
   if (!empty($wa_group) && !empty($ldnums)) {
     $the_message = str_replace(["{{DELAY}}", "{{DELIVERED}}"], [$delay, $delivered], $summ_message);
-    $send_wa = $cWa->sendViaRuangWA($wa_group, $the_message);
+    foreach ($wa_group as $wgrp) {
+      $send_wa = $cWa->sendViaRuangWA($wgrp, $the_message);
+    }
     echo "SEND WA SUMMARY, DELAY : " . $delay . ", DELIVERED : " . $delivered . PHP_EOL;
     $conn->exec("UPDATE t_io_ldlist_notif SET isnd2 = 'X' WHERE ldnum IN ('" . implode("','", $ldnums) . "')");
   }
@@ -290,7 +295,9 @@ try {
             $msg,
             $delivered_message);
     if (!empty($wa_group)) {
-      $send_wa = $cWa->sendViaRuangWA($wa_group, $the_message);
+      foreach ($wa_group as $wgrp) {
+        $send_wa = $cWa->sendViaRuangWA($wgrp, $the_message);
+      }
       echo "SEND WA LDNUM DELIVERED : " . $row["ldnum"] . PHP_EOL;
       $ldnums[] = $row["ldnum"];
     }
