@@ -165,7 +165,7 @@ if ($action == "measure") {
                         $sheet->getActiveSheet()->setCellValue('Q5', 'Inspector             : ' . $header["inspector"]);
 
                         foreach ($cell as $row) {
-                            $sheet->getActiveSheet()->setCellValue($row["cell_map"], $row["value"]);
+                            $sheet->getActiveSheet()->setCellValue($row["cell_map"], $row["deviasi"]);
                         }
 
                         // $sheet->getActiveSheet()->setCellValue('AL4', '=COUNTIF(AH2:AH85;"O")');
