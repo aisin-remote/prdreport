@@ -98,10 +98,11 @@ if ($action == "api_dashboard_pooling") {
       $cek_ldlist = $cLdList->getHeaderById($row["ldnum"]);
       if (!empty($cek_ldlist)) {
         $color = "#b5b5b5";
-        //jika loading list complete, warna merah
+        //jika loading list complete, warna hijau, tapi jika delay delivery warna merah
         if ($cek_ldlist["stats"] == "C") {
-          $color = "#FF4560";
+          $color = "#00E396";
           if ($cek_ldlist["dstat"] != "D" && ( $js_time2 < $jam_now )) {
+            $color = "#FF4560";
             $data_abnormal[$i]["ldnum"] = $row["ldnum"];
             $data_abnormal[$i]["cycle"] = $row["cycle"];
             $data_abnormal[$i]["sts"] = "1";
@@ -338,10 +339,11 @@ if ($action == "api_dashboard_realtime") {
       $cek_ldlist = $cLdList->getHeaderById($row["ldnum"]);
       if (!empty($cek_ldlist)) {
         $color = "#b5b5b5";
-        //jika loading list complete, warna hijau
+        //jika loading list complete, warna hijau, tapi jika delay delivery warna merah
         if ($cek_ldlist["stats"] == "C") {
-          $color = "#FF4560";
+          $color = "#00E396";
           if ($cek_ldlist["dstat"] != "D" && ( $js_time2 < $jam_now)) {
+            $color = "#FF4560";
             $data_abnormal[$i]["ldnum"] = $row["ldnum"];
             $data_abnormal[$i]["cycle"] = $row["cycle"];
             $data_abnormal[$i]["sts"] = "1";
