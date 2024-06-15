@@ -191,7 +191,7 @@ and open the template in the editor.
           "mach": <?php if (!empty($_GET["id"])) {
             echo "\"" . $_GET["id"] . "\"";
           } else {
-            echo '"mach"';
+            echo $data["plant"][0]["plant_id"];
           } ?>
         },
         success: function (data) {
@@ -309,7 +309,8 @@ and open the template in the editor.
       src: <?php if (!empty($data["plantid"]["img"])) {
         echo '"data:image/jpeg;base64,' . $data["plantid"]["img"] . '"';
       } else {
-        echo '"media/images/map.jpg"';
+        echo '"data:image/jpeg;base64,' . $data["plant"][0]["img"] . '"';
+        // echo '"media/images/not_found.jpg"';
       } ?>
     }];
     // Create image series

@@ -3,6 +3,7 @@ if ($action == "m_plant") {
   $template["group"] = "Master Data";
   $template["menu"] = "Worksite";
   $plant = new Plants();
+  $tag = new Tag();
 
   if (isset($_GET["id"])) {
     $id = $_GET["id"];
@@ -77,12 +78,16 @@ if ($action == "m_plant") {
   } else {
     if (isset($_GET["delete"])) {
       $delete = $_GET["delete"];
-
-      $save = $plant->delete($delete);
-      if ($save["status"] == true) {
-        header("Location: ?action=" . $action . "&success=Data%20Deleted");
+      $plant_tag = $tag->getTagByPlant($delete);
+      if (empty($plant_tag)) {
+        $save = $plant->delete($delete);
+        if ($save["status"] == true) {
+          header("Location: ?action=" . $action . "&success=Data%20Deleted");
+        } else {
+          header("Location: ?action=" . $action . "&error=" . $save["message"]);
+        }
       } else {
-        header("Location: ?action=" . $action . "&id=" . $id . "&error=" . $save["message"]);
+        header("Location: ?action=" . $action . "&error=Worksite sudah ada data transaksi. Delete Gagal!");
       }
     }
     

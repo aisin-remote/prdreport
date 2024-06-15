@@ -3,6 +3,7 @@ if ($action == "m_dept") {
   $template["group"] = "Master Data";
   $template["menu"] = "Departemen";
   $dept = new Dept();
+  $tag = new Tag();
 
   if (isset($_GET["id"])) {
     $id = $_GET["id"];
@@ -25,12 +26,16 @@ if ($action == "m_dept") {
   } else {
     if (isset($_GET["delete"])) {
       $delete = $_GET["delete"];
-  
-      $save = $dept->delete($delete);
-      if ($save["status"] == true) {
-        header("Location: ?action=" . $action . "&success=Data%20Deleted!");
+      $dept_tag = $tag->getTagByDept($delete);
+      if (empty($dept_tag)) {
+        $save = $dept->delete($delete);
+        if ($save["status"] == true) {
+          header("Location: ?action=" . $action . "&success=Data%20Deleted!");
+        } else {
+          header("Location: ?action=" . $action . "&error=" . $save["message"]);
+        }
       } else {
-        header("Location: ?action=" . $action . "&error=" . $save["message"]);
+        header("Location: ?action=" . $action . "&error=Department sudah ada data transaksi. Delete Gagal!");
       }
     }
   
