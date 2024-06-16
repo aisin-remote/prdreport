@@ -48,7 +48,7 @@ and open the template in the editor.
             <div class="card-body">
               <h5 class="font-weight-bold mb-2">Finding Tag Biru</h5>
               <!-- Edit Here -->
-              <table class="table table-sm table-striped text-center w-100" id="data-table-x1">
+              <table class="table table-sm table-striped text-center w-100" style="height: 40% !important;max-height:40% !important;overflow:auto !important;" id="data-table-x1">
                 <thead>
                   <tr>
                     <th class="text-nowrap align-middle" rowspan="2">Document No.</th>
@@ -141,7 +141,7 @@ and open the template in the editor.
             <div class="card-body">
               <h5 class="font-weight-bold mb-2">Finding Tag Merah</h5>
               <!-- Edit Here -->
-              <table class="table table-sm table-striped text-center w-100" id="data-table-x2">
+              <table class="table table-sm table-striped text-center w-100" style="height: 40% !important;max-height:40% !important;overflow:auto !important;" id="data-table-x2">
                 <thead>
                   <tr>
                     <th class="text-nowrap align-middle" rowspan="2">Document No.</th>
