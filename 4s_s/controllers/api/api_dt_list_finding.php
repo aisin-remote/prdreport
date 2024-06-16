@@ -12,9 +12,12 @@ if ($action == "api_dt_list_finding") {
   if (!empty($param["dept"])) {
     $dept = " and a.dept_id IN ('" . $param["dept"] . "')";
   }
-  if (!empty($param["plant"])) {
+  if (count($param["plant"]) > 0) {
     $plant = " and a.plant IN ('" . implode("','", $param["plant2"]) . "')";
   }
+  // if (!empty($param["plant"])) {
+  //   $plant = " and a.plant IN ('" . implode("','", $param["plant2"]) . "')";
+  // }
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   //get total record
   $manual_filter = "";
@@ -97,7 +100,7 @@ if ($action == "api_dt_list_finding") {
         $row["3"] = "<span class='text-danger text-nowrap'>".ucfirst($row["3"])."</span>";
       }
       $row["10"] = "<div class='text-nowrap'>
-      <a href='?action=t_plan_close&plant=mach&proses=" . $row["1"] . "' class='btn btn-sm btn-success mr-2'><i class='fa-solid fa-timeline'></i> Proses</a>
+      <a href='?action=t_plan_close&plant=" . $row["plant"] . "&proses=" . $row["1"] . "' class='btn btn-sm btn-success mr-2'><i class='fa-solid fa-timeline'></i> Proses</a>
       </div>";
       $row["0"] = "<input name='chk_id[]' class='chkbox' type='checkbox' value='" . $row["1"] . "' style='height: 18px; width: 18px;' />";
       $row["1"] = "<span class='text-nowrap'>".$row["1"]."</span>";
