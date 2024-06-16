@@ -149,10 +149,9 @@ and open the template in the editor.
                           </div>
                         </div>
                         <div class="form-group mb-1">
-                          <label class="col-form-label">Gambar Temuan</label>
+                          <label class="col-form-label">Gambar Temuan & Gambar Improve</label>
                           <div class="">
-                            <a class='view-image btn btn-sm btn-primary'
-                              href='data:image/jpg;base64,<?= $data["data"]["img"] ?>'>View Image</a>
+                            <a class='view-image btn btn-sm btn-primary' onclick="viewImage()">View Image</a>
                           </div>
                         </div>
                         <div class="row form-group mb-1">
@@ -220,6 +219,32 @@ and open the template in the editor.
           </form>
         </div>
       </main>
+      <div class="modal fade" id="modal_image" data-backdrop="static" data-keyboard="false" tabindex="-1"
+        aria-labelledby="modal_image_label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h6 class="modal-title" id="modal_image_label"><i class="fa-solid fa-images"></i>
+                Gambar Temuan & Gambar Improve</h6>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <div class="col-6">
+                  <p>Gambar Temuan</p>
+                  <img src="data:image/jpg;base64,<?= $data["data"]["img"] ?>" alt="" width="350">
+                </div>
+                <div class="col-6">
+                  <p>Gambar Improve</p>
+                  <img src="data:image/jpg;base64,<?= $data["data"]["img2"] ?>" alt="" width="350">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       <?php include 'common/t_footer.php'; ?>
     </div>
   </div>
@@ -244,7 +269,7 @@ and open the template in the editor.
 
       bsCustomFileInput.init();
 
-      $(".view-image").EZView();
+      // $(".view-image").EZView();
 
       // $("#date").flatpickr({
       //   defaultDate: "today",
@@ -257,6 +282,10 @@ and open the template in the editor.
     $("#line").change(function () {
       getLine($("#line").val())
     })
+
+    function viewImage() {
+      $("#modal_image").modal("show");
+    }
 
     function getLine(line) {
       $.ajax({
