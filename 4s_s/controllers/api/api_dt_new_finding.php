@@ -12,7 +12,7 @@ if ($action == "api_dt_new_finding") {
   if (!empty($param["dept"])) {
     $dept = " and a.dept_id IN ('" . $param["dept"] . "')";
   }
-  if (!empty($param["plant"])) {
+  if (!empty($param["plant2"])) {
     $plant = " and a.plant IN ('" . implode("','", $param["plant2"]) . "')";
   }
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);

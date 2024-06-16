@@ -237,7 +237,7 @@ and open the template in the editor.
         }]
       });
 
-      $(".view-image").EZView();
+      // $(".view-image").EZView();
 
       $("#close_dt").flatpickr({
         defaultDate: "today",

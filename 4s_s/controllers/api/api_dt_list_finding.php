@@ -12,7 +12,7 @@ if ($action == "api_dt_list_finding") {
   if (!empty($param["dept"])) {
     $dept = " and a.dept_id IN ('" . $param["dept"] . "')";
   }
-  if (count($param["plant"]) > 0) {
+  if (count($param["plant2"]) > 0) {
     $plant = " and a.plant IN ('" . implode("','", $param["plant2"]) . "')";
   }
   // if (!empty($param["plant"])) {

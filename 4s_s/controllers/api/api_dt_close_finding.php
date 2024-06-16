@@ -13,7 +13,7 @@ if ($action == "api_dt_close_finding") {
     $dept = " and (a.dept_id IN ('" . $param["dept"] . "') or h.deptid IN ('" . $param["dept"] . "'))";
   }
   if (!empty($param["plant"])) {
-    $plant = " and a.plant IN ('" . implode("','", $param["plant2"]) . "')";
+    $plant = " and a.plant IN ('" . implode("','", $param["plant"]) . "')";
   }
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   //get total record
