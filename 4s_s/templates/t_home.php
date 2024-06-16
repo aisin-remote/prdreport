@@ -195,7 +195,7 @@ and open the template in the editor.
           } ?>
         },
         success: function (data) {
-          if (data.maps) {s
+          if (data.maps) {
             data.maps.map(function (row) {
              dataArray.push({
                "latitude": parseFloat(row.lat1),
