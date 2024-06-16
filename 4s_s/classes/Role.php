@@ -35,7 +35,7 @@ class Role {
   public function getByUser($id) {
     $return = array();
     $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
-    $sql = "SELECT * FROM mach.m_user_role WHERE UPPER(usrid) = :id ";
+    $sql = "SELECT * FROM mach.m_user_role WHERE UPPER(usrid) = :id AND app_id = 'AISIN_TAG' ";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":id", strtoupper($id), PDO::PARAM_STR);
     if($stmt->execute()) {
