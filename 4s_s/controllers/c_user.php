@@ -153,6 +153,7 @@ if ($action == "user") {
         $data["user_role"] = $class->getUserRole($id);
         $data["user_dept"] = $class->getUserDept($id);
         $data["user_plant"] = $class->getUserPlant($id);
+        $data["user_plant2"] = $class->getUserPlant2($id);
       }
       $data["dept"] = $dept->getList();
       $data["plant"] = $plant->getList();

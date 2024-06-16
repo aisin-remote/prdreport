@@ -177,8 +177,8 @@ and open the template in the editor.
                           foreach ($data["plant"] as $val) {
                             ?>
                             <option value="<?php echo $val["plant_id"]; ?>" <?php
-                               if (!empty($data["user_plant"])) {
-                                 foreach ($data["user_plant"] as $val2) {
+                               if (!empty($data["user_plant2"])) {
+                                 foreach ($data["user_plant2"] as $val2) {
                                    if ($val2 == $val["plant_id"]) {
                                      echo "selected";
                                      break;
