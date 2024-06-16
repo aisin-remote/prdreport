@@ -65,6 +65,7 @@ and open the template in the editor.
                         <th>Phone</th>
                         <th>Roles</th>
                         <th>Worksite</th>
+                        <th>Supp. Worksite</th>
                         <th>Dept</th>
                         <th>Status</th>
                         <th class="text-center">Edit</th>
@@ -79,7 +80,8 @@ and open the template in the editor.
                             . "<td>" . $list["name1"] . "</td>"
                             . "<td>" . $list["phone"] . "</td>"
                             . "<td>" . $list["roles"] . "</td>"
-                            . "<td>" . $list["desc1"] . "</td>"
+                            . "<td>" . $list["plants"] . "</td>"
+                            . "<td>" . $list["plants2"] . "</td>"
                             . "<td>" . $list["dept"] . "</td>"
                             . "<td>" . $list["status_text"] . "</td>"
                             . "<td class='text-center'><a href='?action=$action&id=" . $list["usrid"] . "' class='btn btn-outline-primary btn-sm'>edit</a></td>"

@@ -147,7 +147,31 @@ and open the template in the editor.
                     <div class="form-group row">
                       <label class="col-form-label col-lg-2 col-md-3 col-sm-12">User Worksite</label>
                       <div class="col-lg-4 col-md-9 col-sm-12">
-                        <select name="plant[]" class="form-control select2" required>
+                        <select name="plant[]" class="form-control select2" multiple="" required>
+                          <option value="">Pilih Worksite</option>
+                          <?php
+                          foreach ($data["plant"] as $val) {
+                            ?>
+                            <option value="<?php echo $val["plant_id"]; ?>" <?php
+                               if (!empty($data["user_plant"])) {
+                                 foreach ($data["user_plant"] as $val2) {
+                                   if ($val2 == $val["plant_id"]) {
+                                     echo "selected";
+                                     break;
+                                   }
+                                 }
+                               }
+                               ?>><?php echo $val["desc1"]; ?></option>
+                            <?php
+                          }
+                          ?>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Supporting Worksite</label>
+                      <div class="col-lg-4 col-md-9 col-sm-12">
+                        <select name="plant2[]" class="form-control select2" multiple="" required>
                           <option value="">Pilih Worksite</option>
                           <?php
                           foreach ($data["plant"] as $val) {

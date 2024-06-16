@@ -291,7 +291,8 @@ and open the template in the editor.
               date_to: $("#date_to").val(),
               plant: $("#plant").val(),
               dept: '<?= $filter_dept ?>',
-              plant: '<?= $filter_plant ?>'
+              plant: '<?= $filter_plant ?>',
+              plant2: '<?= $filter_plant2 ?>'
             });
           }
         },

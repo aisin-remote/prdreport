@@ -309,8 +309,11 @@ and open the template in the editor.
       src: <?php if (!empty($data["plantid"]["img"])) {
         echo '"data:image/jpeg;base64,' . $data["plantid"]["img"] . '"';
       } else {
-        echo '"data:image/jpeg;base64,' . $data["plant"][0]["img"] . '"';
-        // echo '"media/images/not_found.jpg"';
+        if (empty($data["plant"][0]["img"])) {
+          echo '"media/images/not_found.jpg"';
+        } else {
+          echo '"data:image/jpeg;base64,' . $data["plant"][0]["img"] . '"';
+        }
       } ?>
     }];
     // Create image series

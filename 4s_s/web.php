@@ -40,9 +40,11 @@ if (!isset($_SESSION[LOGIN_SESSION])) {
   if (in_array('ADMIN', $userRoles)) {
     $filter_dept = null;
     $filter_plant = null;
+    $filter_plant2 = null;
   } else {
     $filter_dept = implode("','", $user->getUserDept($userid));
     $filter_plant = implode("','", $user->getUserPlant($userid));
+    $filter_plant2 = implode("','", $user->getUserPlant2($userid));
   }
 
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -50,8 +52,8 @@ if (!isset($_SESSION[LOGIN_SESSION])) {
   if (!empty($filter_dept)) {
     $sql .= " and dept_id IN ('" . $filter_dept . "') ";
   }
-  if (!empty($filter_plant)) {
-    $sql .= " and plant IN ('" . $filter_plant . "') ";
+  if (!empty($filter_plant2)) {
+    $sql .= " and plant IN ('" . $filter_plant2 . "') ";
   }
   $badge_new = 0;
   $stmt = $conn->prepare($sql);
@@ -64,8 +66,8 @@ if (!isset($_SESSION[LOGIN_SESSION])) {
   if (!empty($filter_dept)) {
     $sql .= " and dept_id IN ('" . $filter_dept . "') ";
   }
-  if (!empty($filter_plant)) {
-    $sql .= " and plant IN ('" . $filter_plant . "') ";
+  if (!empty($filter_plant2)) {
+    $sql .= " and plant IN ('" . $filter_plant2 . "') ";
   }
   $badge_list = 0;
   $stmt = $conn->prepare($sql);
@@ -78,8 +80,8 @@ if (!isset($_SESSION[LOGIN_SESSION])) {
   if (!empty($filter_dept)) {
     $sql .= " and h.deptid IN ('" . $filter_dept . "') ";
   }
-  if (!empty($filter_plant)) {
-    $sql .= " and a.plant IN ('" . $filter_plant . "') ";
+  if (!empty($filter_plant2)) {
+    $sql .= " and a.plant IN ('" . $filter_plant2 . "') ";
   }
   $badge_dec = 0;
   $stmt = $conn->prepare($sql);

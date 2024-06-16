@@ -24,10 +24,13 @@ class User
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT a.*, c.desc1, (select string_agg(roleid, ' , ') from mach.m_user_role where UPPER(usrid) = UPPER(a.usrid) and app_id = '" . APP . "') as roles,
+    $sql = "SELECT a.*, string_agg(distinct c.desc1, ', ') as plants, string_agg(distinct e.desc1, ', ') as plants2, (select string_agg(roleid, ' , ') from mach.m_user_role where UPPER(usrid) = UPPER(a.usrid) and app_id = '" . APP . "') as roles,
     (select string_agg(deptid, ' , ') from tag.m_user_dept where UPPER(userid) = UPPER(a.usrid)) as dept FROM mach.m_user a 
     left join tag.m_user_plant b on UPPER(b.userid) = UPPER(a.usrid)
-    left join tag.m_plant c on c.plant_id = b.plant ";
+    left join tag.m_plant c on c.plant_id = b.plant
+	  left join tag.m_user_plant2 d on UPPER(d.userid) = UPPER(a.usrid)
+	  left join tag.m_plant e on e.plant_id = d.plant
+    group by a.usrid ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -122,6 +125,9 @@ class User
         if (!empty($data["user_plant"])) {
           $this->insertUserPlant($data["usrid"], $data["user_plant"]);
         }
+        if (!empty($data["user_plant2"])) {
+          $this->insertUserPlant2($data["usrid"], $data["user_plant2"]);
+        }
       } else {
         $error = $stmt->errorInfo();
         $return["status"] = false;
@@ -165,6 +171,7 @@ class User
         $this->deleteUserRole($data["usrid"]);
         $this->deleteUserDept($data["usrid"]);
         $this->deleteUserPlant($data["usrid"]);
+        $this->deleteUserPlant2($data["usrid"]);
         if (!empty($data["user_role"])) {
           $this->insertUserRole($data["usrid"], $data["user_role"]);
         }
@@ -173,6 +180,9 @@ class User
         }
         if (!empty($data["user_plant"])) {
           $this->insertUserPlant($data["usrid"], $data["user_plant"]);
+        }
+        if (!empty($data["user_plant2"])) {
+          $this->insertUserPlant2($data["usrid"], $data["user_plant2"]);
         }
       } else {
         $return["status"] = false;
@@ -305,6 +315,35 @@ class User
     }
     return $return;
   }
+  public function insertUserPlant2($userid, $data)
+  {
+    $return = array();
+    if (empty($userid) || empty($data)) {
+      $return["status"] = false;
+      $return["msg"] = "One of Parameter Empty";
+    } else {
+      $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+      $sql = "INSERT INTO tag.m_user_plant2 (userid, plant) VALUES ";
+      $arr_insert = array();
+      $userid = strtoupper(trim($userid));
+      foreach ($data as $plant) {
+        $plant = trim($plant);
+        $arr_insert[] = "('$userid','$plant')";
+      }
+      $sql .= implode(",", $arr_insert);
+      $stmt = $conn->prepare($sql);
+      if ($stmt->execute()) {
+        $return["status"] = true;
+      } else {
+        $return["status"] = false;
+        $error = $stmt->errorInfo();
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      }
+      $stmt = null;
+      $conn = null;
+    }
+    return $return;
+  }
 
   public function deleteUserRole($userid)
   {
@@ -359,6 +398,28 @@ class User
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
       $sql = "DELETE FROM tag.m_user_plant WHERE UPPER(userid) = '" . strtoupper($userid) . "' ";
+      $stmt = $conn->prepare($sql);
+      if ($stmt->execute()) {
+        $return["status"] = true;
+      } else {
+        $return["status"] = false;
+        $error = $stmt->errorInfo();
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      }
+      $stmt = null;
+      $conn = null;
+    }
+    return $return;
+  }
+  public function deleteUserPlant2($userid)
+  {
+    $return = array();
+    if (empty($userid)) {
+      $return["status"] = false;
+      $return["msg"] = "ID Empty";
+    } else {
+      $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+      $sql = "DELETE FROM tag.m_user_plant2 WHERE UPPER(userid) = '" . strtoupper($userid) . "' ";
       $stmt = $conn->prepare($sql);
       if ($stmt->execute()) {
         $return["status"] = true;
@@ -456,6 +517,21 @@ class User
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM tag.m_user_plant WHERE UPPER(userid) = '".strtoupper($id)."' ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row["plant"];
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  public function getUserPlant2($id)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT * FROM tag.m_user_plant2 WHERE UPPER(userid) = '".strtoupper($id)."' ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

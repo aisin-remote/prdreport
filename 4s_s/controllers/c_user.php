@@ -64,6 +64,7 @@ if ($action == "user") {
       $param["user_role"] = $_POST["roles"];
       $param["user_dept"] = $_POST["dept"];
       $param["user_plant"] = $_POST["plant"];
+      $param["user_plant2"] = $_POST["plant2"];
       $param["user_device"] = $_POST["devices"];
       $save = array();
 

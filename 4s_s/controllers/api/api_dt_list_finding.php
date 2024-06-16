@@ -13,7 +13,7 @@ if ($action == "api_dt_list_finding") {
     $dept = " and a.dept_id IN ('" . $param["dept"] . "')";
   }
   if (!empty($param["plant"])) {
-    $plant = " and a.plant IN ('" . $param["plant"] . "')";
+    $plant = " and a.plant IN ('" . $param["plant2"] . "')";
   }
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   //get total record

@@ -13,7 +13,7 @@ if ($action == "api_dt_rep_red") {
     $dept = " and (a.dept_id IN ('" . $param["dept"] . "') or h.deptid IN ('" . $param["dept"] . "'))";
   }
   if (!empty($param["plant"])) {
-    $plant = " and a.plant IN ('" . $param["plant"] . "')";
+    $plant = " and a.plant IN ('" . $param["plant2"] . "')";
   }
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   //get total record
@@ -24,7 +24,7 @@ if ($action == "api_dt_rep_red") {
     $manual_filter .= " AND TO_CHAR(a.abnormal_dt, 'YYYYMMDD') BETWEEN '" . $param["date_from"] . "' AND '" . $param["date_to"] . "' ";
   }
   if (!empty($param["plant"])) {
-    $manual_filter .= " AND a.plant = '" . $param["plant"] . "' ";
+    $manual_filter .= " AND a.plant = '" . $param["plant2"] . "' ";
   }
   $sql = "SELECT count(a.*) AS cnt FROM tag.t_abnormal a left join tag.m_plant e on e.plant_id = a.plant left join tag.m_user_dept h on h.userid = a.abnormal_by WHERE a.tag = 'merah' $dept $plant $manual_filter";
   $stmt = $conn->prepare($sql);
