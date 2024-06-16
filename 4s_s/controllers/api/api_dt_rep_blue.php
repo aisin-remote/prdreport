@@ -13,7 +13,7 @@ if ($action == "api_dt_rep_blue") {
     $dept = " and a.dept_id IN ('" . $param["dept"] . "')";
   }
   if (!empty($param["plant2"])) {
-    $plant = " and a.plant IN ('" . implode("','", $param["plant2"]) . "')";
+    $plant = " and a.plant IN ('" . implode("','", $param["plant2"]) . "') OR a.plant IN ('" . implode("','", $param["plant"]) . "')";
   }
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   //get total record
