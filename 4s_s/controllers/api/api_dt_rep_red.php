@@ -28,9 +28,9 @@ if ($action == "api_dt_rep_red") {
   if (!empty($param["date_from"]) && !empty($param["date_to"])) {
     $manual_filter .= " AND TO_CHAR(a.abnormal_dt, 'YYYYMMDD') BETWEEN '" . $param["date_from"] . "' AND '" . $param["date_to"] . "' ";
   }
-  if (!empty($param["plant"])) {
-    $manual_filter .= " AND a.plant = '" . $param["plant2"] . "' ";
-  }
+  // if (!empty($param["plant"])) {
+  //   $manual_filter .= " AND a.plant = '" . $param["plant2"] . "' ";
+  // }
   $sql = "SELECT count(a.*) AS cnt FROM tag.t_abnormal a left join tag.m_plant e on e.plant_id = a.plant left join tag.m_user_dept h on h.userid = a.abnormal_by WHERE a.tag = 'merah' $dept $plant $manual_filter";
   $stmt = $conn->prepare($sql);
   $return["draw"] = intval($param["draw"]);
