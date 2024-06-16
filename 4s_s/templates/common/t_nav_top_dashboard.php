@@ -3,9 +3,9 @@
   
   <!-- <button class="btn btn-link btn-sm order-1 order-lg-0" id="sidebarToggle" href="#"><i class="material-icons text-24px text-uli-blue">menu</i></button> -->
   <!-- Navbar Search-->
-  <!-- <div class="d-none d-md-inline-block form-inline mx-auto text-ega-blue text-center">
+  <div class="d-none d-md-inline-block form-inline mx-auto text-ega-blue text-center">
     <h5 class='mb-0' style="font-weight: 700; "><?php echo PAGE_TITLE; ?></h5>
-  </div> -->
+  </div>
   <!-- Navbar-->
   
   <!-- <ul class="navbar-nav ml-auto ml-md-0">

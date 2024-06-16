@@ -10,6 +10,9 @@ and open the template in the editor.
   <?php include "common/t_css.php"; ?>
   <link href="vendors/ega/css/styles.css" rel="stylesheet" type="text/css" />
   <style>
+    html, body {
+      height: 100%;
+    }
     #chartdiv {
       width: 100%;
       height: 200px;
@@ -18,7 +21,7 @@ and open the template in the editor.
 </head>
 
 <body>
-  <?php include "common/t_nav_top.php"; ?>
+  <?php include "common/t_nav_top_dashboard.php"; ?>
   <main>
     <div class="container-fluid">
       <?php
@@ -42,13 +45,13 @@ and open the template in the editor.
                     </div>';
       }
       ?>
-      <div class="row">
+      <div class="row mt-3">
         <div class="col-12 mt-4">
-          <div class="card">
+          <div class="card" style="height:150% !important;max-height:200% !important;overflow:auto !important;">
             <div class="card-body">
               <h5 class="font-weight-bold mb-2">Finding Tag Biru</h5>
               <!-- Edit Here -->
-              <table class="table table-sm table-striped text-center w-100" style="height: 40% !important;max-height:40% !important;overflow:auto !important;" id="data-table-x1">
+              <table class="table table-sm table-striped text-center w-100" id="data-table-x1">
                 <thead>
                   <tr>
                     <th class="text-nowrap align-middle" rowspan="2">Document No.</th>
@@ -137,11 +140,11 @@ and open the template in the editor.
             </div>
           </div>
           <hr>
-          <div class="card mb-2">
+          <div class="card mb-2" style="height:150% !important;max-height:200% !important;overflow:auto !important;">
             <div class="card-body">
               <h5 class="font-weight-bold mb-2">Finding Tag Merah</h5>
               <!-- Edit Here -->
-              <table class="table table-sm table-striped text-center w-100" style="height: 40% !important;max-height:40% !important;overflow:auto !important;" id="data-table-x2">
+              <table class="table table-sm table-striped text-center w-100" id="data-table-x2">
                 <thead>
                   <tr>
                     <th class="text-nowrap align-middle" rowspan="2">Document No.</th>
@@ -388,6 +391,7 @@ and open the template in the editor.
     $(document).ready(function () {
       table1 = $("#data-table-x1").DataTable({
         stateSave: true,
+        // scrollY: "750",
         scrollX: true,
         scroller: true,
         "aoColumnDefs": [{
@@ -407,6 +411,9 @@ and open the template in the editor.
             });
           }
         },
+        "lengthMenu": [
+            10, 50, 100
+        ],
         processing: true,
         serverSide: true,
         dom: "<'row'<'col-sm-12 col-md-2'l><'col-sm-12 col-md-10'f>>" +
@@ -416,6 +423,7 @@ and open the template in the editor.
 
       table2 = $("#data-table-x2").DataTable({
         stateSave: true,
+        // scrollY: "750",
         scrollX: true,
         scroller: true,
         "aoColumnDefs": [{
@@ -435,6 +443,9 @@ and open the template in the editor.
             });
           }
         },
+        "lengthMenu": [
+            10, 50, 100
+        ],
         processing: true,
         serverSide: true,
         dom: "<'row'<'col-sm-12 col-md-2'l><'col-sm-12 col-md-10'f>>" +
