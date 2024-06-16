@@ -348,7 +348,7 @@ and open the template in the editor.
               plant: $("#plant").val(),
               dept: '<?= $filter_dept ?>',
               plant: '<?= $filter_plant ?>',
-              plant2: '<?= $filter_plant2 ?>'
+              plant2: ['<?= $filter_plant2 ?>']
             });
           }
         },
