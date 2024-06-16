@@ -9,7 +9,7 @@ and open the template in the editor.
     <?php include "common/t_css.php"; ?>
     <link href="vendors/ega/css/styles.css" rel="stylesheet" type="text/css"/>
   </head>
-  <body>		
+  <body>
     <?php include "common/t_nav_top.php"; ?>
     <div id="layoutSidenav">
       <?php include "common/t_nav_left.php"; ?>
@@ -20,86 +20,90 @@ and open the template in the editor.
               <li class="breadcrumb-item"><?php echo $template["group"]; ?></li>
               <li class="breadcrumb-item active"><?php echo $template["menu"]; ?></li>
             </ol>
-            <?php 
-            if(isset($_GET["error"])) {
+            <?php
+            if (isset($_GET["error"])) {
               echo '<div class="alert alert-danger" role="alert">
-                      Error : '.$_GET["error"].'
+                      Error : ' . $_GET["error"] . '
                     </div>';
             }
             ?>
             <form method="post" action="?action=<?php echo $action; ?>&id=<?php echo $id; ?>">
-            <div class="row">
-              <div class="col-12">
-                <div class="card">
-                  <div class="card-body">
-                    <div class="row">
-                      <div class="col-lg-6 col-sm-12">
-                        <!-- filter placement -->
-                        
-                      </div>
-                      <div class="col-lg-6 col-sm-12">
-                        <div class="d-flex justify-content-end">
-                          <!-- button placement -->
-                          <button type="submit" name="save" value="save" class="btn btn-primary"><span class="material-icons">save</span> Save</button>
+              <div class="row">
+                <div class="col-12">
+                  <div class="card">
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-lg-6 col-sm-12">
+                          <!-- filter placement -->
+
+                        </div>
+                        <div class="col-lg-6 col-sm-12">
+                          <div class="d-flex justify-content-end">
+                            <!-- button placement -->
+                            <button type="submit" name="save" value="save" class="btn btn-primary"><span class="material-icons">save</span> Save</button>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>              
-            </div>
-            <div class="row">
-              <div class="col-12">
-                <div class="card mt-2">
-                  <div class="card-body">
-                    <!-- Edit Here -->
-                    
-                    
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Role ID</label>
-                      <div class="col-lg-3 col-md-5 col-sm-12">
-                        <input type="text" name="roleid" class="form-control" maxlength="100" value="<?php echo $data["data"]["roleid"]; ?>" <?php if(!empty($data["data"]["roleid"])) {echo "readonly";} ?>>
-                      </div>
-                    </div>
-                    
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Role Description</label>
-                      <div class="col-lg-4 col-md-6 col-sm-12">
-                        <input type="text" name="name1" class="form-control" maxlength="255" value="<?php echo $data["data"]["name1"]; ?>">
-                      </div>
-                    </div>
-                    
-                    <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Role Menu</label>
-                      <div class="col-lg-10 col-md-9 col-sm-12">
-                        <select name="menus[]" class="form-control select2" multiple="">
-                          <?php 
-                          foreach($data["menu"] as $val) {
-                          ?>
-                          <option value="<?php echo $val["menuid"]; ?>" 
-                            <?php 
-                            if(!empty($data["rolemenu"])){
-                              foreach($data["rolemenu"] as $val2){
-                                if($val2==$val["menuid"]){
-                                  echo "selected";
-                                  break;                                  
-                                }                                  
-                              }                                
-                            } 
-                            ?>><?php echo $val["name1"]; ?></option>
-                          <?php
+              </div>
+              <div class="row">
+                <div class="col-12">
+                  <div class="card mt-2">
+                    <div class="card-body">
+                      <!-- Edit Here -->
+
+
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Role ID</label>
+                        <div class="col-lg-3 col-md-5 col-sm-12">
+                          <input type="text" name="roleid" class="form-control" maxlength="100" value="<?php echo $data["data"]["roleid"]; ?>" <?php
+                          if (!empty($data["data"]["roleid"])) {
+                            echo "readonly";
                           }
-                          ?>
-                        </select>
+                          ?>>
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Role Description</label>
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                          <input type="text" name="name1" class="form-control" maxlength="255" value="<?php echo $data["data"]["name1"]; ?>">
+                        </div>
+                      </div>
+
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Role Menu</label>
+                        <div class="col-lg-6 col-md-8 col-sm-12">
+                          <select name="menus[]" class="form-control select2" multiple="">
+                            <?php
+                            foreach ($data["menu"] as $val) {
+                              ?>
+                              <option value="<?php echo $val["menuid"]; ?>"
+                              <?php
+                              if (!empty($data["rolemenu"])) {
+                                foreach ($data["rolemenu"] as $val2) {
+                                  if ($val2 == $val["menuid"]) {
+                                    echo "selected";
+                                    break;
+                                  }
+                                }
+                              }
+                              ?>><?php echo $val["menugroup"] . " - " . $val["name1"]; ?></option>
+                                      <?php
+                                    }
+                                    ?>
+                          </select>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>              
-            </div>
-            <div class="row">
-              
-            </div>
+              </div>
+              <div class="row">
+
+              </div>
             </form>
           </div>
         </main>
@@ -110,7 +114,7 @@ and open the template in the editor.
     <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
     <script>
       $(document).ready(function () {
-        
+
       });
     </script>
   </body>
