@@ -3,6 +3,9 @@
 if ($action == "api_dt_list_finding") {
   $return = [];
   $param = $_GET;
+  $role = new Role();
+  $user_role = $role->getByUser($_SESSION[LOGIN_SESSION]);
+  $user_roles = array_column($user_role, "roleid");
   /*
    * werks:
     lgort:
@@ -12,8 +15,10 @@ if ($action == "api_dt_list_finding") {
   if (!empty($param["dept"])) {
     $dept = " and a.dept_id IN ('" . $param["dept"] . "')";
   }
-  if (count($param["plant2"]) > 0) {
+  if (!in_array("ADMIN", $user_roles)) {
     $plant = " and a.plant IN ('" . implode("','", $param["plant2"]) . "')";
+  } else {
+    $plant = "";
   }
   // if (!empty($param["plant"])) {
   //   $plant = " and a.plant IN ('" . implode("','", $param["plant2"]) . "')";

@@ -237,6 +237,7 @@ and open the template in the editor.
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script>
     var table = "";
+    console.log('<?= $userRoles ?>');
     $(document).ready(function () {
       table = $("#data-table-x").DataTable({
         stateSave: true,
@@ -277,7 +278,7 @@ and open the template in the editor.
         ]
       });
 
-      $(".view-image").EZView();
+      // $(".view-image").EZView();
 
       $("#checkAll").change(function () {
         $("input[type='checkbox']").prop("checked", this.checked);
