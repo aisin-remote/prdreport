@@ -367,7 +367,7 @@ and open the template in the editor.
               <div class="modal-body">
                 <div class="form-group text-center">
                   <label for="sig-canvas">Sign Here</label><br>
-                  <canvas id="sig-canvas">
+                  <canvas id="sig-canvas" class="rounded" style="border: 1px solid black;">
                     Browser Not Supported
                   </canvas>
                 </div>
