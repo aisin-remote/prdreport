@@ -189,25 +189,27 @@ and open the template in the editor.
         async: false,
         data: {
           "mach": <?php if (!empty($_GET["id"])) {
-            echo "\"" . $_GET["id"] . "\"";
+            echo '"'.$_GET["id"].'"';
           } else {
-            echo $data["plant"][0]["plant_id"];
+            echo '"'.$data["plant"][0]["plant_id"].'"';
           } ?>
         },
         success: function (data) {
-          data.maps.map(function (row) {
-            dataArray.push({
-              "latitude": parseFloat(row.lat1),
-              "longitude": parseFloat(row.long1),
-              "title": row.loc_code,
-              "flag": "media/images/" + row.tag + ".gif",
-              "url": "?action=t_tag&id=<?php if (!empty($_GET["id"])) {
-                echo "" . $_GET["id"] . "";
-              } else {
-                echo "mach";
-              } ?>&id1=" + row.docno + "",
-            });
-          });
+          if (data.maps) {s
+            data.maps.map(function (row) {
+             dataArray.push({
+               "latitude": parseFloat(row.lat1),
+               "longitude": parseFloat(row.long1),
+               "title": row.loc_code,
+               "flag": "media/images/" + row.tag + ".gif",
+               "url": "?action=t_tag&id=<?php if (!empty($_GET["id"])) {
+                 echo "" . $_GET["id"] . "";
+               } else {
+                 echo "mach";
+               } ?>&id1=" + row.docno + "",
+             });
+           });
+          }
 
           let arrBulan = [1,2,3,4,5,6,7,8,9,10,11,12];
 
