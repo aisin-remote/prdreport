@@ -48,6 +48,15 @@ if ($action == "member_operator") {
       require(TEMPLATE_PATH . "/t_member_operator_edit.php");
     }
   } else {
+    if (isset($_GET["delete"])) {
+      $id = $_GET["delete"];
+      $delete = $class->deleteOpr($id);
+      if ($delete["status"] == true) {
+        header("Location: ?action=" . $action . "&success=Data deleted successfully!");
+      } else {
+        header("Location: ?action=" . $action . "&error=" . $delete["message"]);
+      }
+    }
     $data["list"] = $class->getList();
     require(TEMPLATE_PATH . "/t_member_operator.php");
     unset($data["list"]);

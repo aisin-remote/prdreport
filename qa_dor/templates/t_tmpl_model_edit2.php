@@ -156,7 +156,7 @@ and open the template in the editor.
 																	<div class="col-lg-7 col-md-6 col-sm-12">
 																		<input type="text" name="grup"
 																			class="form-control form-control-sm"
-																			value="<?= $g["desc1"] ?>" readonly />
+																			value="<?= $g["no"] . ". " . $g["desc1"] ?>" readonly />
 																	</div>
 																</div>
 															</div>
@@ -397,12 +397,21 @@ and open the template in the editor.
 					</button>
 				</div>
 				<div class="modal-body">
-					<div class="form-group">
-						<label class="col-form-label">Group
-							Name</label>
-						<div class="">
-							<input type="text" name="grup" id="grup" class="form-control form-control-md" value=""
-								required />
+					<div class="row">
+						<div class="form-group col-4">
+							<label class="col-form-label">No.</label>
+							<div class="">
+								<input type="text" name="no" id="no" class="form-control form-control-md" value=""
+									required />
+							</div>
+						</div>
+						<div class="form-group col-8">
+							<label class="col-form-label">Group
+								Name</label>
+							<div class="">
+								<input type="text" name="grup" id="grup" class="form-control form-control-md" value=""
+									required />
+							</div>
 						</div>
 					</div>
 					<div class="form-group">
@@ -695,6 +704,7 @@ and open the template in the editor.
 
 		function insertGrup() {
 			var grup = $("#grup").val();
+			var no = $("#no").val();
 			var image = document.getElementById("image").files[0];
 			var partno = $("input[name=partid]").val();
 
@@ -702,11 +712,15 @@ and open the template in the editor.
 			formData.append("grup", grup);
 			formData.append("image", image);
 			formData.append("partno", partno);
+			formData.append("no", no);
 
 			if (!grup) {
 				alert("Group Name cannot be empty!");
 				return false;
 			} else if (!image) {
+				alert("Group Image cannot be empty!");
+				return false;
+			} else if (!no) {
 				alert("Group Image cannot be empty!");
 				return false;
 			} else {

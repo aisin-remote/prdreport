@@ -34,7 +34,7 @@ class TempModel
     public function getGrupById($id)
     {
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "select * from qas.m_tmpl_i where partno = '" . $id . "' order by regexp_replace(desc1, '[^0-9]+', '', 'g')::integer asc";
+        $sql = "select * from qas.m_tmpl_i where partno = '" . $id . "' order by no::integer asc";
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch()) {
@@ -279,6 +279,25 @@ class TempModel
         }
         if ($count > 0) {
             $return = true;
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
+    public function deleteTmpl($id) {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "delete from qas.m_tmpl_h where partno = '$id' ";
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            $conn->exec("delete from qas.m_tmpl_i where partno = '$id'");
+            $conn->exec("delete from qas.m_tmpl_map where partno = '$id'");
+            $return["status"] = true;
+        } else {
+            $error = $stmt->errorInfo();
+            $return["status"] = false;
+            $return["message"] = trim(str_replace("\n", " ", $error[2]));
+            error_log($error[2]);
         }
         $stmt = null;
         $conn = null;

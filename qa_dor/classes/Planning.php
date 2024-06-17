@@ -49,7 +49,7 @@ class Planning
             $return["status"] = true;
         } else {
             $return["status"] = false;
-            $return["message"] = $stmt->errorInfo();
+            $return["message"] = $stmt->errorInfo()[2];
         }
         return $return;
     }
@@ -69,7 +69,7 @@ class Planning
             $return["status"] = true;
         } else {
             $return["status"] = false;
-            $return["message"] = $stmt->errorInfo();
+            $return["message"] = $stmt->errorInfo()[2];
         }
         return $return;
     }
@@ -94,6 +94,20 @@ class Planning
         }
         $stmt = null;
         $conn = null;
+        return $return;
+    }
+    public function deletePlan($id,$month,$year) {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "delete from qas.m_planning where partno = '$id' and month = '$month' and year = '$year'";
+        $stmt = $conn->prepare($sql);
+
+        if ($stmt->execute()) {
+            $return["status"] = true;
+        } else {
+            $return["status"] = false;
+            $return["message"] = $stmt->errorInfo()[2];
+        }
         return $return;
     }
 }

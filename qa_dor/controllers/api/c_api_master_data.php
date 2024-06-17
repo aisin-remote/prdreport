@@ -3,6 +3,7 @@ if ($action == "api_insert_grup") {
     $grup = $_POST["grup"];
     $partno = $_POST["partno"];
     $image = $_FILES["image"];
+    $no = $_POST["no"];
     $param = new Param();
 
     $grupid = $param->generateGroupId($partno);
@@ -11,7 +12,7 @@ if ($action == "api_insert_grup") {
 
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "INSERT INTO qas.m_tmpl_i (partno, grupid, desc1, img) VALUES ('" . $partno . "', '" . $grupid[0]["grupid"] . "', '" . $grup . "', '" . $img . "')";
+    $sql = "INSERT INTO qas.m_tmpl_i (partno, grupid, desc1, img, no) VALUES ('" . $partno . "', '" . $grupid[0]["grupid"] . "', '" . $grup . "', '" . $img . "', '" . $no . "')";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
         $return["status"] = true;
@@ -238,4 +239,3 @@ if ($action == "api_insert_field_excel") {
 
     echo json_encode($return);
 }
-?>

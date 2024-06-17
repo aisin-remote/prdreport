@@ -3,6 +3,7 @@ if ($action == "temp_model") {
     $template["group"] = "Master Data";
     $template["menu"] = "Template Model";
     $templ = new TempModel();
+    $trans = new Measure();
 
     if (isset($_GET["id"])) {
         $id = $_GET["id"];
@@ -165,7 +166,20 @@ if ($action == "temp_model") {
         //     require(TEMPLATE_PATH . "/t_tmpl_model_edit.php");
         // }
     } else {
-
+        if (isset($_GET["delete"])) {
+            $id = $_GET["delete"];
+            $trans_data = $trans->getTransById($id);
+            if (empty($trans_data)) {
+                $delete = $templ->deleteTmpl($id);
+                if ($delete["status"] == true) {
+                    header("Location: ?action=" . $action . "&success=Data deleted successfully");
+                } else {
+                    header("Location: ?action=" . $action . "&error=" . $delete["message"]);
+                }
+            } else {
+                header("Location: ?action=" . $action . "&error=Part No. sudah pernah digunakan transaksi!");
+            }
+        }
         $list = $templ->getList();
         require(TEMPLATE_PATH . "/t_temp_model.php");
     }

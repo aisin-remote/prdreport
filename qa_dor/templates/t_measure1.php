@@ -133,7 +133,7 @@ and open the template in the editor.
                                                             <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 mb-2">
                                                                 <button type="submit" name="grup"
                                                                     value="<?php echo $row["grupid"]; ?>"
-                                                                    class="btn <?= $row["bgcolor"] ?> text-white btn-block"><?php echo $row["desc1"]; ?></button>
+                                                                    class="btn <?= $row["bgcolor"] ?> text-white btn-block"><?php echo $row["no"] . ". " . $row["desc1"]; ?></button>
                                                             </div>
                                                             <?php
                                                         }

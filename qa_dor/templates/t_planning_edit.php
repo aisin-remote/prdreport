@@ -47,8 +47,18 @@ and open the template in the editor.
                                         <div class="form-group row">
                                             <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Part No.</label>
                                             <div class="col-lg-3 col-md-5 col-sm-12">
-                                                <input type="text" name="partno" class="form-control" maxlength="100"
-                                                    value="<?php echo $data["data"]["partno"]; ?>" required>
+                                                <!-- <input type="text" name="partno" class="form-control" maxlength="100"
+                                                    value="<?php echo $data["data"]["partno"]; ?>" required> -->
+                                                    <select name="partno" class="form-control select2" required>
+                                                        <option value="">Select Part No.</option>
+                                                        <?php
+                                                        foreach ($data["templ"] as $temp) {
+                                                        ?>
+                                                        <option value="<?= $temp["partno"] ?>"><?= $temp["name1"] ?></option>
+                                                        <?php
+                                                        }
+                                                        ?>
+                                                    </select>
                                             </div>
                                         </div>
 
@@ -71,7 +81,7 @@ and open the template in the editor.
                                         <div class="form-group row">
                                             <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Year</label>
                                             <div class="col-lg-3 col-md-5 col-sm-12">
-                                                <input type="text" name="year" class="form-control" maxlength="100"
+                                                <input type="number" name="year" class="form-control" maxlength="4"
                                                     value="<?php echo $data["data"]["year"]; ?>" required>
                                             </div>
                                         </div>

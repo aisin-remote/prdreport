@@ -36,6 +36,16 @@ and open the template in the editor.
                     </div>';
           }
           ?>
+          <?php
+          if (isset($_GET["error"])) {
+            echo '<div class="alert alert-danger" alert-dismissible fade show" role="alert">
+                      ' . $_GET["error"] . '
+                      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                      </button>
+                    </div>';
+          }
+          ?>
           <div class="row">
             <div class="col-12">
               <div class="card">
@@ -80,8 +90,10 @@ and open the template in the editor.
                             . "<td class='text-center'>"
                             . "<a href='?action=$action&id=" . $row["partno"] . "' class='btn btn-primary btn-sm mr-2'><span
                               class='material-icons'>edit</span> Edit</a>"
-                            . "<a href='?action=$action&id=" . $row["partno"] . "&download=excel' class='btn btn-outline-primary btn-sm'><span
+                            . "<a href='?action=$action&id=" . $row["partno"] . "&download=excel' class='btn btn-outline-primary btn-sm mr-2'><span
                               class='material-icons'>download</span> Excel</a>"
+                            . "<a onclick='modalDelete(\"".$row["partno"]."\")' class='btn btn-danger btn-sm'><span
+                              class='material-icons'>delete</span></a>"
                             . "</td>"
                             . "</tr>";
                         }
@@ -98,6 +110,33 @@ and open the template in the editor.
           </div>
         </div>
       </main>
+      <div class="modal fade" id="modal_delete" data-backdrop="static" data-keyboard="false" tabindex="-1"
+        aria-labelledby="modal_upload_label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <form method="GET" action="" enctype="multipart/form-data">
+              <div class="modal-header">
+                <h5 class="modal-title" id="modal_upload_label"><span class="material-icons">delete</span> Delete Data
+                  Template Model</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="input-group mb-3">
+                  <label class="custom-label" for="delete-confirmation">Apakah Anda yakin ingin menghapus data ini
+                    ?</label>
+                </div>
+                <input type="hidden" id="partno" value="">
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-outline-danger" onclick="delData()">Delete</button>
+              </div>
+          </div>
+          </form>
+        </div>
+      </div>
       <?php include 'common/t_footer.php'; ?>
     </div>
   </div>
@@ -113,6 +152,15 @@ and open the template in the editor.
         ],
       });
     });
+
+    function modalDelete(partno) {
+      $("#partno").val(partno);
+      $("#modal_delete").modal("show");
+    }
+
+    function delData() {
+      window.location.href = "?action=<?= $action ?>&delete=" + $("#partno").val();
+    }
 
     $('input[type="file"]').change(function (e) {
       var fileName = e.target.files[0].name;

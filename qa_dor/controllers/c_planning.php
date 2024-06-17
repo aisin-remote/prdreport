@@ -3,6 +3,7 @@ if ($action == "planning") {
     $template["group"] = "Master Data";
     $template["menu"] = "Planning";
     $class = new Planning();
+    $templ = new TempModel();
 
     if (isset($_GET["id"])) {
         $id = $_GET["id"];
@@ -28,6 +29,7 @@ if ($action == "planning") {
                 }
             }
         } else {
+            $data["templ"] = $templ->getList();
             $data["data"] = $class->getPlanById($id, $month, $year);
             require(TEMPLATE_PATH . "/t_planning_edit.php");
         }
@@ -77,8 +79,19 @@ if ($action == "planning") {
             $message = "Upload Complete [$success] data success, [$fail] data failed, [$processed] data processed";
             header("Location: ?action=" . $action . "&success=$message");
         }
+
+        if (isset($_GET["delete"])) {
+            $id = $_GET["delete"];
+            $month = $_GET['month'];
+            $year = $_GET["year"];
+            $delete = $class->deletePlan($id,$month,$year);
+            if ($delete["status"] == true) {
+                header("Location: ?action=" . $action . "&success=Data deleted successfully!");
+            } else {
+                header("Location: ?action=" . $action . "&error=" . $delete["message"]);
+            }
+        }
         $data["list"] = $class->getList();
         require(TEMPLATE_PATH . "/t_planning_list.php");
     }
 }
-?>

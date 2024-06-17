@@ -55,7 +55,8 @@ and open the template in the editor.
                     <div class="col-lg-6 col-sm-12">
                       <div class="d-flex justify-content-end">
                         <!-- button placement -->
-                        <a class="btn btn-primary" href="?action=<?php echo $action ?>&id=0"><span class="material-icons">add</span>New</a>
+                        <a class="btn btn-primary" href="?action=<?php echo $action ?>&id=0"><span
+                            class="material-icons">add</span>New</a>
                       </div>
                     </div>
                   </div>
@@ -73,7 +74,8 @@ and open the template in the editor.
                       <table class="table table-sm table-striped" id="data-table-x">
                         <thead>
                           <tr>
-                            <th class="align-middle pl-2"><input id='checkAll' type='checkbox' style='height: 18px; width: 18px;' /></th>
+                            <th class="align-middle pl-2"><input id='checkAll' type='checkbox'
+                                style='height: 18px; width: 18px;' /></th>
                             <th class="">Employee ID</th>
                             <th class="">Role</th>
                             <th class="">Employee Name</th>
@@ -92,7 +94,8 @@ and open the template in the editor.
                                 . "<td class=''>" . $list["name1"] . "</td>"
                                 . "<td class=''>" . $list["stats"] . "</td>"
                                 . "<td class='text-center'>"
-                                . "<a href='?action=$action&id=" . $list["empid"] . "' class='btn btn-outline-dark btn-xs'><i class='material-icons'>edit</i> Edit</a>"
+                                . "<a href='?action=$action&id=" . $list["empid"] . "' class='btn btn-primary btn-sm mr-2'><i class='material-icons'>edit</i> Edit</a>"
+                                . "<a onclick='modalDelete(\"" . $list["empid"] . "\")' class='btn btn-danger btn-sm'><span class='material-icons'>delete</span></a>"
                                 . "</td>"
                                 . "</tr>";
                             }
@@ -100,7 +103,8 @@ and open the template in the editor.
                           ?>
                         </tbody>
                       </table>
-                      <button name="chg_status" type="submit" class="btn btn-dark-blue btn-sm mb-3">Change Status of Selected Row(s)</button>
+                      <button name="chg_status" type="submit" class="btn btn-dark-blue btn-sm mb-3">Change Status of
+                        Selected Row(s)</button>
                     </form>
                   </div>
                 </div>
@@ -116,26 +120,30 @@ and open the template in the editor.
     </div>
   </div>
 
-  <input type="hidden" name="id" id="empid">
+  <!-- <input type="hidden" name="id" id="empid"> -->
 
-  <div class="modal fade" id="modal_delete" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="modal_upload_label" aria-hidden="true">
+  <div class="modal fade" id="modal_delete" data-backdrop="static" data-keyboard="false" tabindex="-1"
+    aria-labelledby="modal_upload_label" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <form method="GET" action="" enctype="multipart/form-data">
           <div class="modal-header">
-            <h5 class="modal-title" id="modal_upload_label"><span class="material-icons">delete</span> Delete Data Member/Operator</h5>
+            <h5 class="modal-title" id="modal_upload_label"><span class="material-icons">delete</span> Delete Data
+              Member Operator</h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
           <div class="modal-body">
             <div class="input-group mb-3">
-              <label class="custom-label" for="delete-confirmation">Apakah Anda yakin ingin menghapus data ini ?</label>
+              <label class="custom-label" for="delete-confirmation">Apakah Anda yakin ingin menghapus data ini
+                ?</label>
             </div>
+            <input type="hidden" id="empid" value="">
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Cancel</button>
-            <a id="checkDelete" type="submit" class="btn btn-outline-danger">Delete</a>
+            <button type="button" class="btn btn-outline-danger" onclick="delData()">Delete</button>
           </div>
       </div>
       </form>
@@ -145,7 +153,7 @@ and open the template in the editor.
   <?php include 'common/t_js.php'; ?>
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
       $("#data-table-x").DataTable({
         stateSave: true,
         order: [
@@ -162,21 +170,21 @@ and open the template in the editor.
           exportOptions: {
             columns: [0, 1, 2]
           }
-        }, ]
+        },]
       });
 
-      $("#checkAll").change(function() {
+      $("#checkAll").change(function () {
         $("input[type='checkbox']").prop("checked", this.checked);
       });
 
-      $('#checkDelete').on('click', function() {
+      $('#checkDelete').on('click', function () {
         $.ajax({
           type: "GET",
           url: "?action=api_delete_material",
           data: {
             matnr: $('#empid').val()
           },
-          success: function(response) {
+          success: function (response) {
             var result = $.parseJSON(response);
             var empid2 = $('#empid').val()
             // console.log(empid2)
@@ -195,12 +203,16 @@ and open the template in the editor.
       });
     });
 
-    function openModal(empid) {
+    function modalDelete(empid) {
       $("#empid").val(empid);
       $("#modal_delete").modal("show");
     }
 
-    $('td').each(function() {
+    function delData() {
+      window.location.href = "?action=<?= $action ?>&delete=" + $("#empid").val();
+    }
+
+    $('td').each(function () {
       if ($(this).html() == 'Active') {
         $(this).css('color', 'green');
       } else if ($(this).html() == 'Inactive') {

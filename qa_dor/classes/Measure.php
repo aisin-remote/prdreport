@@ -21,6 +21,21 @@ class Measure
         $conn = null;
         return $return;
     }
+    public function getTransById($id)
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "select doc_no from qas.t_tmpl_h where partno = '$id' ";
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            while ($row = $stmt->fetch()) {
+                $return[] = $row;
+            }
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
 
     public function getListGrupById($id)
     {
