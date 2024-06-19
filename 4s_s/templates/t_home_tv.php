@@ -208,7 +208,7 @@ and open the template in the editor.
     chart1.geodata = am4geodata_worldLow;
     chart1.projection = new am4maps.projections.Miller();
     chart1.seriesContainer.draggable = true;
-    chart1.seriesContainer.resizable = false;
+    chart1.seriesContainer.resizable = true;
 
     // Create map polygon series
     var polygonSeries = chart1.series.push(new am4maps.MapPolygonSeries());
