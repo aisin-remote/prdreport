@@ -291,7 +291,13 @@ and open the template in the editor.
             </div>
             <div class="row">
               <div class="col-6">
-                <button type="button" onclick="confirm()" class="btn mt-2 w-100 btn-primary">CONFIRM OK</button>
+                <button type="button" onclick="confirm()" class="btn mt-2 w-100 btn-primary" <?php
+                if (empty($data["data"]["signadt"]) && empty($data["data"]["signbdt"]) && empty($data["data"]["signcdt"])) {
+                  echo "";
+                } else {
+                  echo "";
+                }
+                ?>>CONFIRM OK</button>
               </div>
               <div class="col-6">
                 <button type="button" onclick="reject()" class="btn mt-2 w-100 btn-danger">BELUM BENAR</button>
