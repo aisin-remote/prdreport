@@ -43,7 +43,7 @@ class Measure
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
         $sql = "select a.*, b.* from qas.t_tmpl_i a
         left join qas.m_tmpl_i b on b.grupid = a.grupid and b.partno = a.partno
-        where a.doc_no = '$id' order by regexp_replace(b.desc1, '[^0-9]+', '', 'g')::integer asc ";
+        where a.doc_no = '$id' order by no::integer asc ";
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch()) {
