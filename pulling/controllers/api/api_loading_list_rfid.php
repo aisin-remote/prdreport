@@ -66,21 +66,21 @@ if ($action == "api_save_ldlist_rfid") {
   }
 
   //lanjut insert avicenna
-  $interlock = $cAvic->getInterlockAvicenna();
-  if ($interlock == "1") {
+  /* $interlock = $cAvic->getInterlockAvicenna();
+    if ($interlock == "1") {
     foreach ($arr_rfid as $rf) {
-      $param_avc = [];
-      $param_avc["kanban_serial"] = substr($rf, -4);
-      $param_avc["back_number"] = substr($rf, 11, 4);
-      $param_avc["cycle"] = $data_header["cycle1"];
-      $param_avc["customer"] = $data_header["lifnr"];
-      $param_avc["npk"] = $crtby;
-      //$param_avc["access_token"] = $cAvic->getAuthToken($crtby);
-      $cAvic->insertAvicenna2($param_avc);
+    $param_avc = [];
+    $param_avc["kanban_serial"] = substr($rf, -4);
+    $param_avc["back_number"] = substr($rf, 11, 4);
+    $param_avc["cycle"] = $data_header["cycle1"];
+    $param_avc["customer"] = $data_header["lifnr"];
+    $param_avc["npk"] = $crtby;
+    //$param_avc["access_token"] = $cAvic->getAuthToken($crtby);
+    $cAvic->insertAvicenna2($param_avc);
 
-      //$cAvic->hitApiRts("PULL", $param_avc["back_number"], $data_itm[0]["perpack"], $crtby);
+    //$cAvic->hitApiRts("PULL", $param_avc["back_number"], $data_itm[0]["perpack"], $crtby);
     }
-  }
+    } */
 
   //insert detail
   $seq = 0;
