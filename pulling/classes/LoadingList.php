@@ -453,6 +453,27 @@ class LoadingList {
     $conn = null;
     return $return;
   }
+
+  public function deleteHeader($ldnum) {
+    $return = [];
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $sql = "DELETE FROM t_io_ldlist_h WHERE ldnum = '$ldnum'";
+    try {
+      if ($conn->exec($sql)) {
+        $return["status"] = true;
+        $return["message"] = "Loading List [$ldnum] berhasil dihapus";
+      } else {
+        $return["status"] = false;
+        $error = $conn->errorInfo();
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      }
+    } catch (Exception $ex) {
+      $return["status"] = false;
+      $return["message"] = $ex->getMessage();
+    }
+    return $return;
+  }
 }
 
 ?>

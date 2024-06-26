@@ -1,20 +1,39 @@
-<?php 
-if($action == "scn_incomplete") {  
+<?php
+
+if ($action == "scn_incomplete") {
   $template["group"] = "Transaction";
   $template["menu"] = "Incomplete Loading List";
   $class = new Transaction();
   $cls_rep = new Report();
   $cls_ldlist = new LoadingList();
-  
-  if(isset($_POST["set_complete"])) {
+
+  if (isset($_GET["delete"])) {
+    $id = $_GET["delete"];
+    $data_ldlist_i = $cls_ldlist->getItemById($id);
+    if (!empty($data_ldlist_i)) {
+      $message = "Loading List [$id] normal tidak bisa dihapus!";
+      header("Location: ?action=" . $action . "&error=" . $message);
+      die();
+    }
+
+    $del = $cls_ldlist->deleteHeader($id);
+    if ($del["status"] == true) {
+      header("Location: ?action=" . $action . "&success=" . $del["message"]);
+    } else {
+      header("Location: ?action=" . $action . "&error=" . $del["message"]);
+    }
+    die();
+  }
+
+  if (isset($_POST["set_complete"])) {
     $remarks = $_POST["remarks"];
     $ldnum = $_POST["ldnum"];
     $data_hdr = $class->getById($ldnum);
     $data_itm = $cls_rep->getList2($ldnum);
-    if(!empty($data_itm)) {
-      foreach($data_itm as $itm) {
+    if (!empty($data_itm)) {
+      foreach ($data_itm as $itm) {
         $sisa = intval($itm["menge"]) - intval($itm["wmeng"]);
-        for($i = 0; $i<$sisa; $i++) {
+        for ($i = 0; $i < $sisa; $i++) {
           //buat record baru di t_io_ldlist_dtl
           $param_dtl = [];
           $param_dtl[0]["kanban_i"] = $remarks;
@@ -28,27 +47,27 @@ if($action == "scn_incomplete") {
           $param_dtl[0]["is_rfid"] = "";
           $save = $cls_ldlist->insertDetail($itm["ldnum"], $itm["ldseq"], $param_dtl);
           //update wmeng loading list i
-          $cls_ldlist->updateWmeng($itm["ldnum"],$itm["ldseq"], 1);
+          $cls_ldlist->updateWmeng($itm["ldnum"], $itm["ldseq"], 1);
         }
         //close loading list i
-        $cls_ldlist->updateStatusItem($itm["ldnum"],$itm["ldseq"], "C");
-        //cek apakah semua qty sudah terpenuhi        
-      } 
+        $cls_ldlist->updateStatusItem($itm["ldnum"], $itm["ldseq"], "C");
+        //cek apakah semua qty sudah terpenuhi
+      }
       $data_header = $cls_ldlist->getHeaderById($ldnum);
-      if(floatval($data_header["wmeng"]) >= floatval($data_header["menge"])) {
+      if (floatval($data_header["wmeng"]) >= floatval($data_header["menge"])) {
         $cls_ldlist->updateStatus($ldnum, "C");
       }
     }
-    
+
     $message = "Loading List Completed Manually";
-    header("Location: ?action=".$action."&id=".$ldnum."&success=".$message);
+    header("Location: ?action=" . $action . "&id=" . $ldnum . "&success=" . $message);
   }
-  
-  if(isset($_GET["id"])) {
-    if(isset($_GET["seq"])) {
+
+  if (isset($_GET["id"])) {
+    if (isset($_GET["seq"])) {
       $list = $cls_rep->getList3($_GET["id"], $_GET["seq"]);
       require(TEMPLATE_PATH . "/t_rep_incomplete3.php");
-    } else {      
+    } else {
       $list = $cls_rep->getList2($_GET["id"]);
       require(TEMPLATE_PATH . "/t_rep_incomplete2.php");
     }
@@ -62,9 +81,9 @@ if($action == "scn_incomplete") {
     if (!empty($_GET["date_to"])) {
       $lddat_to = $_GET["date_to"];
     }
-    
+
     $fil_cust = $_GET["customer"];
-    
+
     $customer = $class->getCustomer();
     $list = $class->getIncompleteScan($lddat_from, $lddat_to, $fil_cust);
     require(TEMPLATE_PATH . "/t_rep_incomplete.php");
