@@ -77,15 +77,16 @@ if ($action == "api_dt_close_finding") {
           . "a.docno as \"0\", "
           . "a.abnormal as \"1\", "
           . "a.tag as \"2\", "
-          . "a.dept_id as \"3\", "
-          . "to_char(a.abnormal_dt, 'DD-MM-YYYY') as \"4\", "
-          . "a.finder as \"5\", "
-          . "c.desc1 as \"6\", "
-          . "a.loc_code as \"7\", "
-          . "a.pic as \"8\", "
-          . "a.improve as \"9\", "
-          . "to_char(a.plan_dt, 'DD-MM-YYYY') as \"10\", "
-          . "a.status2 as \"11\", "
+          . "a.no_tag as \"3\", "
+          . "a.dept_id as \"4\", "
+          . "to_char(a.abnormal_dt, 'DD-MM-YYYY') as \"5\", "
+          . "a.finder as \"6\", "
+          . "c.desc1 as \"7\", "
+          . "a.loc_code as \"8\", "
+          . "a.pic as \"9\", "
+          . "a.improve as \"10\", "
+          . "to_char(a.plan_dt, 'DD-MM-YYYY') as \"11\", "
+          . "a.status2 as \"12\", "
           . "a.plant "
           . "FROM tag.t_abnormal a "
           . "left join tag.m_dept b on b.dept_id = a.dept_id " 
@@ -104,7 +105,7 @@ if ($action == "api_dt_close_finding") {
       } else {
         $row["2"] = "<span class='text-danger text-nowrap'>".ucfirst($row["2"])."</span>";
       }
-      $row["12"] = "<div class='text-nowrap'>
+      $row["13"] = "<div class='text-nowrap'>
       <a href='?action=t_close&plant=" . $row["plant"] . "&close=" . $row["0"] . "' class='btn btn-sm btn-success mr-2'><i class='fa-solid fa-timeline'></i> Proses</a>
       <a href='?action=t_close&plant=" . $row["plant"] . "&sign=" . $row["0"] . "' class='btn btn-sm btn-success mr-2'><i class='fa-solid fa-magnifying-glass'></i> Cek Leader</a>
       <a href='?action=t_close&plant=" . $row["plant"] . "&spv=" . $row["0"] . "' class='btn btn-sm btn-success'><i class='fa-solid fa-comment'></i> SPV Comment</a>
@@ -120,6 +121,7 @@ if ($action == "api_dt_close_finding") {
       $row["9"] = "<span class='text-nowrap'>".$row["9"]."</span";
       $row["10"] = "<span class='text-nowrap'>".$row["10"]."</span";
       $row["11"] = "<span class='text-nowrap'>".$row["11"]."</span";
+      $row["12"] = "<span class='text-nowrap'>".$row["12"]."</span";
       
       $data[] = $row;
     }

@@ -81,12 +81,13 @@ if ($action == "api_dt_list_finding") {
           . "a.docno as \"1\", "
           . "a.abnormal as \"2\", "
           . "a.tag as \"3\", "
-          . "a.dept_id as \"4\", "
-          . "to_char(a.abnormal_dt, 'DD-MM-YYYY') as \"5\", "
-          . "a.finder as \"6\", "
-          . "c.desc1 as \"7\", "
-          . "a.loc_code as \"8\", "
-          . "a.status2 as \"9\", "
+          . "a.no_tag as \"4\", "
+          . "a.dept_id as \"5\", "
+          . "to_char(a.abnormal_dt, 'DD-MM-YYYY') as \"6\", "
+          . "a.finder as \"7\", "
+          . "c.desc1 as \"8\", "
+          . "a.loc_code as \"9\", "
+          . "a.status2 as \"10\", "
           . "a.plant "
           . "FROM tag.t_abnormal a "
           . "left join tag.m_dept b on b.dept_id = a.dept_id " 
@@ -104,7 +105,7 @@ if ($action == "api_dt_list_finding") {
       } else {
         $row["3"] = "<span class='text-danger text-nowrap'>".ucfirst($row["3"])."</span>";
       }
-      $row["10"] = "<div class='text-nowrap'>
+      $row["11"] = "<div class='text-nowrap'>
       <a href='?action=t_plan_close&plant=" . $row["plant"] . "&proses=" . $row["1"] . "' class='btn btn-sm btn-success mr-2'><i class='fa-solid fa-timeline'></i> Proses</a>
       </div>";
       $row["0"] = "<input name='chk_id[]' class='chkbox' type='checkbox' value='" . $row["1"] . "' style='height: 18px; width: 18px;' />";
@@ -116,6 +117,7 @@ if ($action == "api_dt_list_finding") {
       $row["7"] = "<span class='text-nowrap'>".$row["7"]."</span";
       $row["8"] = "<span class='text-nowrap'>".$row["8"]."</span";
       $row["9"] = "<span class='text-nowrap'>".$row["9"]."</span";
+      $row["10"] = "<span class='text-nowrap'>".$row["10"]."</span";
       
       $data[] = $row;
     }

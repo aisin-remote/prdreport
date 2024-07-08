@@ -21,7 +21,7 @@ and open the template in the editor.
 
     #chartdiv1 {
       width: 500px;
-      height: 494px;
+      height: 534px;
       margin: 0 auto;
       /* border: 1px solid #6e5332;
       border-radius: 10px; */
@@ -305,8 +305,8 @@ and open the template in the editor.
     var bgSeries = chart1.series.push(new am4maps.MapImageSeries());
     var bgImage = bgSeries.mapImages.template.createChild(am4core.Image);
     bgImage.propertyFields.href = "src";
-    bgImage.width = 500;
-    bgImage.height = 494;
+    bgImage.width = 520;
+    bgImage.height = 514;
     bgSeries.data = [{
       src: <?php if (!empty($data["plantid"]["img"])) {
         echo '"data:image/jpeg;base64,' . $data["plantid"]["img"] . '"';
@@ -323,8 +323,8 @@ and open the template in the editor.
     imageSeries.toFront();
     var bgImage = imageSeries.mapImages.template.createChild(am4core.Image);
     bgImage.propertyFields.href = "src";
-    bgImage.width = 500;
-    bgImage.height = 494;
+    bgImage.width = 520;
+    bgImage.height = 514;
 
     // Create image
     var imageSeriesTemplate = imageSeries.mapImages.template;

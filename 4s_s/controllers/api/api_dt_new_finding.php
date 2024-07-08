@@ -75,12 +75,13 @@ if ($action == "api_dt_new_finding") {
           . "a.docno as \"0\", "
           . "a.abnormal as \"1\", "
           . "a.tag as \"2\", "
-          . "a.dept_id as \"3\", "
-          . "to_char(a.abnormal_dt, 'DD-MM-YYYY') as \"4\", "
-          . "a.finder as \"5\", "
-          . "c.desc1 as \"6\", "
-          . "a.loc_code as \"7\", "
-          . "a.status2 as \"8\", "
+          . "a.no_tag as \"3\", "
+          . "a.dept_id as \"4\", "
+          . "to_char(a.abnormal_dt, 'DD-MM-YYYY') as \"5\", "
+          . "a.finder as \"6\", "
+          . "c.desc1 as \"7\", "
+          . "a.loc_code as \"8\", "
+          . "a.status2 as \"9\", "
           . "a.plant "
           . "FROM tag.t_abnormal a "
           . "left join tag.m_dept b on b.dept_id = a.dept_id " 
@@ -98,7 +99,7 @@ if ($action == "api_dt_new_finding") {
       } else {
         $row["2"] = "<span class='text-danger'>".ucfirst($row["2"])."</span>";
       }
-      $row["9"] = "<a href='?action=t_new&plant=" . $row["plant"] . "&acc=" . $row["0"] . "' class='btn btn-sm btn-primary'>Proses</a>";
+      $row["10"] = "<a href='?action=t_new&plant=" . $row["plant"] . "&acc=" . $row["0"] . "' class='btn btn-sm btn-primary'>Proses</a>";
       $data[] = $row;
     }
   } catch (Exception $ex) {

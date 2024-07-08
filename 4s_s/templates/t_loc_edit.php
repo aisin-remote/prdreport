@@ -11,8 +11,8 @@ and open the template in the editor.
     <link href="vendors/ega/css/styles.css" rel="stylesheet" type="text/css" />
     <style>
         #mapdiv {
-            width: 400px;
-            height: 394px;
+            width: 500px;
+            height: 534px;
             margin: 0 auto;
             /* border: 1px solid #6e5332;
             border-radius: 10px; */
@@ -281,8 +281,8 @@ and open the template in the editor.
         var bgSeries = chart1.series.push(new am4maps.MapImageSeries());
         var bgImage = bgSeries.mapImages.template.createChild(am4core.Image);
         bgImage.propertyFields.href = "src";
-        bgImage.width = 400;
-        bgImage.height = 394;
+        bgImage.width = 520;
+    bgImage.height = 514;
         bgSeries.data = [{
             src: "media/images/map.jpg"
         }];
@@ -291,8 +291,8 @@ and open the template in the editor.
         imageSeries.toFront();
         var bgImage = imageSeries.mapImages.template.createChild(am4core.Image);
         bgImage.propertyFields.href = "src";
-        bgImage.width = 400;
-        bgImage.height = 394;
+        bgImage.width = 520;
+    bgImage.height = 514;
 
         // Create image
         var imageSeriesTemplate = imageSeries.mapImages.template;

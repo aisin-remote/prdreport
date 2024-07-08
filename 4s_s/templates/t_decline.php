@@ -80,6 +80,7 @@ and open the template in the editor.
                             <th class="">Document No.</th>
                             <th class="">Temuan 4S</th>
                             <th class="">TAG</th>
+                            <th class="">TAG No.</th>
                             <th class="">Dept</th>
                             <th class="">Tanggal Temuan</th>
                             <th class="">Penemu</th>
@@ -109,6 +110,7 @@ and open the template in the editor.
                                 . "<td class=''>" . $list["docno"] . "</td>"
                                 . "<td class='text-left'>" . $list["abnormal"] . "</td>"
                                 . "<td class='" . $tr_color . "'>" . ucfirst($list["tag"]) . "</td>"
+                                . "<td class=''>" . $list["no_tag"] . "</td>"
                                 . "<td class=''>" . $list["dept_id"] . "</td>"
                                 . "<td class=''>" . $list["date1"] . "</td>"
                                 . "<td class=''>" . $list["finder"] . "</td>"

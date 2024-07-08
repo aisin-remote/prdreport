@@ -60,6 +60,7 @@ and open the template in the editor.
                             <th class="text-nowrap align-middle">Document No.</th>
                             <th class="text-nowrap align-middle">Temuan 4S</th>
                             <th class="text-nowrap align-middle">TAG</th>
+                            <th class="text-nowrap align-middle">TAG No.</th>
                             <th class="text-nowrap align-middle">Dept</th>
                             <th class="text-nowrap align-middle">Tanggal Temuan</th>
                             <th class="text-nowrap align-middle">Penemu</th>
