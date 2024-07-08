@@ -168,11 +168,11 @@ if ($action == "api_dt_rep_red_pub") {
 
       if ($row["status"] == "N") {
         $status = "New";
-      } else if ($row["status"] == "P" || $row["status"] == "P" && ($date2 < $date1)) {
+      } else if ($row["status"] == "P" && ($date2 < $date1)) {
         $status = "Progress";
       } else if ($row["status"] == "C") {
         $status = "Closed";
-      } else if ($row["status"] == "P" || $row["status"] == "P" && ($date2 > $date1)) {
+      } else if ($row["status"] == "P" && ($date2 > $date1)) {
         $status = "Delay";
       } else if ($row["status"] == "R") {
         $status = "Received";

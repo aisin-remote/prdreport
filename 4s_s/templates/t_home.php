@@ -270,9 +270,8 @@ and open the template in the editor.
       sumBiru.forEach(num => {
         sumBiru1 += num;
       });
-      sumBalance.forEach(num => {
-        sumBalance1 += num;
-      });
+      
+      sumBalance1 = sumMerah1 + sumBiru1;
 
       $("#tot_merah").html(sumMerah1);
       $("#tot_biru").html(sumBiru1);
