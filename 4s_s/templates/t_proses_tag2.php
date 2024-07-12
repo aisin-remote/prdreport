@@ -269,7 +269,7 @@ and open the template in the editor.
                 </div>
                 <div class="col-6">
                   <button type="button" onclick='openFinish("<?= $data["data"]["docno"] ?>")' value="save"
-                    class="btn mt-2 w-100 btn-pale-green" <?= (($data["data"]["status"] == "F") ? "disabled" : "") ?>>Finish</button>
+                    class="btn mt-2 w-100 btn-pale-green" <?= (($data["data"]["status"] == "F" || empty($data["data"]["img2"])) ? "disabled" : "") ?>>Finish</button>
                 </div>
               </div>
               <?php
@@ -489,7 +489,7 @@ and open the template in the editor.
               </div>
               <div class="modal-footer">
                 <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Cancel</button>
-                <button type="submit" class="btn btn-outline-success" name="finish" <?= (($data["data"]["status"] == "F") ? "disabled" : "") ?>>Finish</button>
+                <button type="submit" class="btn btn-outline-success" name="finish" <?= (($data["data"]["status"] == "F" || empty($data["data"]["img2"])) ? "disabled" : "") ?>>Finish</button>
               </div>
             </div>
           </form>
