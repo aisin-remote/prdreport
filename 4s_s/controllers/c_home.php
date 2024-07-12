@@ -13,7 +13,7 @@ if ($action == "home") {
       require(TEMPLATE_PATH . "/t_home.php");
     // }
   } else {
-    $data["plant"] = $plant->getList();
+    $data["plant"] = $plant->getListA();
     require(TEMPLATE_PATH . "/t_home.php");
   }
 }

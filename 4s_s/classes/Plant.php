@@ -16,6 +16,21 @@ class Plants
     $stmt = null;
     return $return;
   }
+  public function getListA()
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select * from tag.m_plant where stats = '1'";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $conn = null;
+    $stmt = null;
+    return $return;
+  }
   public function getList2($plant)
   {
     $return = array();
@@ -55,7 +70,7 @@ class Plants
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "insert into tag.m_plant (plant_id,desc1,img) values ('" . $param["plant_id"] . "', '" . $param["desc"] . "', '" . $param["image"] . "')";
+    $sql = "insert into tag.m_plant (plant_id,desc1,img,stats) values ('" . $param["plant_id"] . "', '" . $param["desc"] . "', '" . $param["image"] . "', '" . $param["stats"] . "')";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       $return["status"] = true;
@@ -71,7 +86,7 @@ class Plants
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "update tag.m_plant set plant_id = '" . $param["plant_id"] . "', desc1 = '" . $param["desc"] . "', img = '" . $param["image"] . "' where plant_id = '$id'";
+    $sql = "update tag.m_plant set plant_id = '" . $param["plant_id"] . "', desc1 = '" . $param["desc"] . "', img = '" . $param["image"] . "', stats = '" . $param["stats"] . "' where plant_id = '$id'";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       $return["status"] = true;

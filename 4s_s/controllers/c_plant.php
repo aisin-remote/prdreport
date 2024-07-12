@@ -11,11 +11,13 @@ if ($action == "m_plant") {
     if (isset($_POST["save"])) {
       $param = $_POST;
 
-      $photo = $_FILES["img"];
-
-      if (empty($photo)) {
-        $param["image"] = $_POST["img1"];
+      if (isset($_POST["stats"])) {
+        $param["stats"] = "1";
+      } else {
+        $param["stats"] = "0";
       }
+
+      $photo = $_FILES["img"];
 
       if (!empty($photo["tmp_name"])) {
         $outputImage = "media/image.jpg";
@@ -58,6 +60,8 @@ if ($action == "m_plant") {
           $go_save = false;
           $message = "Gambar harus dalam format JPEG atau PNG";
         }
+      } else {
+        $param["image"] = $param["img1"];
       }
 
       if ($id == "0") {

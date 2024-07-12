@@ -77,7 +77,7 @@ if ($action == "api_dashboard_tv") {
     $stmt = null;
     $stmt1 = null;
 
-    $data["plant"] = $plant->getList();
+    $data["plant"] = $plant->getListA();
     require(TEMPLATE_PATH . "/t_home_tv.php");
 }
 ?>
