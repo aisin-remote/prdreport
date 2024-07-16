@@ -238,24 +238,24 @@ and open the template in the editor.
                   total_finish: parseInt(sumFinish[index])
                 });
               } 
-              else {
-                let date = new Date();
-                let my = row + "-" + date.getFullYear();
-                sumMerah.push(0);
-                sumBiru.push(0);
-                sumBalance.push(0);
-                dataChart.push({
-                  year: convertDateFormat(my),
-                  temuan: 0,
-                  finish: 0,
-                  balance: 0,
-                  progress: 0,
-                  delay: 0,
-                  total_temuan: 0,
-                  total_finish: 0
-                });
-              //   return;
-              }
+              // else {
+              //   let date = new Date();
+              //   let my = row + "-" + date.getFullYear();
+              //   sumMerah.push(0);
+              //   sumBiru.push(0);
+              //   sumBalance.push(0);
+              //   dataChart.push({
+              //     year: convertDateFormat(my),
+              //     temuan: 0,
+              //     finish: 0,
+              //     balance: 0,
+              //     progress: 0,
+              //     delay: 0,
+              //     total_temuan: 0,
+              //     total_finish: 0
+              //   });
+              // //   return;
+              // }
             });
           });
         }

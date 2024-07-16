@@ -232,7 +232,7 @@ and open the template in the editor.
           "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
         buttons: [{
           extend: 'excel',
-          title: "Member/Operator List",
+          title: "Close Tag List",
           className: 'btn btn-primary btn-sm',
           text: '<i class="material-icons">download</i>Download Excel',
         }]

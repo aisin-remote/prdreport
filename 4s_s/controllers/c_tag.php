@@ -39,8 +39,13 @@ if ($action == "t_tag") {
       if (isset($_POST["btn_save"])) {
         $param = $_POST;
         $param["docno"] = $tag->generateDocNo();
-        $param["status"] = "N";
-        $param["status2"] = "Created";
+        if ($param["color"] == "biru") {
+          $param["status"] = "R";
+          $param["status2"] = "Received";
+        } else {
+          $param["status"] = "N";
+          $param["status2"] = "Created";
+        }
 
         $photo = $_FILES["img"];
 
