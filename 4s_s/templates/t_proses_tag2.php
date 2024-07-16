@@ -566,6 +566,7 @@ and open the template in the editor.
       });
       $("#plan_dt2").flatpickr({
         // defaultDate: "today",
+        clickOpens: false,
         altInput: true,
         altFormat: "d-m-Y",
         dateFormat: "Y-m-d"

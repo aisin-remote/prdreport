@@ -85,10 +85,10 @@ and open the template in the editor.
                     ?>
                   </div>
                   <div class="row col-lg-12 col-md-8">
-                    <div class="col-lg-6 col-md-12">
+                    <div class="col-lg-4 col-md-12 col-sm-12">
                       <div id="chartdiv1"></div>
                     </div>
-                    <div class="col-lg-6 col-md-12">
+                    <div class="col-lg-8 col-md-12 col-sm-12">
                       <div class="card">
                         <div class="card-body p-1">
                           <table>
@@ -237,9 +237,13 @@ and open the template in the editor.
                   total_temuan: parseInt(sumTemuan[index]),
                   total_finish: parseInt(sumFinish[index])
                 });
-              } else {
+              } 
+              else {
                 let date = new Date();
                 let my = row + "-" + date.getFullYear();
+                sumMerah.push(0);
+                sumBiru.push(0);
+                sumBalance.push(0);
                 dataChart.push({
                   year: convertDateFormat(my),
                   temuan: 0,
@@ -250,6 +254,7 @@ and open the template in the editor.
                   total_temuan: 0,
                   total_finish: 0
                 });
+              //   return;
               }
             });
           });
