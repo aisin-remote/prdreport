@@ -53,10 +53,19 @@ and open the template in the editor.
                               if ($shift["shift_id"] == $data["data"]["shift_id"]) {
                                 echo "selected";
                               }
-                              ?>><?= $shift["shift_id"] . " " . $shift["shift_name"] ?></option>
+                              ?>><?= $shift["shift_id"] . " - " . $shift["shift_name"] ?></option>
                                       <?php
                                     }
                                     ?>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Mesin</label>
+                        <div class="col-lg-2 col-md-5 col-sm-12">
+                          <select name="mach" id="mach" class="form-control select2">
+                            <option value="MA" <?= ($data["data"]["mach"] == "MA") ? "selected" : "" ?>>MA</option>
+                            <option value="AS" <?= ($data["data"]["mach"] == "AS") ? "selected" : "" ?>>ASSY</option>
                           </select>
                         </div>
                       </div>

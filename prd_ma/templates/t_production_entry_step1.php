@@ -260,7 +260,7 @@ and open the template in the editor.
                         <div class="form-group row">
                           <label class="col-form-label col-lg-4 col-md-3 col-sm-12">Cycle Time</label>
                           <div class="col-lg-8 col-md-5 col-sm-12">
-                            <input type="number" name="cctime" id="cctime" step="1" min="0" class="form-control"
+                            <input type="number" name="cctime" id="cctime" step="any" min="1" class="form-control"
                               required>
                           </div>
                         </div>
