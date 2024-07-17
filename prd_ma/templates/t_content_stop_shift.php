@@ -78,7 +78,7 @@ and open the template in the editor.
                             <th class="align-middle">Start</th>
                             <th class="align-middle">End</th>
                             <th class="align-middle">Stop Time</th>
-                            <th class="align-middle">Line</th>
+                            <!-- <th class="align-middle">Line</th> -->
                             <th class="text-center align-middle">Action</th>
                           </tr>
                         </thead>
@@ -86,11 +86,6 @@ and open the template in the editor.
                           <?php
                           if (!empty($data["list"])) {
                             foreach ($data["list"] as $list) {
-                              if ($list["mach"] == "AS") {
-                                $mach = "ASSY";
-                              } else {
-                                $mach = "MA";
-                              }
                               $delete = "<a href='?action=$action&delete=true&id=" . $list["shift_id"] . "&id2=" . $list["time_id"] . "&id3=" . $list["srna_id"] . "' class='ml-1 btn btn-outline-danger btn-xs text-center mb-1'><i class='material-icons'>delete</i> delete</a>";
                               echo "<tr>"
                               . "<td class='align-middle'>" . $list["shift_id"] . "</td>"
@@ -99,7 +94,7 @@ and open the template in the editor.
                               . "<td class='align-middle'>" . $list["start_time"] . "</td>"
                               . "<td class='align-middle'>" . $list["end_time"] . "</td>"
                               . "<td class='align-middle'>" . $list["stop_time"] . "</td>"
-                              . "<td class='align-middle'>" . $mach . "</td>"
+                              // . "<td class='align-middle'>" . $mach . "</td>"
                               . "<td class='text-center'>"
                               . "<a href='?action=$action&id=" . $list["shift_id"] . "&id2=" . $list["time_id"] . "&id3=" . $list["srna_id"] . "' class='btn btn-outline-dark btn-xs text-center mb-1'><i class='material-icons'>edit</i> edit</a>"
                               . $delete

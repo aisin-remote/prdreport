@@ -60,7 +60,7 @@ and open the template in the editor.
                           </select>
                         </div>
                       </div>
-                      <div class="form-group row">
+                      <!-- <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Mesin</label>
                         <div class="col-lg-2 col-md-5 col-sm-12">
                           <select name="mach" id="mach" class="form-control select2">
@@ -68,7 +68,7 @@ and open the template in the editor.
                             <option value="AS" <?= ($data["data"]["mach"] == "AS") ? "selected" : "" ?>>ASSY</option>
                           </select>
                         </div>
-                      </div>
+                      </div> -->
 
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Stop Reason Action ID</label>
