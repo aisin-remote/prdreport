@@ -375,8 +375,8 @@ and open the template in the editor.
     // Create image
     var imageSeriesTemplate = imageSeries.mapImages.template;
     var marker = imageSeriesTemplate.createChild(am4core.Image);
-    marker.width = 16;
-    marker.height = 16;
+    marker.width = 14;
+    marker.height = 14;
     marker.nonScaling = true;
     marker.tooltipText = "{title}";
     marker.horizontalCenter = "middle";
