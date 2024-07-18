@@ -329,6 +329,7 @@ and open the template in the editor.
 
     // Create map polygon series
     var polygonSeries = chart1.series.push(new am4maps.MapPolygonSeries());
+    polygonSeries.fillOpacity = 0;
     polygonSeries.useGeodata = true;
     polygonSeries.exclude = ["AQ"];
 
