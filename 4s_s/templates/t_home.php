@@ -189,55 +189,96 @@ and open the template in the editor.
         async: false,
         data: {
           "mach": <?php if (!empty($_GET["id"])) {
-            echo '"'.$_GET["id"].'"';
+            echo '"' . $_GET["id"] . '"';
           } else {
-            echo '"'.$data["plant"][0]["plant_id"].'"';
+            echo '"' . $data["plant"][0]["plant_id"] . '"';
           } ?>
         },
         success: function (data) {
           if (data.maps) {
             data.maps.map(function (row) {
-             dataArray.push({
-               "latitude": parseFloat(row.lat1),
-               "longitude": parseFloat(row.long1),
-               "title": row.loc_code,
-               "flag": "media/images/" + row.tag + ".gif",
-               "url": "?action=t_tag&id=<?php if (!empty($_GET["id"])) {
-                 echo "" . $_GET["id"] . "";
-               } else {
-                 echo "mach";
-               } ?>&id1=" + row.docno + "",
-             });
-           });
+              dataArray.push({
+                "latitude": parseFloat(row.lat1),
+                "longitude": parseFloat(row.long1),
+                "title": row.loc_code,
+                "flag": "media/images/" + row.tag + ".gif",
+                "url": "?action=t_tag&id=<?php if (!empty($_GET["id"])) {
+                  echo "" . $_GET["id"] . "";
+                } else {
+                  echo "mach";
+                } ?>&id1=" + row.docno + "",
+              });
+            });
           }
 
-          let arrBulan = [1,2,3,4,5,6,7,8,9,10,11,12];
+          let arrBulan = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
-          arrBulan.map(function (row,idx) {
+          arrBulan.map(function (row, idx) {
             let sumT = 0;
             let sumF = 0;
-            data.charts.map(function (val, index) {
-              sumT += val.temuan;
-              sumF += val.finish;
+            for (let i = 0; i < data.charts.length; i++) {
+              sumT += data.charts[i].temuan;
+              sumF += data.charts[i].finish;
               sumTemuan.push(sumT);
               sumFinish.push(sumF);
-              let bulan = val.date.split("-")[0];
-              
+              let bulan = data.charts[i].date.split("-")[0];
+
               if (parseInt(row) == parseInt(bulan)) {
-                sumMerah.push(val.tot_merah);
-                sumBiru.push(val.tot_biru);
-                sumBalance.push(val.tot_balance);
+                sumMerah.push(data.charts[i].tot_merah);
+                sumBiru.push(data.charts[i].tot_biru);
+                sumBalance.push(data.charts[i].tot_balance);
                 dataChart.push({
-                  year: convertDateFormat(val.date),
-                  temuan: parseInt(val.temuan),
-                  finish: parseInt(val.finish),
-                  balance: parseInt(val.temuan) - parseInt(val.finish),
-                  progress: parseInt(val.progress),
-                  delay: parseInt(val.delay),
-                  total_temuan: parseInt(sumTemuan[index]),
-                  total_finish: parseInt(sumFinish[index])
+                  year: convertDateFormat(data.charts[i].date),
+                  temuan: parseInt(data.charts[i].temuan),
+                  finish: parseInt(data.charts[i].finish),
+                  balance: parseInt(data.charts[i].temuan) - parseInt(data.charts[i].finish),
+                  progress: parseInt(data.charts[i].progress),
+                  delay: parseInt(data.charts[i].delay),
+                  total_temuan: parseInt(sumTemuan[i]),
+                  total_finish: parseInt(sumFinish[i])
                 });
-              } 
+                break;
+              } else {
+                let date = new Date();
+                let my = row + "-" + date.getFullYear();
+                sumMerah.push(0);
+                sumBiru.push(0);
+                sumBalance.push(0);
+                dataChart.push({
+                  year: convertDateFormat(my),
+                  temuan: 0,
+                  finish: 0,
+                  balance: 0,
+                  progress: 0,
+                  delay: 0,
+                  total_temuan: 0,
+                  total_finish: 0
+                });
+                break;
+              }
+            }
+            // data.charts.map(function (val, index) {
+            //   sumT += val.temuan;
+            //   sumF += val.finish;
+            //   sumTemuan.push(sumT);
+            //   sumFinish.push(sumF);
+            //   let bulan = val.date.split("-")[0];
+
+            //   if (parseInt(row) == parseInt(bulan)) {
+            //     sumMerah.push(val.tot_merah);
+            //     sumBiru.push(val.tot_biru);
+            //     sumBalance.push(val.tot_balance);
+            //     dataChart.push({
+            //       year: convertDateFormat(val.date),
+            //       temuan: parseInt(val.temuan),
+            //       finish: parseInt(val.finish),
+            //       balance: parseInt(val.temuan) - parseInt(val.finish),
+            //       progress: parseInt(val.progress),
+            //       delay: parseInt(val.delay),
+            //       total_temuan: parseInt(sumTemuan[index]),
+            //       total_finish: parseInt(sumFinish[index])
+            //     });
+            //   }
               // else {
               //   let date = new Date();
               //   let my = row + "-" + date.getFullYear();
@@ -256,7 +297,7 @@ and open the template in the editor.
               //   });
               // //   return;
               // }
-            });
+            // });
           });
         }
       });
@@ -275,7 +316,7 @@ and open the template in the editor.
       sumBiru.forEach(num => {
         sumBiru1 += num;
       });
-      
+
       sumBalance1 = sumMerah1 + sumBiru1;
 
       $("#tot_merah").html(sumMerah1);
