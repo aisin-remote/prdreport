@@ -7,7 +7,7 @@ class Member
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT * FROM mach.m_prd_operator WHERE empid = :id AND app_id = 'AISIN_MACH' ";
+    $sql = "SELECT * FROM mach.m_prd_operator WHERE empid = :id AND app_id IN ('AISIN_MACH','AISIN_PRD') ";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":id", strtoupper($id), PDO::PARAM_STR);
     if ($stmt->execute()) {
@@ -26,7 +26,7 @@ class Member
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, b.pval2 as role_name FROM mach.m_prd_operator a "
       . "LEFT JOIN mach.m_param b ON b.pid = 'OPR_ROLE' and b.pval1 = a.role1 "
-      . "WHERE a.app_id = 'AISIN_MACH' ";
+      . "WHERE a.app_id IN ('AISIN_MACH','AISIN_PRD') ";
     if (!empty($role)) {
       $sql .= " AND a.role1 = '$role' ";
     }
@@ -108,7 +108,7 @@ class Member
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
       $sql = "UPDATE mach.m_prd_operator SET empid = :empid, name1 = :name1, role1 = :role1 "
-        . "WHERE empid = :empid AND app_id = 'AISIN_MACH' ";
+        . "WHERE empid = :empid AND app_id IN ('AISIN_MACH','AISIN_PRD') ";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":empid", strtoupper($param["empid"]), PDO::PARAM_STR);
       $stmt->bindValue(":name1", $param["name1"], PDO::PARAM_STR);
@@ -138,7 +138,7 @@ class Member
       . "WHEN stats = 'I' THEN 'A' "
       . "ELSE stats "
       . "END) "
-      . "WHERE empid IN('$extract_id') AND app_id = 'AISIN_MACH' ";
+      . "WHERE empid IN('$extract_id') AND app_id IN ('AISIN_MACH','AISIN_PRD') ";
 
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
@@ -158,7 +158,7 @@ class Member
   {
     $return = false;
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT count(*) as cnt FROM mach.m_prd_operator WHERE UPPER(empid) = :id AND app_id = 'AISIN_MACH' ";
+    $sql = "SELECT count(*) as cnt FROM mach.m_prd_operator WHERE UPPER(empid) = :id AND app_id IN ('AISIN_MACH','AISIN_PRD') ";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":id", strtoupper($usrid), PDO::PARAM_STR);
     $count = 0;

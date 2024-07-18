@@ -359,7 +359,7 @@ if ($action == "daily_production_entry") {
             // $dies->updateZonaId($param["dies_id"], $param["line_id"]);
             $get_item = $class->getItemTemplateByShift($shift);
             $jml_item = count($get_item);
-            $planned_stops = $stop->getPlannedStopByShift($shift);
+            $planned_stops = $stop->getPlannedStopByShift($shift,$line);
             $cctime_per_jam = $cctime; // / $jml_item;
 
             $total_target = $param["total_target"];

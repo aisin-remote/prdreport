@@ -2,7 +2,7 @@
 
 if ($action == "stop_reason_action") {
   $template["group"] = "Master Data";
-  $template["menu"] = "Stop Reason Action";
+  $template["menu"] = "Stop Reason Action MA";
   $template["submenu"] = "New";
   $data["list"];
   $class = new Stop();
@@ -70,6 +70,7 @@ if ($action == "stop_reason_action") {
       $param = $_POST;
       $param["crt_by"] = $_SESSION[LOGIN_SESSION];
       $param["chg_by"] = $_SESSION[LOGIN_SESSION];
+      $param["mach"] = 'MA';
       $save = array();
       if ($id == "0") {
         $save = $class->insert($param);
@@ -95,7 +96,7 @@ if ($action == "stop_reason_action") {
       require(TEMPLATE_PATH . "/t_stop_reason_edit.php");
     }
   } else {
-    $data["list"] = $class->getList();
+    $data["list"] = $class->getList1();
     require(TEMPLATE_PATH . "/t_stop_reason.php");
   }
 }
