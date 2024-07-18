@@ -9,7 +9,7 @@ if ($action == "home") {
 
     // if ($id == "mach") {
       $data["plantid"] = $plant->getById($id);
-      $data["plant"] = $plant->getList();
+      $data["plant"] = $plant->getListA();
       require(TEMPLATE_PATH . "/t_home.php");
     // }
   } else {
