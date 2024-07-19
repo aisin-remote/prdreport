@@ -50,7 +50,8 @@ $sql = "SELECT DISTINCT "
         . "FROM tt_gig_sykmeisai "
         . "WHERE chr_ngp_syukka+''+chr_tim_syukka BETWEEN '$date_start' AND '$date_end' "
         . "AND CHR_COD_TOKISAKI IN ('7A00016','7A00034','7A00003','7A00031','7A00035') "
-        . "AND CHR_COD_UKEIRE IN ('NR-K','NR','EXP','6I','1L','AA','5B51') "
+        . "AND CHR_COD_UKEIRE IN ('NR-K','M2TM','NR','EXP','6I','STR','5B51') "
+        . "AND chr_cod_sykmno LIKE 'E%' "
         . "ORDER BY customer_name asc, recv_area ASC, cycle asc, dt_time asc";
 $stmt = $conn_sql_srv->prepare($sql);
 //echo $sql . "\n";
@@ -171,7 +172,7 @@ try {
 }
 
 //mulai select untuk notifkasi loading list 1 1
-$single_message = "----  *DELIVERY MONITORING ALERT*  ----" . PHP_EOL .
+$single_message = "----  *PULLING SYSTEM MONITORING ALERT*  ----" . PHP_EOL .
         "CUST          : {{LIFTX}} ({{LIFNR}})" . PHP_EOL .
         "TGL             : {{LDDAT}}" . PHP_EOL .
         "CYCLE         : {{CYCLE}}" . PHP_EOL .
@@ -196,7 +197,7 @@ try {
     $msg[] = $row["lddat"];
     $msg[] = $row["cycle1"];
     if ($row["stats"] == "D") {
-      $msg[] = "Delay Delivery";
+      $msg[] = "Delay Pickup";
     } else if ($row["stats"] == "P") {
       $msg[] = "Delay Pulling";
     } else {

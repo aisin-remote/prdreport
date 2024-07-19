@@ -7,8 +7,13 @@ include ( dirname(__FILE__, 2) . "/classes/LoadingList.php");
 include ( dirname(__FILE__, 2) . "/classes/Whatsapp.php");
 include ( dirname(__FILE__, 2) . "/classes/ErrorLog.php");
 
+$conn_sql_srv = new PDO(SQLSRV_DSN, SQLSRV_USERNAME, SQLSRV_PASSWORD);
+$conn_sql_srv->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
 //select untuk summary
-$summ_message = "----  *DELIVERY MONITORING ALERT*  ----" . PHP_EOL .
+$summ_message = "----  *PULLING SYSTEM MONITORING ALERT*  ----" . PHP_EOL .
         "DATE           : " . date("d-m-Y") . PHP_EOL .
         "DELAY         : {{TOTAL}}" . PHP_EOL .
         "SOLVED  : {{DELIVERED}}" . PHP_EOL .

@@ -65,7 +65,8 @@ if ($action == "api_dashboard_pooling") {
           . "FROM tt_gig_sykmeisai "
           . "WHERE chr_ngp_syukka+''+chr_tim_syukka BETWEEN '" . $today . $time_start . "' AND '" . $next_day . $time_end . "' "
           . "AND CHR_COD_TOKISAKI IN ('7A00016','7A00034','7A00003','7A00031','7A00035') "
-          . "AND CHR_COD_UKEIRE IN ('NR-K','NR','EXP','6I','1L','AA','5B51') "
+          . "AND CHR_COD_UKEIRE IN ('NR-K','M2TM','NR','EXP','6I','STR','5B51') "
+          . "AND chr_cod_sykmno LIKE 'E%' "
           . "ORDER BY customer_name asc, recv_area asc, cycle asc, dt_time asc";
   $stmt = $conn_sql_srv->prepare($sql);
   //$return["sql"] = $sql;
