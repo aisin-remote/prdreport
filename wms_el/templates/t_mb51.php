@@ -308,30 +308,22 @@ and open the template in the editor.
       });
 
       $("#type").change(function () {
-        $.ajax({
-          type: "GET",
-          url: "?action=api_get_material",
-          data: {
-            type: $("#type").val(),
-            matkl: $("#matkl").val()
-          },
-          dataType: "JSON",
-          success: function (response) {
-            $("#matnr").html("<option value=''>Please Select Material</option>");
-            $.each(response, function (i, field) {
-              $("#matnr").append("<option value='" + field.matnr + "'>" + field.matnr + " - " + field.name1 + " " + field.backno + "</option>");
-            });
-          }
-        });
+        getMaterial();
       });
 
       $("#matkl").change(function () {
+        getMaterial();
+      });
+
+      function getMaterial() {
         $.ajax({
           type: "GET",
           url: "?action=api_get_material",
           data: {
             type: $("#type").val(),
-            matkl: $("#matkl").val()
+            matkl: $("#matkl").val(),
+            werks: $("#werks").val(),
+            lgort: $("#lgort").val()
           },
           dataType: "JSON",
           success: function (response) {
@@ -341,7 +333,7 @@ and open the template in the editor.
             });
           }
         });
-      });
+      }
 
       function updateLgort() {
         $("#lgort").html("<option value=''>Please Select S.Loc</option>");
