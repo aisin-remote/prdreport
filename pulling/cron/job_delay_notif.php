@@ -157,7 +157,7 @@ try {
   $stmt = $conn->prepare($sql_insert_notif);
   if (!empty($data_abnormal)) {
     foreach ($data_abnormal as $row) {
-      echo "INSERT LDNUM : {$row["ldnum"]} \n";
+      echo "INSERT LDNUM : {$row["ldnum"]} " . "<BR>" . PHP_EOL;
       $stmt->bindValue(":ldnum", $row["ldnum"]);
       $stmt->bindValue(":stats", $row["stats"]);
       $stmt->bindValue(":lddat", $row["lddat"]);
@@ -212,6 +212,7 @@ try {
     if (!empty($wa_group)) {
       foreach ($wa_group as $wgrp) {
         $send_wa = $cWa->sendViaRuangWA($wgrp, $the_message);
+        echo $send_wa . "<BR>" . PHP_EOL;
       }
 
       echo "SEND WA LDNUM : " . $row["ldnum"] . PHP_EOL;
