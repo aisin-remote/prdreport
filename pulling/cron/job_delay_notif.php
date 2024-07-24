@@ -23,14 +23,16 @@ if ($stmt->execute() or die($sql)) {
   }
 }
 
-$sql = "SELECT pval1, pval3 FROM m_param WHERE pid = 'PL_LEADTIME' and seq = '1'";
+$sql = "SELECT pval1, pval3, pval4 FROM m_param WHERE pid = 'PL_LEADTIME' and seq = '1'";
 $stmt = $conn->prepare($sql);
 $lead_time = 1;
 $pl_jam = 1;
+$tolerance = 30;
 if ($stmt->execute() or die($sql)) {
   while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
     $lead_time = floatval($row["pval1"]);
     $pl_jam = floatval($row["pval3"]);
+    $tolerance = floatval($row["pval4"]);
   }
 }
 
@@ -191,32 +193,34 @@ try {
   $stmt = $conn->prepare($sql);
   $stmt->execute();
   while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-    $msg = [];
-    $msg[] = $row["liftx"];
-    $msg[] = $row["lifnr"];
-    $msg[] = $row["lddat"];
-    $msg[] = $row["cycle1"];
-    if ($row["stats"] == "D") {
-      $msg[] = "Delay Pickup";
-    } else if ($row["stats"] == "P") {
-      $msg[] = "Delay Pulling";
-    } else {
-      $msg[] = "OK";
-    }
-    $msg[] = $row["ldnum"];
-    $msg[] = $row["delay_time"];
-    $msg[] = $row["ldtim"];
-    $the_message = str_replace(["{{LIFTX}}", "{{LIFNR}}", "{{LDDAT}}", "{{CYCLE}}", "{{STATUS}}", "{{LDNUM}}", "{{DELAY_TIME}}", "{{LDTIM}}"],
-            $msg,
-            $single_message);
-    if (!empty($wa_group)) {
-      foreach ($wa_group as $wgrp) {
-        $send_wa = $cWa->sendViaRuangWA($wgrp, $the_message);
-        echo $send_wa . "<BR>" . PHP_EOL;
+    if ($row["delay_time"] >= $tolerance) {
+      $msg = [];
+      $msg[] = $row["liftx"];
+      $msg[] = $row["lifnr"];
+      $msg[] = $row["lddat"];
+      $msg[] = $row["cycle1"];
+      if ($row["stats"] == "D") {
+        $msg[] = "Delay Pickup";
+      } else if ($row["stats"] == "P") {
+        $msg[] = "Delay Pulling";
+      } else {
+        $msg[] = "OK";
       }
+      $msg[] = $row["ldnum"];
+      $msg[] = $row["delay_time"];
+      $msg[] = $row["ldtim"];
+      $the_message = str_replace(["{{LIFTX}}", "{{LIFNR}}", "{{LDDAT}}", "{{CYCLE}}", "{{STATUS}}", "{{LDNUM}}", "{{DELAY_TIME}}", "{{LDTIM}}"],
+              $msg,
+              $single_message);
+      if (!empty($wa_group)) {
+        foreach ($wa_group as $wgrp) {
+          $send_wa = $cWa->sendViaRuangWA($wgrp, $the_message);
+          echo $send_wa . "<BR>" . PHP_EOL;
+        }
 
-      echo "SEND WA LDNUM : " . $row["ldnum"] . PHP_EOL;
-      $ldnums[] = $row["ldnum"];
+        echo "SEND WA LDNUM : " . $row["ldnum"] . PHP_EOL;
+        $ldnums[] = $row["ldnum"];
+      }
     }
   }
 
