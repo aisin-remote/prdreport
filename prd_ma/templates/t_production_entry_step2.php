@@ -531,7 +531,7 @@ and open the template in the editor.
             <div class="form-group row">
               <label for="dandori_time" class="col-3 col-form-label">Cycle Time</label>
               <div class="col-3">
-                <input type="number" class="form-control" id="cctime" name="cctime">
+                <input type="number" class="form-control" id="cctime" step="any" name="cctime">
               </div>
             </div>
             <input type="hidden" name="action" id="action" value="<?= $action ?>">
