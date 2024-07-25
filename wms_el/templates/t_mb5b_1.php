@@ -69,20 +69,6 @@ and open the template in the editor.
                       <!-- Edit Here -->
 
                       <div class="form-group row">
-                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Material No.</label>
-                        <div class="col-lg-6 col-md-6 col-sm-12">
-                          <select name="matnr" class="form-control select2" id="matnr" required="required" data-live-search="true">
-                            <?php
-                            if (!empty($mat_list)) {
-                              foreach ($mat_list as $lst) {
-                                echo "<option value='" . $lst["matnr"] . "'>" . $lst["mtart"] . " - " . $lst["matkl"] . " - " . $lst["matnr"] . " - " . $lst["name1"] . "</option>";
-                              }
-                            }
-                            ?>
-                          </select>
-                        </div>
-                      </div>
-                      <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Plant</label>
                         <div class="col-lg-6 col-md-6 col-sm-12">
                           <select name="werks" class="form-control select2" id="werks" required="required" data-live-search="true">
@@ -110,7 +96,61 @@ and open the template in the editor.
                           </select>
                         </div>
                       </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Material Type</label>
+                        <div class="col-lg-10 col-md-9 col-sm-12">
+                          <select name="type" class="form-control modal_select2" id="type">
+                            <option value="">Please Select Type</option>
+                            <?php
+                            if (!empty($mtart_list)) {
+                              foreach ($mtart_list as $grp) {
+                                if ($grp["mtart"] == $type) {
+                                  echo "<option value='" . $grp["mtart"] . "' selected>" . $grp["mtart"] . " - " . $grp["name1"] . "</option>";
+                                } else {
+                                  echo "<option value='" . $grp["mtart"] . "'>" . $grp["mtart"] . " - " . $grp["name1"] . "</option>";
+                                }
+                              }
+                            }
+                            ?>
+                          </select>
+                        </div>
+                      </div>
 
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Material Group</label>
+                        <div class="col-lg-10 col-md-9 col-sm-12">
+                          <select id="matkl" name="matkl" class="form-control">
+                            <option value='' selected>SELECT MATERIAL GROUP</option>
+                            <?php
+                            if (!empty($matkl_list)) {
+                              foreach ($matkl_list as $grp) {
+                                if ($grp["matkl"] == $matkl) {
+                                  echo "<option value='" . $grp["matkl"] . "' selected>" . $grp["matkl"] . " - " . $grp["name1"] . "</option>";
+                                } else {
+                                  echo "<option value='" . $grp["matkl"] . "'>" . $grp["matkl"] . " - " . $grp["name1"] . "</option>";
+                                }
+                              }
+                            }
+                            ?>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Material No.</label>
+                        <div class="col-lg-6 col-md-6 col-sm-12">
+                          <select name="matnr" class="form-control select2" id="matnr" required="required" data-live-search="true">
+                            <option value=''>Please Select Material</option>
+                            <?php
+//                            if (!empty($mat_list)) {
+//                              foreach ($mat_list as $lst) {
+//                                echo "<option value='" . $lst["matnr"] . "'>" . $lst["mtart"] . " - " . $lst["matkl"] . " - " . $lst["matnr"] . " - " . $lst["name1"] . "</option>";
+//                              }
+//                            }
+//
+                            ?>
+                          </select>
+                        </div>
+                      </div>
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Posting Date</label>
                         <div class="col-lg-2 col-md-6 col-sm-12">
@@ -141,6 +181,32 @@ and open the template in the editor.
       $(document).ready(function () {
 
       });
+      $("#type").change(function () {
+        getMaterial();
+      });
+
+      $("#matkl").change(function () {
+        getMaterial();
+      });
+      function getMaterial() {
+        $.ajax({
+          type: "GET",
+          url: "?action=api_get_material",
+          data: {
+            type: $("#type").val(),
+            matkl: $("#matkl").val(),
+            werks: $("#werks").val(),
+            lgort: $("#lgort").val()
+          },
+          dataType: "JSON",
+          success: function (response) {
+            $("#matnr").html("<option value=''>Please Select Material</option>");
+            $.each(response, function (i, field) {
+              $("#matnr").append("<option value='" + field.matnr + "'>" + field.matnr + " - " + field.name1 + " " + field.backno + "</option>");
+            });
+          }
+        });
+      }
 
       $("#my_form").submit(function () {
         $("#btn_save").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');

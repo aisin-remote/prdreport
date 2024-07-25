@@ -115,11 +115,12 @@ if ($action == "api_save_ldlist_rfid") {
   if (floatval($data_header["wmeng"]) >= floatval($data_header["menge"])) {
     $class->updateStatus($data_kanban["ldnum"], "C");
   }
-
+  $data_itm = $class->getItemById($data_kanban["ldnum"]);
   $return["status"] = true;
   $return["menge"] = floatval($data_header["menge"]);
   $return["wmeng"] = floatval($data_header["wmeng"]);
   $return["message"] = "Data Save OK [Server]";
+  $return["itm"] = $data_itm;
   echo json_encode($return);
   die();
 }

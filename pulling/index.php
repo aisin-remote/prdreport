@@ -26,6 +26,7 @@ $api_list = $cls_menu->getListApi();
 $in_api = array_search($action, $api_list, true);
 $_SESSION["mode"] = "WEB";
 if ($in_api === false) {
+  $_SESSION["mode"] = "WEB";
   include "web.php";
 } else {
   $_SESSION["mode"] = "API";

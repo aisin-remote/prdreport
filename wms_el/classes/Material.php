@@ -22,15 +22,25 @@ class Material {
     return $return;
   }
 
-  public function getListByType($type, $matkl = null) {
+  public function getListByType($type = null, $matkl = null, $werks = null, $lgort = null) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, b.name1 as mat_type, c.name1 as mat_group FROM wms.m_mara a "
             . " LEFT JOIN wms.m_mtart b ON b.mtart = a.mtart "
             . " LEFT JOIN wms.m_matkl c ON c.matkl = a.matkl "
-            . "WHERE 1=1 and a.mtart = '$type' ";
+            . " LEFT JOIN wms.t_mchb d ON d.matnr = a.matnr "
+            . "WHERE 1=1 ";
+    if (!empty($type)) {
+      $sql .= " and a.mtart = '$type' ";
+    }
     if (!empty($matkl)) {
-      $sql .= " OR a.matkl = '$matkl' ";
+      $sql .= " AND a.matkl = '$matkl' ";
+    }
+    if (!empty(!$werks)) {
+      $sql .= " AND d.werks = '$werks' ";
+    }
+    if (!empty($lgort)) {
+      $sql .= " AND d.lgort = '$lgort' ";
     }
     $sql .= " ORDER BY matnr ASC ";
     $stmt = $conn->prepare($sql);

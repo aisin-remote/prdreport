@@ -66,6 +66,8 @@ if ($action == "mb5b") {
     }
   } else {
     $mat_list = $cMat->getList();
+    $mtart_list = $cMat->getType();
+    $matkl_list = $cMat->getGroup();
     $loc_list = $cLoc->getList();
     $pln_list = $cPln->getList();
     require( TEMPLATE_PATH . "/t_mb5b_1.php" );
