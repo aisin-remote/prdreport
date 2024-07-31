@@ -47,13 +47,19 @@ if ($action == "api_save_ldlist_rfid") {
     $is_scanned = $class->isKanbanRFIDScanned($ldnum, $rf);
     if ($is_scanned > 0) {
       $return["status"] = false;
-      $return["message"] = "Loading List Sudah Terpenuhi";
+      $return["message"] = "Kanban RFID tag [$rf] sudah pernah di scan!";
       echo json_encode($return);
       die();
     }
 
     //cek apakah loading list item sudah penuh
     $data_rfid = $cRfid->getById($rf);
+    if (empty($data_rfid)) {
+      $return["status"] = false;
+      $return["message"] = "Kanban RFID tag [$rf] belum terdaftar!";
+      echo json_encode($return);
+      die();
+    }
     $data_itm = $class->getItemByMatnr($ldnum, $data_rfid["matnr"]);
 
     if (floatval($data_itm[0]["wmeng"]) >= floatval($data_itm[0]["menge"])) {
