@@ -115,7 +115,7 @@ class Measure
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
         $sql = "select a.*,b.*, a.cellid, b.desc1, b.cell_map from qas.t_tmpl_map a
         left join qas.m_tmpl_map b on b.cellid = a.cellid and b.partno = a.partno and b.grupid = a.grupid  
-        where a.doc_no = '$id' and a.grupid = '$grup' order by regexp_replace(b.cellid, '[^0-9]+', '', 'g')::integer, b.cellid asc ";
+        where a.doc_no = '$id' and a.grupid = '$grup' order by regexp_replace(b.cellid, '[^0-9]+', '', 'g')::integer asc ";
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch()) {
