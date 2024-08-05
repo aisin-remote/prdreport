@@ -262,6 +262,14 @@ and open the template in the editor.
         getMaterial();
       });
 
+      $("#type").change(function () {
+        getMaterial();
+      });
+
+      $("#matkl").change(function () {
+        getMaterial();
+      });
+
       function updateLgort(lgort_id, werks_id) {
         $("#" + lgort_id).html("<option value=''>Please Select S.Loc</option>");
         $.getJSON("?action=api_wms_get_sloc", {werks: $("#" + werks_id).val()}, function (result) {
