@@ -79,7 +79,7 @@ class TempModel
     public function getListItemById($id)
     {
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "select * from qas.m_tmpl_map where partno = '" . $id . "' order by regexp_replace(cellid, '[^0-9]+', '', 'g')::integer asc";
+        $sql = "select * from qas.m_tmpl_map where partno = '" . $id . "' order by regexp_replace(cellid, '[^0-9]+', '', 'g')::integer, cellid asc";
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch()) {
