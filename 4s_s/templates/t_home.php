@@ -29,7 +29,7 @@ and open the template in the editor.
 
     #chart {
       width: 100%;
-      height: 550px;
+      height: 400px;
     }
   </style>
 </head>
@@ -85,9 +85,6 @@ and open the template in the editor.
                     ?>
                   </div>
                   <div class="row col-lg-12 col-md-8">
-                    <!-- <div class="col-lg-4 col-md-12 col-sm-12">
-                      <div id="chartdiv1"></div>
-                    </div> -->
                     <div class="col-lg-12 col-md-12 col-sm-12">
                       <div class="card">
                         <div class="card-body p-1">
@@ -116,6 +113,10 @@ and open the template in the editor.
                         </div>
                       </div>
                       <div id="chart"></div>
+                      <hr>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                      <div id="chartdiv1"></div>
                     </div>
                   </div>
                 </div>

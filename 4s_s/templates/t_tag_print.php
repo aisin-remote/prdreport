@@ -68,8 +68,8 @@
       }
 
       .qrcode {
-        height: 30mm;
-        width: 30mm;
+        height: 130mm;
+        width: 130mm;
       }
 
       .qrcode-text {
@@ -88,7 +88,7 @@
       }
 
       .p_break {
-        margin-top: 20px !important;
+        margin-top: 10px !important;
         page-break-after: always !important;
       }
     }
@@ -102,76 +102,19 @@
     if ($i > 0) {
       echo "<div class='p_break'></div>";
     }
-    $line = explode(" - ", $row["loc_code"])[0];
-    $area = explode(" - ", $row["loc_code"])[1];
     ?>
     <div class="qr-container">
-      <div class="h1 font-weight-bold text-center">TAGGING</div>
       <div class="card">
-        <div class="card-body">
-          <h3 class="text-center">Area Problem</h3>
-          <div class="row mx-2">
-            <div class="col-8">
-              <table class="h4">
-                <tr class="py-5">
-                  <td>Line</td>
-                  <td>&nbsp;:&nbsp;</td>
-                  <td><?= $line ?></td>
-                </tr>
-                <tr>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td>Area</td>
-                  <td>&nbsp;:&nbsp;</td>
-                  <td><?= $area ?></td>
-                </tr>
-                <tr>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td>Tanggal</td>
-                  <td>&nbsp;:&nbsp;</td>
-                  <td><?= $row["date1"] ?></td>
-                </tr>
-                <tr>
-                  <td></td>
-                  <td></td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td>Penemu</td>
-                  <td>&nbsp;:&nbsp;</td>
-                  <td><?= $row["finder"] ?></td>
-                </tr>
-              </table>
-            </div>
-            <div class="col-4">
-              <div class="card">
-                <div class="card-body">
-                  <h5 class="text-center">No</h5>
-                  <div class="d-flex justify-content-center">
-                    <?php
-                    $encode_data = $row["docno"];
-                    $qrcode_url = "http://5.181.217.2/qas/aisin/4s_s/?action=api_tag_dtl&id=mach&id1=$encode_data";
-                    ?>
-                    <img class='qrcode' src='qrcode.php?data=<?php echo urlencode($qrcode_url); ?>'>
-                  </div>
-                  <h5 class="text-center font-weight-bold"><?= $row["docno"] ?></h5>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="card-footer">
-          <h5 class="text-center font-weight-bold">Temuan Problem</h5>
-          <div class="mx-3">
-            <h5 class="text-justify"><?= nl2br($row["abnormal"]) ?></h5>
-          </div>
+        <div class="card-body text-center">
+          <h3>PT. AISIN INDONESIA AUTOMOTIVE</h3>
+          <h1 class="font-weight-bold">ABNORMALITY TAG</h1>
+          <?php
+          $encode_data = $row["docno"];
+          $qrcode_url = "http://5.181.217.2/qas/aisin/4s_s/?action=api_tag_dtl&id=".$row["no_tag"];
+          ?>
+          <img class='qrcode' src='qrcode.php?data=<?php echo urlencode($qrcode_url); ?>'>
+          <h3>NOMOR TAG</h3>
+          <h2 class="font-weight-bold"><?= $row["no_tag"] ?></h2>
         </div>
       </div>
     </div>
