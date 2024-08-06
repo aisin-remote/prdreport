@@ -8,15 +8,15 @@
   </div>
   <!-- Navbar-->
   
-  <!-- <ul class="navbar-nav ml-auto ml-md-0">
+  <ul class="navbar-nav ml-auto ml-md-0">
     <li class="nav-item">
       <button class="btn btn-link my-sm-0 " id="fs-btn"><i class="material-icons">fullscreen</i></button>
     </li>
     <li class="nav-item">
-      <a class="nav-link" href="?action=profile" data-toggle="tooltip" data-placement="bottom" title="Profile"><i class="material-icons text-24px">account_circle</i></a> 
+      <a class="nav-link" href="?action=profile" data-toggle="tooltip" data-placement="bottom" title="Profile"></a> 
     </li>
     <li class="nav-item">      
-      <a class="nav-link" href="?action=logout" data-toggle="tooltip" data-placement="bottom" title="Log Out"><i class="material-icons text-24px">logout</i></a>      
+      <a class="nav-link" href="?action=logout" data-toggle="tooltip" data-placement="bottom" title="Log Out"></a>      
     </li>
-  </ul> -->
+  </ul>
 </nav>

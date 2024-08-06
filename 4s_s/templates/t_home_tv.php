@@ -29,13 +29,13 @@ and open the template in the editor.
 
     #chart {
       width: 100%;
-      height: 650px;
+      height: 600px;
     }
   </style>
 </head>
 
 <body>
-  <?php include "common/t_nav_top.php"; ?>
+  <?php include "common/t_nav_top_dashboard.php"; ?>
   <main>
     <div class="container-fluid mt-2">
       <div class="card mb-3" id="fs">
@@ -74,10 +74,36 @@ and open the template in the editor.
                 ?>
               </div>
               <div class="row col-lg-12 col-md-8">
-                <div class="col-lg-6 col-md-4">
+                <!-- <div class="col-lg-6 col-md-4">
                   <div id="chartdiv1"></div>
-                </div>
-                <div class="col-lg-6 col-md-4">
+                </div> -->
+                <div class="col-lg-12 col-md-4">
+                  <div class="card">
+                    <div class="card-body p-1">
+                      <table>
+                        <tbody>
+                          <tr>
+                            <td>Total Tag Biru</td>
+                            <td>&nbsp;</td>
+                            <td>:</td>
+                            <td id="tot_biru">0</td>
+                          </tr>
+                          <tr>
+                            <td>Total Tag Merah</td>
+                            <td>&nbsp;</td>
+                            <td>:</td>
+                            <td id="tot_merah">0</td>
+                          </tr>
+                          <tr>
+                            <td>Total Tag Balance</td>
+                            <td>&nbsp;</td>
+                            <td>:</td>
+                            <td id="tot_balance">0</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
                   <div id="chart"></div>
                 </div>
               </div>
@@ -87,7 +113,6 @@ and open the template in the editor.
       </div>
     </div>
   </main>
-  <?php include 'common/t_footer.php'; ?>
   <input type="hidden" id="usrid" value="<?php echo $_SESSION[LOGIN_SESSION]; ?>">
   <?php include 'common/t_js.php'; ?>
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
@@ -140,6 +165,9 @@ and open the template in the editor.
       dataChart = [];
       sumTemuan = [];
       sumFinish = [];
+      sumMerah = [];
+      sumBiru = [];
+      sumBalance = [];
       $.ajax({
         type: "GET",
         url: "?action=api_dashboard_tag",
@@ -147,49 +175,139 @@ and open the template in the editor.
         async: false,
         data: {
           "mach": <?php if (!empty($_GET["id"])) {
-            echo "\"" . $_GET["id"] . "\"";
+            echo '"' . $_GET["id"] . '"';
           } else {
-            echo '"mach"';
+            echo '"' . $data["plant"][0]["plant_id"] . '"';
           } ?>
         },
         success: function (data) {
-          data.maps.map(function (row) {
-            dataArray.push({
-              "latitude": parseFloat(row.lat1),
-              "longitude": parseFloat(row.long1),
-              "title": row.loc_code,
-              "flag": "media/images/" + row.tag + ".gif",
-              "url": "?action=t_tag&id=<?php if (!empty($_GET["id"])) {
-                echo "" . $_GET["id"] . "";
-              } else {
-                echo "mach";
-              } ?>&id1=" + row.docno + "",
+          if (data.maps) {
+            data.maps.map(function (row) {
+              dataArray.push({
+                "latitude": parseFloat(row.lat1),
+                "longitude": parseFloat(row.long1),
+                "title": row.loc_code,
+                "flag": "media/images/" + row.tag + ".gif",
+                "url": "?action=t_tag&id=<?php if (!empty($_GET["id"])) {
+                  echo "" . $_GET["id"] . "";
+                } else {
+                  echo "mach";
+                } ?>&id1=" + row.docno + "",
+              });
             });
-          });
+          }
 
-          let sumT = 0;
-          let sumF = 0;
-          data.charts.map(function (val, index) {
-            sumT += val.temuan;
-            sumF += val.finish;
-            sumTemuan.push(sumT);
-            sumFinish.push(sumF);
-            dataChart.push({
-              year: convertDateFormat(val.date),
-              temuan: parseInt(val.temuan),
-              finish: parseInt(val.finish),
-              balance: parseInt(val.temuan) - parseInt(val.finish),
-              progress: parseInt(val.progress),
-              delay: parseInt(val.delay),
-              total_temuan: parseInt(sumTemuan[index]),
-              total_finish: parseInt(sumFinish[index])
-            });
+          let arrBulan = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+          arrBulan.map(function (row, idx) {
+            let sumT = 0;
+            let sumF = 0;
+            for (let i = 0; i < data.charts.length; i++) {
+              sumT += data.charts[i].temuan;
+              sumF += data.charts[i].finish;
+              sumTemuan.push(sumT);
+              sumFinish.push(sumF);
+              let bulan = data.charts[i].date.split("-")[0];
+
+              if (parseInt(row) == parseInt(bulan)) {
+                sumMerah.push(data.charts[i].tot_merah);
+                sumBiru.push(data.charts[i].tot_biru);
+                sumBalance.push(data.charts[i].tot_balance);
+                dataChart.push({
+                  year: convertDateFormat(data.charts[i].date),
+                  temuan: parseInt(data.charts[i].temuan),
+                  finish: parseInt(data.charts[i].finish),
+                  balance: parseInt(data.charts[i].temuan) - parseInt(data.charts[i].finish),
+                  progress: parseInt(data.charts[i].progress),
+                  delay: parseInt(data.charts[i].delay),
+                  total_temuan: parseInt(sumTemuan[i]),
+                  total_finish: parseInt(sumFinish[i])
+                });
+                break;
+              } else {
+                let date = new Date();
+                let my = row + "-" + date.getFullYear();
+                sumMerah.push(0);
+                sumBiru.push(0);
+                sumBalance.push(0);
+                dataChart.push({
+                  year: convertDateFormat(my),
+                  temuan: 0,
+                  finish: 0,
+                  balance: 0,
+                  progress: 0,
+                  delay: 0,
+                  total_temuan: 0,
+                  total_finish: 0
+                });
+                break;
+              }
+            }
+            // data.charts.map(function (val, index) {
+            //   sumT += val.temuan;
+            //   sumF += val.finish;
+            //   sumTemuan.push(sumT);
+            //   sumFinish.push(sumF);
+            //   let bulan = val.date.split("-")[0];
+
+            //   if (parseInt(row) == parseInt(bulan)) {
+            //     sumMerah.push(val.tot_merah);
+            //     sumBiru.push(val.tot_biru);
+            //     sumBalance.push(val.tot_balance);
+            //     dataChart.push({
+            //       year: convertDateFormat(val.date),
+            //       temuan: parseInt(val.temuan),
+            //       finish: parseInt(val.finish),
+            //       balance: parseInt(val.temuan) - parseInt(val.finish),
+            //       progress: parseInt(val.progress),
+            //       delay: parseInt(val.delay),
+            //       total_temuan: parseInt(sumTemuan[index]),
+            //       total_finish: parseInt(sumFinish[index])
+            //     });
+            //   }
+            // else {
+            //   let date = new Date();
+            //   let my = row + "-" + date.getFullYear();
+            //   sumMerah.push(0);
+            //   sumBiru.push(0);
+            //   sumBalance.push(0);
+            //   dataChart.push({
+            //     year: convertDateFormat(my),
+            //     temuan: 0,
+            //     finish: 0,
+            //     balance: 0,
+            //     progress: 0,
+            //     delay: 0,
+            //     total_temuan: 0,
+            //     total_finish: 0
+            //   });
+            // //   return;
+            // }
+            // });
           });
         }
       });
 
       imageSeries.data = dataArray;
       xAxis.data.setAll(dataChart);
+
+      let sumMerah1 = 0;
+      let sumBiru1 = 0;
+      let sumBalance1 = 0;
+
+      // calculate sum using forEach() method
+      sumMerah.forEach(num => {
+        sumMerah1 += num;
+      });
+      sumBiru.forEach(num => {
+        sumBiru1 += num;
+      });
+
+      sumBalance1 = sumMerah1 + sumBiru1;
+
+      $("#tot_merah").html(sumMerah1);
+      $("#tot_biru").html(sumBiru1);
+      $("#tot_balance").html(sumBalance1);
 
       legend.data.setAll(chart.series.values);
       chart.appear(1000, 100);
@@ -212,19 +330,24 @@ and open the template in the editor.
 
     // Create map polygon series
     var polygonSeries = chart1.series.push(new am4maps.MapPolygonSeries());
+    polygonSeries.fillOpacity = 0;
     polygonSeries.useGeodata = true;
     polygonSeries.exclude = ["AQ"];
 
     var bgSeries = chart1.series.push(new am4maps.MapImageSeries());
     var bgImage = bgSeries.mapImages.template.createChild(am4core.Image);
     bgImage.propertyFields.href = "src";
-    bgImage.width = 650;
-    bgImage.height = 644;
+    bgImage.width = 520;
+    bgImage.height = 514;
     bgSeries.data = [{
       src: <?php if (!empty($data["plantid"]["img"])) {
         echo '"data:image/jpeg;base64,' . $data["plantid"]["img"] . '"';
       } else {
-        echo '"media/images/map.jpg"';
+        if (empty($data["plant"][0]["img"])) {
+          echo '"media/images/not_found.jpg"';
+        } else {
+          echo '"data:image/jpeg;base64,' . $data["plant"][0]["img"] . '"';
+        }
       } ?>
     }];
     // Create image series
@@ -232,14 +355,14 @@ and open the template in the editor.
     imageSeries.toFront();
     var bgImage = imageSeries.mapImages.template.createChild(am4core.Image);
     bgImage.propertyFields.href = "src";
-    bgImage.width = 650;
-    bgImage.height = 644;
+    bgImage.width = 520;
+    bgImage.height = 514;
 
     // Create image
     var imageSeriesTemplate = imageSeries.mapImages.template;
     var marker = imageSeriesTemplate.createChild(am4core.Image);
-    marker.width = 16;
-    marker.height = 16;
+    marker.width = 14;
+    marker.height = 14;
     marker.nonScaling = true;
     marker.tooltipText = "{title}";
     marker.horizontalCenter = "middle";
@@ -249,7 +372,7 @@ and open the template in the editor.
     // Set property fields
     imageSeriesTemplate.propertyFields.latitude = "latitude";
     imageSeriesTemplate.propertyFields.longitude = "longitude";
-    // imageSeriesTemplate.propertyFields.url = "url";
+    imageSeriesTemplate.propertyFields.url = "url";
 
     /**
    * ---------------------------------------
