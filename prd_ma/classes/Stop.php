@@ -35,10 +35,10 @@ class Stop {
     return $return;
   }
 
-  public function getKategoriStop() {
+  public function getKategoriStop($line) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "select distinct(type4) as desc1 from mach.m_prd_stop_reason_action where type4 is not null and type4 <> '' ";
+    $sql = "select distinct(type4) as desc1 from mach.m_prd_stop_reason_action where type4 is not null and type4 <> '' and mach = '$line' ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

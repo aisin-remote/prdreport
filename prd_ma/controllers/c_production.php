@@ -285,7 +285,8 @@ if ($action == "daily_production_entry") {
       $ng_pos_list = $class->getNGPosByGroup($data_item_dtl["group_id"], $data_item_dtl["model_id"]);
       $list_cat = $class->getCatStop();
       $mach_list = $class->getListMach($line);
-      $type4 = $stop->getKategoriStop();
+      $line1 = substr($line,0,2);
+      $type4 = $stop->getKategoriStop($line1);
 
       require(TEMPLATE_PATH . "/t_production_entry_step3.php");
     } else {
