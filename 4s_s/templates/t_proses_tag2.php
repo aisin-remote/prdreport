@@ -412,6 +412,19 @@ and open the template in the editor.
                     </div>
                   </div>
                 </div>
+                <?php
+                if (date('Y-m-d') >= $data["data"]["planval"]) {
+                  ?>
+                  <div class="form-group mb-1">
+                    <label class="col-form-label">Alasan Extend</label>
+                    <div class="">
+                      <textarea type="text" name="reason" id="reason" class="form-control form-control-md" rows="3"
+                        value=""><?= $data["data"]["remark_delay"] ?></textarea>
+                    </div>
+                  </div>
+                  <?php
+                }
+                ?>
                 <input type="hidden" name="imgx" id="imgx" value="<?= $data["data"]["img2"] ?>" />
                 <input type="hidden" name="docno" id="docno3" value="" />
               </div>
@@ -555,7 +568,10 @@ and open the template in the editor.
       // });
       let yearNow = new Date().getFullYear();
       let yearNext = yearNow + 1;
-      console.log(yearNext);
+      // console.log(yearNext);
+      let dateFrom = new Date("<?= $data["data"]["planval"] ?>");
+      let dateTo = new Date();
+
       $("#plan_dt").flatpickr({
         defaultDate: "today",
         minDate: "today",
@@ -564,13 +580,23 @@ and open the template in the editor.
         altFormat: "d-m-Y",
         dateFormat: "Y-m-d"
       });
-      $("#plan_dt2").flatpickr({
-        // defaultDate: "today",
-        clickOpens: false,
-        altInput: true,
-        altFormat: "d-m-Y",
-        dateFormat: "Y-m-d"
-      });
+      if (dateTo >= dateFrom) {
+        $("#plan_dt2").flatpickr({
+          // defaultDate: "today",
+          // clickOpens: false,
+          altInput: true,
+          altFormat: "d-m-Y",
+          dateFormat: "Y-m-d"
+        });
+      } else {
+        $("#plan_dt2").flatpickr({
+          // defaultDate: "today",
+          clickOpens: false,
+          altInput: true,
+          altFormat: "d-m-Y",
+          dateFormat: "Y-m-d"
+        });
+      }
       $("#plan_dt3").flatpickr({
         // defaultDate: "today",
         altInput: true,

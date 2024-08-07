@@ -250,7 +250,7 @@ class Tag
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "update tag.t_abnormal set improve = :improve, plan_dt = :plan_dt, pic = :pic, plan_by = :plan_by, status = :status, status2 = :status2, img2 = :img2 where docno = :docno ";
+    $sql = "update tag.t_abnormal set improve = :improve, plan_dt = :plan_dt, pic = :pic, plan_by = :plan_by, status = :status, status2 = :status2, img2 = :img2, remark_delay = :reason, edit_by = '".$_SESSION[LOGIN_SESSION]."' where docno = :docno ";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":docno", $param["docno"], PDO::PARAM_STR);
     $stmt->bindValue(":improve", $param["improve"], PDO::PARAM_STR);
@@ -260,6 +260,7 @@ class Tag
     $stmt->bindValue(":status", $param["status"], PDO::PARAM_STR);
     $stmt->bindValue(":status2", $param["status2"], PDO::PARAM_STR);
     $stmt->bindValue(":img2", $param["img"], PDO::PARAM_STR);
+    $stmt->bindValue(":reason", $param["reason"], PDO::PARAM_STR);
     if ($stmt->execute()) {
       $return["status"] = true;
     } else {
