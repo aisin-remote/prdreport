@@ -749,7 +749,7 @@ if ($action == "api_dashboard_adn_single") {
   $return["stop_qas_pc"] = number_format($stop_qas_pc);
   $return["dandori_pc"] = number_format($dandori_pc);
   $return["eff"] = $eff;
-  $conn->exec("UPDATE m_prd_line SET eff = '$eff' WHERE line_id = '$line_id'");
+  $conn->exec("UPDATE public.m_prd_line SET eff = '$eff' WHERE line_id = '$line_id'");
   $return["ng_qty"] = $ng_qty;
   $return["ril"] = $ril;
   $return["rol"] = $rol;
