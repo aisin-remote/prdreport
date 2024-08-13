@@ -3,8 +3,8 @@
 if ($action == "api_get_pdsno") {
   $param = $_REQUEST;
   $return = array();
-  $date_from = date('Y-m-d H:i', strtotime('-6 hour', strtotime($param["date"])));
-  $date_to = date('Y-m-d H:i', strtotime('+6 hour', strtotime($param["date"])));
+  $date_from = date('Y-m-d H:i', strtotime('-8 hour', strtotime($param["date"])));
+  $date_to = date('Y-m-d H:i', strtotime('+8 hour', strtotime($param["date"])));
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   $sql = "select pdsno from t_io_ldlist_h where lifnr = '" . $param["cust"] . "' and cycle1 = '" . $param["cc"] . "' and trim(rcvar) = '" . $param["area"] . "'
     and lddat between '$date_from' and '$date_to' ";
