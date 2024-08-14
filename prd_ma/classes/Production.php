@@ -335,7 +335,7 @@ class Production {
   public function getItemById($line, $date, $shift, $seq) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT a.*, x.*, TO_CHAR(a.prd_dt, 'YYYYMMDD') as xdate, TO_CHAR(a.prd_dt, 'DD-MM-YYYY') as prod_date, CONCAT(x.model_id, ' ', x.group_id, ' ', x.name1) as dies_name, "
+    $sql = "SELECT a.*, x.*, TO_CHAR(a.prd_dt, 'YYYYMMDD') as xdate, TO_CHAR(a.prd_dt, 'DD-MM-YYYY') as prod_date, CONCAT(x.model_id, ' ', x.group_id, ' ', x.name1) as dies_name,x.name1 as dies1, "
             . "b.name1 as line_name, c.pval1 as shift_name, "
             . "ld.name1 as ld_name, jp.name1 as jp_name, op1.name1 as op1_name, op2.name1 as op2_name, op3.name1 as op3_name, op4.name1 as op4_name, op5.name1 as op5_name, op6.name1 as op6_name, op7.name1 as op7_name, op8.name1 as op8_name "
             . "FROM mach.t_prd_daily_i a "

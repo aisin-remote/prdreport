@@ -155,6 +155,7 @@ and open the template in the editor.
                       <input type="hidden" name="prd_dt" id="prd_dt" value="<?php echo $data_item_dtl["prd_dt"]; ?>">
                       <input type="hidden" name="shift" id="shift" value="<?php echo $data_item_dtl["shift"]; ?>">
                       <input type="hidden" name="prd_seq" id="prd_seq" value="<?php echo $data_item_dtl["prd_seq"]; ?>">
+                      <input type="hidden" name="dies1" id="dies1" value="<?php echo $data_item_dtl["dies1"]; ?>">
 
                       <div class="row">
                         <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-form-label">Model</div>
@@ -786,35 +787,48 @@ and open the template in the editor.
                   function saveDataNG() {
                     $(".btn").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
                     $(".btn").attr("disabled", "disabled");
+                    let group = $("#dies1").val().split(" ")[0];
+                    let model = $("#dies1").val().split(" ")[1];
+                    console.log("https://rts.aiia.co.id/api/ng-part/"+$("#line_id").val()+"/"+group+" "+model+"/"+$("#ng_qty").val());
                     $.ajax({
-                      type: 'POST',
-                      url: '?action=api_insert_daily_ng',
-                      data: {
-                        line_id: $("#line_id").val(),
-                        prd_dt: $("#prd_dt").val(),
-                        shift: $("#shift").val(),
-                        prd_seq: $("#prd_seq").val(),
-
-                        ng_type: $("#ng_type").val(),
-                        ng_qty: $("#ng_qty").val(),
-                        remark: $("#remark").val(),
-                        loc_x: $("#loc_x").val(),
-                        loc_y: $("#loc_y").val(),
-                        crt_by: $("#crt_by").val(),
-                      },
-                      success: function (response) {
-                        // handle the response here
-                        if (response.status == true) {
-                          location.reload();
-                        } else {
-                          alert(response.message);
-                        }
+                      type: "GET",
+                      url: "https://rts.aiia.co.id/api/ng-part/"+$("#line_id").val()+"/"+group+" "+model+"/"+$("#ng_qty").val(),
+                      crossDomain: true,
+                      success: function (res) {
+                        $.ajax({
+                          type: 'POST',
+                          url: '?action=api_insert_daily_ng',
+                          data: {
+                            line_id: $("#line_id").val(),
+                            prd_dt: $("#prd_dt").val(),
+                            shift: $("#shift").val(),
+                            prd_seq: $("#prd_seq").val(),
+                          
+                            ng_type: $("#ng_type").val(),
+                            ng_qty: $("#ng_qty").val(),
+                            remark: $("#remark").val(),
+                            loc_x: $("#loc_x").val(),
+                            loc_y: $("#loc_y").val(),
+                            crt_by: $("#crt_by").val(),
+                          },
+                          success: function (response) {
+                            // handle the response here
+                            if (response.status == true) {
+                              location.reload();
+                            } else {
+                              alert(response.message);
+                            }
+                          },
+                          error: function (error) {
+                            // handle the error here
+                            alert(error);
+                          },
+                          dataType: 'json'
+                        });
                       },
                       error: function (error) {
-                        // handle the error here
                         alert(error);
-                      },
-                      dataType: 'json'
+                      }
                     });
                   }
 
