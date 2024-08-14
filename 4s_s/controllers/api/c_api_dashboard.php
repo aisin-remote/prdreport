@@ -4,7 +4,7 @@ if ($action == "api_dashboard_tag") {
     $mach = $_GET["mach"];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "select * from tag.t_abnormal
-    where status in ('R', 'P', 'F') and plant = '$mach' --and to_char(abnormal_dt, 'YYYY') = to_char(current_timestamp, 'YYYY') ";
+    where status in ('R', 'P', 'F') and plant = '$mach' and to_char(abnormal_dt, 'YYYY') = to_char(current_timestamp, 'YYYY') ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -21,7 +21,7 @@ if ($action == "api_dashboard_tag") {
 	(select count(a.docno) as tot_balance from tag.t_abnormal a where tag IN ('biru','merah') and plant = '$mach' and status IN ('R','P','F') and to_char(a.abnormal_dt, 'YYYY-MM') = to_char(x.abnormal_dt, 'YYYY-MM')),
     to_char(x.abnormal_dt, 'MM-YYYY') as date
     from tag.t_abnormal x
-    where x.plant = '$mach' 
+    where x.plant = '$mach' and to_char(x.abnormal_dt, 'YYYY') = to_char(current_timestamp, 'YYYY')
     group by 1,2,3,4,5,6,7,8
     order by date asc";
     $stmt1 = $conn->prepare($sql1);
@@ -62,7 +62,7 @@ if ($action == "api_dashboard_tv") {
 	(select count(a.docno) as tot_balance from tag.t_abnormal a where tag IN ('biru','merah') and status IN ('R','P','F') and to_char(a.abnormal_dt, 'YYYY-MM') = to_char(x.abnormal_dt, 'YYYY-MM')),
     to_char(x.abnormal_dt, 'MM-YYYY') as date
     from tag.t_abnormal x
-    where plant = '$mach' --and to_char(x.abnormal_dt, 'YYYY') = to_char(current_timestamp, 'YYYY')
+    where plant = '$mach' and to_char(x.abnormal_dt, 'YYYY') = to_char(current_timestamp, 'YYYY')
     group by 1,2,3,4,5,6,7,8
     order by date asc";
     $stmt1 = $conn->prepare($sql1);

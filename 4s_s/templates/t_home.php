@@ -223,11 +223,11 @@ and open the template in the editor.
               sumTemuan.push(sumT);
               sumFinish.push(sumF);
               let bulan = data.charts[i].date.split("-")[0];
-
+              
               if (parseInt(row) == parseInt(bulan)) {
-                sumMerah.push(data.charts[i].tot_merah);
-                sumBiru.push(data.charts[i].tot_biru);
-                sumBalance.push(data.charts[i].tot_balance);
+                sumMerah.push(data.charts[i].tot_merah ? data.charts[i].tot_merah : 0);
+                sumBiru.push(data.charts[i].tot_biru ? data.charts[i].tot_biru : 0);
+                sumBalance.push(data.charts[i].tot_balance ? data.charts[i].tot_balance : 0);
                 dataChart.push({
                   year: convertDateFormat(data.charts[i].date),
                   temuan: parseInt(data.charts[i].temuan),
@@ -238,7 +238,6 @@ and open the template in the editor.
                   total_temuan: parseInt(sumTemuan[i]),
                   total_finish: parseInt(sumFinish[i])
                 });
-                break;
               } else {
                 let date = new Date();
                 let my = row + "-" + date.getFullYear();
@@ -255,7 +254,6 @@ and open the template in the editor.
                   total_temuan: 0,
                   total_finish: 0
                 });
-                break;
               }
             }
             // data.charts.map(function (val, index) {
