@@ -55,7 +55,7 @@ and open the template in the editor.
                       <div class="row column-gap">
                         <?php
                         foreach ($data["line"] as $line) {
-                          echo "<div class='col-3'>";
+                          echo "<div class='col-3 mb-3'>";
                           echo "<div class='card'>";
                           echo '<button type="button" onclick="lineVal(\'' . $line['line_id'] . '\')" data-toggle="modal" data-target="#modalStatus" class="card-body ' . $line["bgcolor"] . ' text-center text-white border border-secondary"><h2>' . $line['name1'] . '</h2></button>';
                           echo "</div>";
