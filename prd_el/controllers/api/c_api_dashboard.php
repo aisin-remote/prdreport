@@ -732,6 +732,13 @@ if ($action == "api_dashboard_adn_single") {
       $time = $row["time"];
     }
   }
+  $query_eff = "UPDATE public.m_prd_line SET eff = '$eff' WHERE line_id = '$line_id'";
+  $stmt = $conn->prepare($query_eff);
+  if ($stmt->execute()) {
+    $return["message_eff"] = "update berhasil";
+  } else {
+    $return["message_eff"] = $stmt->errorInfo()[2];
+  }
   $return = [];
   $return["line_name"] = $line_name;
   $return["material_name"] = $material_name;
@@ -749,7 +756,7 @@ if ($action == "api_dashboard_adn_single") {
   $return["stop_qas_pc"] = number_format($stop_qas_pc);
   $return["dandori_pc"] = number_format($dandori_pc);
   $return["eff"] = $eff;
-  $conn->exec("UPDATE public.m_prd_line SET eff = '$eff' WHERE line_id = '$line_id'");
+  // $conn->exec("");
   $return["ng_qty"] = $ng_qty;
   $return["ril"] = $ril;
   $return["rol"] = $rol;
@@ -759,6 +766,7 @@ if ($action == "api_dashboard_adn_single") {
   $return["total_pengurang"] = $total_pengurang;
   $return["stop_tool"] = number_format($stop_tool);
   $return["stop_tool_pc"] = number_format($stop_tool_pc);
+  $return["messages1"] = $return["message_eff"];
 
   echo json_encode($return);
 }
