@@ -208,7 +208,10 @@ class Reporting
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
         $sql = "select t.*,  
-        round((t.prd_qty * t.cctime / 60 / t.prd_time * 100)::numeric, 2) as eff from 
+        round(CASE 
+        WHEN t.prd_time = 0 THEN NULL  -- or another value such as 0 if you prefer
+        ELSE (t.prd_qty * t.cctime / 60 / t.prd_time * 100)::numeric
+    	END, 2) as eff from 
         (select TO_CHAR(a.prd_dt,'DD-MM-YYYY') as prd_dty, TO_CHAR(a.prd_dt,'MM') as prd_dtm, 
         a.prd_dt, a.line_id, b.name1 as line_name, a.shift, c.group_id, c.model_id, c.dies_no, 
         coalesce(AVG(a.cctime),0) as cctime, 
