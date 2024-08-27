@@ -17,6 +17,9 @@ if ($action == "t_rpr_act") {
     if (isset($_POST["save"])) {
       //saat save
       $param = $_POST;
+      $param["cf_qas"] = (isset($_POST["cf_qas"])) ? "X" : "";
+      $param["cf_mac"] = (isset($_POST["cf_mac"])) ? "X" : "";
+      $param["cf_mqa"] = (isset($_POST["cf_mqa"])) ? "X" : "";
       $param["req_id"] = $id;
       $rclas = $_POST["rclas"];
       $act_rclas = [];
