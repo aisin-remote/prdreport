@@ -1,16 +1,18 @@
 <?php
 
-class Stock {
+class Stock
+{
 
   //put your code here
-  public function getList($matnr = null, $werks = null, $lgort = null, $type = null, $matkl = null, $backno_like = null) {
+  public function getList($matnr = null, $werks = null, $lgort = null, $type = null, $matkl = null, $backno_like = null)
+  {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, b.name1 as maktx, b.backno, b.meins as uom, c.name1 as plant_name, d.name1 as sloc_name FROM wms.t_mchb a "
-            . "INNER JOIN wms.m_mara b ON b.matnr = a.matnr "
-            . "INNER JOIN wms.m_werks c ON c.werks = a.werks "
-            . "INNER JOIN wms.m_lgort d ON d.werks = a.werks AND d.lgort = a.lgort "
-            . "WHERE 1=1 ";
+      . "INNER JOIN wms.m_mara b ON b.matnr = a.matnr "
+      . "INNER JOIN wms.m_werks c ON c.werks = a.werks "
+      . "INNER JOIN wms.m_lgort d ON d.werks = a.werks AND d.lgort = a.lgort "
+      . "WHERE 1=1 ";
     if (!empty($matnr)) {
       $sql .= " AND a.matnr = '$matnr' ";
     }
@@ -33,10 +35,10 @@ class Stock {
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-        if ($row["uom"] == "PCS") {
-          $row["clabs"] = number_format($row["clabs"], 0, ",", ".");
+        if ($this->is_decimal($row["clabs"])) {
+          $row["clabs"] = number_format($row["clabs"], 2, ".", ",");
         } else {
-          $row["clabs"] = number_format($row["clabs"], 2, ",", ".");
+          $row["clabs"] = number_format($row["clabs"], 0, ".", ",");
         }
 
         $return[] = $row;
@@ -47,7 +49,8 @@ class Stock {
     return $return;
   }
 
-  public function addStock($param = array()) {
+  public function addStock($param = array())
+  {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     //cek dulu apakah stok sudah ada
@@ -81,7 +84,7 @@ class Stock {
       $stmt->bindValue(":chg_by", $param["chg_by"], PDO::PARAM_STR);
     } else {
       $sql = "INSERT INTO wms.t_mchb (matnr,werks,lgort,charg,clabs,cinsm,meins,crt_by,crt_dt) "
-              . "VALUES (:matnr,:werks,:lgort,:charg,:clabs,:cinsm,(select meins FROM wms.m_mara WHERE matnr = :matnr2),:crt_by,CURRENT_TIMESTAMP)";
+        . "VALUES (:matnr,:werks,:lgort,:charg,:clabs,:cinsm,(select meins FROM wms.m_mara WHERE matnr = :matnr2),:crt_by,CURRENT_TIMESTAMP)";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":matnr", $param["matnr"], PDO::PARAM_STR);
       $stmt->bindValue(":werks", $param["werks"], PDO::PARAM_STR);
@@ -105,7 +108,8 @@ class Stock {
     return $return;
   }
 
-  public function reduceStock($param = array()) {
+  public function reduceStock($param = array())
+  {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     //cek dulu apakah stok sudah ada
@@ -161,7 +165,8 @@ class Stock {
     return $return;
   }
 
-  public function checkDeficitStock($param = array()) {
+  public function checkDeficitStock($param = array())
+  {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     //cek dulu apakah stok sudah ada
@@ -199,11 +204,12 @@ class Stock {
     return $return;
   }
 
-  public function generateBatchNumber() {
+  public function generateBatchNumber()
+  {
     $return = null;
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT CAST (COALESCE (MAX (charg), to_char(current_timestamp, 'YYYYMMDD')||'0000000') AS bigint)+1 AS last_id " .
-            "FROM wms.t_mchb WHERE charg LIKE to_char(current_timestamp, 'YYYYMMDD')||'%'";
+      "FROM wms.t_mchb WHERE charg LIKE to_char(current_timestamp, 'YYYYMMDD')||'%'";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -215,7 +221,8 @@ class Stock {
     return $return;
   }
 
-  public function getStockDetail($werks, $lgort, $matnr, $charg) {
+  public function getStockDetail($werks, $lgort, $matnr, $charg)
+  {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM wms.t_mchb WHERE matnr = '$matnr' AND werks = '$werks' AND lgort = '$lgort' AND charg = '$charg' ";
@@ -228,6 +235,11 @@ class Stock {
     $stmt = null;
     $conn = null;
     return $return;
+  }
+
+  public function is_decimal($val)
+  {
+    return is_numeric($val) && floor($val) != $val;
   }
 }
 
