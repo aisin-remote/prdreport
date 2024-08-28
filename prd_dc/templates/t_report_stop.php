@@ -66,7 +66,7 @@ and open the template in the editor.
                           <th class="text-nowrap">Start Time</th>
                           <th class="text-nowrap">End Time</th>
                           <th class="text-nowrap">Stop Time(m)</th>
-                          <th class="text-nowrap">Qty Steuchi</th>
+                          <!-- <th class="text-nowrap">Qty Steuchi</th> -->
                           <th class="text-nowrap">Group</th>
                           <th class="text-nowrap">Sub Group</th>
                           <th class="text-nowrap">Konten Stop</th>
@@ -87,7 +87,7 @@ and open the template in the editor.
                               . "<td class='text-nowrap'>" . $list["start_time"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["end_time"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["stop_time"] . "</td>"
-                              . "<td class='text-nowrap'>" . $list["qty_stc"] . "</td>"
+                              // . "<td class='text-nowrap'>" . $list["qty_stc"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["type3"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["type4"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["stop"] . "</td>"
