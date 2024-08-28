@@ -405,7 +405,7 @@ class Reporting
                 from t_prd_daily_i a
                 inner join t_prd_daily_h b on b.prd_dt = a.prd_dt and b.shift = a.shift and b.line_id = a.line_id
                 inner join t_prd_daily_stop c on c.prd_dt = a.prd_dt and c.shift = a.shift and c.line_id = a.line_id and c.prd_seq = a.prd_seq
-                inner join m_dm_dies_asset d on d.dies_id = CAST(a.dies_id as bigint)
+                inner join m_dm_dies_asset d on cast(d.dies_id as varchar) = a.dies_id
                 inner join m_param e on e.pid = 'SHIFT' and e.seq = a.shift
                 inner join m_prd_line f on f.line_id = a.line_id and f.line_ty = 'DM'
                 inner join m_prd_operator g on g.empid = b.jpid
