@@ -604,6 +604,11 @@ and open the template in the editor.
                                    <?= ($data["data"]["cf_mac"] == 'X') ? "checked" : ""; ?>>
                             <label class="custom-control-label" for="cf_mac">Trial auto machine</label>
                           </div>
+                          <div class="custom-control custom-checkbox custom-control-inline pt-2">
+                            <input type="checkbox" class="custom-control-input" id="cf_mqa" name="cf_mqa"
+                                   <?= ($data["data"]["cf_mqa"] == 'X') ? "checked" : ""; ?>>
+                            <label class="custom-control-label" for="cf_mqa">5S mesin equipment dan area</label>
+                          </div>
                         </div>
                       </div>
                       <?php
