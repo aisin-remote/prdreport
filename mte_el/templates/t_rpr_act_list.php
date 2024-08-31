@@ -174,7 +174,7 @@ and open the template in the editor.
     <script>
       $(document).ready(function () {
         $("#data-table-x").DataTable({
-          stateSave: false,
+          stateSave: true,
           order: [
             [0, 'desc']
           ],
