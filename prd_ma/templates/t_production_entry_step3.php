@@ -789,12 +789,12 @@ and open the template in the editor.
                     $(".btn").attr("disabled", "disabled");
                     let group = $("#dies1").val().split(" ")[0];
                     let model = $("#dies1").val().split(" ")[1];
-                    console.log("https://rts.aiia.co.id/api/ng-part/"+$("#line_id").val()+"/"+group+" "+model+"/"+$("#ng_qty").val());
-                    $.ajax({
-                      type: "GET",
-                      url: "https://rts.aiia.co.id/api/ng-part/"+$("#line_id").val()+"/"+group+" "+model+"/"+$("#ng_qty").val(),
-                      crossDomain: true,
-                      success: function (res) {
+                    // console.log("https://rts.aiia.co.id/api/ng-part/"+$("#line_id").val()+"/"+group+" "+model+"/"+$("#ng_qty").val());
+                    // $.ajax({
+                    //   type: "GET",
+                    //   url: "https://rts.aiia.co.id/api/ng-part/"+$("#line_id").val()+"/"+group+" "+model+"/"+$("#ng_qty").val(),
+                    //   crossDomain: true,
+                    //   success: function (res) {
                         $.ajax({
                           type: 'POST',
                           url: '?action=api_insert_daily_ng',
@@ -825,11 +825,11 @@ and open the template in the editor.
                           },
                           dataType: 'json'
                         });
-                      },
-                      error: function (error) {
-                        alert(error);
-                      }
-                    });
+                      // },
+                      // error: function (error) {
+                      //   alert(error);
+                      // }
+                    // });
                   }
 
                   function delStop(line_id, prd_dt, shift, prd_seq, stop_seq) {
