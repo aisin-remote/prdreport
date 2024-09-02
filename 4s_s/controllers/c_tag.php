@@ -322,7 +322,9 @@ if ($action == "t_new") {
       header('Content-Disposition: attachment;filename="temuan_baru.xlsx"');
       header('Cache-Control: max-age=0');
       $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
+      ob_end_clean();
       $writer->save('php://output');
+      die();
     }
     
     require(TEMPLATE_PATH . "/t_new_tag.php");
@@ -669,7 +671,9 @@ if ($action == "t_plan_close") {
       header('Content-Disposition: attachment;filename="lihat_temuan.xlsx"');
       header('Cache-Control: max-age=0');
       $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
+      ob_end_clean();
       $writer->save('php://output');
+      die();
     }
     require(TEMPLATE_PATH . "/t_plan_tag.php");
   }
@@ -927,7 +931,9 @@ if ($action == "t_close") {
       header('Content-Disposition: attachment;filename="lihat_temuan.xlsx"');
       header('Cache-Control: max-age=0');
       $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
+      ob_end_clean();
       $writer->save('php://output');
+      die();
     }
     require(TEMPLATE_PATH . "/t_close.php");
   }
