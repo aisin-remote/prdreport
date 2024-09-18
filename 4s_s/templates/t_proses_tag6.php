@@ -293,7 +293,7 @@ and open the template in the editor.
               <div class="col-6">
                 <button type="button" onclick="confirm()" class="btn mt-2 w-100 btn-primary" <?php
                 if (empty($data["data"]["signadt"]) && empty($data["data"]["signbdt"]) && empty($data["data"]["signcdt"])) {
-                  echo "disabled";
+                  echo "";
                 } else {
                   echo "";
                 }
