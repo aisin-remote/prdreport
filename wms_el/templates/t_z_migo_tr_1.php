@@ -274,13 +274,13 @@ and open the template in the editor.
         $.getJSON("?action=api_wms_get_sloc", {werks: $("#" + werks_id).val()}, function (result) {
           $.each(result, function (i, field) {
             var selected = "";
-            if (lgort_id == "lgort2") {
+            if (lgort_id == "lgort") {
               if (field.lgort == "MSTR") {
                 selected = "selected";
                 $("#" + lgort_id).append("<option value='" + field.lgort + "' " + selected + ">" + field.lgort + " - " + field.name1 + "</option>");
               }
 
-            } else if (lgort_id == "lgort") {
+            } else if (lgort_id == "lgort2") {
               if (field.lgort == "ASMP") {
                 selected = "selected";
                 $("#" + lgort_id).append("<option value='" + field.lgort + "' " + selected + ">" + field.lgort + " - " + field.name1 + "</option>");

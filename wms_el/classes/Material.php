@@ -36,7 +36,7 @@ class Material {
     if (!empty($matkl)) {
       $sql .= " AND a.matkl = '$matkl' ";
     }
-    if (!empty(!$werks)) {
+    if (!empty($werks)) {
       $sql .= " AND d.werks = '$werks' ";
     }
     if (!empty($lgort)) {
@@ -64,6 +64,22 @@ class Material {
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $return = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  public function getByLoc($loc) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT a.* FROM wms.m_mara a "
+            . "WHERE lgort = :id ";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(":id", strtoupper($loc), PDO::PARAM_STR);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
       }
     }
     $stmt = null;

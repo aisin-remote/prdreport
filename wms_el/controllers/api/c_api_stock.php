@@ -11,4 +11,11 @@ if($action == "api_get_batch_stock") {
   echo json_encode($data);
   unset($data);
 }
+if ($action == "api_get_mats_loc") {
+  $lgort = $_REQUEST["lgort"];
+  $matnr = new Material();
+  $data["list"] = $matnr->getList();
+  $data["loc"] = $matnr->getByLoc($lgort);
+  echo json_encode($data);
+}
 ?>

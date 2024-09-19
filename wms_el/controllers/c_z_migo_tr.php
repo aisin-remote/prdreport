@@ -92,7 +92,7 @@ if($action == "z_migo_tr_1") {
           //continue process
         } else {
           $cMatDoc->rollBackMaterialDocument($mblnr, $mjahr);
-          $cStock->reduceStockStock($mchb2);
+          $cStock->reduceStock($mchb2);
           $message = $insert_mseg["message"];
           header("Location: ?action=$action&error=$message");
           die();
@@ -206,7 +206,7 @@ if($action == "z_migo_tr_2") {
           //continue process
         } else {
           $cMatDoc->rollBackMaterialDocument($mblnr, $mjahr);
-          $cStock->reduceStockStock($mchb2);
+          $cStock->reduceStock($mchb2);
           $message = $insert_mseg["message"];
           header("Location: ?action=$action&error=$message");
           die();
