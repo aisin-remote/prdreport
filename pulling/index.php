@@ -2,6 +2,9 @@
 
 set_time_limit(0);
 session_start();
+
+set_exception_handler('handleException');
+$mode = "WEB";
 require( "config.php" );
 $media = isset($_GET["media"]) ? $_GET["media"] : "display";
 
@@ -30,6 +33,23 @@ if ($in_api === false) {
   include "web.php";
 } else {
   $_SESSION["mode"] = "API";
+  $mode = "API";
   include "api.php";
 }
+
+function handleException($exception) {
+  $data["error"] = $exception->getMessage();
+  $cLog = new ErrorLog();
+  $cLog->insertErrorQueryLog("Syntax Error", $exception->getMessage());
+  if ($_SESSION["mode"] == "API" || $mode == "API") {
+    $err_data["status"] = false;
+    $err_data["message"] = $exception->getMessage();
+    echo json_encode($err_data);
+  } else {
+    require( TEMPLATE_PATH . "/t_error.php" );
+  }
+
+  error_log($exception->getMessage());
+}
+
 ?>

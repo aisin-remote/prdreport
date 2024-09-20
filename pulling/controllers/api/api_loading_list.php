@@ -224,84 +224,93 @@ if ($action == "api_save_ldlist") {
  * Save per scan
  */
 if ($action == "api_save_ldlist_s") {
-  $return = [];
-  $class = new LoadingList();
-  $cAvic = new Avicenna();
-  if (empty($_REQUEST["data_kanban"])) {
-    $return["status"] = false;
-    $return["message"] = "Data Kanban Kosong";
-    echo json_encode($return);
-    die();
-  }
+  try {
+    $return = [];
+    $class = new LoadingList();
+    $cAvic = new Avicenna();
+    if (empty($_REQUEST["data_kanban"])) {
+      $return["status"] = false;
+      $return["message"] = "Data Kanban Kosong";
+      echo json_encode($return);
+      die();
+    }
 
-  $data_kanban = json_decode($_REQUEST["data_kanban"], true);
+    $data_kanban = json_decode($_REQUEST["data_kanban"], true);
 
-  //cek apakah loading list sudah penuh semua
-  $data_header = $class->getHeaderById($data_kanban["ldnum"]);
-  $return["menge"] = floatval($data_header["menge"]);
-  $return["wmeng"] = floatval($data_header["wmeng"]);
-  if (floatval($data_header["wmeng"]) >= floatval($data_header["menge"])) {
-    $data_itm = $class->getItemById($data_kanban["ldnum"]);
-    $return["itm"] = $data_itm;
-    $class->updateStatus($data_kanban["ldnum"], "C");
-    $return["status"] = false;
-    $return["message"] = "Loading List Sudah Terpenuhi";
-    echo json_encode($return);
-    die();
-  }
+    //cek apakah loading list sudah penuh semua
+    $data_header = $class->getHeaderById($data_kanban["ldnum"]);
+    $return["menge"] = floatval($data_header["menge"]);
+    $return["wmeng"] = floatval($data_header["wmeng"]);
+    if (floatval($data_header["wmeng"]) >= floatval($data_header["menge"])) {
+      $data_itm = $class->getItemById($data_kanban["ldnum"]);
+      $return["itm"] = $data_itm;
+      $class->updateStatus($data_kanban["ldnum"], "C");
+      $return["status"] = false;
+      $return["message"] = "Loading List Sudah Terpenuhi";
+      echo json_encode($return);
+      die();
+    }
 
-  //cek dulu apakah di loading_list_dtl sudah penuh?
-  $loading_list = $class->getItemById($data_kanban["ldnum"], $data_kanban["ldseq"]);
-  if (floatval($loading_list[0]["wmeng"]) >= floatval($loading_list[0]["menge"])) {
-    $data_itm = $class->getItemById($data_kanban["ldnum"]);
-    $return["itm"] = $data_itm;
-    $return["status"] = false;
-    $return["message"] = "Loading List [" . $data_kanban["ldnum"] . "], Item No [" . $data_kanban["ldseq"] . "], Part Number [" . $loading_list[0]["matnr"] . "]<BR>Quantity sudah terpenuhi!";
-    echo json_encode($return);
-    die();
-  }
-  //insert avicenna
-  $interlock = $cAvic->getInterlockAvicenna();
-  $str_kanban = $data_kanban["kanban_i"];
-  $str_kanban = str_replace(";", " ", $str_kanban);
-  $str_kanban = str_replace(".", "", $str_kanban);
-  $data_kanban_i = $cAvic->explodeKanbanInternal($str_kanban);
+    //cek dulu apakah di loading_list_dtl sudah penuh?
+    $loading_list = $class->getItemById($data_kanban["ldnum"], $data_kanban["ldseq"]);
+    if (floatval($loading_list[0]["wmeng"]) >= floatval($loading_list[0]["menge"])) {
+      $data_itm = $class->getItemById($data_kanban["ldnum"]);
+      $return["itm"] = $data_itm;
+      $return["status"] = false;
+      $return["message"] = "Loading List [" . $data_kanban["ldnum"] . "], Item No [" . $data_kanban["ldseq"] . "], Part Number [" . $loading_list[0]["matnr"] . "]<BR>Quantity sudah terpenuhi!";
+      echo json_encode($return);
+      die();
+    }
+    //insert avicenna
+    $interlock = $cAvic->getInterlockAvicenna();
+    $str_kanban = $data_kanban["kanban_i"];
+    $str_kanban = str_replace(";", " ", $str_kanban);
+    $str_kanban = str_replace(".", "", $str_kanban);
+    $data_kanban_i = $cAvic->explodeKanbanInternal($str_kanban);
 
-  $data_header = $class->getHeaderById($data_kanban["ldnum"]);
-  if ($interlock == "1") {
-    $param_avc["kanban_serial"] = substr($data_kanban_i[10], -4);
-    $param_avc["back_number"] = $data_kanban_i[9];
-    $param_avc["cycle"] = $data_header["cycle1"];
-    $param_avc["customer"] = $data_header["lifnr"];
-    $param_avc["npk"] = $data_kanban["crt_by"];
-    //$param_avc["access_token"] = $cAvic->getAuthToken($data_kanban["crt_by"]);
-    $cAvic->insertAvicenna2($param_avc);
+    $data_header = $class->getHeaderById($data_kanban["ldnum"]);
+    if ($interlock == "1") {
+      $param_avc["kanban_serial"] = substr($data_kanban_i[10], -4);
+      $param_avc["back_number"] = $data_kanban_i[9];
+      $param_avc["cycle"] = $data_header["cycle1"];
+      $param_avc["customer"] = $data_header["lifnr"];
+      $param_avc["npk"] = $data_kanban["crt_by"];
+      //$param_avc["access_token"] = $cAvic->getAuthToken($data_kanban["crt_by"]);
+      $cAvic->insertAvicenna2($param_avc);
 
-    //$cAvic->hitApiRts("PULL", $param_avc["back_number"], $loading_list[0]["perpack"], $data_kanban["crt_by"]);
-  }
-  //end of insert avicenna
-  //insert detail
-  $param_dtl = [];
-  $param_dtl[0]["kanban_i"] = $data_kanban["kanban_i"];
-  $param_dtl[0]["kanban_e"] = $data_kanban["kanban_e"];
-  $param_dtl[0]["matnr"] = $data_kanban["matnr"];
-  $param_dtl[0]["matn1"] = $data_kanban["matn1"];
-  $param_dtl[0]["crt_by"] = $data_kanban["crt_by"];
-  $param_dtl[0]["pallet_id"] = $data_kanban["pallet_id"];
-  $param_dtl[0]["cycle1"] = $data_kanban["cycle"];
-  $param_dtl[0]["kanban_i_srl"] = $data_kanban_i[10];
-  $param_dtl[0]["is_rfid"] = $data_kanban["is_rfid"];
+      //$cAvic->hitApiRts("PULL", $param_avc["back_number"], $loading_list[0]["perpack"], $data_kanban["crt_by"]);
+    }
+    //end of insert avicenna
+    //insert detail
+    $param_dtl = [];
+    $param_dtl[0]["kanban_i"] = $data_kanban["kanban_i"];
+    $param_dtl[0]["kanban_e"] = $data_kanban["kanban_e"];
+    $param_dtl[0]["matnr"] = $data_kanban["matnr"];
+    $param_dtl[0]["matn1"] = $data_kanban["matn1"];
+    $param_dtl[0]["crt_by"] = $data_kanban["crt_by"];
+    $param_dtl[0]["pallet_id"] = $data_kanban["pallet_id"];
+    $param_dtl[0]["cycle1"] = $data_kanban["cycle"];
+    $param_dtl[0]["kanban_i_srl"] = $data_kanban_i[10];
+    $param_dtl[0]["is_rfid"] = $data_kanban["is_rfid"];
 
-  $is_exist = $class->isDetailExist($data_kanban["ldnum"], $data_kanban["ldseq"], $data_kanban["kanban_i"]);
+    $is_exist = $class->isDetailExist($data_kanban["ldnum"], $data_kanban["ldseq"], $data_kanban["kanban_i"]);
 
-  if ($is_exist["cnt"] > 0) {
-    //cek dulu apakah sudah lebih dari x - jam
-    $int_kanban_i = $cAvic->getInterlockKanbanI() * 60;
-    if ($int_kanban_i > 0) {
-      $sekarang = strtotime(date("Y-m-d H:i:s"));
-      $last_kanban_i = strtotime($is_exist["crt_dt"]);
-      $selisih = $sekarang - $last_kanban_i;
-      if ($selisih <= $int_kanban_i) {
+    if ($is_exist["cnt"] > 0) {
+      //cek dulu apakah sudah lebih dari x - jam
+      $int_kanban_i = $cAvic->getInterlockKanbanI() * 60;
+      if ($int_kanban_i > 0) {
+        $sekarang = strtotime(date("Y-m-d H:i:s"));
+        $last_kanban_i = strtotime($is_exist["crt_dt"]);
+        $selisih = $sekarang - $last_kanban_i;
+        if ($selisih <= $int_kanban_i) {
+          $data_itm = $class->getItemById($data_kanban["ldnum"]);
+          $return["itm"] = $data_itm;
+          $return["status"] = false;
+          $return["message"] = "Kanban Internal Sudah Pernah Di Scan!";
+          echo json_encode($return);
+          die();
+        }
+      } else {
         $data_itm = $class->getItemById($data_kanban["ldnum"]);
         $return["itm"] = $data_itm;
         $return["status"] = false;
@@ -309,36 +318,28 @@ if ($action == "api_save_ldlist_s") {
         echo json_encode($return);
         die();
       }
+    }
+
+    if ($data_kanban["is_rfid"] == "X") {
+      $is_scanned = $class->isKanbanRFIDScanned($data_kanban["ldnum"], $data_kanban["kanban_e"]);
+      if ($is_scanned > 0) {
+        $data_itm = $class->getItemById($data_kanban["ldnum"]);
+        $return["itm"] = $data_itm;
+        $return["status"] = false;
+        $return["message"] = "Kanban RFID Customer Sudah Pernah Di Scan!";
+        echo json_encode($return);
+        die();
+      }
+    }
+    $insert_detail = $class->insertDetail($data_kanban["ldnum"], $data_kanban["ldseq"], $param_dtl);
+
+    if ($insert_detail["status"] == true) {
+      //lanjut
     } else {
-      $data_itm = $class->getItemById($data_kanban["ldnum"]);
-      $return["itm"] = $data_itm;
-      $return["status"] = false;
-      $return["message"] = "Kanban Internal Sudah Pernah Di Scan!";
+      $return = $insert_detail;
       echo json_encode($return);
       die();
     }
-  }
-
-  if ($data_kanban["is_rfid"] == "X") {
-    $is_scanned = $class->isKanbanRFIDScanned($data_kanban["ldnum"], $data_kanban["kanban_e"]);
-    if ($is_scanned > 0) {
-      $data_itm = $class->getItemById($data_kanban["ldnum"]);
-      $return["itm"] = $data_itm;
-      $return["status"] = false;
-      $return["message"] = "Kanban RFID Customer Sudah Pernah Di Scan!";
-      echo json_encode($return);
-      die();
-    }
-  }
-  $insert_detail = $class->insertDetail($data_kanban["ldnum"], $data_kanban["ldseq"], $param_dtl);
-
-  if ($insert_detail["status"] == true) {
-    //lanjut
-  } else {
-    $return = $insert_detail;
-    echo json_encode($return);
-    die();
-  }
 
 //  //update loading list item wmeng
 //  $update_wmeng = $class->updateWmeng($data_kanban["ldnum"], $data_kanban["ldseq"], 1);
@@ -349,26 +350,31 @@ if ($action == "api_save_ldlist_s") {
 //    echo json_encode($return);
 //    die();
 //  }
-  //cek apakah qty loading list item sudah tepenuhi
+    //cek apakah qty loading list item sudah tepenuhi
 //  $data_detail = $class->getItemById($data_kanban["ldnum"], $data_kanban["ldseq"]);
 //  if (floatval($data_detail[0]["wmeng"]) >= floatval($data_detail[0]["menge"])) {
 //    $class->updateStatusItem($data_kanban["ldnum"], $data_kanban["ldseq"], "C");
 //  }
-  //cek apakah semua qty sudah terpenuhi
-  $data_header = $class->getHeaderById($data_kanban["ldnum"]);
-  if (floatval($data_header["wmeng"]) >= floatval($data_header["menge"])) {
-    $class->updateStatus($data_kanban["ldnum"], "C");
+    //cek apakah semua qty sudah terpenuhi
+    $data_header = $class->getHeaderById($data_kanban["ldnum"]);
+    if (floatval($data_header["wmeng"]) >= floatval($data_header["menge"])) {
+      $class->updateStatus($data_kanban["ldnum"], "C");
+    }
+
+    //setelah semua OK kembalikan return true dan quantity total
+
+    $data_itm = $class->getItemById($data_kanban["ldnum"]);
+    $return["status"] = true;
+    $return["menge"] = floatval($data_header["menge"]);
+    $return["wmeng"] = floatval($data_header["wmeng"]);
+    $return["message"] = "Data Save OK [Server]";
+    $return["itm"] = $data_itm;
+    echo json_encode($return);
+  } catch (Exception $ex) {
+    $return["status"] = false;
+    $return["message"] = $ex->getMessage();
+    echo json_encode($return);
   }
-
-  //setelah semua OK kembalikan return true dan quantity total
-
-  $data_itm = $class->getItemById($data_kanban["ldnum"]);
-  $return["status"] = true;
-  $return["menge"] = floatval($data_header["menge"]);
-  $return["wmeng"] = floatval($data_header["wmeng"]);
-  $return["message"] = "Data Save OK [Server]";
-  $return["itm"] = $data_itm;
-  echo json_encode($return);
   die();
 }
 

@@ -31,20 +31,3 @@ define("TEMPLATE_PATH", "templates");
 foreach (glob(CLASS_PATH . "/*.php") as $filename) {
   require( $filename );
 }
-
-function handleException($exception) {
-  $data["error"] = $exception->getMessage();
-  $cLog = new ErrorLog();
-  $cLog->insertErrorQueryLog("Syntax Error", $exception->getMessage());
-  if ($_SESSION["mode"] == "API") {
-    $err_data["status"] = false;
-    $err_data["message"] = $exception->getMessage();
-    echo json_encode($err_data);
-  } else {
-    require( TEMPLATE_PATH . "/t_error.php" );
-  }
-
-  error_log($exception->getMessage());
-}
-
-set_exception_handler('handleException');
