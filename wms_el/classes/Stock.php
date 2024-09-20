@@ -48,6 +48,53 @@ class Stock
     $conn = null;
     return $return;
   }
+  public function getList2($date = null,$matnr = null, $werks = null, $lgort = null, $type = null, $matkl = null, $backno_like = null)
+  {
+    $return = [];
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT a.*,to_char(a.hist_dt, 'DD-MM-YYYY') as date1, b.name1 as maktx, b.backno, b.meins as uom, c.name1 as plant_name, d.name1 as sloc_name FROM wms.t_mchb_hist a "
+      . "INNER JOIN wms.m_mara b ON b.matnr = a.matnr "
+      . "INNER JOIN wms.m_werks c ON c.werks = a.werks "
+      . "INNER JOIN wms.m_lgort d ON d.werks = a.werks AND d.lgort = a.lgort "
+      . "WHERE 1=1 ";
+    if (!empty($date)) {
+      $sql .= " AND to_char(a.hist_dt, 'YYYY-MM-DD') = '$date' ";
+    }
+    if (!empty($matnr)) {
+      $sql .= " AND a.matnr = '$matnr' ";
+    }
+    if (!empty($werks)) {
+      $sql .= " AND a.werks = '$werks' ";
+    }
+    if (!empty($lgort)) {
+      $sql .= " AND a.lgort = '$lgort' ";
+    }
+    if (!empty($type)) {
+      $sql .= " AND b.mtart = '$type' ";
+    }
+    if (!empty($matkl)) {
+      $sql .= " AND b.matkl = '$matkl' ";
+    }
+
+    if (!empty($backno_like)) {
+      $sql .= " AND b.backno LIKE '$backno_like%'";
+    }
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        if ($this->is_decimal($row["clabs"])) {
+          $row["clabs"] = number_format($row["clabs"], 2, ".", ",");
+        } else {
+          $row["clabs"] = number_format($row["clabs"], 0, ".", ",");
+        }
+
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
 
   public function addStock($param = array())
   {
