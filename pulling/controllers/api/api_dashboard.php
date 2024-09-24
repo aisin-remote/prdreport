@@ -55,7 +55,7 @@ if ($action == "api_dashboard_pooling") {
   //$today = "20230127"; //buat testing doang
   $sql = "SELECT DISTINCT "
           . "chr_cod_sykmno AS ldnum, "
-          . "chr_ngp_syukka AS shipping_date, "
+          . "CHR_NGP_NOUNYU AS shipping_date, "
           . "chr_tim_syukka AS shipping_time, "
           . "CHR_COD_TOKISAKI AS customer_code, "
           . "CHR_MEI_NOUNYU AS customer_name, "
@@ -63,7 +63,7 @@ if ($action == "api_dashboard_pooling") {
           . "chr_ngp_syukka+''+chr_tim_syukka AS dt_time, "
           . "int_nub_noubin AS cycle "
           . "FROM tt_gig_sykmeisai "
-          . "WHERE chr_ngp_syukka+''+chr_tim_syukka BETWEEN '" . $today . $time_start . "' AND '" . $next_day . $time_end . "' "
+          . "WHERE CHR_NGP_NOUNYU+''+chr_tim_syukka BETWEEN '" . $today . $time_start . "' AND '" . $next_day . $time_end . "' "
           . "AND CHR_COD_TOKISAKI IN ('7A00016','7A00034','7A00003','7A00031','7A00035') "
           . "AND CHR_COD_UKEIRE IN ('NR-K','M2TM','NR','EXP','6I','STR','5B51') "
           . "AND chr_cod_sykmno LIKE 'E%' "
