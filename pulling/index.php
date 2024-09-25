@@ -41,15 +41,14 @@ function handleException($exception) {
   $data["error"] = $exception->getMessage();
   $cLog = new ErrorLog();
   $cLog->insertErrorQueryLog("Syntax Error", $exception->getMessage());
-  if ($_SESSION["mode"] == "API" || $mode == "API") {
-    $err_data["status"] = false;
-    $err_data["message"] = $exception->getMessage();
-    echo json_encode($err_data);
-  } else {
-    require( TEMPLATE_PATH . "/t_error.php" );
-  }
-
-  error_log($exception->getMessage());
+//  if ($_SESSION["mode"] == "API" || $mode == "API") {
+  $err_data["status"] = false;
+  $err_data["message"] = $exception->getMessage();
+  echo json_encode($err_data);
+//  } else {
+//    require( TEMPLATE_PATH . "/t_error.php" );
+//  }
+//  error_log($exception->getMessage());
 }
 
 ?>

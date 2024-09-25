@@ -13,6 +13,7 @@ if ($action == "api_dashboard") {
       $shown_spart[$i]["stock"] = 0;
       $shown_spart[$i]["min_stock"] = 0;
       $shown_spart[$i]["color"] = "bg-secondary";
+      $shown_spart[$i]["part_type"] = "~";
       if (!empty($stock_sato)) {
         foreach ($stock_sato as $row2) {
           if ($row2["id_item"] == $row["part_id"]) {
