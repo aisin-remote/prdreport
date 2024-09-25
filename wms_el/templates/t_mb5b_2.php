@@ -207,7 +207,7 @@ and open the template in the editor.
                 </div>
               </div>
 
-              <div class="form-group row">
+              <!-- <div class="form-group row">
                 <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Material Group</label>
                 <div class="col-lg-10 col-md-9 col-sm-12">
                   <select id="matkl" name="matkl" class="form-control">
@@ -225,7 +225,7 @@ and open the template in the editor.
                     ?>
                   </select>
                 </div>
-              </div>
+              </div> -->
 
               <div class="form-group row">
                 <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Material</label>

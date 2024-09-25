@@ -91,7 +91,7 @@ if ($action == "mb5b") {
   if (isset($_GET["matkl"])) {
     $matkl = $_GET["matkl"];
   }
-  $data["mtarts"] = $cMara->getType([$type]);
+  $data["mtarts"] = $cMara->getType();
   $data["matkls"] = $cMara->getGroup();
   $data["list"] = $class->getList2($date, $matnr, $werks, $lgort, $type, $matkl);
   require(TEMPLATE_PATH . "/t_mb5b_2.php");
