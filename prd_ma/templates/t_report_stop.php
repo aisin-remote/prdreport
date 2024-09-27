@@ -82,6 +82,20 @@ and open the template in the editor.
                             } else if ($list["type2"] == "U") {
                               $list["type2"] = "Unplanned";
                             }
+                            $start = $list["prd_dt"] . " " . $list["start_time"];
+                            $end = $list["prd_dt"] . " " . $list["end_time"];
+
+                            $date1 = DateTime::createFromFormat('Y-m-d H:i', $start);
+                            $date2 = DateTime::createFromFormat('Y-m-d H:i', $end);
+
+                            // Check if both DateTime objects are created successfully
+                            if ($date1 === false || $date2 === false) {
+                              echo "Error: Unable to parse date and time. Please check the format.";
+                            } else {
+                              // Calculate the interval
+                              $interval = $date1->diff($date2);
+                              $minutes = ($interval->h * 60) + $interval->i;
+                            }
                             echo "<tr>" . "<td class='text-nowrap'>" . $list["prd_dt"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["pval1"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["line_name"] . "</td>"
@@ -94,7 +108,7 @@ and open the template in the editor.
                               . "<td class='text-nowrap'>" . $list["name1"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["start_time"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["end_time"] . "</td>"
-                              . "<td class='text-nowrap'>" . $list["loss_time"] . "</td>"
+                              . "<td class='text-nowrap'>" . abs($minutes) . "</td>"
                               . "<td class='text-nowrap'>" . $list["remarks"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["eksekutor"] . "</td>"
                               . "</tr>";
@@ -203,7 +217,8 @@ and open the template in the editor.
                   <?php
                   foreach ($diesid_list as $dies) {
                     ?>
-                    <option value="<?php echo $dies["dies_id"]; ?>"><?php echo $dies["dies_no"] . " - " . $dies["name1"]; ?></option>
+                    <option value="<?php echo $dies["dies_id"]; ?>">
+                      <?php echo $dies["dies_no"] . " - " . $dies["name1"]; ?></option>
                     <?php
                   }
                   ?>
