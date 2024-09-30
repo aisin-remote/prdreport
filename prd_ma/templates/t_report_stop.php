@@ -67,6 +67,7 @@ and open the template in the editor.
                           <th class="text-nowrap">Kategori Problem</th>
                           <th class="text-nowrap">Nama Mesin</th>
                           <th class="text-nowrap">Nama Problem</th>
+                          <th class="text-nowrap">Action</th>
                           <th class="text-nowrap">Start Time</th>
                           <th class="text-nowrap">End Time</th>
                           <th class="text-nowrap">Losstime(m)</th>
@@ -106,6 +107,7 @@ and open the template in the editor.
                               . "<td class='text-nowrap'>" . $list["cat_stop_id"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["mesin"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["name1"] . "</td>"
+                              . "<td class='text-nowrap'>" . $list["action"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["start_time"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["end_time"] . "</td>"
                               . "<td class='text-nowrap'>" . abs($minutes) . "</td>"
