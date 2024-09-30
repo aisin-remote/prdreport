@@ -40,7 +40,7 @@ class Material {
       $sql .= " AND d.werks = '$werks' ";
     }
     if (!empty($lgort)) {
-      $sql .= " AND d.lgort = '$lgort' ";
+      $sql .= " AND a.lgort = '$lgort' ";
     }
     $sql .= " ORDER BY matnr ASC ";
     $stmt = $conn->prepare($sql);

@@ -127,7 +127,9 @@ and open the template in the editor.
                                       } else {
                                         $backno = "";
                                       }
-                                      echo "<option value='" . $grp["matnr"] . "'>" . $grp["matnr"] . " - " . $grp["name1"] . $backno . "</option>";
+                                      if ($grp["mtart"] == "RAW") {
+                                        echo "<option value='" . $grp["matnr"] . "'>" . $grp["matnr"] . " - " . $grp["name1"] . $backno . "</option>";
+                                      }
                                     }
                                   }
                                   ?>
@@ -180,7 +182,7 @@ and open the template in the editor.
                                 </select>
                               </div>
                             </div>
-                            <div class="form-group row">
+                            <!-- <div class="form-group row">
                               <label class="col-form-label col-lg-4 col-md-12 col-sm-12">Material</label>
                               <div class="col-lg-8 col-md-12 col-sm-12">
                                 <select name="matnr2" id="matnr2" class="form-control select2" data-live-search="true" required="required">
@@ -188,7 +190,9 @@ and open the template in the editor.
                                   <?php
                                   if (!empty($data["materials"])) {
                                     foreach ($data["materials"] as $grp) {
-                                      echo "<option value='" . $grp["matnr"] . "'>" . $grp["matnr"] . " - " . $grp["name1"] . "</option>";
+                                      if ($grp["mtart"] == "RAW") {
+                                        echo "<option value='" . $grp["matnr"] . "'>" . $grp["matnr"] . " - " . $grp["name1"] . "</option>";
+                                      }
                                     }
                                   }
                                   ?>
@@ -201,7 +205,7 @@ and open the template in the editor.
                               <div class="col-lg-6 col-md-5 col-sm-12">
                                 <input type="text" name="charg2" id="charg2" class="form-control" value="" required="required" readonly="readonly">
                               </div>
-                            </div>
+                            </div> -->
                           </div>
                         </div>
                       </div>
@@ -267,6 +271,9 @@ and open the template in the editor.
 
       $("#werks2").change(function () {
         updateLgort("lgort2", "werks2");
+      });
+      $("#matnr").change(function () {
+        $("#charg").val($("#matnr").val())
       });
 
       function updateLgort(lgort_id, werks_id) {

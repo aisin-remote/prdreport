@@ -141,7 +141,9 @@ and open the template in the editor.
                                   } else {
                                     $backno = "";
                                   }
-                                  echo "<option value='" . $grp["matnr"] . "'>" . $grp["matnr"] . " - " . $grp["name1"] . $backno . "</option>";
+                                  if ($grp["mtart"] == "FIN" && $grp["lgort"] == "ASAN") {
+                                    echo "<option value='" . $grp["matnr"] . "'>" . $grp["matnr"] . " - " . $grp["name1"] . $backno . "</option>";
+                                  }
                                 }
                               }
                               ?>
@@ -153,11 +155,13 @@ and open the template in the editor.
                           </td>
                           <td style="width: 400px!important;">
                             <select name="lgort[]" class="form-control lgort" required="required">
-                              <option value=''>Please Select S.Loc</option>
+                              <!-- <option value=''>Please Select S.Loc</option> -->
                               <?php
                               if (!empty($data["slocs"])) {
                                 foreach ($data["slocs"] as $grp) {
-                                  echo "<option value='" . $grp["lgort"] . "'>" . $grp["lgort"] . " - " . $grp["name1"] . "</option>";
+                                  if ($grp["lgort"] == "FINY") {
+                                    echo "<option value='" . $grp["lgort"] . "'>" . $grp["lgort"] . " - " . $grp["name1"] . "</option>";
+                                  }
                                 }
                               }
                               ?>
@@ -407,10 +411,11 @@ and open the template in the editor.
     });
 
     function updateLgort() {
-      $(".lgort").html("<option value=''>Please Select S.Loc</option>");
       $.getJSON("?action=api_wms_get_sloc", { werks: $("#werks").val() }, function (result) {
         $.each(result, function (i, field) {
-          $(".lgort").append("<option value='" + field.lgort + "'>" + field.lgort + " - " + field.name1 + "</option>");
+          if (field.lgort == "FINY") {
+            $(".lgort").html("<option value='" + field.lgort + "'>" + field.lgort + " - " + field.name1 + "</option>");
+          }
         });
       });
     }

@@ -187,6 +187,11 @@ and open the template in the editor.
                       <?php
                       if (!empty($data["mtarts"])) {
                         foreach ($data["mtarts"] as $grp) {
+                          if ($grp["mtart"] == "BYP") {
+                            $desc = " (NG)";
+                          } else {
+                            $desc = "";
+                          }
                           if ($grp["mtart"] == $type) {
                             echo "<option value='" . $grp["mtart"] . "' selected>" . $grp["mtart"] . " - " . $grp["name1"] . "</option>";
                           } else {
