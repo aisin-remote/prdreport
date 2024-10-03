@@ -142,7 +142,7 @@ and open the template in the editor.
     let dataChart = [];
     let sumTemuan = [];
     let sumFinish = [];
-    setInterval(updateDashboard, 5000);
+    setInterval(updateDashboard, 15000);
 
     $(document).ready(function () {
       updateDashboard();

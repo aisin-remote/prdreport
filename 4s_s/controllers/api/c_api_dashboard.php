@@ -12,17 +12,18 @@ if ($action == "api_dashboard_tag") {
         }
     }
 
-    $sql1 = "select (select count(a.docno) as temuan from tag.t_abnormal a where tag IN ('merah', 'biru') and plant = '$mach' and status IN ('R','P','F','C') and to_char(a.abnormal_dt, 'YYYY-MM') = to_char(x.abnormal_dt, 'YYYY-MM')), 
-    (select count(b.docno) as finish from tag.t_abnormal b where tag IN ('merah', 'biru') and plant = '$mach' and status = 'C' and to_char(b.abnormal_dt, 'YYYY-MM') = to_char(x.abnormal_dt, 'YYYY-MM')),
-    (select count(c.docno) as progress from tag.t_abnormal c where tag IN ('merah', 'biru') and plant = '$mach' and status IN ('P','F') and to_char(c.abnormal_dt, 'YYYY-MM') = to_char(x.abnormal_dt, 'YYYY-MM')),
-    (select count(d.docno) as delay from tag.t_abnormal d where tag IN ('merah', 'biru') and plant = '$mach' and current_timestamp > plan_dt and status IN ('P') and to_char(d.abnormal_dt, 'YYYY-MM') = to_char(x.abnormal_dt, 'YYYY-MM')),
-    (select count(a.docno) as tot_merah from tag.t_abnormal a where tag IN ('merah') and plant = '$mach' and status IN ('R','P','F','C') and to_char(a.abnormal_dt, 'YYYY-MM') = to_char(x.abnormal_dt, 'YYYY-MM')),
-	(select count(a.docno) as tot_biru from tag.t_abnormal a where tag IN ('biru') and plant = '$mach' and status IN ('R','P','F','C') and to_char(a.abnormal_dt, 'YYYY-MM') = to_char(x.abnormal_dt, 'YYYY-MM')),
-	(select count(a.docno) as tot_balance from tag.t_abnormal a where tag IN ('biru','merah') and plant = '$mach' and status IN ('R','P','F') and to_char(a.abnormal_dt, 'YYYY-MM') = to_char(x.abnormal_dt, 'YYYY-MM')),
+    $sql1 = "select 
+count(case when x.tag IN ('merah', 'biru') and x.plant = '$mach' and x.status IN ('R','P','F','C') then x.docno end) as temuan,
+count(case when x.tag IN ('merah', 'biru') and x.plant = '$mach' and x.status = 'C' then x.docno end) as finish,
+count(case when x.tag IN ('merah', 'biru') and x.plant = '$mach' and x.status IN ('P','F') then x.docno end) as progress,
+count(case when x.tag IN ('merah', 'biru') and x.plant = '$mach' and current_timestamp > x.plan_dt and x.status IN ('P') then x.docno end) as delay,
+count(case when x.tag = 'merah' and x.plant = '$mach' and x.status IN ('R','P','F','C') then x.docno end) as tot_merah,
+count(case when x.tag = 'biru' and x.plant = '$mach' and x.status IN ('R','P','F','C') then x.docno end) as tot_biru,
+count(case when x.tag IN ('biru','merah') and x.plant = '$mach' and x.status IN ('R','P','F') then x.docno end) as tot_balance,
     to_char(x.abnormal_dt, 'MM-YYYY') as date
     from tag.t_abnormal x
     where x.plant = '$mach' and to_char(x.abnormal_dt, 'YYYY') = to_char(current_timestamp, 'YYYY')
-    group by 1,2,3,4,5,6,7,8
+    group by to_char(x.abnormal_dt, 'MM-YYYY')
     order by date asc";
     $stmt1 = $conn->prepare($sql1);
     if ($stmt1->execute()) {
@@ -53,17 +54,18 @@ if ($action == "api_dashboard_tv") {
         }
     }
 
-    $sql1 = "select (select count(a.docno) as temuan from tag.t_abnormal a where tag IN ('merah', 'biru') and status IN ('R','P','F','C') and to_char(a.abnormal_dt, 'YYYY-MM') = to_char(x.abnormal_dt, 'YYYY-MM')), 
-    (select count(b.docno) as finish from tag.t_abnormal b where tag IN ('merah', 'biru') and status = 'C' and to_char(b.abnormal_dt, 'YYYY-MM') = to_char(x.abnormal_dt, 'YYYY-MM')),
-    (select count(c.docno) as progress from tag.t_abnormal c where tag IN ('merah', 'biru') and status IN ('P','F') and to_char(c.abnormal_dt, 'YYYY-MM') = to_char(x.abnormal_dt, 'YYYY-MM')),
-    (select count(d.docno) as delay from tag.t_abnormal d where tag IN ('merah', 'biru') and current_timestamp > plan_dt and status IN ('P') and to_char(d.abnormal_dt, 'YYYY-MM') = to_char(x.abnormal_dt, 'YYYY-MM')),
-    (select count(a.docno) as tot_merah from tag.t_abnormal a where tag IN ('merah') and status IN ('R','P','F','C') and to_char(a.abnormal_dt, 'YYYY-MM') = to_char(x.abnormal_dt, 'YYYY-MM')),
-	(select count(a.docno) as tot_biru from tag.t_abnormal a where tag IN ('biru') and status IN ('R','P','F','C') and to_char(a.abnormal_dt, 'YYYY-MM') = to_char(x.abnormal_dt, 'YYYY-MM')),
-	(select count(a.docno) as tot_balance from tag.t_abnormal a where tag IN ('biru','merah') and status IN ('R','P','F') and to_char(a.abnormal_dt, 'YYYY-MM') = to_char(x.abnormal_dt, 'YYYY-MM')),
+    $sql1 = "select 
+count(case when x.tag IN ('merah', 'biru') and x.plant = '$mach' and x.status IN ('R','P','F','C') then x.docno end) as temuan,
+count(case when x.tag IN ('merah', 'biru') and x.plant = '$mach' and x.status = 'C' then x.docno end) as finish,
+count(case when x.tag IN ('merah', 'biru') and x.plant = '$mach' and x.status IN ('P','F') then x.docno end) as progress,
+count(case when x.tag IN ('merah', 'biru') and x.plant = '$mach' and current_timestamp > x.plan_dt and x.status IN ('P') then x.docno end) as delay,
+count(case when x.tag = 'merah' and x.plant = '$mach' and x.status IN ('R','P','F','C') then x.docno end) as tot_merah,
+count(case when x.tag = 'biru' and x.plant = '$mach' and x.status IN ('R','P','F','C') then x.docno end) as tot_biru,
+count(case when x.tag IN ('biru','merah') and x.plant = '$mach' and x.status IN ('R','P','F') then x.docno end) as tot_balance,
     to_char(x.abnormal_dt, 'MM-YYYY') as date
     from tag.t_abnormal x
-    where plant = '$mach' and to_char(x.abnormal_dt, 'YYYY') = to_char(current_timestamp, 'YYYY')
-    group by 1,2,3,4,5,6,7,8
+    where x.plant = '$mach' and to_char(x.abnormal_dt, 'YYYY') = to_char(current_timestamp, 'YYYY')
+    group by to_char(x.abnormal_dt, 'MM-YYYY')
     order by date asc";
     $stmt1 = $conn->prepare($sql1);
     if ($stmt1->execute()) {
