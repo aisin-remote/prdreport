@@ -322,7 +322,7 @@ and open the template in the editor.
           data: {
             type: $("#type").val(),
             matkl: $("#matkl").val(),
-            werks: $("#werks").val(),
+            // werks: $("#werks").val(),
             lgort: $("#lgort").val()
           },
           dataType: "JSON",

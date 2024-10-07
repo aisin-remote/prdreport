@@ -27,10 +27,10 @@ if($action == "migo_tr") {
     }
     
     $mchb2 = [];
-    $mchb2["matnr"] = $_POST["matnr2"];
+    $mchb2["matnr"] = $_POST["matnr"];
     $mchb2["werks"] = $_POST["werks2"];
     $mchb2["lgort"] = $_POST["lgort2"];
-    $mchb2["charg"] = $_POST["charg2"];
+    $mchb2["charg"] = $_POST["charg"];
     $mchb2["clabs"] = $_POST["menge"];    
     $mchb2["cinsm"] = 0;
     $mchb2["chg_by"] = $_SESSION[LOGIN_SESSION];

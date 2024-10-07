@@ -125,6 +125,28 @@ class MaterialDocument {
     $conn = null;
     return $return;
   }
+  public function insertLot($param = array()) {
+    $return = [];
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "INSERT INTO wms.t_lot (lot,matnr,exp_dt,status) "
+            . "VALUES (:lot,:matnr,:exp_dt,:status)";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(":lot", $param["lot"], PDO::PARAM_STR);
+    $stmt->bindValue(":matnr", $param["matnr"], PDO::PARAM_STR);
+    $stmt->bindValue(":exp_dt", $param["exp_dt"], PDO::PARAM_STR);
+    $stmt->bindValue(":status", $param["status"], PDO::PARAM_STR);
+    if ($stmt->execute()) {
+      $return["status"] = true;
+    } else {
+      $error = $stmt->errorInfo();
+      $return["status"] = false;
+      $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      error_log($error[2]);
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
 
   public function rollBackMaterialDocument($mblnr, $mjahr) {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);

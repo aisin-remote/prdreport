@@ -175,7 +175,7 @@ and open the template in the editor.
                               </select>
                             </div>
                           </div>
-                          <div class="form-group row">
+                          <!-- <div class="form-group row">
                             <label class="col-form-label col-lg-4 col-md-12 col-sm-12">Material</label>
                             <div class="col-lg-8 col-md-12 col-sm-12">
                               <select name="matnr2" id="matnr2" class="form-control select2" required="required">
@@ -197,7 +197,7 @@ and open the template in the editor.
                               <input type="text" name="charg2" id="charg2" class="form-control" value=""
                                 required="required">
                             </div>
-                          </div>
+                          </div> -->
                         </div>
                       </div>
                     </div>

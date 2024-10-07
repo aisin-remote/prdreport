@@ -127,7 +127,7 @@ and open the template in the editor.
                                       } else {
                                         $backno = "";
                                       }
-                                      if ($grp["mtart"] == "RAW") {
+                                      if ($grp["mtart"] == "RAW" && $grp["lgort"] == "MSTR") {
                                         echo "<option value='" . $grp["matnr"] . "'>" . $grp["matnr"] . " - " . $grp["name1"] . $backno . "</option>";
                                       }
                                     }

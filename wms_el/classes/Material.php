@@ -28,7 +28,7 @@ class Material {
     $sql = "SELECT a.*, b.name1 as mat_type, c.name1 as mat_group FROM wms.m_mara a "
             . " LEFT JOIN wms.m_mtart b ON b.mtart = a.mtart "
             . " LEFT JOIN wms.m_matkl c ON c.matkl = a.matkl "
-            . " LEFT JOIN wms.t_mchb d ON d.matnr = a.matnr "
+            // . " LEFT JOIN wms.t_mchb d ON d.matnr = a.matnr "
             . "WHERE 1=1 ";
     if (!empty($type)) {
       $sql .= " and a.mtart = '$type' ";

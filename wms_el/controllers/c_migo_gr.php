@@ -163,6 +163,125 @@ if ($action == "migo_gr_po") {
       die();
     }
   }
+  if (isset($_GET['upload'])) {
+    require_once 'classes/PHPExcel.php';
+    require_once 'classes/PHPExcel/IOFactory.php';
+    $fileName = $_FILES["excel"]["tmp_name"];
+    try {
+      $objPHPExcel = PHPExcel_IOFactory::load($fileName);
+    } catch (Exception $e) {
+      header("Location: ?action=" . $action . "&error=" . $e->getMessage());
+      exit();
+    }
+    $activeSheetData = $objPHPExcel->getActiveSheet()->toArray(null, true, true, true);
+    $success = 0;
+    $fail = 0;
+    $processed = 0;
+    $i = 0;
+    // print("<pre>" . print_r($activeSheetData, true) . "</pre>");;
+    // die();
+    if (!empty($activeSheetData)) {
+      $header = array();
+      $detail = array();
+
+      foreach ($activeSheetData as $row) {
+        if (empty($row["D"])) {
+          break;
+        }
+        if ($i > 0) {
+          // Define the base date for Excel (1900-01-01) in PHP's format
+          $baseDate = new DateTime('1900-01-01');
+          $baseDate1 = new DateTime('1900-01-01');
+
+          // Adjust for Excel's date system (Excel considers 1900-01-01 as day 1)
+          $baseDate->modify('+' . (intval(trim($row["A"])) - 2) . ' days');
+          $baseDate1->modify('+' . (intval(trim($row["G"])) - 2) . ' days');
+
+          // Return the date in a readable format (Y-m-d or any other format)
+          $date = $baseDate->format('Y-m-d');
+          $date1 = $baseDate1->format('Y-m-d');
+          //check if exist
+
+          $mkpf = [];
+          $mblnr = $cMatDoc->generateID();
+          $mjahr = date("Y");
+          $mkpf["mblnr"] = $mblnr;
+          $mkpf["mjahr"] = $mjahr;
+          $mkpf["budat"] = $date;
+          $mkpf["crt_by"] = $_SESSION[LOGIN_SESSION];
+          $matnr = $row["C"];
+          $lgort = $row["D"];
+          $menge = $row["E"];
+          $ng = $row["ng"];
+          $werks = "JE10";
+          $ebeln = $row["B"];
+          if (empty($ebeln)) {
+            $ebeln = date("ymdHis");
+          }
+          $charg = $row["C"]; //$_POST["charg"];
+          //insert header
+          $save = $cMatDoc->insertHeader($mkpf);
+          if ($save["status"] == true) {
+            $mseg = [];
+            $mchb = [];
+            $batch_number = "";
+            $i = 0;
+            $mchb["matnr"] = $matnr;
+            $mchb["werks"] = $werks;
+            $mchb["lgort"] = $lgort;
+            $mchb["charg"] = $charg;
+            $mchb["clabs"] = $menge; //unrest stock
+            $mchb["cinsm"] = 0; //QA Stock
+            $mchb["chg_by"] = $_SESSION[LOGIN_SESSION];
+            $mchb["crt_by"] = $_SESSION[LOGIN_SESSION];
+            $add_stock = $cStock->addStock($mchb);
+            //setelah masukkan stok insert mseg
+            if ($add_stock["status"] == true) {
+              $mseg["mblnr"] = $mblnr;
+              $mseg["mjahr"] = $mjahr;
+              $mseg["mblpo"] = $i + 1;
+              $mseg["matnr"] = $mchb["matnr"];
+              $mseg["bwart"] = "101";
+              $mseg["shkzg"] = "C";
+              $mseg["menge"] = $mchb["clabs"];
+              $mseg["werks"] = $mchb["werks"];
+              $mseg["lgort"] = $mchb["lgort"];
+              $mseg["charg"] = $mchb["charg"];
+              $mseg["ebeln"] = $ebeln;
+              $mseg["aufnr"] = "";
+              $insert_mseg = $cMatDoc->insertItem($mseg);
+              if ($insert_mseg["status"] == true) {
+                $param["lot"] = $row["F"];
+                $param["matnr"] = $row["C"];
+                $param["exp_dt"] = $date1;
+                $param["status"] = "N";
+                $lot = $cMatDoc->insertLot($param);
+                $success += 1;
+              } else {
+                $cMatDoc->rollBackMaterialDocument($mblnr, $mjahr);
+                $cStock->reduceStock($mchb);
+                $fail += 1;
+              }
+            } else {
+              $fail += 1;
+            }
+          } else {
+            $fail += 1;
+          }
+
+          // if ($save["status"] == true) {
+          //   $success += 1;
+          // } else {
+          //   $fail += 1;
+          // }
+          $processed++;
+        }
+        $i++;
+      }
+    }
+    $message = "Upload Complete [$success] data success, [$fail] data failed, [$processed] data processed";
+    header("Location: ?action=" . $action . "&success=$message");
+  }
 
   $data["plants"] = $cPlant->getList();
   $data["materials"] = $cMara->getList();
