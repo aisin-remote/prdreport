@@ -1,56 +1,57 @@
 <?php
+
 if ($action == "api_dashboard_prd") {
   $today = date("Y-m-d");
   //$today = "2023-01-26";
   $jam_now = intval(date("H"));
-  if($jam_now >= 0 && $jam_now <= 6) {
-    $today = date("Y-m-d",strtotime($today." -1 days"));
+  if ($jam_now >= 0 && $jam_now <= 6) {
+    $today = date("Y-m-d", strtotime($today . " -1 days"));
   }
   $min_now = intval(date("i"));
-  /*if($min_now > 0) {
-  $jam_now += 1;
-  }*/
+  /* if($min_now > 0) {
+    $jam_now += 1;
+    } */
   // $jam_end = str_pad($jam_now, 2, "0", STR_PAD_LEFT);
   $jam_end = date("H", strtotime('-1 hours'));
   //$jam_end = "16";
   $message = [];
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-  /*$query = "select a.line_id, b.name1 as line_name, c.gstat, CONCAT(c.group_id,' ',c.model_id,' ',c.dies_no) as dies_name, a.cctime, a.pln_qty, a.prd_time, coalesce(a.prd_qty,0) as prd_qty, 
-            (select coalesce(sum(ng_qty),0) as ril_qty from t_prd_daily_ng 
-            WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL'), 
-            (select coalesce(sum(ng_qty),0) as rol_qty from t_prd_daily_ng 
-            WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'ROL') 
-            from t_prd_daily_i a 
-            inner join m_prd_line b ON b.line_id = a.line_id  
-            left join m_dm_dies_asset c on c.dies_id = a.dies_id::int
-            LEFT JOIN ( 
-              SELECT line_id, line_ty 
-              FROM m_prd_line 
-              WHERE line_ty = 'DM' 
-            ) g ON a.line_id = g.line_id 
-            where a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' AND a.stats = 'A' AND a.line_id = g.line_id ";
-  //$query .= "and a.stats = 'A' ";
-  $query .= "ORDER BY line_name ASC";*/
-  $query = "select t.line_id, t.line_name, t.type, t.gstat, string_agg(t.dies_name,' - ') as dies_name, 
-            avg(t.cctime) as cctime,  
-            sum(pln_qty) as pln_qty, sum(prd_qty) as prd_qty, sum(prd_time) as prd_time, sum(ril_qty) as ril_qty, sum(rol_qty) as rol_qty 
-            from (select a.line_id, a.name1 as line_name, a.line_ty as type, 
-            coalesce(i.dies_id,'-') as dies_id, coalesce(CONCAT(c.group_id,' ',c.model_id,' ',c.dies_no),'-') as dies_name, c.gstat, 
-            coalesce(i.cctime,0) as cctime, coalesce(i.pln_qty,0) as pln_qty, 
-            coalesce(i.prd_time,0) as prd_time, coalesce(i.prd_qty,0) as prd_qty, 
-            (select coalesce(sum(ng_qty),0) as ril_qty from t_prd_daily_ng 
-            WHERE line_id = a.line_id and prd_dt = i.prd_dt and shift = i.shift and prd_seq = i.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL'), 
-            (select coalesce(sum(ng_qty),0) as rol_qty from t_prd_daily_ng 
-            WHERE line_id = a.line_id and prd_dt = i.prd_dt and shift = i.shift and prd_seq = i.prd_seq and SUBSTRING(ng_type,1,3) = 'ROL') 
-            from m_prd_line a 
-            LEFT JOIN t_prd_daily_i i 
-            ON i.line_id = a.line_id 
-            AND i.prd_dt = '$today' 
-            AND TO_CHAR(TO_TIMESTAMP(i.prd_dt||' '||i.time_start,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' 
-            AND i.stats = 'A' 
-            left join m_dm_dies_asset c on c.dies_id = i.dies_id::int 
-            where a.line_ty = 'DM' 
-            ORDER BY line_id asc) t 
+  /* $query = "select a.line_id, b.name1 as line_name, c.gstat, CONCAT(c.group_id,' ',c.model_id,' ',c.dies_no) as dies_name, a.cctime, a.pln_qty, a.prd_time, coalesce(a.prd_qty,0) as prd_qty,
+    (select coalesce(sum(ng_qty),0) as ril_qty from t_prd_daily_ng
+    WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL'),
+    (select coalesce(sum(ng_qty),0) as rol_qty from t_prd_daily_ng
+    WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'ROL')
+    from t_prd_daily_i a
+    inner join m_prd_line b ON b.line_id = a.line_id
+    left join m_dm_dies_asset c on c.dies_id = a.dies_id::int
+    LEFT JOIN (
+    SELECT line_id, line_ty
+    FROM m_prd_line
+    WHERE line_ty = 'DM'
+    ) g ON a.line_id = g.line_id
+    where a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' AND a.stats = 'A' AND a.line_id = g.line_id ";
+    //$query .= "and a.stats = 'A' ";
+    $query .= "ORDER BY line_name ASC"; */
+  $query = "select t.line_id, t.line_name, t.type, t.gstat, string_agg(t.dies_name,' - ') as dies_name,
+            avg(t.cctime) as cctime,
+            sum(pln_qty) as pln_qty, sum(prd_qty) as prd_qty, sum(prd_time) as prd_time, sum(ril_qty) as ril_qty, sum(rol_qty) as rol_qty
+            from (select a.line_id, a.name1 as line_name, a.line_ty as type,
+            coalesce(i.dies_id,'-') as dies_id, coalesce(CONCAT(c.group_id,' ',c.model_id,' ',c.dies_no),'-') as dies_name, c.gstat,
+            coalesce(i.cctime,0) as cctime, coalesce(i.pln_qty,0) as pln_qty,
+            coalesce(i.prd_time,0) as prd_time, coalesce(i.prd_qty,0) as prd_qty,
+            (select coalesce(sum(ng_qty),0) as ril_qty from t_prd_daily_ng
+            WHERE line_id = a.line_id and prd_dt = i.prd_dt and shift = i.shift and prd_seq = i.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL'),
+            (select coalesce(sum(ng_qty),0) as rol_qty from t_prd_daily_ng
+            WHERE line_id = a.line_id and prd_dt = i.prd_dt and shift = i.shift and prd_seq = i.prd_seq and SUBSTRING(ng_type,1,3) = 'ROL')
+            from m_prd_line a
+            LEFT JOIN t_prd_daily_i i
+            ON i.line_id = a.line_id
+            AND i.prd_dt = '$today'
+            AND TO_CHAR(TO_TIMESTAMP(i.prd_dt||' '||i.time_start,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end'
+            --AND i.stats = 'A'
+            left join m_dm_dies_asset c on c.dies_id = i.dies_id::int
+            where a.line_ty = 'DM'
+            ORDER BY line_id asc) t
             group by 1,2,3,4";
   $stmt = $conn->prepare($query);
   $return = [];
@@ -63,18 +64,18 @@ if ($action == "api_dashboard_prd") {
     $i = 0;
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
       $row["eff"] = 0;
-      $data_ril[$i] = 0; 
+      $data_ril[$i] = 0;
       $data_rol[$i] = 0;
-      if($row["prd_time"] != 0) {
+      if ($row["prd_time"] != 0) {
         $row["eff"] = round((($row["prd_qty"] * $row["cctime"] / 60) / $row["prd_time"]) * 100, 2);
         $data_ril[$i] = round((($row["ril_qty"] * $row["cctime"] / 60) / $row["prd_time"]) * 100, 2);
         $data_rol[$i] = round((($row["rol_qty"] * $row["cctime"] / 60) / $row["prd_time"]) * 100, 2);
-      }        
-      $data_per_jam[] = $row;          
-      
+      }
+      $data_per_jam[] = $row;
+
       $data_line_name[$i]["line"] = $row["line_name"];
       $data_line_name[$i]["dies"] = $row["dies_name"];
-      if(empty(trim($data_line_name[$i]["dies"]))) {
+      if (empty(trim($data_line_name[$i]["dies"]))) {
         $data_line_name[$i]["dies"] = "-";
       }
       if ($row["gstat"] == 'P') {
@@ -127,24 +128,27 @@ if ($action == "api_dashboard_prd") {
     $today = date(strtotime($today . "- 1 days"), "Y-m-d");
   }
 
-  $query_sum = "select line_id, line_name, avg(cctime) as cctime, sum(pln_qty) as pln_qty, sum(prd_time) as prd_time, sum(prd_qty) as prd_qty, sum(ril_qty) as ril_qty, sum(rol_qty) as rol_qty, sum(per_jam) as per_jam from ( 
-    select a.line_id, b.name1 as line_name, a.cctime, a.pln_qty, a.prd_time, coalesce(a.prd_qty,0) as prd_qty, 
-    (select coalesce(sum(ng_qty),0) from t_prd_daily_ng 
-    WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift 
-     and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL') as ril_qty, 
-    (select coalesce(sum(ng_qty),0) from t_prd_daily_ng 
-    WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift 
-     and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'ROL') as rol_qty, 
-    60 as per_jam 
-    from t_prd_daily_i a 
-    inner join m_prd_line b ON b.line_id = a.line_id 
-	  INNER JOIN m_param p ON p.pid = 'SHIFT' AND a.shift = p.seq 
-    LEFT JOIN ( 
-      SELECT line_id, line_ty 
-      FROM m_prd_line 
-      WHERE line_ty = 'DM' 
-    ) g ON a.line_id = g.line_id 
-    where a.prd_dt = '$today' and p.pval4 = '$shift' and a.stats = 'A' AND a.line_id = g.line_id ) t 
+  $query_sum = "select line_id, line_name, avg(cctime) as cctime, sum(pln_qty) as pln_qty, sum(prd_time) as prd_time, sum(prd_qty) as prd_qty, sum(ril_qty) as ril_qty, sum(rol_qty) as rol_qty, sum(per_jam) as per_jam from (
+    select a.line_id, b.name1 as line_name, a.cctime, a.pln_qty, a.prd_time, coalesce(a.prd_qty,0) as prd_qty,
+    (select coalesce(sum(ng_qty),0) from t_prd_daily_ng
+    WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift
+     and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL') as ril_qty,
+    (select coalesce(sum(ng_qty),0) from t_prd_daily_ng
+    WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift
+     and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'ROL') as rol_qty,
+    60 as per_jam
+    from t_prd_daily_i a
+    inner join m_prd_line b ON b.line_id = a.line_id
+	  INNER JOIN m_param p ON p.pid = 'SHIFT' AND a.shift = p.seq
+    LEFT JOIN (
+      SELECT line_id, line_ty
+      FROM m_prd_line
+      WHERE line_ty = 'DM'
+    ) g ON a.line_id = g.line_id
+    where a.prd_dt = '$today' "
+          . "and p.pval4 = '$shift'
+            --and a.stats = 'A'
+            AND a.line_id = g.line_id ) t
     group by 1,2 order by 1 asc";
 
   $stmt = $conn->prepare($query_sum);
@@ -184,13 +188,13 @@ if ($action == "api_dashboard_prd") {
 if ($action == "api_dashboard_prd_single") {
   $line_id = $_REQUEST["line_id"];
   $today = date("Y-m-d");
-  /*$today = "2023-01-25";*/
+  /* $today = "2023-01-25"; */
   $jam_now = intval(date("H"));
   $min_now = intval(date("i"));
   $line_name = "???";
-  /*if($min_now > 0) {
-  $jam_now += 1;
-  }*/
+  /* if($min_now > 0) {
+    $jam_now += 1;
+    } */
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   $query = "SELECT name1 FROM m_prd_line WHERE line_id = '$line_id'";
   $stmt = $conn->prepare($query);
@@ -202,27 +206,28 @@ if ($action == "api_dashboard_prd_single") {
 
   // $jam_end = str_pad($jam_now, 2, "0", STR_PAD_LEFT);
   $jam_end = date("H", strtotime('-1 hours'));
-  /*$jam_end = "18";*/
-  $query = "select a.line_id, b.name1 as line_name, a.cctime, a.pln_qty, a.prd_time, coalesce(a.prd_qty,0) as prd_qty, 
-            (select coalesce(sum(ng_qty),0) as ril_qty from t_prd_daily_ng 
-            WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL'), 
-            (select coalesce(sum(ng_qty),0) as rol_qty from t_prd_daily_ng 
+  /* $jam_end = "18"; */
+  $query = "select a.line_id, b.name1 as line_name, a.cctime, a.pln_qty, a.prd_time, coalesce(a.prd_qty,0) as prd_qty,
+            (select coalesce(sum(ng_qty),0) as ril_qty from t_prd_daily_ng
+            WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL'),
+            (select coalesce(sum(ng_qty),0) as rol_qty from t_prd_daily_ng
             WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'ROL'),
             (select sum(b.stop_time)
             from t_prd_daily_i a
             inner join t_prd_daily_stop b on b.line_id = a.line_id and b.prd_dt = a.prd_dt and b.shift = a.shift and b.prd_seq = a.prd_seq
             inner join m_prd_stop_reason_action c on c.srna_id = b.stop_id and c.type3 = 'MESIN'
-            where a.line_id = '$line_id' AND a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' 
-            AND a.stats = 'A' and app_id = '".APP."') as stop_mesin,
+            where a.line_id = '$line_id' AND a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end'
+            AND a.stats = 'A' and app_id = '" . APP . "') as stop_mesin,
             (select sum(b.stop_time)
             from t_prd_daily_i a
             inner join t_prd_daily_stop b on b.line_id = a.line_id and b.prd_dt = a.prd_dt and b.shift = a.shift and b.prd_seq = a.prd_seq
             inner join m_prd_stop_reason_action c on c.srna_id = b.stop_id and c.type3 = 'DIES'
-            where a.line_id = '$line_id' AND a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' 
-            AND a.stats = 'A' and app_id = '".APP."') as stop_dies
-            from t_prd_daily_i a 
+            where a.line_id = '$line_id' AND a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end'
+            AND a.stats = 'A' and app_id = '" . APP . "') as stop_dies
+            from t_prd_daily_i a
             inner join m_prd_line b ON b.line_id = a.line_id AND b.line_ty = 'DM'
-            where a.line_id = '$line_id' AND a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' AND a.stats = 'A' ";
+            where a.line_id = '$line_id' AND a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' "
+          . "--AND a.stats = 'A' ";
   // echo $query;
   // die();
   $stmt = $conn->prepare($query);
@@ -300,33 +305,34 @@ if ($action == "dashboard_line") {
   //$today = "2023-01-25";
   $jam_now = intval(date("H"));
   $min_now = intval(date("i"));
-  /*if($min_now > 0) {
-  $jam_now += 1;
-  }*/
+  /* if($min_now > 0) {
+    $jam_now += 1;
+    } */
 
   // $jam_end = str_pad($jam_now, 2, "0", STR_PAD_LEFT);
   $jam_end = date("H", strtotime('-1 hours'));
   //$jam_end = "18";
-  $query = "select a.line_id, b.name1 as line_name, a.cctime, a.pln_qty, a.prd_time, coalesce(a.prd_qty,0) as prd_qty, 
-            (select coalesce(sum(ng_qty),0) as ril_qty from t_prd_daily_ng 
-            WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL'), 
-            (select coalesce(sum(ng_qty),0) as rol_qty from t_prd_daily_ng 
+  $query = "select a.line_id, b.name1 as line_name, a.cctime, a.pln_qty, a.prd_time, coalesce(a.prd_qty,0) as prd_qty,
+            (select coalesce(sum(ng_qty),0) as ril_qty from t_prd_daily_ng
+            WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'RIL'),
+            (select coalesce(sum(ng_qty),0) as rol_qty from t_prd_daily_ng
             WHERE line_id = a.line_id and prd_dt = a.prd_dt and shift = a.shift and prd_seq = a.prd_seq and SUBSTRING(ng_type,1,3) = 'ROL'),
             (select sum(b.stop_time)
             from t_prd_daily_i a
             inner join t_prd_daily_stop b on b.line_id = a.line_id and b.prd_dt = a.prd_dt and b.shift = a.shift and b.prd_seq = a.prd_seq
             inner join m_prd_stop_reason_action c on c.srna_id = b.stop_id and c.type3 = 'MESIN'
-            where a.line_id = '$line_id' AND a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' 
-            AND a.stats = 'A' and app_id = '".APP."') as stop_mesin,
+            where a.line_id = '$line_id' AND a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end'
+            AND a.stats = 'A' and app_id = '" . APP . "') as stop_mesin,
             (select sum(b.stop_time)
             from t_prd_daily_i a
             inner join t_prd_daily_stop b on b.line_id = a.line_id and b.prd_dt = a.prd_dt and b.shift = a.shift and b.prd_seq = a.prd_seq
             inner join m_prd_stop_reason_action c on c.srna_id = b.stop_id and c.type3 = 'DIES'
-            where a.line_id = '$line_id' AND a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' 
-            AND a.stats = 'A' and app_id = '".APP."') as stop_dies
-            from t_prd_daily_i a 
+            where a.line_id = '$line_id' AND a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end'
+            AND a.stats = 'A' and app_id = '" . APP . "') as stop_dies
+            from t_prd_daily_i a
             inner join m_prd_line b ON b.line_id = a.line_id AND b.line_ty = 'DM'
-            where a.line_id = '$line_id' AND a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' AND a.stats = 'A'";
+            where a.line_id = '$line_id' AND a.prd_dt = '$today' and TO_CHAR(TO_TIMESTAMP(a.prd_dt||' '||a.time_end,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' "
+          . "--AND a.stats = 'A'";
   $stmt = $conn->prepare($query);
   $pln_qty = 0;
   $prd_qty = 0;
