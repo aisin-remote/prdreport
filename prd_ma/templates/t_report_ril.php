@@ -159,8 +159,8 @@ and open the template in the editor.
             </div>
             <div class="row my-2">
               <div class="col-4"><label class="col-form-label">Line</label></div>
-              <div class="col"><select name="line_id" id="line_id" class="form-control select2" style="width: 300px">
-                  <option value="" selected>Pilih Line</option>
+              <div class="col"><select name="line_id[]" id="line_id" class="form-control select2" multiple="" style="width: 300px">
+                  <option value="">Pilih Line</option>
                   <?php
                   foreach ($line as $group) {
                     ?>

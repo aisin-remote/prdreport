@@ -2,7 +2,7 @@
 
 if ($action == "content_stop_per_shift") {
   $template["group"] = "Master Data";
-  $template["menu"] = "Content Stop per Shift";
+  $template["menu"] = "Content Stop per Shift MA";
   $data["list"];
   $class = new ContentStopShift();
   if (isset($_GET["id"])) {
@@ -30,6 +30,7 @@ if ($action == "content_stop_per_shift") {
       $diff_in_minutes = ($end->getTimestamp() - $start->getTimestamp()) / 60;
       $param["stop_time"] = $diff_in_minutes;
       $param["id"] = $id;
+      $param["mach"] = "MA";
       $save = array();
       if ($id == "0") {
         // var_dump($param);
@@ -53,12 +54,12 @@ if ($action == "content_stop_per_shift") {
       // $device_types = $class->getDeviceType();
 
       $shift_list = $class->getListShift();
-      $srna_list = $class->getSrna();
+      $srna_list = $class->getSrna("MA");
 
       require(TEMPLATE_PATH . "/t_content_stop_shift_edit.php");
     }
   } else {
-    $data["list"] = $class->getList();
+    $data["list"] = $class->getList("MA");
     require(TEMPLATE_PATH . "/t_content_stop_shift.php");
   }
 }

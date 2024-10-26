@@ -207,19 +207,27 @@ and open the template in the editor.
                                         <table class="table table-striped table-borderless table-responsive table-sm">
                                             <thead>
                                                 <tr style="background-color: #F0F0F0;">
-                                                    <th class="pl-4 text-dark text-right align-middle" colspan="14">ROL
+                                                    <th class="pl-4 text-dark align-middle text-center" rowspan="2">Model</th>
+                                                    <th class="pl-4 text-dark align-middle text-center" rowspan="2">Dies</th>
+                                                    <th class="pl-4 text-dark align-middle text-center" rowspan="2">Waktu Kerja/Shift</th>
+                                                    <th class="pl-4 text-dark align-middle text-center" rowspan="2">Loss Time Terplanning</th>
+                                                    <th class="pl-4 text-dark align-middle text-center" rowspan="2">Nett Operasi</th>
+                                                    <th class="pl-4 text-dark align-middle text-center" rowspan="2">Losstime</th>
+                                                    <th class="pl-4 text-dark align-middle text-center" rowspan="2">Qty Produksi</th>
+                                                    <th class="pl-4 text-dark align-middle text-center" rowspan="2">Qty Lastman</th>
+                                                    <th class="pl-4 text-dark align-middle text-center" rowspan="2">RIL</th>
+                                                    <th class="pl-4 text-dark text-center align-middle" colspan="12">ROL
                                                     </th>
+                                                    <th class="pl-4 text-dark align-middle text-center" rowspan="2">WIP</th>
+                                                    <th class="pl-4 text-dark align-middle text-center" rowspan="2">Efficiency</th>
+                                                    <th class="pl-4 text-dark align-middle text-center" rowspan="2">Losstime</th>
+                                                    <th class="pl-4 text-dark align-middle text-center" rowspan="2">RIL</th>
+                                                    <th class="pl-4 text-dark align-middle text-center" rowspan="2">ROL</th>
+                                                    <th class="pl-4 text-dark align-middle text-center" rowspan="2">WIP (%)</th>
+                                                    <th class="pl-4 text-dark align-middle text-center" rowspan="2">Total</th>
                                                 </tr>
                                                 <tr style="background-color: #F0F0F0;">
-                                                    <th class="pl-4 text-dark align-middle">Model</th>
-                                                    <th class="pl-4 text-dark align-middle">Dies</th>
-                                                    <th class="pl-4 text-dark align-middle">Waktu Kerja/Shift</th>
-                                                    <th class="pl-4 text-dark align-middle">Loss Time Terplanning</th>
-                                                    <th class="pl-4 text-dark align-middle">Nett Operasi</th>
-                                                    <th class="pl-4 text-dark align-middle">Losstime</th>
-                                                    <th class="pl-4 text-dark align-middle">Qty Produksi</th>
-                                                    <th class="pl-4 text-dark align-middle">Qty Lastman</th>
-                                                    <th class="pl-4 text-dark align-middle text-center">RIL</th>
+                                                    
                                                     <th class="pl-4 text-dark align-middle text-center">POROSITY</th>
                                                     <th class="pl-4 text-dark align-middle text-center">PEELING</th>
                                                     <th class="pl-4 text-dark align-middle text-center">KUROKAWA</th>
@@ -232,21 +240,17 @@ and open the template in the editor.
                                                     <th class="pl-4 text-dark align-middle text-center">BURRYSASI</th>
                                                     <th class="pl-4 text-dark align-middle text-center">TRIAL</th>
                                                     <th class="pl-4 text-dark align-middle text-center">DLL</th>
-                                                    <th class="pl-4 text-dark align-middle">WIP</th>
-                                                    <th class="pl-4 text-dark align-middle">Efficiency</th>
-                                                    <th class="pl-4 text-dark align-middle">Losstime</th>
-                                                    <th class="pl-4 text-dark align-middle">RIL</th>
-                                                    <th class="pl-4 text-dark align-middle">ROL</th>
-                                                    <th class="pl-4 text-dark align-middle">WIP (%)</th>
-                                                    <th class="pl-4 text-dark align-middle">Total</th>
+                                                    <th class="pl-4 text-dark align-middle text-center">Total</th>
+                                                    
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 <?php
                                                 if (!empty($data2["list"])) {
                                                     foreach ($data2["list"] as $list) {
+                                                        $total_rol = $list["ng_rol1"] + $list["ng_rol2"] + $list["ng_rol3"] + $list["ng_rol4"] + $list["ng_rol5"] + $list["ng_rol6"] + $list["ng_rol7"] + $list["ng_rol8"] + $list["ng_rol9"] + $list["ng_rol10"] + $list["ng_rol11"];
                                                         echo "<tr>"
-                                                            . "<td class='pl-4 align-middle text-center'>" . $list["group_id"] . " " . $list["model_id"] . "</td>"
+                                                            . "<td class='pl-4 align-middle text-center text-nowrap'>" . $list["group_id"] . " " . $list["model_id"] . "</td>"
                                                             . "<td class='pl-4 align-middle text-center'>" . $list["dies_no"] . "</td>"
                                                             . "<td class='pl-4 align-middle text-center'>" . $list["waktu_shift"] . "</td>"
                                                             . "<td class='pl-4 align-middle text-center'>" . $list["loss_time_p"] . "</td>"
@@ -266,6 +270,7 @@ and open the template in the editor.
                                                             . "<td class='pl-4 align-middle text-center'>" . $list["ng_rol9"] . "</td>"
                                                             . "<td class='pl-4 align-middle text-center'>" . $list["ng_rol10"] . "</td>"
                                                             . "<td class='pl-4 align-middle text-center'>" . $list["ng_rol11"] . "</td>"
+                                                            . "<td class='pl-4 align-middle text-center'>" . $total_rol . "</td>"
                                                             . "<td class='pl-4 align-middle text-center'>" . $list["wip"] . "</td>"
                                                             . "<td class='pl-4 align-middle text-center'>" . $list["eff"] . "%</td>"
                                                             . "<td class='pl-4 align-middle text-center'>" . $list["loss%"] . "%</td>"

@@ -16,13 +16,24 @@ if ($action == "api_insert_daily_stop") {
   }
   $save = array();
   //recalculate stop_time agar jika ada salah parameter dari post js bisa dibetulkan di sini
-  $start_time = strtotime($param["prd_dt"] . " " . $param["start_time"] . ":00");
-  $end_time = strtotime($param["prd_dt"] . " " . $param["end_time"] . ":00");
+  $start_time = strtotime($param["prd_dt"] . " " . $param["start_time"]);
+  $end_time = strtotime($param["prd_dt"] . " " . $param["end_time"]);
   if ($param["end_time"] == "00:00") {
-    $end_time = strtotime($param["prd_dt"] . " " . $param["end_time"] . ":00" . " +1 day");
+    $end_time = strtotime($param["prd_dt"] . " " . $param["end_time"] . " +1 day");
   }
-  $menit = round(abs($end_time - $start_time) / 60, 2);
-  $param["stop_time"] = $menit;
+  $diffs = abs($end_time - $start_time);
+  $totalSecond = round($diffs / 1000);
+  $menit = round($totalSecond / 60);
+  $detik = $totalSecond % 60;
+  // $param["stop_time"] = $menit . "." . $detik;
+  // $param["diffs"] = $diffs;
+  // $param["totalSecond"] = $totalSecond;
+  // $param["menit"] = $menit;
+  // $param["detik"] = $detik;
+  // echo "<pre>";
+  // print_r($param);
+  // echo "</pre>";
+  // die();
   //end of recalculate stop_time
   if (!empty($param["line_id"])) {
     //cek dulu tipe stop apakah planned atau unplanned,

@@ -80,7 +80,7 @@ class Reporting
             $sql .= " AND a.shift = '$shift' ";
         }
         if (!empty($line_id)) {
-            $sql .= " AND a.line_id = '$line_id' ";
+            $sql .= " AND a.line_id IN ('".implode("','",$line_id)."') ";
         }
         if (!empty($ldid)) {
             $sql .= " AND a.ldid = '$ldid' ";
@@ -437,7 +437,7 @@ class Reporting
         return $return;
     }
 
-    public function getReportDetail($date_from = "*", $date_to = "*", $shift = "*", $line_id = "*", $group = "*", $model = "*", $dies_no = "*")
+    public function getReportDetail($date_from = "*", $date_to = "*", $shift = "*", $line_id = null, $group = "*", $model = "*", $dies_no = "*")
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -475,7 +475,7 @@ class Reporting
             $sql .= " AND a.shift = '$shift' ";
         }
         if ($line_id != "*") {
-            $sql .= " AND a.line_id = '$line_id' ";
+            $sql .= " AND a.line_id IN ('".implode("','",$line_id)."') ";
         }
         if ($group != "*") {
             $sql .= " AND c.group_id = '$group' ";
@@ -548,7 +548,7 @@ class Reporting
         return $return;
     }
 
-    public function getReportStop($date_from = "*", $date_to = "*", $shift = "*", $line_id = "*", $group = "*", $model = "*", $dies_no = "*")
+    public function getReportStop($date_from = "*", $date_to = "*", $shift = "*", $line_id = null, $group = "*", $model = "*", $dies_no = "*")
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -578,7 +578,7 @@ class Reporting
             $sql .= " AND a.shift = '$shift' ";
         }
         if ($line_id != "*") {
-            $sql .= " AND a.line_id = '$line_id' ";
+            $sql .= " AND a.line_id IN ('".implode("','",$line_id)."') ";
         }
         if ($group != "*") {
             $sql .= " AND d.group_id = '$group' ";
@@ -631,7 +631,7 @@ class Reporting
         return $return;
     }
 
-    public function getReportRIL($date_from = "*", $date_to = "*", $shift = "*", $line_id = "*", $group = "*", $model = "*", $dies_no = "*")
+    public function getReportRIL($date_from = "*", $date_to = "*", $shift = "*", $line_id = null, $group = "*", $model = "*", $dies_no = "*")
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -666,7 +666,7 @@ class Reporting
             $sql .= " AND a.shift = '$shift' ";
         }
         if ($line_id != "*") {
-            $sql .= " AND a.line_id = '$line_id' ";
+            $sql .= " AND a.line_id IN ('".implode("','",$line_id)."') ";
         }
         if ($group != "*") {
             $sql .= " AND d.group_id = '$group' ";
@@ -1049,7 +1049,7 @@ class Reporting
         $conn = null;
         return $return;
     }
-    public function getReportROLDtl($date_from = "*", $date_to = "*", $shift = "*", $line_id = "*", $group = "*", $model = "*", $dies_no = "*")
+    public function getReportROLDtl($date_from = "*", $date_to = "*", $shift = "*", $line_id = null, $group = "*", $model = "*", $dies_no = "*")
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -1072,7 +1072,7 @@ class Reporting
             $sql .= " AND a.shift = '$shift' ";
         }
         if ($line_id != "*") {
-            $sql .= " AND a.line_id = '$line_id' ";
+            $sql .= " AND a.line_id IN ('".implode("','",$line_id)."') ";
         }
         if ($group != "*") {
             $sql .= " AND d.group_id = '$group' ";

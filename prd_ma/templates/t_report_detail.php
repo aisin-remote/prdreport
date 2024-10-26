@@ -137,7 +137,7 @@ and open the template in the editor.
       <?php include 'common/t_footer.php'; ?>
     </div>
   </div>
-  <div class="modal fade" id="modal_filter" data-backdrop="static" data-keyboard="false" tabindex="-1"
+  <div class="modal fade" id="modal_filter" data-backdrop="static" data-keyboard="false"
     aria-labelledby="modal_filter_label" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <form method="get" action="#">
@@ -180,8 +180,8 @@ and open the template in the editor.
             </div>
             <div class="row my-2">
               <div class="col-4"><label class="col-form-label">Line</label></div>
-              <div class="col"><select name="line_id" id="line_id" class="form-control select2" style="width: 300px">
-                  <option value="" selected>Pilih Line</option>
+              <div class="col"><select name="line_id[]" id="line_id" class="form-control select2" multiple="" style="width: 300px">
+                  <option value="">Pilih Line</option>
                   <?php
                   foreach ($line as $group) {
                     ?>

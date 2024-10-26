@@ -187,6 +187,31 @@ if ($action == "daily_production") {
         $spreadsheet->getActiveSheet()->setCellValue('AL' . (12 + $key), $ril["ng_rol11"]);
         $j++;
       }
+      $spreadsheet->getActiveSheet()->setCellValue('N' . ($j + 12), "Total");
+      $spreadsheet->getActiveSheet()->setCellValue('O' . ($j + 12), array_sum(array_column($ngril, "ng_ril1")));
+      $spreadsheet->getActiveSheet()->setCellValue('P' . ($j + 12), array_sum(array_column($ngril, "ng_ril2")));
+      $spreadsheet->getActiveSheet()->setCellValue('Q' . ($j + 12), array_sum(array_column($ngril, "ng_ril3")));
+      $spreadsheet->getActiveSheet()->setCellValue('R' . ($j + 12), array_sum(array_column($ngril, "ng_ril4")));
+      $spreadsheet->getActiveSheet()->setCellValue('S' . ($j + 12), array_sum(array_column($ngril, "ng_ril5")));
+      $spreadsheet->getActiveSheet()->setCellValue('T' . ($j + 12), array_sum(array_column($ngril, "ng_ril6")));
+      $spreadsheet->getActiveSheet()->setCellValue('U' . ($j + 12), array_sum(array_column($ngril, "ng_ril7")));
+      $spreadsheet->getActiveSheet()->setCellValue('V' . ($j + 12), array_sum(array_column($ngril, "ng_ril8")));
+      $spreadsheet->getActiveSheet()->setCellValue('W' . ($j + 12), array_sum(array_column($ngril, "ng_ril9")));
+      $spreadsheet->getActiveSheet()->setCellValue('X' . ($j + 12), array_sum(array_column($ngril, "ng_ril10")));
+      $spreadsheet->getActiveSheet()->setCellValue('Y' . ($j + 12), array_sum(array_column($ngril, "ng_ril11")));
+
+      $spreadsheet->getActiveSheet()->setCellValue('AA' . (12 + $j), "Total");
+      $spreadsheet->getActiveSheet()->setCellValue('AB' . (12 + $j), array_sum(array_column($ngril, "ng_rol1")));
+      $spreadsheet->getActiveSheet()->setCellValue('AC' . (12 + $j), array_sum(array_column($ngril, "ng_rol2")));
+      $spreadsheet->getActiveSheet()->setCellValue('AD' . (12 + $j), array_sum(array_column($ngril, "ng_rol3")));
+      $spreadsheet->getActiveSheet()->setCellValue('AE' . (12 + $j), array_sum(array_column($ngril, "ng_rol4")));
+      $spreadsheet->getActiveSheet()->setCellValue('AF' . (12 + $j), array_sum(array_column($ngril, "ng_rol5")));
+      $spreadsheet->getActiveSheet()->setCellValue('AG' . (12 + $j), array_sum(array_column($ngril, "ng_rol6")));
+      $spreadsheet->getActiveSheet()->setCellValue('AH' . (12 + $j), array_sum(array_column($ngril, "ng_rol7")));
+      $spreadsheet->getActiveSheet()->setCellValue('AI' . (12 + $j), array_sum(array_column($ngril, "ng_rol8")));
+      $spreadsheet->getActiveSheet()->setCellValue('AJ' . (12 + $j), array_sum(array_column($ngril, "ng_rol9")));
+      $spreadsheet->getActiveSheet()->setCellValue('AK' . (12 + $j), array_sum(array_column($ngril, "ng_rol10")));
+      $spreadsheet->getActiveSheet()->setCellValue('AL' . (12 + $j), array_sum(array_column($ngril, "ng_rol11")));
     }
 
     $spreadsheet->getActiveSheet()->mergeCells("A" . ($i + 13) . ":A" . ($i + 14) . "")->setCellValue('A' . ($i + 13), "Model");
@@ -198,14 +223,16 @@ if ($action == "daily_production") {
     $spreadsheet->getActiveSheet()->mergeCells("G" . ($i + 13) . ":G" . ($i + 14) . "")->setCellValue('G' . ($i + 13), "Qty Produksi Mesin");
     $spreadsheet->getActiveSheet()->mergeCells("H" . ($i + 13) . ":H" . ($i + 14) . "")->setCellValue('H' . ($i + 13), "Qty OK Lastman");
     $spreadsheet->getActiveSheet()->mergeCells("I" . ($i + 13) . ":I" . ($i + 14) . "")->setCellValue('I' . ($i + 13), "RIL");
-    $spreadsheet->getActiveSheet()->mergeCells('J' . ($i + 13) . ':J' . ($i + 14) . '')->setCellValue('J' . ($i + 13), "WIP");
-    $spreadsheet->getActiveSheet()->mergeCells('K' . ($i + 13) . ':K' . ($i + 14) . '')->setCellValue('K' . ($i + 13), "Efficiency %");
-    $spreadsheet->getActiveSheet()->mergeCells('L' . ($i + 13) . ':L' . ($i + 14) . '')->setCellValue('L' . ($i + 13), "Losstime %");
-    $spreadsheet->getActiveSheet()->mergeCells('M' . ($i + 13) . ':M' . ($i + 14) . '')->setCellValue('M' . ($i + 13), "RIL %");
-    $spreadsheet->getActiveSheet()->mergeCells('N' . ($i + 13) . ':N' . ($i + 14) . '')->setCellValue('N' . ($i + 13), "ROL %");
-    $spreadsheet->getActiveSheet()->mergeCells('O' . ($i + 13) . ':O' . ($i + 14) . '')->setCellValue('O' . ($i + 13), "WIP %");
-    $spreadsheet->getActiveSheet()->mergeCells('P' . ($i + 13) . ':P' . ($i + 14) . '')->setCellValue('P' . ($i + 13), "Total %");
+    $spreadsheet->getActiveSheet()->mergeCells("J" . ($i + 13) . ":J" . ($i + 14) . "")->setCellValue('J' . ($i + 13), "ROL");
+    $spreadsheet->getActiveSheet()->mergeCells('K' . ($i + 13) . ':K' . ($i + 14) . '')->setCellValue('K' . ($i + 13), "WIP");
+    $spreadsheet->getActiveSheet()->mergeCells('L' . ($i + 13) . ':L' . ($i + 14) . '')->setCellValue('L' . ($i + 13), "Efficiency %");
+    $spreadsheet->getActiveSheet()->mergeCells('M' . ($i + 13) . ':M' . ($i + 14) . '')->setCellValue('M' . ($i + 13), "Losstime %");
+    $spreadsheet->getActiveSheet()->mergeCells('N' . ($i + 13) . ':N' . ($i + 14) . '')->setCellValue('N' . ($i + 13), "RIL %");
+    $spreadsheet->getActiveSheet()->mergeCells('O' . ($i + 13) . ':O' . ($i + 14) . '')->setCellValue('O' . ($i + 13), "ROL %");
+    $spreadsheet->getActiveSheet()->mergeCells('P' . ($i + 13) . ':P' . ($i + 14) . '')->setCellValue('P' . ($i + 13), "WIP %");
+    $spreadsheet->getActiveSheet()->mergeCells('Q' . ($i + 13) . ':Q' . ($i + 14) . '')->setCellValue('Q' . ($i + 13), "Total %");
 
+    $k = 0;
     foreach ($data2["list"] as $key => $value) {
       $spreadsheet->getActiveSheet()->setCellValue('A' . ($i + 15 + $key), $value["group_id"] . " " . $value["model_id"]);
       $spreadsheet->getActiveSheet()->setCellValue('B' . ($i + 15 + $key), $value["dies_no"]);
@@ -216,15 +243,34 @@ if ($action == "daily_production") {
       $spreadsheet->getActiveSheet()->setCellValue('G' . ($i + 15 + $key), $value["tot_qty"]);
       $spreadsheet->getActiveSheet()->setCellValue('H' . ($i + 15 + $key), $value["prd_qty"]);
       $spreadsheet->getActiveSheet()->setCellValue('I' . ($i + 15 + $key), $value["ng_ril"]);
-      $spreadsheet->getActiveSheet()->setCellValue('J' . ($i + 15 + $key), $value["wip"]);
-      $spreadsheet->getActiveSheet()->setCellValue('K' . ($i + 15 + $key), $value["eff"]);
-      $spreadsheet->getActiveSheet()->setCellValue('L' . ($i + 15 + $key), $value["loss%"]);
-      $spreadsheet->getActiveSheet()->setCellValue('M' . ($i + 15 + $key), $value["ril%"]);
-      $spreadsheet->getActiveSheet()->setCellValue('N' . ($i + 15 + $key), $value["rol%"]);
-      $spreadsheet->getActiveSheet()->setCellValue('O' . ($i + 15 + $key), $value["wip%"]);
-      $spreadsheet->getActiveSheet()->setCellValue('P' . ($i + 15 + $key), $value["total%"]);
-      $spreadsheet->getActiveSheet()->getStyle('A' . ($i + 15 + $key) . ':P' . ($i + 15 + $key))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+      $spreadsheet->getActiveSheet()->setCellValue('J' . ($i + 15 + $key), $value["ng_rol"]);
+      $spreadsheet->getActiveSheet()->setCellValue('K' . ($i + 15 + $key), $value["wip"]);
+      $spreadsheet->getActiveSheet()->setCellValue('L' . ($i + 15 + $key), $value["eff"]);
+      $spreadsheet->getActiveSheet()->setCellValue('M' . ($i + 15 + $key), $value["loss%"]);
+      $spreadsheet->getActiveSheet()->setCellValue('N' . ($i + 15 + $key), $value["ril%"]);
+      $spreadsheet->getActiveSheet()->setCellValue('O' . ($i + 15 + $key), $value["rol%"]);
+      $spreadsheet->getActiveSheet()->setCellValue('P' . ($i + 15 + $key), $value["wip%"]);
+      $spreadsheet->getActiveSheet()->setCellValue('Q' . ($i + 15 + $key), $value["total%"]);
+      $spreadsheet->getActiveSheet()->getStyle('A' . ($i + 15 + $key) . ':Q' . ($i + 15 + $key))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+      $k++;
     }
+    $spreadsheet->getActiveSheet()->setCellValue('A' . ($i + 15 + $k), "Total");
+    $spreadsheet->getActiveSheet()->setCellValue('B' . ($i + 15 + $k), "");
+    $spreadsheet->getActiveSheet()->setCellValue('C' . ($i + 15 + $k), "");
+    $spreadsheet->getActiveSheet()->setCellValue('D' . ($i + 15 + $k), "");
+    $spreadsheet->getActiveSheet()->setCellValue('E' . ($i + 15 + $k), "");
+    $spreadsheet->getActiveSheet()->setCellValue('F' . ($i + 15 + $k), "");
+    $spreadsheet->getActiveSheet()->setCellValue('G' . ($i + 15 + $k), "");
+    $spreadsheet->getActiveSheet()->setCellValue('H' . ($i + 15 + $k), "");
+    $spreadsheet->getActiveSheet()->setCellValue('I' . ($i + 15 + $k), array_sum(array_column($data2["list"], "ng_ril")));
+    $spreadsheet->getActiveSheet()->setCellValue('J' . ($i + 15 + $k), array_sum(array_column($data2["list"], "ng_rol")));
+    $spreadsheet->getActiveSheet()->setCellValue('K' . ($i + 15 + $k), array_sum(array_column($data2["list"], "wip")));
+    $spreadsheet->getActiveSheet()->setCellValue('L' . ($i + 15 + $k), array_sum(array_column($data2["list"], "eff")));
+    $spreadsheet->getActiveSheet()->setCellValue('M' . ($i + 15 + $k), array_sum(array_column($data2["list"], "loss%")));
+    $spreadsheet->getActiveSheet()->setCellValue('N' . ($i + 15 + $k), array_sum(array_column($data2["list"], "ril%")));
+    $spreadsheet->getActiveSheet()->setCellValue('O' . ($i + 15 + $k), array_sum(array_column($data2["list"], "rol%")));
+    $spreadsheet->getActiveSheet()->setCellValue('P' . ($i + 15 + $k), array_sum(array_column($data2["list"], "wip%")));
+    $spreadsheet->getActiveSheet()->setCellValue('Q' . ($i + 15 + $k), array_sum(array_column($data2["list"], "total%")));
 
     $spreadsheet->getActiveSheet()->getStyle('A1')->getFont()->setBold(true)->setSize(24);
     $spreadsheet->getActiveSheet()->getStyle('A11:L11')->getFont()->setBold(true);
@@ -249,8 +295,8 @@ if ($action == "daily_production") {
     $spreadsheet->getActiveSheet()->getStyle('N12:Y' . ($i + 11))->getBorders()->getVertical()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
     $spreadsheet->getActiveSheet()->getStyle('AA12:AL' . ($i + 11))->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
     $spreadsheet->getActiveSheet()->getStyle('AA12:AL' . ($i + 11))->getBorders()->getVertical()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
-    $spreadsheet->getActiveSheet()->getStyle('A' . ($i + 13) . ':P' . ($i + 14))->getFont()->setBold(true);
-    $spreadsheet->getActiveSheet()->getStyle('A' . ($i + 13) . ':P' . ($i + 14))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+    $spreadsheet->getActiveSheet()->getStyle('A' . ($i + 13) . ':Q' . ($i + 14))->getFont()->setBold(true);
+    $spreadsheet->getActiveSheet()->getStyle('A' . ($i + 13) . ':Q' . ($i + 14))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
     $spreadsheet->getActiveSheet()->getStyle('A11:l11')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
     $spreadsheet->getActiveSheet()->getStyle('N11:Y11')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
     $spreadsheet->getActiveSheet()->getStyle('AA11:AL11')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
@@ -535,7 +581,7 @@ if ($action == "daily_production") {
         $persen_wip = $wip * $cctime / 60 / $nett_opr * 100;
         $roundwip = round($persen_wip, 2);
 
-        $total = $totalEff2 + $roundloss + $roundril + $roundrol + $roundwip;
+        $total = $roundEff2 + $roundloss + $roundril + $roundrol + $roundwip;
         require(TEMPLATE_PATH . "/t_report_daily_production2.php");
       } elseif ($step == "detail") {
         $line = $_GET["id"];

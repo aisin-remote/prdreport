@@ -20,11 +20,11 @@ class ContentStopShift {
     return $return;
   }
 
-  public function getSrna() {
+  public function getSrna($line) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT srna_id, name1 FROM mach.m_prd_stop_reason_action "
-            . "WHERE type1 = 'S' AND app_id = 'AISIN_MACH' "
+            . "WHERE type1 = 'S' AND app_id = 'AISIN_MACH' and mach = '$line' "
             . "ORDER BY srna_id ASC ";
 
     // echo $sql;
@@ -68,14 +68,14 @@ class ContentStopShift {
     return $return;
   }
 
-  public function getList() {
+  public function getList($line) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, b.name1 as srna_name, c.time_Start as start1, c.time_end as end1 "
             . "FROM mach.m_prd_shift_stop a "
             . "LEFT JOIN mach.m_prd_stop_reason_action b ON a.srna_id = b.srna_id AND b.app_id = 'AISIN_MACH' "
             . "LEFT JOIN mach.m_prd_shift c ON a.shift_id = c.shift_id and a.time_id = c.time_id AND c.app_id = 'AISIN_MACH' "
-            . "WHERE a.app_id = 'AISIN_MACH'  "
+            . "WHERE a.app_id = 'AISIN_MACH' and a.mach = '$line'  "
             . "ORDER BY a.shift_id ASC, a.srna_id ASC, a.time_id ASC ";
 
     // echo $sql;
@@ -115,8 +115,8 @@ class ContentStopShift {
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "INSERT INTO mach.m_prd_shift_stop (shift_id, srna_id, time_id, start_time, end_time, stop_time, app_id ) "
-              . "values (:shift_id, :srna_id, :time_id, :start_time, :end_time, '" . $param["stop_time"] . "', 'AISIN_MACH' )";
+      $sql = "INSERT INTO mach.m_prd_shift_stop (shift_id, srna_id, time_id, start_time, end_time, stop_time, app_id, mach ) "
+              . "values (:shift_id, :srna_id, :time_id, :start_time, :end_time, '" . $param["stop_time"] . "', 'AISIN_MACH', :mach )";
 
       // echo $sql;
       // die();
@@ -126,6 +126,7 @@ class ContentStopShift {
       $stmt->bindValue(":time_id", $param["time_id"], PDO::PARAM_STR);
       $stmt->bindValue(":start_time", $param["time_start"], PDO::PARAM_STR);
       $stmt->bindValue(":end_time", $param["time_end"], PDO::PARAM_STR);
+      $stmt->bindValue(":mach", $param["mach"], PDO::PARAM_STR);
 
       if ($param["stop_time"] > 60) {
         $error = $stmt->errorInfo();
@@ -164,7 +165,7 @@ class ContentStopShift {
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "UPDATE mach.m_prd_shift_stop SET shift_id = :shift_id, srna_id = :srna_id, time_id = :time_id, start_time = :start_time, end_time = :end_time, stop_time = '" . $param["stop_time"] . "' "
+      $sql = "UPDATE mach.m_prd_shift_stop SET shift_id = :shift_id, srna_id = :srna_id, time_id = :time_id, start_time = :start_time, end_time = :end_time, stop_time = '" . $param["stop_time"] . "', mach = :mach "
               . "WHERE shift_id = :shift_id AND srna_id = :srna_id AND time_id = :time_id AND app_id = 'AISIN_MACH' ";
 
       $stmt = $conn->prepare($sql);
@@ -174,6 +175,7 @@ class ContentStopShift {
       $stmt->bindValue(":time_id", $param["time_id"], PDO::PARAM_STR);
       $stmt->bindValue(":start_time", $param["time_start"], PDO::PARAM_STR);
       $stmt->bindValue(":end_time", $param["time_end"], PDO::PARAM_STR);
+      $stmt->bindValue(":mach", $param["mach"], PDO::PARAM_STR);
 
       if ($param["stop_time"] > 60) {
         $error = $stmt->errorInfo();

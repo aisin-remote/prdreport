@@ -86,12 +86,12 @@ and open the template in the editor.
                             $start = $list["prd_dt"] . " " . $list["start_time"];
                             $end = $list["prd_dt"] . " " . $list["end_time"];
 
-                            $date1 = DateTime::createFromFormat('Y-m-d H:i', $start);
-                            $date2 = DateTime::createFromFormat('Y-m-d H:i', $end);
+                            $date1 = DateTime::createFromFormat('Y-m-d H:i:s', $start);
+                            $date2 = DateTime::createFromFormat('Y-m-d H:i:s', $end);
 
                             // Check if both DateTime objects are created successfully
                             if ($date1 === false || $date2 === false) {
-                              echo "Error: Unable to parse date and time. Please check the format.";
+                              // echo "Error: Unable to parse date and time. Please check the format.";
                             } else {
                               // Calculate the interval
                               $interval = $date1->diff($date2);
@@ -110,7 +110,7 @@ and open the template in the editor.
                               . "<td class='text-nowrap'>" . $list["action"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["start_time"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["end_time"] . "</td>"
-                              . "<td class='text-nowrap'>" . abs($minutes) . "</td>"
+                              . "<td class='text-nowrap'>" . $list["stop_time"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["remarks"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["eksekutor"] . "</td>"
                               . "</tr>";
@@ -132,7 +132,7 @@ and open the template in the editor.
       <?php include 'common/t_footer.php'; ?>
     </div>
   </div>
-  <div class="modal fade" id="modal_filter" data-backdrop="static" data-keyboard="false" tabindex="-1"
+  <div class="modal fade" id="modal_filter" data-backdrop="static" data-keyboard="false"
     aria-labelledby="modal_filter_label" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <form method="get" action="#">
@@ -160,7 +160,7 @@ and open the template in the editor.
               <!-- <div class="col"><input type="text" name="shift" class="form-control" value="<?php echo $shift; ?>"></div> -->
               <div class="col">
                 <select name="shift" id="shift" class="form-control select2" style="width: 300px">
-                  <option value="" selected>Select Shift</option>
+                  <option value="">Select Shift</option>
                   <?php
                   foreach ($shiftlist as $s) {
                     ?>
@@ -175,8 +175,8 @@ and open the template in the editor.
             </div>
             <div class="row my-2">
               <div class="col-4"><label class="col-form-label">Line</label></div>
-              <div class="col"><select name="line_id" id="line_id" class="form-control select2" style="width: 300px">
-                  <option value="" selected>Pilih Line</option>
+              <div class="col"><select name="line_id[]" id="line_id" class="form-control select2" multiple="" style="width: 300px">
+                  <option value="">Pilih Line</option>
                   <?php
                   foreach ($line as $group) {
                     ?>
