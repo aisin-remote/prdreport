@@ -324,6 +324,7 @@ if ($action == "api_get_qty_dies") {
 if ($action == "api_get_qty3") {
   $return = array();
   $prd_dt = $_REQUEST["date"];
+  $hour = $_REQUEST["hour"];
   // echo $prd_dt;
   // die();
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -336,8 +337,11 @@ if ($action == "api_get_qty3") {
             from t_prd_daily_i a
             inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM'
             inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
-            where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt'
-            group by 1,2,3 UNION
+            where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' ";
+            if (!empty($hour)) {
+              $query .= " and a.time_start like '$hour%' ";
+            }
+  $query .= "group by 1,2,3 UNION
             select a.prd_dt as date, a.line_id, b.name1 as line,
             AVG(a.cctime) as cycle_time, sum(a.prd_time) as nett_operation, sum(a.pln_qty) as planning_quantity, sum(a.prd_qty) as total_product_ok,
             (select coalesce(sum(ng_qty),0) as total_product_ng FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id),
@@ -347,8 +351,11 @@ if ($action == "api_get_qty3") {
             from t_prd_daily_i a
             inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'ECU'
             inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
-            where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt'
-            group by 1,2,3 UNION
+            where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' ";
+            if (!empty($hour)) {
+              $query .= " and a.time_start like '$hour%' ";
+            }
+  $query .= "group by 1,2,3 UNION
             select a.prd_dt as date, a.line_id, b.name1 as line,
             AVG(a.cctime) as cycle_time, sum(a.prd_time) as nett_operation, sum(a.pln_qty) as planning_quantity, sum(a.prd_qty) as total_product_ok,
             (select coalesce(sum(ng_qty),0) as ng_qty FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id),
@@ -358,8 +365,11 @@ if ($action == "api_get_qty3") {
             from mach.t_prd_daily_i a
             inner join mach.m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'MCH'
             inner join mach.t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
-            where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt'
-            group by 1,2,3";
+            where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' ";
+            if (!empty($hour)) {
+              $query .= " and a.time_start like '$hour%' ";
+            }
+  $query .= "group by 1,2,3";
   $stmt = $conn->prepare($query);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
