@@ -327,8 +327,12 @@ if ($action == "api_get_qty3") {
   $hour = $_REQUEST["hour"];
   // echo $prd_dt;
   // die();
+  if (!empty($hour)) {
+    $select = "a.time_start, ";
+    $group = ",4 ";
+  }
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-  $query = "select a.prd_dt as date, a.line_id, b.name1 as line,
+  $query = "select a.prd_dt as date, a.line_id, b.name1 as line,$select
             AVG(a.cctime) as cycle_time, sum(a.prd_time) as nett_operation, sum(a.pln_qty) as planning_quantity, sum(a.prd_qty) as total_product_ok,
             (select coalesce(sum(ng_qty),0) as total_product_ng FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id),
             (select coalesce(sum(x.ng_qty),0) as RIL FROM t_prd_daily_ng x INNER JOIN m_prd_ng_type y ON y.ng_type_id = x.ng_type AND y.app_id = 'AISIN_PRD' WHERE x.prd_dt = a.prd_dt AND x.line_id = a.line_id AND y.ng_type_grp = 'RIL'),
@@ -341,8 +345,8 @@ if ($action == "api_get_qty3") {
             if (!empty($hour)) {
               $query .= " and a.time_start like '$hour%' ";
             }
-  $query .= "group by 1,2,3 UNION
-            select a.prd_dt as date, a.line_id, b.name1 as line,
+  $query .= "group by 1,2,3 $group UNION
+            select a.prd_dt as date, a.line_id, b.name1 as line,$select
             AVG(a.cctime) as cycle_time, sum(a.prd_time) as nett_operation, sum(a.pln_qty) as planning_quantity, sum(a.prd_qty) as total_product_ok,
             (select coalesce(sum(ng_qty),0) as total_product_ng FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id),
             (select coalesce(sum(x.ng_qty),0) as RIL FROM t_prd_daily_ng x INNER JOIN m_prd_ng_type y ON y.ng_type_id = x.ng_type AND y.app_id = 'AISIN_ADN' WHERE x.prd_dt = a.prd_dt AND x.line_id = a.line_id AND y.ng_type_grp = 'RIL'),
@@ -355,8 +359,8 @@ if ($action == "api_get_qty3") {
             if (!empty($hour)) {
               $query .= " and a.time_start like '$hour%' ";
             }
-  $query .= "group by 1,2,3 UNION
-            select a.prd_dt as date, a.line_id, b.name1 as line,
+  $query .= "group by 1,2,3 $group UNION
+            select a.prd_dt as date, a.line_id, b.name1 as line,$select
             AVG(a.cctime) as cycle_time, sum(a.prd_time) as nett_operation, sum(a.pln_qty) as planning_quantity, sum(a.prd_qty) as total_product_ok,
             (select coalesce(sum(ng_qty),0) as ng_qty FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id),
             (select coalesce(sum(x.ng_qty),0) as RIL FROM mach.t_prd_daily_ng x INNER JOIN mach.m_prd_ng_type y ON y.ng_type_id = x.ng_type AND y.app_id = 'AISIN_MACH' WHERE x.prd_dt = a.prd_dt AND x.line_id = a.line_id AND y.ng_type_grp = 'RIL'),
@@ -369,7 +373,7 @@ if ($action == "api_get_qty3") {
             if (!empty($hour)) {
               $query .= " and a.time_start like '$hour%' ";
             }
-  $query .= "group by 1,2,3";
+  $query .= "group by 1,2,3 $group";
   $stmt = $conn->prepare($query);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
