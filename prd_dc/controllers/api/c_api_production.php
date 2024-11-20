@@ -341,7 +341,7 @@ if ($action == "api_get_qty3") {
             from t_prd_daily_i a
             inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM'
             inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
-            where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' ";
+            where 1=1 and TO_CHAR(a.real_dt, 'YYYY-MM-DD') = '$prd_dt' ";
             if (!empty($hour)) {
               $query .= " and a.time_start like '$hour%' ";
             }
@@ -355,7 +355,7 @@ if ($action == "api_get_qty3") {
             from t_prd_daily_i a
             inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'ECU'
             inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
-            where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' ";
+            where 1=1 and TO_CHAR(a.real_dt, 'YYYY-MM-DD') = '$prd_dt' ";
             if (!empty($hour)) {
               $query .= " and a.time_start like '$hour%' ";
             }
@@ -369,7 +369,7 @@ if ($action == "api_get_qty3") {
             from mach.t_prd_daily_i a
             inner join mach.m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'MCH'
             inner join mach.t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
-            where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' ";
+            where 1=1 and TO_CHAR(a.real_dt, 'YYYY-MM-DD') = '$prd_dt' ";
             if (!empty($hour)) {
               $query .= " and a.time_start like '$hour%' ";
             }
