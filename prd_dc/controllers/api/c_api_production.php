@@ -476,11 +476,14 @@ if ($action == "api_get_qty3") {
     AND c.shift = a.shift
     WHERE b.line_ty = 'MCH'
     GROUP BY b.line_id, b.name1, a.prd_dt $group ";
-  die($query);
   $stmt = $conn->prepare($query);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-      $row["efficiency"] = round((($row["total_product_ok"] * ($row["cycle_time"] / 60)) / $row["nett_operation"]) * 100, 2);
+      if ($row["total_product_ok"] == 0 || $row["cycle_time"] == 0 || $row["nett_operation"] == 0) {
+        $row["efficiency"] = 0;
+      } else {
+        $row["efficiency"] = round((($row["total_product_ok"] * ($row["cycle_time"] / 60)) / $row["nett_operation"]) * 100, 2);
+      }
       $data[] = $row;
     }
     if (!empty($data)) {
