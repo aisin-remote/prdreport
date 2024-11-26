@@ -52,41 +52,41 @@ if ($action == "daily_production_entry") {
           // $dies->updateStroke($prev_dies_id, $param["dies_id"], $prev_prd_qty, $param["prd_qty"]);
           // Update data item dibawahnya
           //update data item di bawahnya
-          $data_after = $class->getItemListAfter($line, $date, $shift, $prev_data["time_end"], $prev_data["real_dt"]);
+          // $data_after = $class->getItemListAfter($line, $date, $shift, $prev_data["time_end"], $prev_data["real_dt"]);
 
-          foreach ($data_after as $row) {
-            //mulai update 1 per 1
-            if (empty($row["prd_qty"])) {
-              $row["prd_qty"] = 0;
-            }
-            if (empty($row["dcqcp"])) {
-              $row["dcqcp"] = 0;
-            }
-            if (empty($row["qaqcp"])) {
-              $row["qaqcp"] = 0;
-            }
-            if (empty($row["scn_qty_ok"])) {
-              $row["scn_qty_ok"] = 0;
-            }
-            if (empty($row["scn_qty_ng"])) {
-              $row["scn_qty_ng"] = 0;
-            }
-            if (empty($row["wip"])) {
-              $row["wip"] = 0;
-            }
+          // foreach ($data_after as $row) {
+          //   //mulai update 1 per 1
+          //   if (empty($row["prd_qty"])) {
+          //     $row["prd_qty"] = 0;
+          //   }
+          //   if (empty($row["dcqcp"])) {
+          //     $row["dcqcp"] = 0;
+          //   }
+          //   if (empty($row["qaqcp"])) {
+          //     $row["qaqcp"] = 0;
+          //   }
+          //   if (empty($row["scn_qty_ok"])) {
+          //     $row["scn_qty_ok"] = 0;
+          //   }
+          //   if (empty($row["scn_qty_ng"])) {
+          //     $row["scn_qty_ng"] = 0;
+          //   }
+          //   if (empty($row["wip"])) {
+          //     $row["wip"] = 0;
+          //   }
 
-            $param_x = $row;
+          //   $param_x = $row;
 
-            $prd_time = $row["prd_time"];
-            $dies_id = $param["dies_id"];
-            $data_dies = $dies->getDiesById($dies_id);
-            $cctime = $param["cctime"];
-            $plan_qty = round($prd_time / $cctime * 60, 0, PHP_ROUND_HALF_UP);
-            $param_x["pln_qty"] = $plan_qty;
-            $param_x["dies_id"] = $dies_id;
-            $param_x["cctime"] = $cctime;
-            $class->updateItem($param_x);
-          }
+          //   $prd_time = $row["prd_time"];
+          //   $dies_id = $param["dies_id"];
+          //   $data_dies = $dies->getDiesById($dies_id);
+          //   $cctime = $param["cctime"];
+          //   $plan_qty = round($prd_time / $cctime * 60, 0, PHP_ROUND_HALF_UP);
+          //   $param_x["pln_qty"] = $plan_qty;
+          //   $param_x["dies_id"] = $dies_id;
+          //   $param_x["cctime"] = $cctime;
+          //   $class->updateItem($param_x);
+          // }
           $success = "Data Saved";
           header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&prd_seq=" . $seq . "&success=" . $success);
         } else {
@@ -338,6 +338,28 @@ if ($action == "daily_production_entry") {
           } else {
             $error = "Data Failed to Delete";
             header("Location: ?action=" . $action . "&error=" . $error);
+          }
+        }
+        if (isset($_GET["revert"])) {
+          $seq1 = $class->getItemSeq($line,$date,$shift,$_GET["seq"]);
+          $seq2 = $class->getItemSeqReal($line,$date,$shift,$seq1["time_start"]);
+          $param["line_id"] = $line;
+          $param["prd_dt"] = $date;
+          $param["shift"] = $shift;
+          $param["time_end"] = $seq1["time_end"];
+          $param["pln_qty"] = round((intval($seq1["prd_time"]) + intval($seq2["prd_time"])) / $seq2["cctime"] * 60, 0, PHP_ROUND_HALF_UP);
+          $param["prd_time"] = intval($seq1["prd_time"]) + intval($seq2["prd_time"]);
+          $param["prd_seq"] = $seq2["prd_seq"];
+          $param["prd_seq1"] = $_GET["seq"];
+          // print_r($param);
+          // die();
+          $update = $class->updateItemSeq($param);
+          if ($update["status"] == true) {
+            $success = "Revert dandori success!";
+            header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&success=" . $success);
+          } else {
+            $error = $update["message"];
+            header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&error=" . $error);
           }
         }
         //end of cek apakah user ada role leader

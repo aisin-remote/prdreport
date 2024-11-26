@@ -452,6 +452,11 @@ and open the template in the editor.
                               if ($list["stats"] == "N") {
                                 $btn_approve = "<button data-toggle='tooltip' data-placement='top' title='Approve' type='button' class='btn btn-sm btn-success' onclick='approveDailyI(\"" . $list["line_id"] . "\",\"" . $list["shift"] . "\",\"" . $list["prd_dt"] . "\",\"" . $list["prd_seq"] . "\")'><i class='material-icons'>done_outline</i></button>";
                               }
+                              if (intval($list["prd_seq"] % 100 == 0)) {
+                                $disable = "disabled";
+                              } else {
+                                $disable = "";
+                              }
                               echo "<tr class='$warna'>"
                               . "<td class=''>" . $list["dies_name"] . "</td>"
                               . "<td class='text-center'>" . $list["time_start"] . " - " . $list["time_end"] . "</td>"
@@ -468,6 +473,7 @@ and open the template in the editor.
                               . "<td class='text-center py-0'>"
                               . "<a data-toggle='tooltip' data-placement='top' title='Edit' href='?action=$action&line=" . $list["line_id"] . "&date=" . $list["xdate"] . "&shift=" . $list["shift"] . "&prd_seq=" . $list["prd_seq"] . "' class='btn btn-secondary btn-sm $lock'><i class='material-icons'>edit_square</i></a>"
                               . "<button data-toggle='tooltip' data-placement='top' title='Dandori' onclick='openModalDandori(\"" . $list["time_start"] . "\",\"" . $list["time_end"] . "\",\"" . $list["line_id"] . "\",\"" . $list["xdate"] . "\",\"" . $list["shift"] . "\",\"" . $list["prd_seq"] . "\")' class='ml-2 btn btn-warning btn-sm' $lock $isDisable><i class='material-icons'>splitscreen</i></button>"
+                              . "<a data-toggle='tooltip' data-placement='top' title='Revert' href='?action=$action&line=" . $list["line_id"] . "&date=" . $list["xdate"] . "&shift=" . $list["shift"] . "&seq=" . $list["prd_seq"] . "&revert=true' class='btn btn-secondary btn-sm $lock ml-2 $disable'><i class='material-icons'>settings_backup_restore</i></a>"
                               . "</td>";
                               if ($op_role == "LEADER" || $op_role == "ADMIN") {
                                 echo "<td class='text-center py-0'>$btn_approve</td>";

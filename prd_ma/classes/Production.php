@@ -1144,4 +1144,63 @@ class Production {
     $conn = null;
     return $return;
   }
+  public function getItemSeq($line_id, $prd_dt, $shift, $seq) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select * from mach.t_prd_daily_i where line_id = '$line_id' and prd_dt = '$prd_dt' and shift = '$shift' and prd_seq = '$seq'";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute() or die($sql)) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  public function getItemSeqReal($line_id, $prd_dt, $shift, $time_end) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select * from mach.t_prd_daily_i where line_id = '$line_id' and prd_dt = '$prd_dt' and shift = '$shift' and time_end = '$time_end'";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute() or die($sql)) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  public function updateItemSeq($param = array()) {
+    $return = array();
+    if (empty($param)) {
+      $return["status"] = false;
+      $return["message"] = "Data Empty";
+    } else {
+      $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+      $sql = "UPDATE mach.t_prd_daily_i SET time_end = :time_end, pln_qty = :pln_qty, prd_time = :prd_time ";
+      $sql .= "WHERE line_id = :line_id AND prd_dt = :prd_dt AND shift = :shift AND prd_seq = :prd_seq ";
+      $stmt = $conn->prepare($sql);
+      $stmt->bindValue(":line_id", $param["line_id"], PDO::PARAM_STR);
+      $stmt->bindValue(":prd_dt", $param["prd_dt"], PDO::PARAM_STR);
+      $stmt->bindValue(":shift", $param["shift"], PDO::PARAM_STR);
+      $stmt->bindValue(":prd_seq", $param["prd_seq"], PDO::PARAM_STR);
+      $stmt->bindValue(":time_end", $param["time_end"], PDO::PARAM_STR);
+      $stmt->bindValue(":pln_qty", $param["pln_qty"], PDO::PARAM_STR);
+      $stmt->bindValue(":prd_time", $param["prd_time"], PDO::PARAM_STR);
+      if ($stmt->execute()) {
+        $conn->exec("delete from mach.t_prd_daily_i where line_id = '".$param["line_id"]."' AND prd_dt = '".$param["prd_dt"]."' AND shift = '".$param["shift"]."' AND prd_seq = '".$param["prd_seq1"]."'");
+        $return["status"] = true;
+      } else {
+        $error = $stmt->errorInfo();
+        $return["status"] = false;
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+        error_log($error[2]);
+      }
+      $stmt = null;
+      $conn = null;
+    }
+    return $return;
+  }
 }
