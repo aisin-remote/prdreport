@@ -6,6 +6,12 @@ if ($action == "api_get_list_stop") {
   $data = $class->getByType4($type);
   echo json_encode($data);
 }
+if ($action == "api_get_list_catstop") {
+  $stop = $_REQUEST["stop"];
+  $class = new Stop();
+  $data = $class->getByType5($stop);
+  echo json_encode($data);
+}
 
 if ($action == "api_insert_daily_stop") {
   $class = new Production();

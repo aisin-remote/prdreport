@@ -54,8 +54,8 @@
         var confirmContainer;
         var confirmButtonCSSClass = "flatpickr-confirm";
         return function (fp) {
-//            if (fp.config.noCalendar || fp.isMobile)
-//                return {};
+            if (fp.config.noCalendar || fp.isMobile)
+                return {};
             return __assign({ onKeyDown: function (_, __, ___, e) {
                     var eventTarget = getEventTarget(e);
                     var isTargetLastFocusableElement = (!fp.config.time_24hr && eventTarget === fp.amPM) ||

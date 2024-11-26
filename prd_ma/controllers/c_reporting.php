@@ -254,23 +254,29 @@ if ($action == "daily_production") {
       $spreadsheet->getActiveSheet()->getStyle('A' . ($i + 15 + $key) . ':Q' . ($i + 15 + $key))->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
       $k++;
     }
+    $eff1 = round(array_sum(array_column($data2["list"], "prd_qty")) * array_sum(array_column($data2["list"], "cctime")) / 60 / array_sum(array_column($data2["list"], "prd_time")) * 100,2);
+    $loss = round(array_sum(array_column($data2["list"], "loss_time")) / array_sum(array_column($data2["list"], "prd_time")) * 100,2);
+    $ril = round(array_sum(array_column($data2["list"], "ng_ril")) * array_sum(array_column($data2["list"], "cctime")) / 60 / array_sum(array_column($data2["list"], "prd_time")) * 100,2);
+    $rol = round(array_sum(array_column($data2["list"], "ng_rol")) * array_sum(array_column($data2["list"], "cctime")) / 60 / array_sum(array_column($data2["list"], "prd_time")) * 100,2);
+    $wip = round(array_sum(array_column($data2["list"], "wip")) * array_sum(array_column($data2["list"], "cctime")) / 60 / array_sum(array_column($data2["list"], "prd_time")) * 100,2);
+    $total1 = round($loss + $ril + $rol + $wip + $eff1,2);
     $spreadsheet->getActiveSheet()->setCellValue('A' . ($i + 15 + $k), "Total");
     $spreadsheet->getActiveSheet()->setCellValue('B' . ($i + 15 + $k), "");
-    $spreadsheet->getActiveSheet()->setCellValue('C' . ($i + 15 + $k), "");
-    $spreadsheet->getActiveSheet()->setCellValue('D' . ($i + 15 + $k), "");
-    $spreadsheet->getActiveSheet()->setCellValue('E' . ($i + 15 + $k), "");
-    $spreadsheet->getActiveSheet()->setCellValue('F' . ($i + 15 + $k), "");
-    $spreadsheet->getActiveSheet()->setCellValue('G' . ($i + 15 + $k), "");
-    $spreadsheet->getActiveSheet()->setCellValue('H' . ($i + 15 + $k), "");
+    $spreadsheet->getActiveSheet()->setCellValue('C' . ($i + 15 + $k), array_sum(array_column($data2["list"], "waktu_shift")));
+    $spreadsheet->getActiveSheet()->setCellValue('D' . ($i + 15 + $k), array_sum(array_column($data2["list"], "loss_time_p")));
+    $spreadsheet->getActiveSheet()->setCellValue('E' . ($i + 15 + $k), array_sum(array_column($data2["list"], "prd_time")));
+    $spreadsheet->getActiveSheet()->setCellValue('F' . ($i + 15 + $k), array_sum(array_column($data2["list"], "loss_time")));
+    $spreadsheet->getActiveSheet()->setCellValue('G' . ($i + 15 + $k), array_sum(array_column($data2["list"], "tot_qty")));
+    $spreadsheet->getActiveSheet()->setCellValue('H' . ($i + 15 + $k), array_sum(array_column($data2["list"], "prd_qty")));
     $spreadsheet->getActiveSheet()->setCellValue('I' . ($i + 15 + $k), array_sum(array_column($data2["list"], "ng_ril")));
     $spreadsheet->getActiveSheet()->setCellValue('J' . ($i + 15 + $k), array_sum(array_column($data2["list"], "ng_rol")));
     $spreadsheet->getActiveSheet()->setCellValue('K' . ($i + 15 + $k), array_sum(array_column($data2["list"], "wip")));
-    $spreadsheet->getActiveSheet()->setCellValue('L' . ($i + 15 + $k), array_sum(array_column($data2["list"], "eff")));
-    $spreadsheet->getActiveSheet()->setCellValue('M' . ($i + 15 + $k), array_sum(array_column($data2["list"], "loss%")));
-    $spreadsheet->getActiveSheet()->setCellValue('N' . ($i + 15 + $k), array_sum(array_column($data2["list"], "ril%")));
-    $spreadsheet->getActiveSheet()->setCellValue('O' . ($i + 15 + $k), array_sum(array_column($data2["list"], "rol%")));
-    $spreadsheet->getActiveSheet()->setCellValue('P' . ($i + 15 + $k), array_sum(array_column($data2["list"], "wip%")));
-    $spreadsheet->getActiveSheet()->setCellValue('Q' . ($i + 15 + $k), array_sum(array_column($data2["list"], "total%")));
+    $spreadsheet->getActiveSheet()->setCellValue('L' . ($i + 15 + $k), $eff1);
+    $spreadsheet->getActiveSheet()->setCellValue('M' . ($i + 15 + $k), $loss);
+    $spreadsheet->getActiveSheet()->setCellValue('N' . ($i + 15 + $k), $ril);
+    $spreadsheet->getActiveSheet()->setCellValue('O' . ($i + 15 + $k), $rol);
+    $spreadsheet->getActiveSheet()->setCellValue('P' . ($i + 15 + $k), $wip);
+    $spreadsheet->getActiveSheet()->setCellValue('Q' . ($i + 15 + $k), $total1);
 
     $spreadsheet->getActiveSheet()->getStyle('A1')->getFont()->setBold(true)->setSize(24);
     $spreadsheet->getActiveSheet()->getStyle('A11:L11')->getFont()->setBold(true);
@@ -643,11 +649,11 @@ if ($action == "report_detail") {
 
   $shift = $_GET["shift"];
   if (empty($shift)) {
-    $shift = "*";
+    $shift = [];
   }
   $line_id = $_GET["line_id"];
   if (empty($line_id)) {
-    $line_id = "*";
+    $line_id = [];
   }
   $group_id = $_GET["group_id"];
   if (empty($group_id)) {
@@ -719,11 +725,11 @@ if ($action == "report_stop") {
 
   $shift = $_GET["shift"];
   if (empty($shift)) {
-    $shift = "*";
+    $shift = [];
   }
   $line_id = $_GET["line_id"];
   if (empty($line_id)) {
-    $line_id = "*";
+    $line_id = [];
   }
   $group_id = $_GET["group_id"];
   if (empty($group_id)) {
@@ -792,11 +798,11 @@ if ($action == "r_ng_ril") {
 
   $shift = $_GET["shift"];
   if (empty($shift)) {
-    $shift = "*";
+    $shift = [];
   }
   $line_id = $_GET["line_id"];
   if (empty($line_id)) {
-    $line_id = "*";
+    $line_id = [];
   }
   $group_id = $_GET["group_id"];
   if (empty($group_id)) {
@@ -888,11 +894,11 @@ if ($action == "r_ng_rol") {
 
   $shift = $_GET["shift"];
   if (empty($shift)) {
-    $shift = "*";
+    $shift = [];
   }
   $line_id = $_GET["line_id"];
   if (empty($line_id)) {
-    $line_id = "*";
+    $line_id = [];
   }
   $group_id = $_GET["group_id"];
   if (empty($group_id)) {

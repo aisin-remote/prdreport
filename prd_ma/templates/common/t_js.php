@@ -12,6 +12,7 @@
     
     <script src="vendors/flatpickr/flatpickr.min.js" type="text/javascript"></script>
     <script src="vendors/flatpickr/plugins/confirmDate/confirmDate.js"></script>
+    <script src="vendors/flatpickr/plugins/monthSelect/index.js" type="text/javascript"></script>
     <script src="vendors/select2/js/select2.min.js" type="text/javascript"></script>
     
     <script src="vendors/ezview/draggable.js" type="text/javascript"></script>

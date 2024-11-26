@@ -383,25 +383,6 @@ and open the template in the editor.
               </button>
             </div>
             <div class="modal-body">
-              <!-- <div class="form-group row">
-                  <label for="cat_stop" class="col-sm-3 col-form-label">Kategori Stop</label>
-                  <div class="col-sm-9">
-                    <select id="cat_stop" class="form-control modalSelect01" data-live-search="true">
-                      <option value="">Select Kategori</option>
-                      <?php
-                      if (!empty($type4)) {
-                        foreach ($type4 as $row) {
-                          ?>
-                          <option value="<?php echo $row["desc1"]; ?>">
-                            <?php echo $row["desc1"]; ?>
-                          </option>
-                          <?php
-                        }
-                      }
-                      ?>
-                    </select>
-                  </div>
-                </div> -->
               <div class="form-group row">
                 <label for="stop_id" class="col-sm-3 col-form-label">Konten Stop</label>
                 <div class="col-sm-9">
@@ -420,6 +401,12 @@ and open the template in the editor.
                     }
                     ?>
                   </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="cat_stop" class="col-sm-3 col-form-label">Kategori Stop</label>
+                <div class="col-sm-9">
+                  <input type="text" id="cat_stop" value="" class="form-control" readonly>
                 </div>
               </div>
               <div class="form-group row">
@@ -500,13 +487,16 @@ and open the template in the editor.
                 </div>
                 <label for="end_time" class="col-sm-3 col-form-label">Time To</label>
                 <div class="col-sm-3">
-                  <input type="text" class="form-control jam_picker_end" id="end_time">
+                  <input type="text" class="form-control" id="end_time" readonly>
                 </div>
               </div>
               <div class="form-group row">
                 <label for="stop_time" class="col-sm-3 col-form-label">Stop Time(m)</label>
                 <div class="col-sm-3">
-                  <input type="number" step="any" class="form-control" id="stop_time" readonly>
+                  <input type="number" step="any" class="form-control" id="stop_time">
+                </div>
+                <div class="col-sm-6">
+                  <button type="button" class="btn btn-primary" id="calculate_end_time">Calculate Time</button>
                 </div>
               </div>
               <!-- <div class="form-group row">
@@ -638,8 +628,6 @@ and open the template in the editor.
         dateFormat: "H:i:S", // Format to include hours, minutes, and seconds
         time_24hr: true,     // Use 24-hour format
         enableSeconds: true, // Enable seconds in the time picker
-        //                      minTime: "<?php echo $data_item_dtl["time_start"] ?>",
-        //                      maxTime: "<?php echo $data_item_dtl["time_end"] ?>",
         defaultHour: "<?php echo explode(":", $data_item_dtl["time_end"])[0] ?>",
         defaultMinute: "<?php echo explode(":", $data_item_dtl["time_end"])[1] ?>",
         defaultSeconds: 0,
@@ -699,41 +687,77 @@ and open the template in the editor.
       });
     }
 
-    $("#start_time").change(function () {
-      calculateDate();
-    });
+    // $("#start_time").change(function () {
+    //   calculateDate();
+    // });
 
-    $("#end_time").change(function () {
-      calculateDate();
-    });
+    // $("#end_time").change(function () {
+    //   calculateDate();
+    // });
 
-    function calculateDate() {
-      if ($("#start_time").val().length > 0 && $("#end_time").val().length > 0) {
-        // Parse the start and end times as Date objects
-        var start_time = new Date('1900-01-01 ' + $("#start_time").val());
-        var end_time = new Date('1900-01-01 ' + $("#end_time").val());
-
-        // Convert the times to integers for comparison
-        var int_start_time = parseInt($("#start_time").val().replaceAll(":", ""));
-        var int_end_time = parseInt($("#end_time").val().replaceAll(":", ""));
-
-        // Handle the case where end time is "00:00" or less than the start time (crossing midnight)
-        if ($("#end_time").val() == "00:00" || (int_end_time < int_start_time)) {
-          end_time = new Date('1900-01-02 ' + $("#end_time").val());
-        }
-
-        // Calculate the difference in milliseconds
-        var diff = Math.abs(end_time - start_time);
-
-        // Convert to minutes and seconds
-        var totalSeconds = Math.floor(diff / 1000);
-        var minutes = Math.floor(totalSeconds / 60);
-        var seconds = totalSeconds % 60;
-
-        // Display the result in the desired format (minutes:seconds)
-        $("#stop_time").val(minutes + "." + seconds);
+    $("#calculate_end_time").click(function () {
+      // Get the start time and duration
+      var dateStartInput = $("#start_time").val(); // Example: "07:00:00"
+      var durationInput = $("#stop_time").val();    // Example: "5.30" (5 minutes, 30 seconds)
+      console.log(dateStartInput)
+      console.log(durationInput)
+      if (!dateStartInput || !durationInput) {
+        alert("Please enter both the start time and duration.");
+        return;
       }
-    }
+
+      // Parse the start time (H:i:S format)
+      var [startHour, startMinute, startSecond] = dateStartInput.split(":").map(Number);
+
+      // Create a Date object using today's date with the start time
+      var today = new Date();
+      today.setHours(startHour, startMinute, startSecond);
+
+      // Parse the duration (minute.second)
+      var [durMinutes, durSeconds] = durationInput.split(".").map(Number);
+      durMinutes = durMinutes || 0; // Handle missing parts
+      durSeconds = durSeconds || 0;
+
+      // Convert duration to total seconds and add to the start time
+      var totalSeconds = durMinutes * 60 + durSeconds;
+      today.setSeconds(today.getSeconds() + totalSeconds);
+
+      // Format the end time (H:i:S)
+      var endHours = today.getHours().toString().padStart(2, "0");
+      var endMinutes = today.getMinutes().toString().padStart(2, "0");
+      var endSeconds = today.getSeconds().toString().padStart(2, "0");
+      var endTime = `${endHours}:${endMinutes}:${endSeconds}`;
+
+      // Display the end time
+      $("#end_time").val(endTime);
+    });
+    // function calculateDate() {
+    //   if ($("#start_time").val().length > 0 && $("#end_time").val().length > 0) {
+    //     // Parse the start and end times as Date objects
+    //     var start_time = new Date('1900-01-01 ' + $("#start_time").val());
+    //     var end_time = new Date('1900-01-01 ' + $("#end_time").val());
+
+    //     // Convert the times to integers for comparison
+    //     var int_start_time = parseInt($("#start_time").val().replaceAll(":", ""));
+    //     var int_end_time = parseInt($("#end_time").val().replaceAll(":", ""));
+
+    //     // Handle the case where end time is "00:00" or less than the start time (crossing midnight)
+    //     if ($("#end_time").val() == "00:00" || (int_end_time < int_start_time)) {
+    //       end_time = new Date('1900-01-02 ' + $("#end_time").val());
+    //     }
+
+    //     // Calculate the difference in milliseconds
+    //     var diff = Math.abs(end_time - start_time);
+
+    //     // Convert to minutes and seconds
+    //     var totalSeconds = Math.floor(diff / 1000);
+    //     var minutes = Math.floor(totalSeconds / 60);
+    //     var seconds = totalSeconds % 60;
+
+    //     // Display the result in the desired format (minutes:seconds)
+    //     $("#stop_time").val(minutes + "." + seconds);
+    //   }
+    // }
 
     function saveDataStop() {
       if ($("#stop_id").val().length > 0) {
@@ -974,24 +998,17 @@ and open the template in the editor.
       });
     }
 
-    $("#cat_stop").change(function () {
-      getDiesList($("#cat_stop").val());
+    $("#stop_id").change(function () {
+      getCatStop($("#stop_id").val());
     });
 
-    function getDiesList(type4) {
-      $.getJSON("?action=api_get_list_stop", {
-        type: type4
+    function getCatStop(stop) {
+      $.getJSON("?action=api_get_list_catstop", {
+        stop: stop
       }, function (data) {
         var items = "";
         console.log(data)
-
-        $.each(data, function (key, val) {
-          if (val.type4 == type4) {
-            items += "<option value='" + val.srna_id + "'>" + val.type2_text + " - " + val.name1 + "</option>";
-          }
-        });
-
-        $("#stop_id").html(items);
+        $("#cat_stop").val(data.type4);
       });
     }
 

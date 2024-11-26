@@ -34,6 +34,22 @@ class Stop {
     $conn = null;
     return $return;
   }
+  public function getByType5($stop) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT a.*, b.pval2 as type2_text FROM mach.m_prd_stop_reason_action a
+    LEFT JOIN mach.m_param b ON b.pval1 = a.type2 AND b.pid = 'SRNA_TYPE2'
+    WHERE srna_id = '$stop' AND app_id = '" . APP . "' ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
 
   public function getKategoriStop($line) {
     $return = array();

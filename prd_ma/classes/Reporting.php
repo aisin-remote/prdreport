@@ -77,7 +77,7 @@ class Reporting
             $sql .= " AND TO_CHAR(a.prd_dt, 'MM') = '$prd_month' ";
         }
         if (!empty($shift)) {
-            $sql .= " AND a.shift = '$shift' ";
+            $sql .= " AND a.shift IN ('".implode("','",$shift)."') ";
         }
         if (!empty($line_id)) {
             $sql .= " AND a.line_id IN ('".implode("','",$line_id)."') ";
@@ -437,7 +437,7 @@ class Reporting
         return $return;
     }
 
-    public function getReportDetail($date_from = "*", $date_to = "*", $shift = "*", $line_id = null, $group = "*", $model = "*", $dies_no = "*")
+    public function getReportDetail($date_from = "*", $date_to = "*", $shift = null, $line_id = null, $group = "*", $model = "*", $dies_no = "*")
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -471,10 +471,10 @@ class Reporting
         if ($date_from != "*" && $date_to != "*") {
             $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
         }
-        if ($shift != "*") {
-            $sql .= " AND a.shift = '$shift' ";
+        if (!empty($shift)) {
+            $sql .= " AND a.shift IN ('".implode("','",$shift)."') ";
         }
-        if ($line_id != "*") {
+        if (!empty($line_id)) {
             $sql .= " AND a.line_id IN ('".implode("','",$line_id)."') ";
         }
         if ($group != "*") {
@@ -548,7 +548,7 @@ class Reporting
         return $return;
     }
 
-    public function getReportStop($date_from = "*", $date_to = "*", $shift = "*", $line_id = null, $group = "*", $model = "*", $dies_no = "*")
+    public function getReportStop($date_from = "*", $date_to = "*", $shift = null, $line_id = null, $group = "*", $model = "*", $dies_no = "*")
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -574,10 +574,10 @@ class Reporting
         if ($date_from != "*" && $date_to != "*") {
             $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
         }
-        if ($shift != "*") {
-            $sql .= " AND a.shift = '$shift' ";
+        if (!empty($shift)) {
+            $sql .= " AND a.shift IN ('".implode("','",$shift)."') ";
         }
-        if ($line_id != "*") {
+        if (!empty($line_id)) {
             $sql .= " AND a.line_id IN ('".implode("','",$line_id)."') ";
         }
         if ($group != "*") {
@@ -631,7 +631,7 @@ class Reporting
         return $return;
     }
 
-    public function getReportRIL($date_from = "*", $date_to = "*", $shift = "*", $line_id = null, $group = "*", $model = "*", $dies_no = "*")
+    public function getReportRIL($date_from = "*", $date_to = "*", $shift = null, $line_id = null, $group = "*", $model = "*", $dies_no = "*")
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -662,10 +662,10 @@ class Reporting
         if ($date_from != "*" && $date_to != "*") {
             $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
         }
-        if ($shift != "*") {
-            $sql .= " AND a.shift = '$shift' ";
+        if (!empty($shift)) {
+            $sql .= " AND a.shift IN ('".implode("','",$shift)."') ";
         }
-        if ($line_id != "*") {
+        if (!empty($line_id)) {
             $sql .= " AND a.line_id IN ('".implode("','",$line_id)."') ";
         }
         if ($group != "*") {
@@ -691,7 +691,7 @@ class Reporting
         return $return;
     }
 
-    public function getReportROL($date_from = "*", $date_to = "*", $shift = "*", $line_id = "*", $group = "*", $model = "*", $dies_no = "*")
+    public function getReportROL($date_from = "*", $date_to = "*", $shift = null, $line_id = null, $group = "*", $model = "*", $dies_no = "*")
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -1021,11 +1021,11 @@ class Reporting
         if ($date_from != "*" && $date_to != "*") {
             $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
         }
-        if ($shift != "*") {
-            $sql .= " AND a.shift = '$shift' ";
+        if (!empty($shift)) {
+            $sql .= " AND a.shift IN ('".implode("','",$shift)."') ";
         }
-        if ($line_id != "*") {
-            $sql .= " AND a.line_id = '$line_id' ";
+        if (!empty($line_id)) {
+            $sql .= " AND a.line_id IN ('".implode("','",$line_id)."') ";
         }
         if ($group != "*") {
             $sql .= " AND d.group_id = '$group' ";
@@ -1167,6 +1167,167 @@ class Reporting
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $return[] = $row;
+            }
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
+    public function getListSumProd($date_from,$date_to, $shift, $line_id)
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "select t.*,  
+        round((t.prd_qty * t.cctime / 60 / t.prd_time * 100)::numeric, 2) as eff from 
+        (select TO_CHAR(a.prd_dt,'DD-MM-YYYY') as prd_dty, TO_CHAR(a.prd_dt,'MM') as prd_dtm, 
+        a.prd_dt, a.line_id, b.name1 as line_name, a.shift, c.group_id, c.model_id, c.dies_no, 
+        coalesce(AVG(a.cctime),0) as cctime, 
+        coalesce(sum(a.prd_time),0) as prd_time, 
+        coalesce(sum(a.pln_qty),0) as pln_qty, 
+        coalesce(sum(a.prd_qty),0) as prd_qty, 
+        coalesce(sum(a.wip),0) as wip,
+        e.name1 as ld_name,f.name1 as jp_name,
+        sum((select coalesce(sum(stop_time),0) FROM mach.t_prd_daily_stop s inner join mach.m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_MACH' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'P' )) as loss_time_p,
+        sum((select coalesce(sum(stop_time),0) FROM mach.t_prd_daily_stop s inner join mach.m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_MACH' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'U' )) as loss_time,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq)) as ng_tot,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type like 'RIL%')) as ng_ril,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type like 'ROL%')) as ng_rol
+        from mach.t_prd_daily_i a 
+        inner join mach.m_prd_line b ON b.line_id = a.line_id
+        inner join mach.m_dm_dies_asset c on c.dies_id = CAST(a.dies_id as bigint)
+        left join mach.t_prd_daily_h d on d.prd_dt = a.prd_dt and d.line_id = a.line_id and d.shift = a.shift
+        left join mach.m_prd_operator e on e.empid = d.ldid
+        left join mach.m_prd_operator f on f.empid = d.jpid
+        where 1=1 ";
+        if (!empty($date_from) && !empty($date_to)) {
+            $sql .= " and to_char(a.prd_dt,'YYYYMMDD') between '$date_from' and '$date_to' ";
+        }
+        if (!empty($shift)) {
+            $sql .= " AND a.shift IN ('".implode("','",$shift)."') ";
+        }
+        if (!empty($line_id)) {
+            $sql .= " AND a.line_id IN ('".implode("','",$line_id)."') ";
+        }
+        $sql .= " group by 1,2,3,4,5,6,7,8,9,15,16) t ";
+
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $nett_opr = $row["nett_opr"];
+                $tot_ng = $row["ng_tot"];
+                $prd_qty = $row["prd_qty"];
+                $cctime = $row["cctime"];
+                $losstime = $row["loss_time"];
+                $ril = $row["ng_ril"];
+                $rol = $row["ng_rol"];
+                $wip = $row["wip"];
+
+                $tot_qty = $prd_qty + $tot_ng + $wip;
+                $waktu_shift = $row["prd_time"] + $row["loss_time_p"];
+                // $efficiency = (($prd_qty * $cctime) / 60) / $row["prd_time"];
+                // $roundEff2 = round($efficiency, 2);
+                // $totalEff2 = $roundEff2 * 100;
+                $loss_persen = $losstime / $row["prd_time"] * 100;
+                $roundloss = round($loss_persen, 2);
+                $persen_ril = $ril * $cctime / 60 / $row["prd_time"] * 100;
+                $roundril = round($persen_ril, 2);
+                $persen_rol = $rol * $cctime / 60 / $row["prd_time"] * 100;
+                $roundrol = round($persen_rol, 2);
+                $persen_wip = $wip * $cctime / 60 / $row["prd_time"] * 100;
+                $roundwip = round($persen_wip, 2);
+                $total = round($row["eff"] + $roundloss + $roundril + $roundrol + $roundwip, 2);
+
+                $row["total%"] = $total;
+                $row["ril%"] = $roundril;
+                $row["rol%"] = $roundrol;
+                $row["loss%"] = $roundloss;
+                $row["wip%"] = $roundwip;
+                // $row["eff"] = $totalEff2;
+                $row["tot_qty"] = $tot_qty;
+                $row["nett_opr"] = $nett_opr;
+                $row["waktu_shift"] = $waktu_shift;
+                $return[] = $row;
+            }
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
+    public function getListSumProdMon($date_from,$date_to, $shift, $line_id)
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "select t.prd_dtym,t.prd_dty,t.prd_dtm,t.line_id,t.line_name,sum(t.cctime) as cctime,sum(t.prd_time) as prd_time,sum(t.pln_qty) as pln_qty,sum(t.prd_qty) as prd_qty,sum(t.wip) as wip,
+        sum(t.loss_time_p) as loss_time_p,sum(t.loss_time) as loss_time,sum(t.ng_tot) as ng_tot,sum(t.ng_rol) as ng_rol,sum(t.ng_rol) as ng_rol,  
+        round((sum(t.prd_qty) * sum(t.cctime) / 60 / sum(t.prd_time) * 100)::numeric, 2) as eff from 
+        (select TO_CHAR(a.prd_dt,'YYYY') as prd_dty, TO_CHAR(a.prd_dt,'MM') as prd_dtm, 
+        a.prd_dt, a.line_id, b.name1 as line_name, a.shift, c.group_id, c.model_id, c.dies_no, 
+        coalesce(AVG(a.cctime),0) as cctime, 
+        coalesce(sum(a.prd_time),0) as prd_time, 
+        coalesce(sum(a.pln_qty),0) as pln_qty, 
+        coalesce(sum(a.prd_qty),0) as prd_qty, 
+        coalesce(sum(a.wip),0) as wip,
+        e.name1 as ld_name,f.name1 as jp_name,TO_CHAR(a.prd_dt,'YYYY-MM') as prd_dtym,
+        sum((select coalesce(sum(stop_time),0) FROM mach.t_prd_daily_stop s inner join mach.m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_MACH' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'P' )) as loss_time_p,
+        sum((select coalesce(sum(stop_time),0) FROM mach.t_prd_daily_stop s inner join mach.m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_MACH' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'U' )) as loss_time,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq)) as ng_tot,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type like 'RIL%')) as ng_ril,
+        sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type like 'ROL%')) as ng_rol
+        from mach.t_prd_daily_i a 
+        inner join mach.m_prd_line b ON b.line_id = a.line_id
+        inner join mach.m_dm_dies_asset c on c.dies_id = CAST(a.dies_id as bigint)
+        left join mach.t_prd_daily_h d on d.prd_dt = a.prd_dt and d.line_id = a.line_id and d.shift = a.shift
+        left join mach.m_prd_operator e on e.empid = d.ldid
+        left join mach.m_prd_operator f on f.empid = d.jpid
+        group by 1,2,3,4,5,6,7,8,9,15,16,17) t
+		where 1=1 ";
+        if (!empty($date_from) && !empty($date_to)) {
+            $sql .= " and t.prd_dtym between '$date_from' and '$date_to' ";
+        }
+        if (!empty($shift)) {
+            $sql .= " AND a.shift IN ('".implode("','",$shift)."') ";
+        }
+        if (!empty($line_id)) {
+            $sql .= " AND a.line_id IN ('".implode("','",$line_id)."') ";
+        }
+        $sql .= " group by t.prd_dtym,t.prd_dty,t.prd_dtm,t.line_id,t.line_name ";
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $nett_opr = $row["nett_opr"];
+                $tot_ng = $row["ng_tot"];
+                $prd_qty = $row["prd_qty"];
+                $cctime = $row["cctime"];
+                $losstime = $row["loss_time"];
+                $ril = $row["ng_ril"];
+                $rol = $row["ng_rol"];
+                $wip = $row["wip"];
+
+                $tot_qty = $prd_qty + $tot_ng + $wip;
+                $waktu_shift = $row["prd_time"] + $row["loss_time_p"];
+                // $efficiency = (($prd_qty * $cctime) / 60) / $row["prd_time"];
+                // $roundEff2 = round($efficiency, 2);
+                // $totalEff2 = $roundEff2 * 100;
+                $loss_persen = $losstime / $row["prd_time"] * 100;
+                $roundloss = round($loss_persen, 2);
+                $persen_ril = $ril * $cctime / 60 / $row["prd_time"] * 100;
+                $roundril = round($persen_ril, 2);
+                $persen_rol = $rol * $cctime / 60 / $row["prd_time"] * 100;
+                $roundrol = round($persen_rol, 2);
+                $persen_wip = $wip * $cctime / 60 / $row["prd_time"] * 100;
+                $roundwip = round($persen_wip, 2);
+                $total = round($row["eff"] + $roundloss + $roundril + $roundrol + $roundwip, 2);
+
+                $row["total%"] = $total;
+                $row["ril%"] = $roundril;
+                $row["rol%"] = $roundrol;
+                $row["loss%"] = $roundloss;
+                $row["wip%"] = $roundwip;
+                // $row["eff"] = $totalEff2;
+                $row["tot_qty"] = $tot_qty;
+                $row["nett_opr"] = $nett_opr;
+                $row["waktu_shift"] = $waktu_shift;
                 $return[] = $row;
             }
         }
