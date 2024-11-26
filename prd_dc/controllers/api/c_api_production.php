@@ -181,21 +181,21 @@ if ($action == "api_get_qty") {
   // die();
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   $query = "select a.prd_dt, a.line_id, b.name1 as line_name, "
-          . "AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty, "
-          . "(select sum(ng_qty) as ng_qty FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id) "
-          . "from t_prd_daily_i a "
-          . "inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM' "
-          . "inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift "
-          . "where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' "
-          . "group by 1,2,3 UNION  "
-          . "select a.prd_dt, a.line_id, b.name1 as line_name,  "
-          . "AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty, "
-          . "(select sum(ng_qty) as ng_qty FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id) "
-          . "from mach.t_prd_daily_i a "
-          . "inner join mach.m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'MCH' "
-          . "inner join mach.t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift "
-          . "where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' "
-          . "group by 1,2,3";
+    . "AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty, "
+    . "(select sum(ng_qty) as ng_qty FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id) "
+    . "from t_prd_daily_i a "
+    . "inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM' "
+    . "inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift "
+    . "where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' "
+    . "group by 1,2,3 UNION  "
+    . "select a.prd_dt, a.line_id, b.name1 as line_name,  "
+    . "AVG(a.cctime) as cctime, sum(a.prd_time) as prd_time, sum(a.pln_qty) as pln_qty, sum(a.prd_qty) as ok_qty, "
+    . "(select sum(ng_qty) as ng_qty FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id) "
+    . "from mach.t_prd_daily_i a "
+    . "inner join mach.m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'MCH' "
+    . "inner join mach.t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift "
+    . "where 1=1 and TO_CHAR(a.prd_dt, 'YYYY-MM-DD') = '$prd_dt' "
+    . "group by 1,2,3";
   $stmt = $conn->prepare($query);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -328,52 +328,155 @@ if ($action == "api_get_qty3") {
   // echo $prd_dt;
   // die();
   if (!empty($hour)) {
-    $select = "a.time_start, ";
-    $group = ",4 ";
+    $select = "coalesce(a.time_start, '$hour:00'), ";
+    $group = ",a.time_start ";
   }
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-  $query = "select a.prd_dt as date, a.line_id, b.name1 as line,$select
-            AVG(a.cctime) as cycle_time, sum(a.prd_time) as nett_operation, sum(a.pln_qty) as planning_quantity, sum(a.prd_qty) as total_product_ok,
-            (select coalesce(sum(ng_qty),0) as total_product_ng FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id),
-            (select coalesce(sum(x.ng_qty),0) as RIL FROM t_prd_daily_ng x INNER JOIN m_prd_ng_type y ON y.ng_type_id = x.ng_type AND y.app_id = 'AISIN_PRD' WHERE x.prd_dt = a.prd_dt AND x.line_id = a.line_id AND y.ng_type_grp = 'RIL'),
-            (select coalesce(sum(stop_time),0) as planned_loss_time FROM t_prd_daily_stop s1 INNER JOIN m_prd_stop_reason_action b1 ON b1.srna_id = s1.stop_id AND b1.app_id = 'AISIN_PRD' WHERE s1.prd_dt = a.prd_dt AND s1.line_id = a.line_id AND b1.type2 = 'P'),
-            (select coalesce(sum(stop_time),0) as unplanned_loss_time FROM t_prd_daily_stop s2 INNER JOIN m_prd_stop_reason_action b2 ON b2.srna_id = s2.stop_id AND b2.app_id = 'AISIN_PRD' WHERE s2.prd_dt = a.prd_dt AND s2.line_id = a.line_id AND b2.type2 = 'U')
-            from t_prd_daily_i a
-            inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'DM'
-            inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
-            where 1=1 and TO_CHAR(a.real_dt, 'YYYY-MM-DD') = '$prd_dt' ";
-            if (!empty($hour)) {
-              $query .= " and a.time_start like '$hour%' ";
-            }
-  $query .= "group by 1,2,3 $group UNION
-            select a.prd_dt as date, a.line_id, b.name1 as line,$select
-            AVG(a.cctime) as cycle_time, sum(a.prd_time) as nett_operation, sum(a.pln_qty) as planning_quantity, sum(a.prd_qty) as total_product_ok,
-            (select coalesce(sum(ng_qty),0) as total_product_ng FROM t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id),
-            (select coalesce(sum(x.ng_qty),0) as RIL FROM t_prd_daily_ng x INNER JOIN m_prd_ng_type y ON y.ng_type_id = x.ng_type AND y.app_id = 'AISIN_ADN' WHERE x.prd_dt = a.prd_dt AND x.line_id = a.line_id AND y.ng_type_grp = 'RIL'),
-            (select coalesce(sum(stop_time),0) as planned_loss_time FROM t_prd_daily_stop s1 INNER JOIN m_prd_stop_reason_action b1 ON b1.srna_id = s1.stop_id AND b1.app_id = 'AISIN_ADN' WHERE s1.prd_dt = a.prd_dt AND s1.line_id = a.line_id AND b1.type2 = 'P'),
-            (select coalesce(sum(stop_time),0) as unplanned_loss_time FROM t_prd_daily_stop s2 INNER JOIN m_prd_stop_reason_action b2 ON b2.srna_id = s2.stop_id AND b2.app_id = 'AISIN_ADN' WHERE s2.prd_dt = a.prd_dt AND s2.line_id = a.line_id AND b2.type2 = 'U')
-            from t_prd_daily_i a
-            inner join m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'ECU'
-            inner join t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
-            where 1=1 and TO_CHAR(a.real_dt, 'YYYY-MM-DD') = '$prd_dt' ";
-            if (!empty($hour)) {
-              $query .= " and a.time_start like '$hour%' ";
-            }
-  $query .= "group by 1,2,3 $group UNION
-            select a.prd_dt as date, a.line_id, b.name1 as line,$select
-            AVG(a.cctime) as cycle_time, sum(a.prd_time) as nett_operation, sum(a.pln_qty) as planning_quantity, sum(a.prd_qty) as total_product_ok,
-            (select coalesce(sum(ng_qty),0) as ng_qty FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND line_id = a.line_id),
-            (select coalesce(sum(x.ng_qty),0) as RIL FROM mach.t_prd_daily_ng x INNER JOIN mach.m_prd_ng_type y ON y.ng_type_id = x.ng_type AND y.app_id = 'AISIN_MACH' WHERE x.prd_dt = a.prd_dt AND x.line_id = a.line_id AND y.ng_type_grp = 'RIL'),
-            (select coalesce(sum(stop_time),0) as planned_loss_time FROM mach.t_prd_daily_stop s1 INNER JOIN mach.m_prd_stop_reason_action b1 ON b1.srna_id = s1.stop_id AND b1.app_id = 'AISIN_MACH' WHERE s1.prd_dt = a.prd_dt AND s1.line_id = a.line_id AND b1.type2 = 'P'),
-            (select coalesce(sum(stop_time),0) as unplanned_loss_time FROM mach.t_prd_daily_stop s2 INNER JOIN mach.m_prd_stop_reason_action b2 ON b2.srna_id = s2.stop_id AND b2.app_id = 'AISIN_MACH' WHERE s2.prd_dt = a.prd_dt AND s2.line_id = a.line_id AND b2.type2 = 'U')
-            from mach.t_prd_daily_i a
-            inner join mach.m_prd_line b ON b.line_id = a.line_id and b.line_ty = 'MCH'
-            inner join mach.t_prd_daily_h c on c.prd_dt = a.prd_dt and c.line_id = a.line_id and c.shift = a.shift
-            where 1=1 and TO_CHAR(a.real_dt, 'YYYY-MM-DD') = '$prd_dt' ";
-            if (!empty($hour)) {
-              $query .= " and a.time_start like '$hour%' ";
-            }
-  $query .= "group by 1,2,3 $group";
+  $query = "SELECT 
+    b.line_id,
+    b.name1 AS line,
+    coalesce(a.prd_dt, '$prd_dt') AS date,
+    $select
+    COALESCE(AVG(a.cctime), 0) AS cycle_time,
+    COALESCE(SUM(a.prd_time), 0) AS nett_operation,
+    COALESCE(SUM(a.pln_qty), 0) AS planning_quantity,
+    COALESCE(SUM(a.prd_qty), 0) AS total_product_ok,
+    COALESCE((
+        SELECT SUM(ng_qty)
+        FROM mach.t_prd_daily_ng 
+        WHERE prd_dt = a.prd_dt AND line_id = b.line_id
+    ), 0) AS ng_qty,
+    COALESCE((
+        SELECT SUM(x.ng_qty)
+        FROM mach.t_prd_daily_ng x
+        LEFT JOIN mach.m_prd_ng_type y 
+        ON y.ng_type_id = x.ng_type AND y.app_id = 'AISIN_PRD'
+        WHERE x.prd_dt = a.prd_dt AND x.line_id = b.line_id AND y.ng_type_grp = 'RIL'
+    ), 0) AS ril,
+    COALESCE((
+        SELECT SUM(stop_time)
+        FROM mach.t_prd_daily_stop s1
+        LEFT JOIN mach.m_prd_stop_reason_action b1 
+        ON b1.srna_id = s1.stop_id AND b1.app_id = 'AISIN_PRD'
+        WHERE s1.prd_dt = a.prd_dt AND s1.line_id = b.line_id AND b1.type2 = 'P'
+    ), 0) AS planned_loss_time,
+    COALESCE((
+        SELECT SUM(stop_time)
+        FROM mach.t_prd_daily_stop s2
+        LEFT JOIN mach.m_prd_stop_reason_action b2 
+        ON b2.srna_id = s2.stop_id AND b2.app_id = 'AISIN_PRD'
+        WHERE s2.prd_dt = a.prd_dt AND s2.line_id = b.line_id AND b2.type2 = 'U'
+    ), 0) AS unplanned_loss_time
+    FROM mach.m_prd_line b
+    LEFT JOIN mach.t_prd_daily_i a 
+    ON b.line_id = a.line_id 
+    AND TO_CHAR(a.real_dt, 'YYYY-MM-DD') = '$prd_dt'";
+  if (!empty($hour)) {
+    $query .= " and a.time_start like '$hour%' ";
+  }
+  $query .= "LEFT JOIN mach.t_prd_daily_h c 
+    ON c.prd_dt = a.prd_dt 
+    AND c.line_id = a.line_id 
+    AND c.shift = a.shift
+    WHERE b.line_ty = 'DM'
+    GROUP BY b.line_id, b.name1, a.prd_dt $group UNION ";
+  $query .= "SELECT 
+    b.line_id,
+    b.name1 AS line,
+    coalesce(a.prd_dt, '$prd_dt') AS date,
+    $select
+    COALESCE(AVG(a.cctime), 0) AS cycle_time,
+    COALESCE(SUM(a.prd_time), 0) AS nett_operation,
+    COALESCE(SUM(a.pln_qty), 0) AS planning_quantity,
+    COALESCE(SUM(a.prd_qty), 0) AS total_product_ok,
+    COALESCE((
+        SELECT SUM(ng_qty)
+        FROM t_prd_daily_ng 
+        WHERE prd_dt = a.prd_dt AND line_id = b.line_id
+    ), 0) AS ng_qty,
+    COALESCE((
+        SELECT SUM(x.ng_qty)
+        FROM t_prd_daily_ng x
+        LEFT JOIN m_prd_ng_type y 
+        ON y.ng_type_id = x.ng_type AND y.app_id = 'AISIN_ADN'
+        WHERE x.prd_dt = a.prd_dt AND x.line_id = b.line_id AND y.ng_type_grp = 'RIL'
+    ), 0) AS ril,
+    COALESCE((
+        SELECT SUM(stop_time)
+        FROM t_prd_daily_stop s1
+        LEFT JOIN m_prd_stop_reason_action b1 
+        ON b1.srna_id = s1.stop_id AND b1.app_id = 'AISIN_ADN'
+        WHERE s1.prd_dt = a.prd_dt AND s1.line_id = b.line_id AND b1.type2 = 'P'
+    ), 0) AS planned_loss_time,
+    COALESCE((
+        SELECT SUM(stop_time)
+        FROM t_prd_daily_stop s2
+        LEFT JOIN m_prd_stop_reason_action b2 
+        ON b2.srna_id = s2.stop_id AND b2.app_id = 'AISIN_ADN'
+        WHERE s2.prd_dt = a.prd_dt AND s2.line_id = b.line_id AND b2.type2 = 'U'
+    ), 0) AS unplanned_loss_time
+    FROM m_prd_line b
+    LEFT JOIN t_prd_daily_i a 
+    ON b.line_id = a.line_id 
+    AND TO_CHAR(a.real_dt, 'YYYY-MM-DD') = '$prd_dt'";
+  if (!empty($hour)) {
+    $query .= " and a.time_start like '$hour%' ";
+  }
+  $query .= "LEFT JOIN t_prd_daily_h c 
+    ON c.prd_dt = a.prd_dt 
+    AND c.line_id = a.line_id 
+    AND c.shift = a.shift
+    WHERE b.line_ty = 'ECU'
+    GROUP BY b.line_id, b.name1, a.prd_dt $group UNION ";
+  $query .= "SELECT 
+    b.line_id,
+    b.name1 AS line,
+    coalesce(a.prd_dt, '$prd_dt') AS date,
+    $select
+    COALESCE(AVG(a.cctime), 0) AS cycle_time,
+    COALESCE(SUM(a.prd_time), 0) AS nett_operation,
+    COALESCE(SUM(a.pln_qty), 0) AS planning_quantity,
+    COALESCE(SUM(a.prd_qty), 0) AS total_product_ok,
+    COALESCE((
+        SELECT SUM(ng_qty)
+        FROM mach.t_prd_daily_ng 
+        WHERE prd_dt = a.prd_dt AND line_id = b.line_id
+    ), 0) AS ng_qty,
+    COALESCE((
+        SELECT SUM(x.ng_qty)
+        FROM mach.t_prd_daily_ng x
+        LEFT JOIN mach.m_prd_ng_type y 
+        ON y.ng_type_id = x.ng_type AND y.app_id = 'AISIN_MACH'
+        WHERE x.prd_dt = a.prd_dt AND x.line_id = b.line_id AND y.ng_type_grp = 'RIL'
+    ), 0) AS ril,
+    COALESCE((
+        SELECT SUM(stop_time)
+        FROM mach.t_prd_daily_stop s1
+        LEFT JOIN mach.m_prd_stop_reason_action b1 
+        ON b1.srna_id = s1.stop_id AND b1.app_id = 'AISIN_MACH'
+        WHERE s1.prd_dt = a.prd_dt AND s1.line_id = b.line_id AND b1.type2 = 'P'
+    ), 0) AS planned_loss_time,
+    COALESCE((
+        SELECT SUM(stop_time)
+        FROM mach.t_prd_daily_stop s2
+        LEFT JOIN mach.m_prd_stop_reason_action b2 
+        ON b2.srna_id = s2.stop_id AND b2.app_id = 'AISIN_MACH'
+        WHERE s2.prd_dt = a.prd_dt AND s2.line_id = b.line_id AND b2.type2 = 'U'
+    ), 0) AS unplanned_loss_time
+    FROM mach.m_prd_line b
+    LEFT JOIN mach.t_prd_daily_i a 
+    ON b.line_id = a.line_id 
+    AND TO_CHAR(a.real_dt, 'YYYY-MM-DD') = '$prd_dt'";
+  if (!empty($hour)) {
+    $query .= " and a.time_start like '$hour%' ";
+  }
+  $query .= "LEFT JOIN mach.t_prd_daily_h c 
+    ON c.prd_dt = a.prd_dt 
+    AND c.line_id = a.line_id 
+    AND c.shift = a.shift
+    WHERE b.line_ty = 'MCH'
+    GROUP BY b.line_id, b.name1, a.prd_dt $group ";
+  die($query);
   $stmt = $conn->prepare($query);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
