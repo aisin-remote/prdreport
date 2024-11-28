@@ -340,42 +340,42 @@ if ($action == "api_get_qty3") {
     $select
     COALESCE(AVG(a.cctime), 0) AS cycle_time,
     COALESCE(SUM(a.prd_time), 0) AS nett_operation,
-    COALESCE(SUM(a.pln_qty), (SELECT coalesce(SUM(pln_qty),0) FROM mach.t_prd_daily_i where prd_dt = '".date('Y-m-d', strtotime($prd_dt . '-1 day'))."' $query1 and line_id = b.line_id)) AS planning_quantity,
+    COALESCE(SUM(a.pln_qty), (SELECT coalesce(SUM(pln_qty),0) FROM t_prd_daily_i where prd_dt = '".date('Y-m-d', strtotime($prd_dt . '-1 day'))."' $query1 and line_id = b.line_id)) AS planning_quantity,
     COALESCE(SUM(a.prd_qty), 0) AS total_product_ok,
     COALESCE((
         SELECT SUM(ng_qty)
-        FROM mach.t_prd_daily_ng 
+        FROM t_prd_daily_ng 
         WHERE prd_dt = a.prd_dt AND line_id = b.line_id
     ), 0) AS ng_qty,
     COALESCE((
         SELECT SUM(x.ng_qty)
-        FROM mach.t_prd_daily_ng x
-        LEFT JOIN mach.m_prd_ng_type y 
+        FROM t_prd_daily_ng x
+        LEFT JOIN m_prd_ng_type y 
         ON y.ng_type_id = x.ng_type AND y.app_id = 'AISIN_PRD'
         WHERE x.prd_dt = a.prd_dt AND x.line_id = b.line_id AND y.ng_type_grp = 'RIL'
     ), 0) AS ril,
     COALESCE((
         SELECT SUM(stop_time)
-        FROM mach.t_prd_daily_stop s1
-        LEFT JOIN mach.m_prd_stop_reason_action b1 
+        FROM t_prd_daily_stop s1
+        LEFT JOIN m_prd_stop_reason_action b1 
         ON b1.srna_id = s1.stop_id AND b1.app_id = 'AISIN_PRD'
         WHERE s1.prd_dt = a.prd_dt AND s1.line_id = b.line_id AND b1.type2 = 'P'
     ), 0) AS planned_loss_time,
     COALESCE((
         SELECT SUM(stop_time)
-        FROM mach.t_prd_daily_stop s2
-        LEFT JOIN mach.m_prd_stop_reason_action b2 
+        FROM t_prd_daily_stop s2
+        LEFT JOIN m_prd_stop_reason_action b2 
         ON b2.srna_id = s2.stop_id AND b2.app_id = 'AISIN_PRD'
         WHERE s2.prd_dt = a.prd_dt AND s2.line_id = b.line_id AND b2.type2 = 'U'
     ), 0) AS unplanned_loss_time
-    FROM mach.m_prd_line b
-    LEFT JOIN mach.t_prd_daily_i a 
+    FROM m_prd_line b
+    LEFT JOIN t_prd_daily_i a 
     ON b.line_id = a.line_id 
     AND TO_CHAR(a.real_dt, 'YYYY-MM-DD') = '$prd_dt'";
   if (!empty($hour)) {
     $query .= " and a.time_start like '$hour%' ";
   }
-  $query .= "LEFT JOIN mach.t_prd_daily_h c 
+  $query .= "LEFT JOIN t_prd_daily_h c 
     ON c.prd_dt = a.prd_dt 
     AND c.line_id = a.line_id 
     AND c.shift = a.shift
@@ -388,7 +388,7 @@ if ($action == "api_get_qty3") {
     $select
     COALESCE(AVG(a.cctime), 0) AS cycle_time,
     COALESCE(SUM(a.prd_time), 0) AS nett_operation,
-    COALESCE(SUM(a.pln_qty), (SELECT coalesce(SUM(pln_qty),0) FROM mach.t_prd_daily_i where prd_dt = '".date('Y-m-d', strtotime($prd_dt . '-1 day'))."' $query1 and line_id = b.line_id)) AS planning_quantity,
+    COALESCE(SUM(a.pln_qty), (SELECT coalesce(SUM(pln_qty),0) FROM t_prd_daily_i where prd_dt = '".date('Y-m-d', strtotime($prd_dt . '-1 day'))."' $query1 and line_id = b.line_id)) AS planning_quantity,
     COALESCE(SUM(a.prd_qty), 0) AS total_product_ok,
     COALESCE((
         SELECT SUM(ng_qty)
