@@ -330,6 +330,7 @@ if ($action == "api_get_qty3") {
   if (!empty($hour)) {
     $select = "coalesce(a.time_start, '$hour:00'), ";
     $group = ",a.time_start ";
+    $query1 .= " and time_start like '$hour%' ";
   }
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   $query = "SELECT 
@@ -339,7 +340,7 @@ if ($action == "api_get_qty3") {
     $select
     COALESCE(AVG(a.cctime), 0) AS cycle_time,
     COALESCE(SUM(a.prd_time), 0) AS nett_operation,
-    COALESCE(SUM(a.pln_qty), 0) AS planning_quantity,
+    COALESCE(SUM(a.pln_qty), (SELECT coalesce(SUM(pln_qty),0) FROM mach.t_prd_daily_i where prd_dt = '".date('Y-m-d', strtotime($prd_dt . '-1 day'))."' $query1 and line_id = b.line_id)) AS planning_quantity,
     COALESCE(SUM(a.prd_qty), 0) AS total_product_ok,
     COALESCE((
         SELECT SUM(ng_qty)
@@ -387,7 +388,7 @@ if ($action == "api_get_qty3") {
     $select
     COALESCE(AVG(a.cctime), 0) AS cycle_time,
     COALESCE(SUM(a.prd_time), 0) AS nett_operation,
-    COALESCE(SUM(a.pln_qty), 0) AS planning_quantity,
+    COALESCE(SUM(a.pln_qty), (SELECT coalesce(SUM(pln_qty),0) FROM mach.t_prd_daily_i where prd_dt = '".date('Y-m-d', strtotime($prd_dt . '-1 day'))."' $query1 and line_id = b.line_id)) AS planning_quantity,
     COALESCE(SUM(a.prd_qty), 0) AS total_product_ok,
     COALESCE((
         SELECT SUM(ng_qty)
@@ -435,7 +436,7 @@ if ($action == "api_get_qty3") {
     $select
     COALESCE(AVG(a.cctime), 0) AS cycle_time,
     COALESCE(SUM(a.prd_time), 0) AS nett_operation,
-    COALESCE(SUM(a.pln_qty), 0) AS planning_quantity,
+    COALESCE(SUM(a.pln_qty), (SELECT coalesce(SUM(pln_qty),0) FROM mach.t_prd_daily_i where prd_dt = '".date('Y-m-d', strtotime($prd_dt . '-1 day'))."' $query1 and line_id = b.line_id)) AS planning_quantity,
     COALESCE(SUM(a.prd_qty), 0) AS total_product_ok,
     COALESCE((
         SELECT SUM(ng_qty)
@@ -476,6 +477,7 @@ if ($action == "api_get_qty3") {
     AND c.shift = a.shift
     WHERE b.line_ty = 'MCH'
     GROUP BY b.line_id, b.name1, a.prd_dt $group ";
+    die($query);
   $stmt = $conn->prepare($query);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
