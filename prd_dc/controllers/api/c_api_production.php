@@ -477,7 +477,6 @@ if ($action == "api_get_qty3") {
     AND c.shift = a.shift
     WHERE b.line_ty = 'MCH'
     GROUP BY b.line_id, b.name1, a.prd_dt $group ";
-    die($query);
   $stmt = $conn->prepare($query);
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
