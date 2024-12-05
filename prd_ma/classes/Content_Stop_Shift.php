@@ -5,7 +5,7 @@ class ContentStopShift {
   public function getListShift() {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT seq as shift_id, pval1 as shift_name FROM m_param WHERE pid = 'SHIFT' ORDER BY seq::int ASC";
+    $sql = "SELECT seq as shift_id, pval1 as shift_name FROM mach.m_param WHERE pid = 'SHIFT' ORDER BY seq::int ASC";
 
     // echo $sql;
     // die();

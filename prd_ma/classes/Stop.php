@@ -271,40 +271,29 @@ class Stop {
 //    $sql = "SELECT * FROM mach.m_prd_shift_stop WHERE shift_id = '$shift_id' AND app_id = '" . APP . "' ";
     $sql = "SELECT a.*, b.type2, b.type4 FROM mach.m_prd_shift_stop a " .
             "LEFT JOIN mach.m_prd_stop_reason_action b ON b.srna_id = a.srna_id  " .
-            "WHERE a.shift_id = '$shift_id' AND a.app_id = '" . APP . "'";
+            "WHERE a.shift_id = '$shift_id' AND a.mach = 'MA' and a.app_id = '" . APP . "'";
     $sql .= " ORDER BY shift_id ASC, time_id ASC, srna_id ASC  ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-        if ($row["srna_id"] == "1002" && in_array($line, ['AS003','AS004'])) {
-          if ($shift_id == '1' || $shift_id == '4') {
-            $row["end_time"] = "06:19";
-            $row["stop_time"] = 7;
-          } else if ($shift_id == '2') {
-            $row["end_time"] = "14:29";
-            $row["stop_time"] = 7;
-          } else if ($shift_id == '3') {
-            $row["end_time"] = "22:29";
-            $row["stop_time"] = 7;
-          } else if ($shift_id == '5') {
-            $row["end_time"] = "18:49";
-            $row["stop_time"] = 7;
-          }
-        } else if ($row["srna_id"] == "1002" && $line == "AS002") {
-          if ($shift_id == '1' || $shift_id == '4') {
-            $row["end_time"] = "06:17";
-            $row["stop_time"] = 5;
-          } else if ($shift_id == '2') {
-            $row["end_time"] = "14:27";
-            $row["stop_time"] = 5;
-          } else if ($shift_id == '3') {
-            $row["end_time"] = "22:27";
-            $row["stop_time"] = 5;
-          } else if ($shift_id == '5') {
-            $row["end_time"] = "18:47";
-            $row["stop_time"] = 5;
-          }
-        }
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  public function getPlannedStopByShift2($shift_id,$line) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+//    $sql = "SELECT * FROM mach.m_prd_shift_stop WHERE shift_id = '$shift_id' AND app_id = '" . APP . "' ";
+    $sql = "SELECT a.*, b.type2, b.type4 FROM mach.m_prd_shift_stop a " .
+            "LEFT JOIN mach.m_prd_stop_reason_action b ON b.srna_id = a.srna_id  " .
+            "WHERE a.shift_id = '$shift_id' AND a.mach = 'AS' and a.app_id = '" . APP . "'";
+    $sql .= " ORDER BY shift_id ASC, time_id ASC, srna_id ASC  ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $return[] = $row;
       }
     }

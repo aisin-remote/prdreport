@@ -382,7 +382,11 @@ if ($action == "daily_production_entry") {
             // $dies->updateZonaId($param["dies_id"], $param["line_id"]);
             $get_item = $class->getItemTemplateByShift($shift);
             $jml_item = count($get_item);
-            $planned_stops = $stop->getPlannedStopByShift($shift,$line);
+            if ($_POST["line_id"] == "AS001" || $_POST["line_id"] == "AS002" || $_POST["line_id"] == "AS003" || $_POST["line_id"] == "AS004") {
+              $planned_stops = $stop->getPlannedStopByShift2($shift,$line);
+            } else {
+              $planned_stops = $stop->getPlannedStopByShift($shift,$line);
+            }
             $cctime_per_jam = $cctime; // / $jml_item;
 
             $total_target = $param["total_target"];
