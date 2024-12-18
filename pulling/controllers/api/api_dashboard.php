@@ -274,10 +274,10 @@ if ($action == "api_dashboard_pooling") {
     $x++;
   }
   $str_dat = date("Y-m-d 09:30:00");
-  $js_time1 = (strtotime($str_dat) - (60 * 60 * 30)) * $js_ms;
+  $js_time1 = (strtotime($str_dat) - (60 * 30)) * $js_ms;
   $js_time2 = strtotime($str_dat) * $js_ms;
   $data = [];
-  $data[0]["x"] = "PROJECT";
+  $data[0]["x"] = "PROJECT SIM";
   $data[0]["y"] = [$js_time1, $js_time2];
   $data[0]["fillColor"] = "#b5b5b5";
   $data_main[$x]["name"] = "C1";
@@ -518,10 +518,10 @@ if ($action == "api_dashboard_realtime") {
   }
 
   $str_dat = date("Y-m-d 09:30:00");
-  $js_time1 = (strtotime($str_dat) - (60 * 60 * 30)) * $js_ms;
+  $js_time1 = (strtotime($str_dat) - (60 * 30)) * $js_ms;
   $js_time2 = strtotime($str_dat) * $js_ms;
   $data = [];
-  $data[0]["x"] = "PROJECT";
+  $data[0]["x"] = "PROJECT SIM";
   $data[0]["y"] = [$js_time1, $js_time2];
   $data[0]["fillColor"] = "#b5b5b5";
   $data_main[$x]["name"] = "C1";
