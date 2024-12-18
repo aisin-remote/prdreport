@@ -273,14 +273,14 @@ if ($action == "api_dashboard_pooling") {
   } else {
     $x++;
   }
-  $str_dat = date("Y-m-d H:i:s");
-  $js_time1 = (strtotime($str_dat) - (60 * 30)) * $js_ms;
+  $str_dat = date("Y-m-d 09:30:00");
+  $js_time1 = (strtotime($str_dat) - (60 * 60 * 30)) * $js_ms;
   $js_time2 = strtotime($str_dat) * $js_ms;
   $data = [];
   $data[0]["x"] = "PROJECT";
   $data[0]["y"] = [$js_time1, $js_time2];
   $data[0]["fillColor"] = "#b5b5b5";
-  $data_main[$x]["name"] = "C0";
+  $data_main[$x]["name"] = "C1";
   $data_main[$x]["data"] = $data;
   $return["data_chart"] = $data_main;
   $return["data_abnormal"] = $data_abnormal;
@@ -517,14 +517,14 @@ if ($action == "api_dashboard_realtime") {
     $x++;
   }
 
-  $str_dat = date("Y-m-d H:i:s");
-  $js_time1 = (strtotime($str_dat) - (60 * 30)) * $js_ms;
+  $str_dat = date("Y-m-d 09:30:00");
+  $js_time1 = (strtotime($str_dat) - (60 * 60 * 30)) * $js_ms;
   $js_time2 = strtotime($str_dat) * $js_ms;
   $data = [];
   $data[0]["x"] = "PROJECT";
   $data[0]["y"] = [$js_time1, $js_time2];
   $data[0]["fillColor"] = "#b5b5b5";
-  $data_main[$x]["name"] = "C0";
+  $data_main[$x]["name"] = "C1";
   $data_main[$x]["data"] = $data;
   $return["data_chart"] = $data_main;
   $return["data_abnormal"] = $data_abnormal;
