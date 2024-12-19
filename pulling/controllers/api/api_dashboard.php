@@ -530,11 +530,11 @@ if ($action == "api_dashboard_realtime") {
   $return["data_abnormal"] = $data_abnormal;
   $return["server_date"] = date("d-m-Y H:i");
   //for testing only
-  $is_abnormal = 1;
-  $abnormal_data["ldnum"] = "123TEST";
-  $abnormal_data["cycle"] = "1";
-  $abnormal_data["customer"] = "Toyota Engine Plant 3";
-  $abnormal_data["status"] = "Delay Pulling";
+//  $is_abnormal = 1;
+//  $abnormal_data["ldnum"] = "123TEST";
+//  $abnormal_data["cycle"] = "1";
+//  $abnormal_data["customer"] = "Toyota Engine Plant 3";
+//  $abnormal_data["status"] = "Delay Pulling";
   $return["is_abnormal"] = $is_abnormal;
   $return["abnormal_popup"] = $abnormal_data;
   echo json_encode($return);
