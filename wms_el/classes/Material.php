@@ -3,13 +3,16 @@
 class Material {
 
   //put your code here
-  public function getList() {
+  public function getList($mtart = null) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, b.name1 as mat_type, c.name1 as mat_group FROM wms.m_mara a "
             . " LEFT JOIN wms.m_mtart b ON b.mtart = a.mtart "
             . " LEFT JOIN wms.m_matkl c ON c.matkl = a.matkl "
             . "WHERE 1=1 ";
+    if (!empty($mtart)) {
+      $sql .= " AND a.mtart = '$mtart' ";
+    }
     $sql .= " ORDER BY matnr ASC ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
@@ -70,6 +73,7 @@ class Material {
     $conn = null;
     return $return;
   }
+
   public function getByLoc($loc) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
