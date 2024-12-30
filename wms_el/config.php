@@ -19,6 +19,10 @@ define("DB_DSN", "pgsql:host=$dbhost;port=5432;dbname=$dbname");
 define( "DB_USERNAME", "postgres" );
 define( "DB_PASSWORD", $dbpass );
 
+define("DB_DSN1", "oci:dbname=172.18.21.50/profiler");
+define( "DB_USERNAME1", "fujiadmin" );
+define( "DB_PASSWORD1", "fujiadmin");
+
 define("CLASS_PATH", "classes");
 define("CONTROLLER_PATH", "controllers");
 define("TEMPLATE_PATH", "templates");
