@@ -86,11 +86,11 @@ and open the template in the editor.
                                                 if (!empty($data["list"])) {
                                                     foreach ($data["list"] as $list) {
                                                         echo "<tr>"
-                                                            . "<td class='text-center text-nowrap'>" . $list["DEVICECOMMENT"] . "</td>"
+                                                            . "<td class='text-center text-nowrap'>" . $list["devicecomment"] . "</td>"
                                                             . "<td class='text-center text-nowrap'>" . $list["TGL"] . "</td>"
-                                                            . "<td class='text-center text-nowrap'>" . $list["FIDL"] . "</td>"
-                                                            . "<td class='text-center text-nowrap'>" . $list["VISIONERRORS"] . "</td>"
-                                                            . "<td class='text-center text-nowrap'>" . $list["PICKUPERRORS"] . "</td>"
+                                                            . "<td class='text-center text-nowrap'>" . $list["fidl"] . "</td>"
+                                                            . "<td class='text-center text-nowrap'>" . $list["visionerrors"] . "</td>"
+                                                            . "<td class='text-center text-nowrap'>" . $list["pickuperrors"] . "</td>"
                                                             . "</tr>";
                                                     }
                                                 }
