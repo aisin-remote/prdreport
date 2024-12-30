@@ -72,6 +72,8 @@
             <a href="qa_ant">
               <h4 class="link"><i class="material-icons-outlined">settings_input_antenna</i> ANTENNA</h4>
             </a>
+			<a href="qa_inj">
+              <h4 class="link"><i class="material-icons-outlined">settings_input_antenna</i> INJECTION</h4>
             </a>
           </div>
         </div>
