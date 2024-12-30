@@ -86,11 +86,11 @@ and open the template in the editor.
                                                 if (!empty($data["list"])) {
                                                     foreach ($data["list"] as $list) {
                                                         echo "<tr>"
-                                                            . "<td class='text-center text-nowrap'>" . $list["devicecomment"] . "</td>"
-                                                            . "<td class='text-center text-nowrap'>" . $list["TGL"] . "</td>"
-                                                            . "<td class='text-center text-nowrap'>" . $list["fidl"] . "</td>"
-                                                            . "<td class='text-center text-nowrap'>" . $list["visionerrors"] . "</td>"
-                                                            . "<td class='text-center text-nowrap'>" . $list["pickuperrors"] . "</td>"
+                                                            . "<td class='text-nowrap'>" . $list["devicecomment"] . "</td>"
+                                                            . "<td class='text-nowrap'>" . $list["tgl"] . "</td>"
+                                                            . "<td class='text-nowrap'>" . $list["fidl"] . "</td>"
+                                                            . "<td class='text-nowrap'>" . $list["visionerrors"] . "</td>"
+                                                            . "<td class='text-nowrap'>" . $list["pickuperrors"] . "</td>"
                                                             . "</tr>";
                                                     }
                                                 }
@@ -129,14 +129,14 @@ and open the template in the editor.
                                 <label class="col-form-label col-lg-3 col-md-3 col-sm-12">Date from</label>
                                 <div class="col-lg-8 col-md-6 col-sm-12">
                                     <input type="datetime-local" name="date_from" class="form-control"
-                                        value="<?= date("Y-m-d") ?>">
+                                        value="<?= $date_from ?>">
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label class="col-form-label col-lg-3 col-md-3 col-sm-12">Date to</label>
                                 <div class="col-lg-8 col-md-6 col-sm-12">
                                     <input type="datetime-local" name="date_to" class="form-control"
-                                        value="<?= date("Y-m-d") ?>">
+                                        value="<?= $date_to ?>">
                                 </div>
                             </div>
                         </div>
