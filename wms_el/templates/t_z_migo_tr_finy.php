@@ -254,6 +254,7 @@ and open the template in the editor.
       $(document).ready(function () {
         updateLgort("lgort", "werks");
         updateLgort("lgort2", "werks2");
+        updateMatnr();
       });
 
       $("#my_form").submit(function () {
@@ -263,6 +264,10 @@ and open the template in the editor.
 
       $("#werks").change(function () {
         updateLgort("lgort", "werks");
+      });
+
+      $("#lgort").change(function () {
+        updateMatnr();
       });
 
       $("#werks2").change(function () {
@@ -292,6 +297,16 @@ and open the template in the editor.
               }
             }
           });
+        });
+      }
+
+      function updateMatnr() {
+        $.getJSON("?action=api_get_material", {type: 'FIN', lgort: $("#lgort").val()}, function (result) {
+          var the_option = "";
+          $.each(result, function (i, field) {
+            the_option += "<option value='" + field.matnr + "' >" + field.matnr + " - " + field.name1 + "</option>";
+          });
+          $("#matnr, #matnr2").html(the_option);
         });
       }
 

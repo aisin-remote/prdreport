@@ -127,7 +127,7 @@ and open the template in the editor.
                                       } else {
                                         $backno = "";
                                       }
-                                      if ($grp["mtart"] == "RAW" && $grp["lgort"] == "MSTR") {
+                                      if ($grp["mtart"] == "RAW") {
                                         echo "<option value='" . $grp["matnr"] . "'>" . $grp["matnr"] . " - " . $grp["name1"] . $backno . "</option>";
                                       }
                                     }
@@ -187,15 +187,15 @@ and open the template in the editor.
                               <div class="col-lg-8 col-md-12 col-sm-12">
                                 <select name="matnr2" id="matnr2" class="form-control select2" data-live-search="true" required="required">
                                   <option value="">Please Select Material</option>
-                                  <?php
-                                  if (!empty($data["materials"])) {
-                                    foreach ($data["materials"] as $grp) {
-                                      if ($grp["mtart"] == "RAW") {
-                                        echo "<option value='" . $grp["matnr"] . "'>" . $grp["matnr"] . " - " . $grp["name1"] . "</option>";
-                                      }
-                                    }
-                                  }
-                                  ?>
+                            <?php
+//                            if (!empty($data["materials"])) {
+//                              foreach ($data["materials"] as $grp) {
+//                                if ($grp["mtart"] == "RAW") {
+//                                  echo "<option value='" . $grp["matnr"] . "'>" . $grp["matnr"] . " - " . $grp["name1"] . "</option>";
+//                                }
+//                              }
+//                            }
+                            ?>
                                 </select>
                               </div>
                             </div>

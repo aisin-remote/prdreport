@@ -74,6 +74,39 @@ and open the template in the editor.
         <?php include 'common/t_footer.php'; ?>
       </div>
     </div>
+    <!-- Modal -->
+    <div class="modal fade" id="abnormalModal" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="abnormalModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+          <div class="modal-header bg-danger text-white">
+            <h5 class="modal-title" id="abnormalModalLabel">Abnormality Found!</h5>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-3">
+                <img src="media/images/alert.gif" class="img-fluid" alt=""/>
+              </div>
+              <div class="col-9">
+                <div class="container-fluid">
+                  <div class="table-responsive">
+                    <table>
+                      <tr><td>Loading List</td></tr>
+                      <tr><td><h1 id="ldnum_pop"></h1></td></tr>
+                      <tr><td>Cycle</td></tr>
+                      <tr><td><h1 id="cycle_pop"></h1></td></tr>
+                      <tr><td>Customer</td></tr>
+                      <tr><td><h1 id="customer_pop"></h1></td></tr>
+                      <tr><td>Status</td></tr>
+                      <tr><td><h1 id="status_pop"></h1></td></tr>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     <input type="hidden" id="usrid" value="<?php echo $_SESSION[LOGIN_SESSION]; ?>">
     <input type="hidden" id="lead_time" value="<?= $lead_time ?>">
     <?php include 'common/t_js.php'; ?>
@@ -247,6 +280,13 @@ and open the template in the editor.
                                           });
                                           //$("#dt_abnormal").html(append_data);
                                           abn_tbl.draw();
+
+                                          var is_abnormal = data.is_abnormal;
+                                          if (is_abnormal == 1) {
+                                            openAbnormalityModal(data.abnormal_popup.ldnum, data.abnormal_popup.cycle, data.abnormal_popup.customer, data.abnormal_popup.status);
+                                          } else {
+                                            closeAbnormalityModal();
+                                          }
                                           $("#tgl_jam").html(data.server_date);
                                         });
                               }
@@ -308,6 +348,23 @@ and open the template in the editor.
                                   window.localStorage.setItem("show_abn", "0");
                                 }
                               });
+
+
+                              function openAbnormalityModal(ldnum, cycle, customer, status) {
+                                $("#ldnum_pop").html(ldnum);
+                                $("#cycle_pop").html(cycle);
+                                $("#customer_pop").html(customer);
+                                $("#status_pop").html(status);
+                                $('#abnormalModal').modal('show');
+                              }
+
+                              function closeAbnormalityModal() {
+                                $("#ldnum_pop").html("");
+                                $("#cycle_pop").html("");
+                                $("#customer_pop").html("");
+                                $("#status_pop").html("");
+                                $('#abnormalModal').modal('hide');
+                              }
     </script>
   </body>
 

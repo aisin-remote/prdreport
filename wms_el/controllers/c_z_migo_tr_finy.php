@@ -110,7 +110,7 @@ if ($action == "z_migo_tr_finy") {
   }
 
   $data["plants"] = $cPlant->getList();
-  $data["materials"] = $cMara->getList();
+  $data["materials"] = $cMara->getList("FIN");
   require( TEMPLATE_PATH . "/t_z_migo_tr_finy.php" );
 }
 ?>

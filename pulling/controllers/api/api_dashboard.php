@@ -83,6 +83,8 @@ if ($action == "api_dashboard_pooling") {
   $js_time1_temp = "";
   $js_time2_temp = "";
   $x = 0;
+  $is_abnormal = 0;
+  $abnormal_data = [];
   if ($stmt->execute() or die($sql)) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
       //cek apakah loading list sudah pernah ada
@@ -176,6 +178,11 @@ if ($action == "api_dashboard_pooling") {
           $data_abnormal[$i]["customer"] = $row["customer_name"];
           $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Pulling";
+          $is_abnormal = 1;
+          $abnormal_data["ldnum"] = $row["ldnum"];
+          $abnormal_data["cycle"] = $row["cycle"];
+          $abnormal_data["customer"] = $row["customer_name"];
+          $abnormal_data["status"] = "Delay Pulling";
         }
 
         //jika jam diantara jam sekarang dan lead time maka kuning
@@ -260,9 +267,26 @@ if ($action == "api_dashboard_pooling") {
       $i++;
     }
   }
+  //hardcode sementara
+  if ($x == 0) {
+
+  } else {
+    $x++;
+  }
+  $str_dat = date("Y-m-d 09:30:00");
+  $js_time1 = (strtotime($str_dat) - (60 * 30)) * $js_ms;
+  $js_time2 = strtotime($str_dat) * $js_ms;
+  $data = [];
+  $data[0]["x"] = "PROJECT SIM";
+  $data[0]["y"] = [$js_time1, $js_time2];
+  $data[0]["fillColor"] = "#03adfc";
+  $data_main[$x]["name"] = "C1";
+  $data_main[$x]["data"] = $data;
   $return["data_chart"] = $data_main;
   $return["data_abnormal"] = $data_abnormal;
   $return["server_date"] = date("d-m-Y H:i");
+  $return["is_abnormal"] = $is_abnormal;
+  $return["abnormal_popup"] = $abnormal_data;
 
   echo json_encode($return);
 }
@@ -325,6 +349,8 @@ if ($action == "api_dashboard_realtime") {
   $js_time1_temp = "";
   $js_time2_temp = "";
   $x = 0;
+  $is_abnormal = 0;
+  $abnormal_data = [];
   if ($stmt->execute() or die($sql)) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
       //cek apakah loading list sudah pernah ada
@@ -400,6 +426,11 @@ if ($action == "api_dashboard_realtime") {
           $data_abnormal[$i]["customer"] = $row["customer_name"];
           $data_abnormal[$i]["recv_area"] = $row["recv_area"];
           $data_abnormal[$i]["status"] = "Delay Pulling";
+          $is_abnormal = 1;
+          $abnormal_data["ldnum"] = $row["ldnum"];
+          $abnormal_data["cycle"] = $row["cycle"];
+          $abnormal_data["customer"] = $row["customer_name"];
+          $abnormal_data["status"] = "Delay Pulling";
         }
 
         //jika jam diantara jam sekarang dan lead time maka kuning
@@ -480,10 +511,32 @@ if ($action == "api_dashboard_realtime") {
       $i++;
     }
   }
+  if ($x == 0) {
+
+  } else {
+    $x++;
+  }
+
+  $str_dat = date("Y-m-d 09:30:00");
+  $js_time1 = (strtotime($str_dat) - (60 * 30)) * $js_ms;
+  $js_time2 = strtotime($str_dat) * $js_ms;
+  $data = [];
+  $data[0]["x"] = "PROJECT SIM";
+  $data[0]["y"] = [$js_time1, $js_time2];
+  $data[0]["fillColor"] = "#03adfc";
+  $data_main[$x]["name"] = "C1";
+  $data_main[$x]["data"] = $data;
   $return["data_chart"] = $data_main;
   $return["data_abnormal"] = $data_abnormal;
   $return["server_date"] = date("d-m-Y H:i");
-
+  //for testing only
+//  $is_abnormal = 1;
+//  $abnormal_data["ldnum"] = "123TEST";
+//  $abnormal_data["cycle"] = "1";
+//  $abnormal_data["customer"] = "Toyota Engine Plant 3";
+//  $abnormal_data["status"] = "Delay Pulling";
+  $return["is_abnormal"] = $is_abnormal;
+  $return["abnormal_popup"] = $abnormal_data;
   echo json_encode($return);
   die();
 }
