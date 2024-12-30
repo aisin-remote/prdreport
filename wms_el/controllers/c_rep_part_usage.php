@@ -3,10 +3,7 @@
 if ($action == "rep_part_usage") {
   $template["group"] = "Report";
   $template["menu"] = "Report Part Usage";
-  $class = new Stock();
-  $cPlant = new Plant();
-  $cSloc = new StoreLocation();
-  $cMara = new Material();
+  $class = new PartUsage();
 
   $date_from = date("YmdHis");
   if (isset($_GET["date_from"])) {
@@ -17,7 +14,7 @@ if ($action == "rep_part_usage") {
     $date_to = date('YmdHis', strtotime($_GET["date_to"]));
   }
   
-  $data["list"] = $class->getList($matnr, $werks, $lgort, $type, $matkl);
+  $data["list"] = $class->getList($date_from, $date_to);
   require( TEMPLATE_PATH . "/t_rep_part_usage.php" );
 }
 ?>
