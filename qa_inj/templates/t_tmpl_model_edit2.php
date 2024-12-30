@@ -114,7 +114,7 @@ and open the template in the editor.
 												</div>
 												<div class="form-group mb-2 row">
 													<label class="col-form-label col-lg-4 col-md-3 col-sm-12">Rasio
-														Field</label>
+														Row</label>
 													<div class="col-lg-7 col-md-6 col-sm-12">
 														<input type="text" name="rasio" id="rasio"
 															class="form-control form-control-md"

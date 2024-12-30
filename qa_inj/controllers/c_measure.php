@@ -148,6 +148,7 @@ if ($action == "measure") {
                     $header = $measure->getHeaderById($id);
                     $cell = $measure->getListMap($id);
                     $data = array();
+                    $accur = array();
 
                     $decoded = base64_decode($header["tmpfl"]);
 
@@ -186,13 +187,43 @@ if ($action == "measure") {
                         $reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader('Xlsx');
                         // $reader->setReadDataOnly(true);
                         $load = $reader->setReadDataOnly(true)->load($fileName);
-                        $load->getActiveSheet()->setCellValue('AL4', '=COUNTIF(AH2:AH85,"O")');
-                        $data["al5"] = $load->getActiveSheet()->getCell('AL5')->getFormattedValue();
-                        $data["al4"] = $load->getActiveSheet()->getCell('AL4')->getFormattedValue();
-                        $data["al4form"] = $load->getActiveSheet()->getCell('AL4')->getValue();
-                        $data["al3"] = $load->getActiveSheet()->getCell('AL3')->getFormattedValue();
-                        $data["al3form"] = $load->getActiveSheet()->getCell('AL3')->getValue();
-                        $data["akurasi"] = $load->getActiveSheet()->getCell($header["rasio_pos"])->getFormattedValue();
+                        // $load->getActiveSheet()->setCellValue('AL4', '=COUNTIF(AH2:AH85,"O")');
+                        // $data["al5"] = $load->getActiveSheet()->getCell('AL5')->getFormattedValue();
+                        // $data["al4"] = $load->getActiveSheet()->getCell('AL4')->getFormattedValue();
+                        // $data["al4form"] = $load->getActiveSheet()->getCell('AL4')->getValue();
+                        // $data["al3"] = $load->getActiveSheet()->getCell('AL3')->getFormattedValue();
+                        // $data["al3form"] = $load->getActiveSheet()->getCell('AL3')->getValue();
+                        $accur[] = $load->getActiveSheet()->getCell("W".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("X".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("Y".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("Z".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AA".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AB".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AC".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AD".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AE".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AF".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AG".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AH".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AI".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AJ".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AK".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AL".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AM".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AN".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AO".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AP".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AQ".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AR".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AS".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AT".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AU".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AV".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AW".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AX".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AY".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("AZ".$header["rasio_pos"])->getFormattedValue();
+                        $accur[] = $load->getActiveSheet()->getCell("BA".$header["rasio_pos"])->getFormattedValue();
                         unlink($fileName);
                         // die();
                     } catch (\Throwable $th) {
@@ -206,7 +237,7 @@ if ($action == "measure") {
                     // echo "Akurasi: " . $data["akurasi"] * 100 . "<br>";
                     // die();
                     $ttd = $user->getById($_SESSION[LOGIN_SESSION]);
-                    $accur = round($data["akurasi"] * 100, 2);
+                    // $accur = round($data["akurasi"] * 100, 2);
                     $approve = $measure->approve($id, $ttd["ttd"], $accur);
                     if ($approve["status"] == true) {
                         header("Location: ?action=" . $action . "&success=Data approved successfully");

@@ -314,7 +314,39 @@ class Measure
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "update qas_inj.t_tmpl_h set approval = 'Y', status = 'C', apr_by = '" . $_SESSION[LOGIN_SESSION] . "', apr_dt = current_timestamp, ttd = '" . $ttd . "', accur = '" . $accur . "' where doc_no = '" . $id . "' ";
+        $sql = "update qas_inj.t_tmpl_h set approval = 'Y', status = 'C', apr_by = '" . $_SESSION[LOGIN_SESSION] . "', apr_dt = current_timestamp, ttd = '" . $ttd . "', 
+        accur1 = '" . $accur[0] . "',
+        accur2 = '" . $accur[1] . "',
+        accur3 = '" . $accur[2] . "',
+        accur4 = '" . $accur[3] . "',
+        accur5 = '" . $accur[4] . "',
+        accur6 = '" . $accur[5] . "',
+        accur7 = '" . $accur[6] . "',
+        accur8 = '" . $accur[7] . "',
+        accur9 = '" . $accur[8] . "',
+        accur10 = '" . $accur[9] . "',
+        accur11 = '" . $accur[10] . "',
+        accur12 = '" . $accur[11] . "',
+        accur13 = '" . $accur[12] . "',
+        accur14 = '" . $accur[13] . "',
+        accur15 = '" . $accur[14] . "',
+        accur16 = '" . $accur[15] . "',
+        accur17 = '" . $accur[16] . "',
+        accur18 = '" . $accur[17] . "',
+        accur19 = '" . $accur[18] . "',
+        accur20 = '" . $accur[19] . "',
+        accur21 = '" . $accur[20] . "',
+        accur22 = '" . $accur[21] . "',
+        accur23 = '" . $accur[22] . "',
+        accur24 = '" . $accur[23] . "',
+        accur25 = '" . $accur[24] . "',
+        accur26 = '" . $accur[25] . "',
+        accur27 = '" . $accur[26] . "',
+        accur28 = '" . $accur[27] . "',
+        accur29 = '" . $accur[28] . "',
+        accur30 = '" . $accur[29] . "',
+        accur31 = '" . $accur[30] . "' 
+        where doc_no = '" . $id . "' ";
         // die($sql);
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
