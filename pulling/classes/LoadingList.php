@@ -39,6 +39,27 @@ class LoadingList {
     return $return;
   }
 
+  public function getHeaderByDN($id) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT a.*, b.name1 as cust_name, TO_CHAR(a.lddat,'DD-MM-YYYY') as shipping_date, TO_CHAR(a.lddat,'HH24:MI') as shipping_time,
+            (select coalesce(sum(menge),0) as menge from t_io_ldlist_i where ldnum = a.ldnum),
+            (select coalesce(sum(wmeng),0) as wmeng from t_io_ldlist_i where ldnum = a.ldnum)
+            FROM t_io_ldlist_h a "
+            . "LEFT JOIN m_io_lfa1 b ON b.lifnr = a.lifnr "
+            . "WHERE a.pdsno = :id";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(":id", trim($id), PDO::PARAM_STR);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
   public function insertHeader($param = array()) {
     $return = array();
     if (empty($param)) {
@@ -287,10 +308,64 @@ class LoadingList {
     return $return;
   }
 
+  public function getLoadingListFromERPByDN($dnnum) {
+    $return = [];
+    $conn = new PDO(SQLSRV_DSN, SQLSRV_USERNAME, SQLSRV_PASSWORD);
+    $sql = "SELECT
+            chr_cod_plant AS plant,
+            chr_cod_sykmno AS ldnum,
+            int_nub_mseq AS seq,
+            int_nub_noubin AS cycle,
+            chr_cod_keiyakusaki AS contract,
+            chr_cod_ukeire AS recvar,
+            CHR_NGP_NOUNYU AS delivery_date,
+            chr_ngp_syukka AS shipping_date,
+            chr_tim_syukka AS shipping_time,
+            CHR_COD_TOKISAKI AS customer_code,
+            CHR_MEI_NOUNYU AS customer_name,
+            CHR_COD_TKS_NOUBAN AS pds_number,
+            CHR_NUB_HINMOKU_TOK AS c_matnr,
+            CHR_NUB_HMK_HYP AS i_matnr,
+            CHR_COD_SEBANGOU AS back_no,
+            CHR_MEI_HINMEI AS maktx,
+            CHR_COD_SEBANGOU_TOK AS c_part_id,
+            CHR_COD_SEBANGOU AS i_part_id,
+            INT_SUR_NOUSIJI as kanban_qty,
+            INT_SUR_SYUUYOU AS perpack_qty,
+            INT_SUR_JYUCYUU AS total_qty
+            FROM dbo.tt_gig_sykmeisai
+            WHERE CHR_COD_TKS_NOUBAN = '$dnnum'";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
   public function isExist($id) {
     $return = 0;
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT count(*) as cnt FROM t_io_ldlist_h WHERE ldnum = :id";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(":id", $id, PDO::PARAM_STR);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return = $row["cnt"];
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
+  public function isExistDN($id) {
+    $return = 0;
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT count(*) as cnt FROM t_io_ldlist_h WHERE pdsno = :id";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":id", $id, PDO::PARAM_STR);
     if ($stmt->execute()) {
