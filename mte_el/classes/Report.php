@@ -22,29 +22,51 @@ class Report {
   public function getMonthlyProblemList($month) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT a.*, b.*, c.name1 as type_name, d.name1 as sctn_name, e.name1 as dept_name, f.name1 as time_name, g.name1 as stop_name, STRING_AGG(i.name1, ', ') as rclas_list, STRING_AGG(j.name1, ', ') as line_list, STRING_AGG(k.name1, ', ') as pic_list, l.name1 as handle_name, m.name1 as resp_name, n.name1 as kprev_name, TO_CHAR(b.dt_recv, 'DD-MM-YYYY HH24:MI:SS') as dt_recv, b.dt_rprs, TO_CHAR(b.dt_rprs, 'HH24:MI') as tm_rprs, b.dt_rprf, TO_CHAR(b.dt_rprf, 'HH24:MI') as tm_rprf, o.name1 as dom_name,
-    (select string_agg(name1, ', ') from emte.t_rpr_act_spr where act_id = b.act_id) as part_name,
-    (select string_agg(ty_new, ', ') from emte.t_rpr_act_spr where act_id = b.act_id) as part_stats,
-    (select string_agg(qty::varchar, ', ') from emte.t_rpr_act_spr where act_id = b.act_id) as part_qty,
-    (select sum(price * qty) from emte.t_rpr_act_spr where act_id = b.act_id) as part_price
-    FROM emte.t_rpr_req a
-    LEFT JOIN emte.t_rpr_act b ON a.req_id = b.req_id
-    LEFT JOIN emte.m_type1 c ON a.type1 = c.type1 AND c.colgrp = 'req_type1'
-    LEFT JOIN emte.m_type1 d ON a.sctn1 = d.type1 AND d.colgrp = 'req_sctn1'
-    LEFT JOIN emte.m_dept1 e ON a.dept1 = e.dept1
-    LEFT JOIN emte.m_type1 f ON a.time1 = f.type1 AND f.colgrp = 'req_time1'
-    LEFT JOIN emte.m_type1 g ON b.stop6 = g.type1 AND g.colgrp = 'act_stop6'
-    LEFT JOIN emte.t_rpr_act_cls h ON b.act_id = h.act_id
-    LEFT JOIN emte.m_rclas i ON h.rclas = i.rclas AND i.cgrup IN ('PLAN','ACTUAL','OTH')
-    LEFT JOIN emte.m_rclas j ON h.rclas = j.rclas AND j.cgrup IN ('LINE')
-    LEFT JOIN emte.m_rclas k ON h.rclas = k.rclas AND k.cgrup IN ('PIC REPAIR')
-    LEFT JOIN emte.m_type1 l ON b.hndl_typ = l.type1 AND l.colgrp = 'act_hndty'
-    LEFT JOIN emte.m_type1 m ON b.respn = m.type1 AND m.colgrp = 'act_resp'
-    LEFT JOIN emte.m_type1 n ON b.kprev = n.type1 AND n.colgrp = 'act_koprv'
-    LEFT JOIN emte.m_type1 o ON b.dom_cause = o.type1 AND o.colgrp = 'act_dcaus'
-    WHERE TO_CHAR(a.crt_dt, 'MM-YYYY') = '$month'
-    GROUP BY a.req_id, b.act_id, c.name1, d.name1, e.name1, f.name1, g.name1, l.name1, m.name1, n.name1, o.name1
-    ORDER BY a.crt_dt ASC ";
+    $sql = "SELECT t.*,
+      (select string_agg(name1, ', ') from emte.t_rpr_act_spr where act_id = t.act_id) as part_name,
+      (select string_agg(ty_new, ', ') from emte.t_rpr_act_spr where act_id = t.act_id) as part_stats,
+      (select string_agg(qty::varchar, ', ') from emte.t_rpr_act_spr where act_id = t.act_id) as part_qty,
+      (select sum(price * qty) from emte.t_rpr_act_spr where act_id = t.act_id) as part_price
+      FROM (SELECT a.*,b.*,
+      c.name1 as type_name,
+      d.name1 as sctn_name,
+      e.name1 as dept_name,
+      f.name1 as time_name,
+      g.name1 as stop_name,
+      l.name1 as handle_name,
+      m.name1 as resp_name,
+      n.name1 as kprev_name,
+      TO_CHAR(b.dt_recv, 'DD-MM-YYYY HH24:MI:SS') as dt_recv,
+      b.dt_rprs,
+      TO_CHAR(b.dt_rprs, 'HH24:MI') as tm_rprs,
+      b.dt_rprf,
+      TO_CHAR(b.dt_rprf, 'HH24:MI') as tm_rprf,
+      o.name1 as dom_name,
+      STRING_AGG(i.name1, ', ') as rclas_list,
+      STRING_AGG(j.name1, ', ') as line_list,
+      STRING_AGG(k.name1, ', ') as pic_list
+      FROM emte.t_rpr_req a
+      LEFT JOIN emte.t_rpr_act b ON a.req_id = b.req_id
+      LEFT JOIN emte.m_type1 c ON a.type1 = c.type1 AND c.colgrp = 'req_type1'
+      LEFT JOIN emte.m_type1 d ON a.sctn1 = d.type1 AND d.colgrp = 'req_sctn1'
+      LEFT JOIN emte.m_dept1 e ON a.dept1 = e.dept1
+      LEFT JOIN emte.m_type1 f ON a.time1 = f.type1 AND f.colgrp = 'req_time1'
+      LEFT JOIN emte.m_type1 g ON b.stop6 = g.type1 AND g.colgrp = 'act_stop6'
+      LEFT JOIN emte.t_rpr_act_cls h ON b.act_id = h.act_id
+      LEFT JOIN emte.m_rclas i ON h.rclas = i.rclas AND i.cgrup IN ('PLAN','ACTUAL','OTH')
+      LEFT JOIN emte.m_rclas j ON h.rclas = j.rclas AND j.cgrup IN ('LINE')
+      LEFT JOIN emte.m_rclas k ON h.rclas = k.rclas AND k.cgrup IN ('PIC REPAIR')
+      LEFT JOIN emte.m_type1 l ON b.hndl_typ = l.type1 AND l.colgrp = 'act_hndty'
+      LEFT JOIN emte.m_type1 m ON b.respn = m.type1 AND m.colgrp = 'act_resp'
+      LEFT JOIN emte.m_type1 n ON b.kprev = n.type1 AND n.colgrp = 'act_koprv'
+      LEFT JOIN emte.m_type1 o ON b.dom_cause = o.type1 AND o.colgrp = 'act_dcaus'
+      WHERE TO_CHAR(a.crt_dt, 'MM-YYYY') = '$month'
+      GROUP BY 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,
+      21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,
+      41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,
+      61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,
+      81,82,83,84,85,86,87,88,89,90,91,92
+      ORDER BY a.crt_dt ASC) t";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

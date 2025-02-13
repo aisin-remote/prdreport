@@ -205,24 +205,40 @@ if ($action == "t_rpr_cek_mte") {
     }
   } else {
     $date_from = date("Ymd", strtotime(date("Y-m-d") . " -30 day"));
-    if (!empty($_GET["date_from"])) {
-      $date_from = $_GET["date_from"];
+    if (!empty($_GET["date_from"]) || isset($_SESSION[$action . "_date_from"])) {
+      $_SESSION[$action . "_date_from"] = (!empty($_GET["date_from"])) ? $_GET["date_from"] : $_SESSION[$action . "_date_from"];
+      $date_from = $_SESSION[$action . "_date_from"];
     }
     $date_to = date("Ymd");
-    if (!empty($_GET["date_to"])) {
-      $date_to = $_GET["date_to"];
+    if (!empty($_GET["date_to"]) || isset($_SESSION[$action . "_date_to"])) {
+      $_SESSION[$action . "_date_to"] = (!empty($_GET["date_to"])) ? $_GET["date_to"] : $_SESSION[$action . "_date_to"];
+      $date_to = $_SESSION[$action . "_date_to"];
     }
     $stats = null;
-    if (!empty($_GET["stats"])) {
-      $stats = $_GET["stats"];
+    if (!empty($_GET["stats"]) || isset($_SESSION[$action . "_stats"])) {
+      $_SESSION[$action . "_stats"] = (!empty($_GET["stats"])) ? $_GET["stats"] : $_SESSION[$action . "_stats"];
+      $stats = $_SESSION[$action . "_stats"];
     }
     $type1 = null;
-    if (!empty($_GET["type1"])) {
-      $type1 = $_GET["type1"];
+    if (!empty($_GET["type1"]) || isset($_SESSION[$action . "_type1"])) {
+      $_SESSION[$action . "_type1"] = (!empty($_GET["type1"])) ? $_GET["type1"] : $_SESSION[$action . "_type1"];
+      $type1 = $_SESSION[$action . "_type1"];
+    }
+    $sctn1 = null;
+    if (!empty($_GET["sctn1"]) || isset($_SESSION[$action . "_sctn1"])) {
+      $_SESSION[$action . "_sctn1"] = (!empty($_GET["sctn1"])) ? $_GET["sctn1"] : $_SESSION[$action . "_sctn1"];
+      $sctn1 = $_SESSION[$action . "_sctn1"];
+    }
+    $cek = null;
+    if (!empty($_GET["cek"]) || isset($_SESSION[$action . "_cek"])) {
+      $_SESSION[$action . "_cek"] = (!empty($_GET["cek"])) ? $_GET["cek"] : $_SESSION[$action . "_cek"];
+      $cek = $_SESSION[$action . "_cek"];
     }
     $list_type1 = $class->getMasterType();
     $list_stats = $class->getMasterStatusRequest();
-    $data["list"] = $class->getRequestListWithImage($date_from, $date_to, $stats, $type1);
+    $list_sctn1 = $class->getMasterSection();
+    $data["list"] = $class->getRequestListWithImage($date_from, $date_to, $stats, $type1, $sctn1,
+            null, null, $cek, null);
     require(TEMPLATE_PATH . "/t_rpr_cek_list.php");
   }
 }

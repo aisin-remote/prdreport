@@ -139,6 +139,28 @@ and open the template in the editor.
               </div>
 
               <div class="form-group row">
+                <label for="sctn1" class="col-sm-3 col-form-label">Section</label>
+                <div class="col-sm-9">
+                  <select name="sctn1" class="form-control modal_select2" data-live-search="true">
+                    <option value="">All Section</option>
+                    <?php
+                    if (!empty($list_sctn1)) {
+                      foreach ($list_sctn1 as $row) {
+                        if ($row["type1"] == $sctn1) {
+                          echo '<option value=' . $row["type1"] . ' selected>' . $row["name1"] . '</option>';
+                        } else {
+                          echo '<option value=' . $row["type1"] . '>' . $row["name1"] . '</option>';
+                        }
+                        ?>
+                        <?php
+                      }
+                    }
+                    ?>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group row">
                 <label for="stats" class="col-sm-3 col-form-label">Status</label>
                 <div class="col-sm-9">
                   <select name="stats" class="form-control modal_select2" data-live-search="true">
