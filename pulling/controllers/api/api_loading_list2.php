@@ -112,15 +112,15 @@ if ($action == "api_save_ldlist_dn") {
 
         //insert loading list header and item
         $param_hdr = [];
-        $param_hdr["ldnum"] = $data[0]["ldnum"];
-        $param_hdr["lifnr"] = $data[0]["customer_code"];
-        $param_hdr["lddat"] = $data[0]["shipping_date"] . " " . $data[0]["shipping_time"];
-        $param_hdr["werks"] = $data[0]["plant"];
-        $param_hdr["rcvar"] = $data[0]["recvar"];
+        $param_hdr["ldnum"] = trim($data[0]["ldnum"]);
+        $param_hdr["lifnr"] = trim($data[0]["customer_code"]);
+        $param_hdr["lddat"] = trim($data[0]["shipping_date"] . " " . $data[0]["shipping_time"]);
+        $param_hdr["werks"] = trim($data[0]["plant"]);
+        $param_hdr["rcvar"] = trim($data[0]["recvar"]);
         $param_hdr["crt_by"] = $crt_by;
-        $param_hdr["cycle1"] = $data[0]["cycle"];
-        $param_hdr["pdsno"] = $data[0]["pds_number"];
-        $param_hdr["contract"] = $data[0]["contract"];
+        $param_hdr["cycle1"] = trim($data[0]["cycle"]);
+        $param_hdr["pdsno"] = trim($data[0]["pds_number"]);
+        $param_hdr["contract"] = trim($data[0]["contract"]);
         $class->insertHeader($param_hdr);
 
         $param_itm = [];
@@ -128,13 +128,13 @@ if ($action == "api_save_ldlist_dn") {
         foreach ($data as $ld) {
           $param_itm[$i]["matnr"] = trim($ld["i_matnr"]);
           $param_itm[$i]["matn1"] = trim($ld["c_matnr"]);
-          $param_itm[$i]["menge"] = $ld["kanban_qty"];
-          $param_itm[$i]["perpack"] = $ld["perpack_qty"];
-          $param_itm[$i]["totqty"] = $ld["total_qty"];
-          $param_itm[$i]["back_no"] = $ld["back_no"];
+          $param_itm[$i]["menge"] = trim($ld["kanban_qty"]);
+          $param_itm[$i]["perpack"] = trim($ld["perpack_qty"]);
+          $param_itm[$i]["totqty"] = trim($ld["total_qty"]);
+          $param_itm[$i]["back_no"] = trim($ld["back_no"]);
           $i++;
         }
-        $class->insertItem($ldnum, $param_itm);
+        $class->insertItem($data[0]["ldnum"], $param_itm);
 
         //terakhir baru getData yang diperlukan oleh handheld
         //matnr, matn1, target_qty(menge), current_qty(wmeng), kode customer, nama customer, semua nomor rfid by matnr

@@ -47,7 +47,7 @@ class LoadingList {
             (select coalesce(sum(wmeng),0) as wmeng from t_io_ldlist_i where ldnum = a.ldnum)
             FROM t_io_ldlist_h a "
             . "LEFT JOIN m_io_lfa1 b ON b.lifnr = a.lifnr "
-            . "WHERE a.pdsno = :id";
+            . "WHERE TRIM(a.pdsno) = :id";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":id", trim($id), PDO::PARAM_STR);
     if ($stmt->execute()) {
@@ -365,12 +365,12 @@ class LoadingList {
   public function isExistDN($id) {
     $return = 0;
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT count(*) as cnt FROM t_io_ldlist_h WHERE pdsno = :id";
+    $sql = "SELECT count(*) as cnt FROM t_io_ldlist_h WHERE TRIM(pdsno) = :id";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":id", $id, PDO::PARAM_STR);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-        $return = $row["cnt"];
+        $return = intval($row["cnt"]);
       }
     }
     $stmt = null;
