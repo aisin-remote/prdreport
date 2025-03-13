@@ -9,7 +9,7 @@ $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
 
 $whatsapp = new Whatsapp();
 
-$sql = "SELECT * FROM tag.m_whatsapp WHERE id = '1'";
+$sql = "SELECT * FROM tag.m_whatsapp WHERE type1 = 'DAILY'";
 $stmt = $conn->prepare($sql);
 $nomor = "";
 $template = "";
@@ -26,24 +26,30 @@ try {
   echo $ex->getMessage() . "\n";
 }
 
-$sql = "select count(*) as cnt FROM tag.t_abnormal
-where to_char(abnormal_dt,'YYYYMMDD') < TO_CHAR(CURRENT_TIMESTAMP,'YYYYMMDD')
-AND status = 'N'";
+$sql = "select b.desc1,count(a.*) as cnt 
+FROM tag.t_abnormal a
+left join tag.m_plant b on b.plant_id = a.plant
+where to_char(a.abnormal_dt,'YYYYMMDD') < TO_CHAR(CURRENT_TIMESTAMP,'YYYYMMDD')
+AND a.status = 'N'
+group by b.desc1";
 
-$count = 0;
+$message = "";
+$list_tag = array();
 $stmt = $conn->prepare($sql);
 try {
   $stmt->execute();
   while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-    $count = intval($row["cnt"]);
+    $list_tag[] = $row;
   }
 } catch (Exception $ex) {
   echo $ex->getMessage() . "\n";
 }
 
-if ($count > 0) {
-  $message = str_replace(["{{DATE}}", "{{QTY}}"], [$date, $count], $template);
-  echo $message;
+foreach ($list_tag as $tag) {
+  $message .= str_replace(["{{WORKSITE}}","{{DATE}}", "{{QTY}}"], [$tag["desc1"],$date, number_format($tag["cnt"])], $template) . "\n";
+}
+
+if (!empty($list_tag)) {
   $send = $whatsapp->sendViaRuangWA($nomor, $message);
 } else {
   echo "No outstanding today";
