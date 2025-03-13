@@ -617,6 +617,11 @@ and open the template in the editor.
                                    <?= ($data["data"]["cf_mqa"] == 'X') ? "checked" : ""; ?>>
                             <label class="custom-control-label" for="cf_mqa">5S mesin equipment dan area</label>
                           </div>
+                          <div class="custom-control custom-checkbox custom-control-inline pt-2">
+                            <input type="checkbox" class="custom-control-input" id="no_qas" name="no_qas"
+                                   <?= ($data["data"]["no_qas"] == 'X') ? "checked" : ""; ?>>
+                            <label class="custom-control-label" for="no_qas">No Quality Check</label>
+                          </div>
                         </div>
                       </div>
                       <?php

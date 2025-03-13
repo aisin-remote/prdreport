@@ -13,18 +13,25 @@ if ($action == "m_bcwno") {
       $param = $_POST;
       $save = array();
       $menus = $param["menus"];
+      $section = $param["sctn1"];
       if ($id == "0") {
-        foreach ($menus as $mn) {
-          $param2 = $param;
-          $param2["menu_id"] = $mn;
-          $save = $class->insert($param2);
+        foreach ($section as $sec) {
+          foreach ($menus as $mn) {
+            $param2 = $param;
+            $param2["sctn1"] = $sec;
+            $param2["menu_id"] = $mn;
+            $save = $class->insert($param2);
+          }
         }
       } else {
         $delete = $class->delete($id);
-        foreach ($menus as $mn) {
-          $param2 = $param;
-          $param2["menu_id"] = $mn;
-          $save = $class->insert($param2);
+        foreach ($section as $sec) {
+          foreach ($menus as $mn) {
+            $param2 = $param;
+            $param2["sctn1"] = $sec;
+            $param2["menu_id"] = $mn;
+            $save = $class->insert($param2);
+          }
         }
       }
       if ($save["status"] == true) {
@@ -46,6 +53,7 @@ if ($action == "m_bcwno") {
       } else {
         $data["data"] = $class->getById($id);
         $data["rolemenu"] = $class->getMenu($id);
+        $data["section"] = $class->getSectionList($id);
       }
       $data["menu"] = $cMenu->getList();
       $list_sctn1 = $cOrder->getMasterSection();

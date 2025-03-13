@@ -20,6 +20,8 @@ if ($action == "t_rpr_act") {
       $param["cf_qas"] = (isset($_POST["cf_qas"])) ? "X" : "";
       $param["cf_mac"] = (isset($_POST["cf_mac"])) ? "X" : "";
       $param["cf_mqa"] = (isset($_POST["cf_mqa"])) ? "X" : "";
+
+      $param["no_qas"] = (isset($_POST["no_qas"])) ? "X" : "N";
       $param["req_id"] = $id;
       $rclas = $_POST["rclas"];
       $act_rclas = [];

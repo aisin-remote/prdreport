@@ -67,6 +67,10 @@ and open the template in the editor.
                       <tbody>
                         <?php
                         if (!empty($data["list"])) {
+                          $del_disabled = "disabled";
+                          if (in_array("DELETE", $_SESSION["ROLES"])) {
+                            $del_disabled = "";
+                          }
                           foreach ($data["list"] as $list) {
                             echo "<tr>"
                             . "<td class='text-nowrap'><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["req_id"] . "</u></a></td>"
@@ -76,7 +80,7 @@ and open the template in the editor.
                             . "<td class='text-nowrap'><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["prob_dt"] . "</u></a></td>"
                             . "<td class='text-nowrap'><a href='?action=$action&id=" . $list["req_id"] . "'><u>" . $list["req_dt"] . "</u></a></td>"
                             . "<td class='text-nowrap'>" . $list["stats_tx"] . "</td>"
-                            . "<td class='text-center'><a href='?action=$action&id=" . $list["req_id"] . "&delete=true' class='btn btn-danger btn-xs'><i class='material-icons'>delete</i></a></td>"
+                            . "<td class='text-center'><button $del_disabled onclick='delData(`" . $list["req_id"] . "`)' class='btn btn-danger btn-xs'><i class='material-icons'>delete</i></button></td>"
                             . "</tr>";
                           }
                         }
@@ -250,6 +254,22 @@ and open the template in the editor.
       $("input, select").change(function () {
         $(":submit").removeAttr("disabled");
       });
+
+      function delData(id) {
+        swal({
+          title: "Are you sure?",
+          text: "Once deleted, you will not be able to recover this data",
+          icon: "warning",
+          buttons: true,
+          dangerMode: true,
+        }).then((willDelete) => {
+          if (willDelete) {
+            window.location.href = "?action=<?= $action ?>&id=" + id + "&delete=true";
+          } else {
+
+          }
+        });
+      }
     </script>
   </body>
 

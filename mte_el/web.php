@@ -6,6 +6,7 @@ if (!isset($_SESSION[LOGIN_SESSION])) {
   $user = new User();
   $_SESSION["USERMENU"] = $user->getMenuByUser($_SESSION[LOGIN_SESSION]);
   $_SESSION["MENUGROUP"] = $user->getMenuGroupByUser($_SESSION[LOGIN_SESSION]);
+  $_SESSION["ROLES"] = $user->getUserRole($_SESSION[LOGIN_SESSION]);
   //$_SESSION["LIFNR"] = $user->getVendorID($_SESSION[LOGIN_SESSION]);
   /* cek auth */
   $cek_auth = false;

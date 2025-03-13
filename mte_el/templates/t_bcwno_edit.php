@@ -64,21 +64,19 @@ and open the template in the editor.
                           <?php
                           if (!empty($list_sctn1)) {
                             foreach ($list_sctn1 as $grp) {
-                              if ($grp["type1"] == $data["data"]["sctn1"]) {
-                                echo '<div class="custom-control custom-radio custom-control-inline">';
-                                echo '<input class="custom-control-input" type="radio" name="sctn1" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required checked>';
-                                echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
-                                        ' . $grp["name1"] . '
-                                      </label>';
-                                echo '</div>';
-                              } else {
-                                echo '<div class="custom-control custom-radio custom-control-inline">';
-                                echo '<input class="custom-control-input" type="radio" name="sctn1" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" required>';
-                                echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
-                                        ' . $grp["name1"] . '
-                                      </label>';
-                                echo '</div>';
+                              $checked = "";
+                              foreach ($data["section"] as $sec) {
+                                if ($sec == $grp["type1"]) {
+                                  $checked = "checked";
+                                  break;
+                                }
                               }
+                              echo '<div class="custom-control custom-checkbox custom-control-inline">';
+                              echo '<input class="custom-control-input checkboxes" type="checkbox" name="sctn1[]" id="radio_' . $grp["type1"] . '" value="' . $grp["type1"] . '" ' . $checked . '>';
+                              echo '<label class="custom-control-label" for="radio_' . $grp["type1"] . '">
+                                        ' . $grp["name1"] . '
+                                      </label>';
+                              echo '</div>';
                             }
                           }
                           ?>
@@ -143,6 +141,14 @@ and open the template in the editor.
     <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
     <script>
       $(document).ready(function () {
+        var checkboxes = $('.checkboxes');
+        checkboxes.change(function () {
+          if ($('.checkboxes:checked').length > 0) {
+            checkboxes.removeAttr('required');
+          } else {
+            checkboxes.attr('required', 'required');
+          }
+        });
       });
     </script>
   </body>

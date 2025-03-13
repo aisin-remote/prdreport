@@ -7,7 +7,8 @@ class BroadcastNumber {
   public function getList() {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "select distinct a.phone_no, a.name1, a.sctn1 FROM emte.m_bcwno a";
+    $sql = "select a.phone_no, a.name1, STRING_AGG(DISTINCT(a.sctn1),', ') as sctn1 FROM emte.m_bcwno a
+            group by a.phone_no, a.name1";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -35,37 +36,53 @@ class BroadcastNumber {
     return $return;
   }
 
+  public function getSectionList($id) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select distinct(sctn1) as sctn1 FROM emte.m_bcwno a WHERE a.phone_no = :id ";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(":id", $id, PDO::PARAM_STR);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row["sctn1"];
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
   public function insert($param = []) {
     $return = array();
     if (empty($param)) {
       $return["status"] = false;
       $return["message"] = "Data Empty";
     } else {
-      $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "INSERT INTO emte.m_bcwno(phone_no, menu_id, name1, sctn1) VALUES (:phone_no, :menu_id, :name1, :sctn1);";
-      $stmt = $conn->prepare($sql);
+      try {
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "INSERT INTO emte.m_bcwno(phone_no, menu_id, name1, sctn1) VALUES (:phone_no, :menu_id, :name1, :sctn1) ON CONFLICT DO NOTHING";
+        $stmt = $conn->prepare($sql);
 
-      $stmt->bindValue(":phone_no", strtoupper($param["phone_no"]), PDO::PARAM_STR);
-      $stmt->bindValue(":menu_id", $param["menu_id"], PDO::PARAM_STR);
-      $stmt->bindValue(":name1", $param["name1"], PDO::PARAM_STR);
-      $stmt->bindValue(":sctn1", $param["sctn1"], PDO::PARAM_STR);
-      if ($stmt->execute()) {
+        $stmt->bindValue(":phone_no", strtoupper($param["phone_no"]), PDO::PARAM_STR);
+        $stmt->bindValue(":menu_id", $param["menu_id"], PDO::PARAM_STR);
+        $stmt->bindValue(":name1", $param["name1"], PDO::PARAM_STR);
+        $stmt->bindValue(":sctn1", $param["sctn1"], PDO::PARAM_STR);
+        $stmt->execute();
         $return["status"] = true;
-      } else {
-        $error = $stmt->errorInfo();
+        $stmt = null;
+        $conn = null;
+      } catch (Exception $ex) {
         $return["status"] = false;
-        $return["message"] = trim(str_replace("\n", " ", $error[2]));
-        error_log($error[2]);
+        $return["message"] = trim(str_replace("\n", " ", $ex->getMessage()));
+        error_log($ex->getMessage());
       }
-      $stmt = null;
-      $conn = null;
     }
     return $return;
   }
 
   public function delete($id) {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "DELETE FROM emte.m_bcwno WHERE phone_no = :id;";
+    $sql = "DELETE FROM emte.m_bcwno WHERE phone_no = :id";
     $stmt = $conn->prepare($sql);
 
     $stmt->bindValue(":id", strtoupper($id), PDO::PARAM_STR);
@@ -85,7 +102,7 @@ class BroadcastNumber {
   public function getMenu($id) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "select a.menu_id FROM emte.m_bcwno a WHERE a.phone_no = :id";
+    $sql = "select distinct(a.menu_id) as menu_id FROM emte.m_bcwno a WHERE a.phone_no = :id";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":id", $id, PDO::PARAM_STR);
     if ($stmt->execute()) {
