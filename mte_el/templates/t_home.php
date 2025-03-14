@@ -54,7 +54,15 @@ and open the template in the editor.
                         ?>
                       </select>
                     </td>
-                    <td>&nbsp;</td>
+                    <td><label class="col-form-label"><b>Section</b></label></td>
+                    <td><select class="select2 form-control" id="sctn1" name="sctn1">
+                        <option value=''>All</option>
+                        <?php
+                        foreach ($list_sctn1 as $sctn1) {
+                          echo "<option value='" . $sctn1["type1"] . "'>" . $sctn1["name1"] . "</option>";
+                        }
+                        ?>
+                      </select></td>
                   </tr>
                 </table>
               </div>
@@ -190,38 +198,41 @@ and open the template in the editor.
                     chart2.render();
                     var chart3_options = {
                       series: [{
-                          name: 'Minutes',
+                          name: 'Machine Body',
                           type: 'column',
-                          data: [0, 0, 0, 0]
+                          data: []
                         }, {
-                          name: 'Frequency',
+                          name: 'Machine Electric',
+                          type: 'column',
+                          data: []
+                        }, {
+                          name: 'All',
                           type: 'line',
-                          data: [0, 0, 0, 0]
+                          data: []
                         }],
                       chart: {
                         height: 340,
-                        type: 'line'
+                        type: 'bar',
+                        stacked: true
                       },
                       plotOptions: {
                         bar: {
-                          columnWidth: '70%',
-                          dataLabels: {
-                            position: 'center'
-                          }
+                          horizontal: false
                         }
                       },
-                      colors: ['#008FFB', '#F86624'],
+                      colors: ['#F86624', '#008FFB', '#27354A'],
                       stroke: {
-                        width: [0, 4]
+                        width: [0, 0, 4]
                       },
                       title: {
-                        text: 'Downtime vs Freq'
+                        text: 'Stop Line Production'
                       },
                       dataLabels: {
                         enabled: true,
-                        enabledOnSeries: [0, 1]
+                        style: {
+                          colors: ['#000000']
+                        }
                       },
-                      labels: ['Mounting', 'Inspection', 'Vacuum', 'SW Antenna'],
                       xaxis: {
                         type: 'text'
                       },
@@ -229,11 +240,6 @@ and open the template in the editor.
                           title: {
                             text: 'Minutes',
                           },
-                        }, {
-                          opposite: true,
-                          title: {
-                            text: 'Case'
-                          }
                         }]
                     }
                     ;
@@ -246,7 +252,7 @@ and open the template in the editor.
                     function updateDashboard() {
                       $.getJSON(
                               "?action=api_dashboard",
-                              {device_id: '<?= $_SERVER["REMOTE_ADDR"] ?>', tahun: $("#tahun").val()},
+                              {device_id: '<?= $_SERVER["REMOTE_ADDR"] ?>', tahun: $("#tahun").val(), sctn1: $("#sctn1").val()},
                               function (data) {
                                 var append_data = "";
                                 if (data.shown_spart) {
@@ -291,28 +297,32 @@ and open the template in the editor.
                                   labels: chart2_labels
                                 });
 
-                                var data_chart3 = data.data_chart3;
-                                var chart_3_menit = [];
-                                var chart_3_freq = [];
-                                var chart_3_labels = [];
-                                if (data_chart3.length > 0) {
-                                  $.each(data_chart3, function (index, value) {
-                                    chart_3_menit.push(value.menit);
-                                    chart_3_freq.push(value.freq);
-                                    chart_3_labels.push(value.name1);
-                                  });
-                                }
+//                                var data_chart3 = data.data_chart3;
+//                                var chart_3_menit = [];
+//                                var chart_3_freq = [];
+//                                var chart_3_labels = [];
+//                                if (data_chart3.length > 0) {
+//                                  $.each(data_chart3, function (index, value) {
+//                                    chart_3_menit.push(value.menit);
+//                                    chart_3_freq.push(value.freq);
+//                                    chart_3_labels.push(value.name1);
+//                                  });
+//                                }
+                                var data_chart4 = data.data_chart4;
                                 chart3.updateOptions({
                                   series: [{
-                                      name: 'Minutes',
+                                      name: 'Machine Body',
                                       type: 'column',
-                                      data: chart_3_menit
+                                      data: data_chart4.MBD
                                     }, {
-                                      name: 'Frequency',
+                                      name: 'Machine Electric',
+                                      type: 'column',
+                                      data: data_chart4.ELE
+                                    }, {
+                                      name: 'Total',
                                       type: 'line',
-                                      data: chart_3_freq
-                                    }],
-                                  labels: chart_3_labels
+                                      data: data_chart4.TOT
+                                    }]
                                 });
                               });
                     }
