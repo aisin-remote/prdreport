@@ -4,11 +4,14 @@ if ($action == "home") {
   $template["group"] = "Home";
   $template["menu"] = "Dashboard";
 
+  $cOrder = new OrderRepair();
+
+  $list_sctn1 = $cOrder->getMasterSection();
   $cSpart = new Sparepart();
   $shown_spart = $cSpart->getListShownInDashboard();
 
   if (!empty($shown_spart)) {
-    $stock_sato = $cSpart->getStockSato();
+    $stock_sato = []; //$cSpart->getStockSato();
     $i = 0;
     foreach ($shown_spart as $row) {
       //cari stok sato
