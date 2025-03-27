@@ -104,6 +104,19 @@
           </div>
         </div>
       </div>
+      <div class="col-6 mt-4">
+        <div class="card bg-transparent border-secondary h-100">
+          <div class="card-body ">
+            <div class="card-title font-weight-bold py-0">
+              <h3>BODY</h3>
+            </div>
+            <hr class="bg-secondary">
+            <a href="prd_body">
+              <h4 class="link"><i class="material-icons-outlined">settings</i> PRODUCTION</h4>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
 
   </div>
