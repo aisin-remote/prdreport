@@ -26,6 +26,7 @@ if ($action == "api_get_prd_qty") {
           INNER JOIN m_dm_dies_asset c ON c.dies_id = CAST(a.dies_id as bigint)
           INNER JOIN m_param d ON d.pid = 'SHIFT' AND d.seq = a.shift
           where b.line_ty = 'DM'
+          AND a.line_id IN (SELECT line_id FROM m_prd_line WHERE line_ty = 'DM') 
           AND a.prd_dt = '$date'
           AND b.name1 = '$line_id'
           order by a.line_id asc, a.real_dt asc, a.time_start asc";
