@@ -22,11 +22,11 @@ if ($action == "api_get_prd_qty") {
           (select coalesce(sum(ng_qty::int),0) as \"NGQuantity\" FROM t_prd_daily_ng
            WHERE line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift AND prd_seq = a.prd_seq)
           from t_prd_daily_i a
-          INNER JOIN m_prd_line b ON a.line_id = a.line_id
+          INNER JOIN m_prd_line b ON b.line_id = a.line_id
           INNER JOIN m_dm_dies_asset c ON c.dies_id = CAST(a.dies_id as bigint)
           INNER JOIN m_param d ON d.pid = 'SHIFT' AND d.seq = a.shift
           where b.line_ty = 'DM'
-          AND a.line_id IN (SELECT line_id FROM m_prd_line WHERE line_ty = 'DM') 
+          AND a.line_id IN (SELECT line_id FROM m_prd_line WHERE line_ty = 'DM')
           AND a.prd_dt = '$date'
           AND b.name1 = '$line_id'
           order by a.line_id asc, a.real_dt asc, a.time_start asc";
