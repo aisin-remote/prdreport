@@ -134,7 +134,7 @@ and open the template in the editor.
                               }
                               ?>
                             </div>
-                            <div class="col-4">JP</div>
+                            <div class="col-4">JP 1</div>
                             <div class="col-1">:</div>
                             <div class="col-6 mb-1 px-0">
                               <?php
@@ -145,6 +145,27 @@ and open the template in the editor.
                                   foreach ($jp_list as $row) {
                                     ?>
                                     <option value="<?php echo $row["empid"]; ?>" <?= ($row["empid"] === $data_header["jpid"]) ? 'selected' : '-' ?>><?php echo $row["name1"]; ?></option>
+                                    <?php
+                                  }
+                                  ?>
+                                </select>
+                                <?php
+                              } else {
+                                echo $data_header["jp_name"];
+                              }
+                              ?>
+                            </div>
+                            <div class="col-4">JP 2</div>
+                            <div class="col-1">:</div>
+                            <div class="col-6 mb-1 px-0">
+                              <?php
+                              if ($op_role == "LEADER" || $op_role == "ADMIN") {
+                                ?>
+                                <select name="jpid2" class="form-control select2">
+                                  <?php
+                                  foreach ($jp_list as $row) {
+                                    ?>
+                                    <option value="<?php echo $row["empid"]; ?>" <?= ($row["empid"] === $data_header["jpid2"]) ? 'selected' : '-' ?>><?php echo $row["name1"]; ?></option>
                                     <?php
                                   }
                                   ?>

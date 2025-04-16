@@ -103,9 +103,23 @@ and open the template in the editor.
                         </div>
 
                         <div class="form-group row">
-                          <label class="col-form-label col-lg-4 col-md-3 col-sm-12">JP</label>
+                          <label class="col-form-label col-lg-4 col-md-3 col-sm-12">JP 1</label>
                           <div class="col-lg-8 col-md-5 col-sm-12">
                             <select name="jpid" class="form-control select2">
+                              <?php
+                              foreach ($jp_list as $row) {
+                                ?>
+                                <option value="<?php echo $row["empid"]; ?>"><?php echo $row["name1"]; ?></option>
+                                <?php
+                              }
+                              ?>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="form-group row">
+                          <label class="col-form-label col-lg-4 col-md-3 col-sm-12">JP 2</label>
+                          <div class="col-lg-8 col-md-5 col-sm-12">
+                            <select name="jpid2" class="form-control select2">
                               <?php
                               foreach ($jp_list as $row) {
                                 ?>
