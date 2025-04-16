@@ -9,6 +9,7 @@ class Reporting
         $sql = "SELECT a.*, 
                     ld.name1 AS ld_name,
                     jp.name1 AS jp_name,
+                    jp2.name1 AS jp_name2,
                     op1.name1 AS op1_name,
                     op2.name1 AS op2_name,
                     op3.name1 AS op3_name,
@@ -20,6 +21,7 @@ class Reporting
                 FROM mach.t_prd_daily_h a
                 LEFT JOIN mach.m_prd_operator ld ON ld.empid = a.ldid
                 LEFT JOIN mach.m_prd_operator jp ON jp.empid = a.jpid
+                LEFT JOIN mach.m_prd_operator jp2 ON jp2.empid = a.jpid2
                 LEFT JOIN mach.m_prd_operator op1 ON op1.empid = a.op1id
                 LEFT JOIN mach.m_prd_operator op2 ON op2.empid = a.op2id
                 LEFT JOIN mach.m_prd_operator op3 ON op3.empid = a.op3id
@@ -33,9 +35,9 @@ class Reporting
         // echo $sql;
         // die();
         $stmt = $conn->prepare($sql);
-        $stmt->bindValue(":line_id", strtoupper($line_id), PDO::PARAM_STR);
-        $stmt->bindValue(":prd_dt", strtoupper($prd_dt), PDO::PARAM_STR);
-        $stmt->bindValue(":shift", strtoupper($shift), PDO::PARAM_STR);
+        // $stmt->bindValue(":line_id", strtoupper($line_id), PDO::PARAM_STR);
+        // $stmt->bindValue(":prd_dt", strtoupper($prd_dt), PDO::PARAM_STR);
+        // $stmt->bindValue(":shift", strtoupper($shift), PDO::PARAM_STR);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 $return = $row;
@@ -181,7 +183,8 @@ class Reporting
                         GROUP BY 1,2,3,4,5
                     ) x ON a.line_id = x.line_id AND a.prd_dt = x.prd_dt AND a.shift = x.shift AND c.model_id = x.model_id 
                     WHERE a.line_id = '$line_id' AND a.prd_dt = '$prd_dt' AND a.shift = '$shift'
-                    GROUP BY 1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17
+                    GROUP BY a.line_id, a.prd_dt, a.shift, a.prd_seq, a.time_start, a.time_end, a.cctime, 
+                    a.pln_qty,a.prd_qty,a.prd_time, a.apr_by,b.name1,c.name1, c.model_id,d.ng_qty,f.ng_qty,e.stop_time,a.wip,a.real_dt, x.ng_qty
                     ORDER BY a.real_dt, a.time_start asc ";
 
         $stmt = $conn->prepare($sql);
@@ -237,6 +240,12 @@ class Reporting
         coalesce(sum(a.wip),0) as wip,
         sum((select coalesce(sum(stop_time),0) FROM mach.t_prd_daily_stop s inner join mach.m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_MACH' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'P' )) as loss_time_p,
         sum((select coalesce(sum(stop_time),0) FROM mach.t_prd_daily_stop s inner join mach.m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_MACH' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'U' )) as loss_time,
+        sum((select coalesce(sum(stop_time),0) FROM mach.t_prd_daily_stop s inner join mach.m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_MACH' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'U' and b.type4 like '%SET UP%' )) as setup,
+		sum((select coalesce(sum(stop_time),0) FROM mach.t_prd_daily_stop s inner join mach.m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_MACH' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'U' and b.type4 like '%DANDORI%' )) as dandori,
+		sum((select coalesce(sum(stop_time),0) FROM mach.t_prd_daily_stop s inner join mach.m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_MACH' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'U' and b.type4 like '%MESIN%' )) as mesin,
+		sum((select coalesce(sum(stop_time),0) FROM mach.t_prd_daily_stop s inner join mach.m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_MACH' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'U' and b.type4 not like '%SET UP%' and b.type4 not like '%DANDORI%' and b.type4 not like '%MESIN%' and b.type4 not like '%5S%' and b.type4 not like '%BARATSUKI%' )) as other,
+		sum((select coalesce(sum(stop_time),0) FROM mach.t_prd_daily_stop s inner join mach.m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_MACH' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'U' and b.type4 like '%5S%' )) as limas,
+		sum((select coalesce(sum(stop_time),0) FROM mach.t_prd_daily_stop s inner join mach.m_prd_stop_reason_action b ON b.srna_id = s.stop_id AND b.app_id = 'AISIN_MACH' AND b.type1 = 'S' where s.prd_dt = a.prd_dt AND s.shift = a.shift AND s.line_id = a.line_id AND s.prd_seq = a.prd_seq AND b.type2 = 'U' and b.type4 like '%BARATSUKI%' )) as baratsuki,
         sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq)) as ng_tot,
         sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type like 'RIL%')) as ng_ril,
         sum((select coalesce(sum(ng_qty),0) FROM mach.t_prd_daily_ng WHERE prd_dt = a.prd_dt AND shift = a.shift AND line_id = a.line_id AND prd_seq = a.prd_seq AND ng_type like 'ROL%')) as ng_rol,
@@ -285,6 +294,8 @@ class Reporting
                 // $efficiency = (($prd_qty * $cctime) / 60) / $row["prd_time"];
                 // $roundEff2 = round($efficiency, 2);
                 // $totalEff2 = $roundEff2 * 100;
+                $nett_ok = $prd_qty * $cctime / 60;
+                $roundnett = round($nett_ok, 2);
                 $loss_persen = $losstime / $row["prd_time"] * 100;
                 $roundloss = round($loss_persen, 2);
                 $persen_ril = $ril * $cctime / 60 / $row["prd_time"] * 100;
@@ -293,17 +304,21 @@ class Reporting
                 $roundrol = round($persen_rol, 2);
                 $persen_wip = $wip * $cctime / 60 / $row["prd_time"] * 100;
                 $roundwip = round($persen_wip, 2);
-                $total = round($row["eff"] + $roundloss + $roundril + $roundrol + $roundwip, 2);
+                $efficiency = $nett_ok / $row["prd_time"] * 100;
+                $roundEff = round($efficiency, 2);
+                $total = round($roundEff + $roundloss + $roundril + $roundrol + $roundwip, 2);
 
                 $row["total%"] = $total;
                 $row["ril%"] = $roundril;
                 $row["rol%"] = $roundrol;
                 $row["loss%"] = $roundloss;
                 $row["wip%"] = $roundwip;
+                $row["nett"] = $roundnett;
                 // $row["eff"] = $totalEff2;
                 $row["tot_qty"] = $tot_qty;
                 $row["nett_opr"] = $nett_opr;
                 $row["waktu_shift"] = $waktu_shift;
+                $row["eff"] = $roundEff;
                 $return[] = $row;
             }
         }
@@ -555,7 +570,7 @@ class Reporting
         $sql = "SELECT a.*, b.*, c.*, d.name1 as dies_name, d.*, e.*, f.name1 as line_name, g.name1 as operator, g.*, h.*, h.name1 as stop, k.name1 as action, j.name1 as eksekutor,
                 (select count(*) as stop_count from mach.t_prd_daily_stop where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq),
                 (select SUM(stop_time) as loss_time from mach.t_prd_daily_stop where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq),
-                (select string_agg(mach_id, ',') as mesin from mach.t_prd_daily_mach where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq),
+                m.mach_id as mesin,
                 (select SUM(ng_qty) as ng_count from mach.t_prd_daily_ng where line_id = a.line_id AND prd_dt = a.prd_dt AND shift = a.shift and prd_seq = a.prd_seq), l.name1 as cat_stop
                 from mach.t_prd_daily_i a
                 inner join mach.t_prd_daily_h b on b.prd_dt = a.prd_dt and b.shift = a.shift and b.line_id = a.line_id
@@ -569,6 +584,7 @@ class Reporting
                 left join mach.m_prd_operator j on j.empid = i.empid
                 left join mach.m_prd_stop_reason_action k on k.srna_id = c.action_id and k.app_id =  'AISIN_MACH'
                 left join mach.m_cat_problem l on l.cat_id = c.cat_stop_id
+                left join mach.t_prd_daily_mach m on m.line_id = a.line_id AND m.prd_dt = a.prd_dt AND m.shift = a.shift and m.prd_seq = a.prd_seq
                 where 1=1 ";
 
         if ($date_from != "*" && $date_to != "*") {

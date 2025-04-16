@@ -94,14 +94,15 @@ class Production {
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "INSERT INTO mach.t_prd_daily_h (line_id,prd_dt,shift,ldid,jpid,op1id,op2id,op3id,op4id,op5id,op6id,op7id,op8id,cctime) "
-              . "values (:line_id,TO_DATE(:prd_dt,'YYYYMMDD'),:shift,:ldid,:jpid,:op1id,:op2id,:op3id,:op4id,:op5id,:op6id,:op7id,:op8id,:cctime) ";
+      $sql = "INSERT INTO mach.t_prd_daily_h (line_id,prd_dt,shift,ldid,jpid,op1id,op2id,op3id,op4id,op5id,op6id,op7id,op8id,cctime,jpid2) "
+              . "values (:line_id,TO_DATE(:prd_dt,'YYYYMMDD'),:shift,:ldid,:jpid,:op1id,:op2id,:op3id,:op4id,:op5id,:op6id,:op7id,:op8id,:cctime,:jpid2) ";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":line_id", $param["line_id"], PDO::PARAM_STR);
       $stmt->bindValue(":prd_dt", $param["prd_dt"], PDO::PARAM_STR);
       $stmt->bindValue(":shift", $param["shift"], PDO::PARAM_STR);
       $stmt->bindValue(":ldid", $param["ldid"], PDO::PARAM_STR);
       $stmt->bindValue(":jpid", $param["jpid"], PDO::PARAM_STR);
+      $stmt->bindValue(":jpid2", $param["jpid2"], PDO::PARAM_STR);
       $stmt->bindValue(":op1id", $param["op1id"], PDO::PARAM_STR);
       $stmt->bindValue(":op2id", $param["op2id"], PDO::PARAM_STR);
       $stmt->bindValue(":op3id", $param["op3id"], PDO::PARAM_STR);
@@ -280,12 +281,13 @@ class Production {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, TO_CHAR(a.prd_dt, 'DD-MM-YYYY') as prod_date, b.name1 as line_name, c.pval1 as shift_name, "
-            . "ld.name1 as ld_name, jp.name1 as jp_name, op1.name1 as op1_name, op2.name1 as op2_name, op3.name1 as op3_name, op4.name1 as op4_name, op5.name1 as op5_name, op6.name1 as op6_name, op7.name1 as op7_name, op8.name1 as op8_name "
+            . "ld.name1 as ld_name, jp.name1 as jp_name, jp2.name1 as jp_name2, op1.name1 as op1_name, op2.name1 as op2_name, op3.name1 as op3_name, op4.name1 as op4_name, op5.name1 as op5_name, op6.name1 as op6_name, op7.name1 as op7_name, op8.name1 as op8_name "
             . "FROM mach.t_prd_daily_h a "
             . "LEFT JOIN mach.m_prd_line b ON b.line_id = a.line_id "
             . "LEFT JOIN mach.m_param c ON c.pid = 'SHIFT' and c.seq = a.shift "
             . "LEFT JOIN mach.m_prd_operator ld ON ld.empid = a.ldid "
             . "LEFT JOIN mach.m_prd_operator jp ON jp.empid = a.jpid "
+            . "LEFT JOIN mach.m_prd_operator jp2 ON jp2.empid = a.jpid2 "
             . "LEFT JOIN mach.m_prd_operator op1 ON op1.empid = a.op1id "
             . "LEFT JOIN mach.m_prd_operator op2 ON op2.empid = a.op2id "
             . "LEFT JOIN mach.m_prd_operator op3 ON op3.empid = a.op3id "
@@ -434,7 +436,7 @@ class Production {
 
   public function getStopList($line_id, $prd_dt, $shift, $prd_seq) {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT a.*, b.name1 as stop_name, c.name1 as action_name, d.name1 as exe_name, b.type2 as stop_type, f.*
+    $sql = "SELECT a.*, b.name1 as stop_name, c.name1 as action_name, d.name1 as exe_name, b.type2 as stop_type, f.*,b.type4
     FROM mach.t_prd_daily_stop a
     LEFT JOIN mach.m_prd_stop_reason_action b ON b.srna_id = a.stop_id AND b.app_id = 'AISIN_MACH'
     LEFT JOIN mach.m_prd_stop_reason_action c ON c.srna_id = a.action_id AND c.app_id = 'AISIN_MACH'
@@ -1060,7 +1062,7 @@ class Production {
   public function updateHeader($line_id, $prd_dt, $shift, $param) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "UPDATE mach.t_prd_daily_h SET ldid = '" . $param["ldid"] . "', jpid = '" . $param["jpid"] . "', op1id = '" . $param["op1id"] . "', op2id = '" . $param["op2id"] . "', op3id = '" . $param["op3id"] . "', op4id = '" . $param["op4id"] . "', op5id = '" . $param["op5id"] . "', op6id = '" . $param["op6id"] . "', op7id = '" . $param["op7id"] . "', op8id = '" . $param["op8id"] . "'
+    $sql = "UPDATE mach.t_prd_daily_h SET ldid = '" . $param["ldid"] . "', jpid = '" . $param["jpid"] . "', jpid2 = '" . $param["jpid2"] . "', op1id = '" . $param["op1id"] . "', op2id = '" . $param["op2id"] . "', op3id = '" . $param["op3id"] . "', op4id = '" . $param["op4id"] . "', op5id = '" . $param["op5id"] . "', op6id = '" . $param["op6id"] . "', op7id = '" . $param["op7id"] . "', op8id = '" . $param["op8id"] . "'
           WHERE line_id = '$line_id' AND TO_CHAR(prd_dt, 'YYYYMMDD') = '$prd_dt' AND shift = '$shift' ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {

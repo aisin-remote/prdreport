@@ -28,7 +28,7 @@ class Dies
     // echo $sql;
     // die();
     $stmt = $conn->prepare($sql);
-    $stmt->bindValue(":id", strtoupper($id), PDO::PARAM_STR);
+    // $stmt->bindValue(":id", strtoupper($id), PDO::PARAM_STR);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $return[] = $row["line_id"];
@@ -66,7 +66,7 @@ class Dies
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM mach.m_dm_dies_model WHERE model_id = '$id' AND group_id = '$group_id' ";
     $stmt = $conn->prepare($sql);
-    $stmt->bindValue(":id", strtoupper($id), PDO::PARAM_STR);
+    // $stmt->bindValue(":id", strtoupper($id), PDO::PARAM_STR);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $return = $row;
@@ -86,7 +86,7 @@ class Dies
       . "INNER JOIN mach.m_dm_dies_model_line b ON b.group_id = a.group_id and b.model_id = a.model_id "
       . "INNER JOIN mach.m_prd_line c ON c.line_id = b.line_id "
       . "WHERE 1=1 ";
-    $sql .= "GROUP BY 1,2,3,4 ";
+    $sql .= "GROUP BY 1,2,3,4,5,6 ";
 
     // echo $sql;
     // die();
@@ -122,8 +122,8 @@ class Dies
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.name1 "
-      . "FROM mach.m_prd_line a, mach.m_dm_dies_model_line b"
-      . "WHERE line_id IN((select string_agg(line_id, ', ') from mach.m_dm_dies_model_line where model_id = a.model_id and group_id = a.group_id)) ";
+      . "FROM mach.m_prd_line a, mach.m_dm_dies_model_line b "
+      . "WHERE a.line_id IN((select string_agg(line_id, ', ') from mach.m_dm_dies_model_line where model_id = b.model_id and group_id = b.group_id)) ";
 
     // echo $sql;
     // die();
