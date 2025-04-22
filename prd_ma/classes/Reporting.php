@@ -584,7 +584,7 @@ class Reporting
                 left join mach.m_prd_operator j on j.empid = i.empid
                 left join mach.m_prd_stop_reason_action k on k.srna_id = c.action_id and k.app_id =  'AISIN_MACH'
                 left join mach.m_cat_problem l on l.cat_id = c.cat_stop_id
-                left join mach.t_prd_daily_mach m on m.line_id = a.line_id AND m.prd_dt = a.prd_dt AND m.shift = a.shift and m.prd_seq = a.prd_seq
+                left join mach.t_prd_daily_mach m on m.line_id = a.line_id AND m.prd_dt = a.prd_dt AND m.shift = a.shift and m.prd_seq = a.prd_seq and m.stop_seq = c.stop_seq
                 where 1=1 ";
 
         if ($date_from != "*" && $date_to != "*") {

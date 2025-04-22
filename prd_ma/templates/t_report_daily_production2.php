@@ -91,9 +91,13 @@ and open the template in the editor.
                                                 <div class="col-8">:
                                                     <?php echo $data_header["ld_name"]; ?>
                                                 </div>
-                                                <div class="col-4">JP</div>
+                                                <div class="col-4">JP 1</div>
                                                 <div class="col-8" :>:
                                                     <?php echo $data_header["jp_name"]; ?>
+                                                </div>
+                                                <div class="col-4">JP 2</div>
+                                                <div class="col-8" :>:
+                                                    <?php echo $data_header["jp_name2"]; ?>
                                                 </div>
                                             </div>
                                         </div>
