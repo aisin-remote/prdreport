@@ -277,9 +277,9 @@ if ($action == "daily_production") {
     }
     $eff1 = round(array_sum(array_column($data2["list"], "nett")) / array_sum(array_column($data2["list"], "prd_time")) * 100,2);
     $loss = round(array_sum(array_column($data2["list"], "loss_time")) / array_sum(array_column($data2["list"], "prd_time")) * 100,2);
-    $ril = round((array_sum(array_column($data2["list"], "ng_ril")) * array_sum(array_column($data2["list"], "cctime")) / 60) / array_sum(array_column($data2["list"], "prd_time")) * 100, 2);
-    $rol = round((array_sum(array_column($data2["list"], "ng_rol")) * array_sum(array_column($data2["list"], "cctime")) / 60) / array_sum(array_column($data2["list"], "prd_time")) * 100, 2);
-    $wip = round((array_sum(array_column($data2["list"], "wip")) * array_sum(array_column($data2["list"], "cctime")) / 60) / array_sum(array_column($data2["list"], "prd_time")) * 100, 2);
+    $ril = round((array_sum(array_column($data2["list"], "ng_ril")) * $data2["list"][0]["cctime"] / 60) / array_sum(array_column($data2["list"], "prd_time")) * 100, 2);
+    $rol = round((array_sum(array_column($data2["list"], "ng_rol")) * $data2["list"][0]["cctime"] / 60) / array_sum(array_column($data2["list"], "prd_time")) * 100, 2);
+    $wip = round((array_sum(array_column($data2["list"], "wip")) * $data2["list"][0]["cctime"] / 60) / array_sum(array_column($data2["list"], "prd_time")) * 100, 2);
     $total1 = round($loss + $ril + $rol + $wip + $eff1,2);
     $spreadsheet->getActiveSheet()->setCellValue('A' . ($i + 16 + $k), "Total");
     $spreadsheet->getActiveSheet()->setCellValue('B' . ($i + 16 + $k), "");
