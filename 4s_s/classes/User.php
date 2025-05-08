@@ -24,13 +24,13 @@ class User
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT a.*, string_agg(distinct c.desc1, ', ') as plants, string_agg(distinct e.desc1, ', ') as plants2, (select string_agg(roleid, ' , ') from mach.m_user_role where UPPER(usrid) = UPPER(a.usrid) and app_id = '" . APP . "') as roles,
+    $sql = "SELECT a.usrid,a.name1, string_agg(distinct c.desc1, ', ') as plants, string_agg(distinct e.desc1, ', ') as plants2, (select string_agg(roleid, ' , ') from mach.m_user_role where UPPER(usrid) = UPPER(a.usrid) and app_id = '" . APP . "') as roles,
     (select string_agg(deptid, ' , ') from tag.m_user_dept where UPPER(userid) = UPPER(a.usrid)) as dept FROM mach.m_user a 
     left join tag.m_user_plant b on UPPER(b.userid) = UPPER(a.usrid)
     left join tag.m_plant c on c.plant_id = b.plant
 	  left join tag.m_user_plant2 d on UPPER(d.userid) = UPPER(a.usrid)
 	  left join tag.m_plant e on e.plant_id = d.plant
-    group by a.usrid ";
+    group by a.usrid,a.name1 ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

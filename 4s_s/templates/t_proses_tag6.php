@@ -269,7 +269,7 @@ and open the template in the editor.
                 ?>
               </div>
               <div class="col-6">
-              <p>Comment Supervisor</p>
+                <p>Comment Supervisor</p>
                 <hr>
                 <?php
                 foreach ($data["comspv"] as $com) {
@@ -291,9 +291,9 @@ and open the template in the editor.
             </div>
             <div class="row">
               <div class="col-6">
-                <button type="button" onclick="confirm()" class="btn mt-2 w-100 btn-primary" <?php
-                if (empty($data["data"]["signadt"]) && empty($data["data"]["signbdt"]) && empty($data["data"]["signcdt"])) {
-                  echo "";
+                <button type="button" onclick="showConfirmDialog()" class="btn mt-2 w-100 btn-primary" <?php
+                if (empty($data["data"]["signadt"]) || empty($data["data"]["signbdt"]) || empty($data["data"]["signcdt"])) {
+                  echo "disabled";
                 } else {
                   echo "";
                 }
@@ -395,11 +395,19 @@ and open the template in the editor.
     function viewImage() {
       $("#modal_image").modal("show");
     }
-    function confirm() {
-      window.location.href = "?action=t_close&plant=<?= $_GET["plant"] ?>&close=<?= $_GET["close"] ?>&confirm=true";
+    function showConfirmDialog() {
+      if (confirm("Apakah anda yakin?") == true) {
+        window.location.href = "?action=t_close&plant=<?= $_GET["plant"] ?>&close=<?= $_GET["close"] ?>&confirm=true";
+      } else {
+        // text = "You canceled!";
+      }
     }
     function reject() {
-      window.location.href = "?action=t_close&plant=<?= $_GET["plant"] ?>&close=<?= $_GET["close"] ?>&reject=true";
+      if (confirm("Apakah anda yakin?") == true) {
+        window.location.href = "?action=t_close&plant=<?= $_GET["plant"] ?>&close=<?= $_GET["close"] ?>&reject=true";
+      } else {
+        // text = "You canceled!";
+      }
     }
 
     // $("#color").change(function () {
