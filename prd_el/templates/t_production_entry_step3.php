@@ -181,7 +181,7 @@ and open the template in the editor.
                       <div class="row mt-1">
                         <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-form-label">Cycle Time</div>
                         <div class="col-xl-2 col-lg-3 col-md-5 col-sm-6">
-                          <input class="form-control form-control-sm" type="number" name="cctime" id="cctime" value="<?php echo $data_item_dtl["cctime"]; ?>" />
+                          <input class="form-control form-control-sm" type="number" name="cctime" id="cctime" value="<?php echo $data_item_dtl["cc"]; ?>" />
                         </div>
                       </div>
                       <div class="row mt-1">

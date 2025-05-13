@@ -15,7 +15,7 @@ if ($action == "api_get_mats_loc") {
   $lgort = $_REQUEST["lgort"];
   $matnr = new Material();
   $data["list"] = $matnr->getList();
-  $data["loc"] = $matnr->getByLoc($lgort);
+  $data["loc"] = $matnr->getByLoc2($lgort);
   echo json_encode($data);
 }
 ?>

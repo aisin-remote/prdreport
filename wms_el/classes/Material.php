@@ -56,6 +56,43 @@ class Material {
     $conn = null;
     return $return;
   }
+  public function getListByTypeMstr($type = null, $matkl = null, $werks = null, $lgort = null) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    // $sql = "SELECT a.*, b.name1 as mat_type, c.name1 as mat_group FROM wms.m_mara a "
+    //         . " LEFT JOIN wms.m_mtart b ON b.mtart = a.mtart "
+    //         . " LEFT JOIN wms.m_matkl c ON c.matkl = a.matkl "
+    //         // . " LEFT JOIN wms.t_mchb d ON d.matnr = a.matnr "
+    //         . "WHERE 1=1 ";
+    $sql = "select b.*,c.name1 as mat_type, d.name1 as mat_group
+    from wms.t_mchb a
+    left join wms.m_mara b on a.matnr = b.matnr
+    left join wms.m_mtart c on b.mtart = c.mtart
+    left join wms.m_matkl d on b.matkl = d.matkl
+    where 1=1 and a.lgort = 'MSTR' and a.clabs > 0 ";
+    if (!empty($type)) {
+      $sql .= " and b.mtart = '$type' ";
+    }
+    if (!empty($matkl)) {
+      $sql .= " AND b.matkl = '$matkl' ";
+    }
+    if (!empty($werks)) {
+      $sql .= " AND a.werks = '$werks' ";
+    }
+    if (!empty($lgort)) {
+      $sql .= " AND a.lgort = '$lgort' ";
+    }
+    $sql .= " ORDER BY b.matnr ASC ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
 
   public function getById($id) {
     $return = array();
@@ -79,6 +116,23 @@ class Material {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.* FROM wms.m_mara a "
             . "WHERE lgort = :id ";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(":id", strtoupper($loc), PDO::PARAM_STR);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  public function getByLoc2($loc) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT a.*,b.name1 FROM wms.t_mchb a 
+            LEFT JOIN wms.m_mara b ON a.matnr = b.matnr 
+            WHERE a.lgort = :id and a.clabs > 0 ";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":id", strtoupper($loc), PDO::PARAM_STR);
     if ($stmt->execute()) {

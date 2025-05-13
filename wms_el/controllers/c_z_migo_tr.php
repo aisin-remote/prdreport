@@ -110,7 +110,7 @@ if ($action == "z_migo_tr_1") {
   }
 
   $data["plants"] = $cPlant->getList();
-  $data["materials"] = $cMara->getListByType("RAW", "E11", null, null);
+  $data["materials"] = $cMara->getListByTypeMstr("RAW", "E11", null, null);
   require( TEMPLATE_PATH . "/t_z_migo_tr_1.php" );
 }
 
@@ -224,7 +224,7 @@ if ($action == "z_migo_tr_2") {
   }
 
   $data["plants"] = $cPlant->getList();
-  $data["materials"] = $cMara->getListByType("RAW", "E14", null, null);
+  $data["materials"] = $cMara->getListByTypeMstr("RAW", "E14", null, null);
   require( TEMPLATE_PATH . "/t_z_migo_tr_2.php" );
 }
 ?>

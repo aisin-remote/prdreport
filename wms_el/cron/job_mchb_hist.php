@@ -10,7 +10,7 @@ include ( dirname(__FILE__, 2) . "/config.php");
 $hist_dt = date("Y-m-d");
 $myFile = dirname(__FILE__) . "/job_mchb_hist_log.txt";
 $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-$sql = "INSERT INTO wms.t_mchb_hist SELECT '$hist_dt' as hist_dt, * FROM wms.t_mchb ON CONFLICT DO NOTHING";
+$sql = "INSERT INTO wms.t_mchb_hist SELECT current_timestamp as hist_dt, * FROM wms.t_mchb ON CONFLICT DO NOTHING";
 $message = "DO NOTHING";
 try {
   $stmt = $conn->prepare($sql);

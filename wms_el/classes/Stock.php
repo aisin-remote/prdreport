@@ -48,7 +48,7 @@ class Stock
     $conn = null;
     return $return;
   }
-  public function getList2($date = null,$matnr = null, $werks = null, $lgort = null, $type = null, $matkl = null, $backno_like = null)
+  public function getList2($date = null,$matnr = null, $werks = null, $lgort = null, $type = null, $matkl = null, $backno_like = null, $hour = null)
   {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -59,6 +59,9 @@ class Stock
       . "WHERE 1=1 ";
     if (!empty($date)) {
       $sql .= " AND to_char(a.hist_dt, 'YYYY-MM-DD') = '$date' ";
+    }
+    if (!empty($hour)) {
+      $sql .= " AND to_char(a.hist_dt, 'HH24') = '$hour' ";
     }
     if (!empty($matnr)) {
       $sql .= " AND a.matnr = '$matnr' ";

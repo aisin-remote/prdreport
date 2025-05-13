@@ -91,9 +91,13 @@ if ($action == "mb5b") {
   if (isset($_GET["matkl"])) {
     $matkl = $_GET["matkl"];
   }
+  $hour = null;
+  if (isset($_GET["hour"])) {
+    $hour = $_GET["hour"];
+  }
   $data["mtarts"] = $cMara->getType();
   $data["matkls"] = $cMara->getGroup();
-  $data["list"] = $class->getList2($date, $matnr, $werks, $lgort, $type, $matkl);
+  $data["list"] = $class->getList2($date, $matnr, $werks, $lgort, $type, $matkl, null, $hour);
   require(TEMPLATE_PATH . "/t_mb5b_2.php");
   // } else {
   //   $mat_list = $cMat->getList();

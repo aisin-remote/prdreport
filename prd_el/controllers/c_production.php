@@ -90,7 +90,7 @@ if ($action == "daily_production_entry") {
             }
           }
           $param_1["prd_time"] = round(($min_time_dan - $min_time_start) - $stop_time);
-          $param_1["pln_qty"] = round(($param_1["prd_time"] * 60) / floatval($param_1["cctime"]), 0, PHP_ROUND_HALF_UP);
+          $param_1["pln_qty"] = round(($param_1["prd_time"] * 60) / floatval($param_1["cc"]), 0, PHP_ROUND_HALF_UP);
           $save1 = $class->updateItem($param_1);
           if ($save1["status"] == false) {
             $error = $save1["message"];

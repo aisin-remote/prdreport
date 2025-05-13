@@ -150,6 +150,16 @@ and open the template in the editor.
                 </div>
               </div>
               <div class="form-group row">
+                <label class="col-form-label col-lg-2 col-md-6 col-sm-12">Stock Hour</label>
+                <div class="col-lg-10 col-md-6 col-sm-12">
+                  <select name="hour" class="form-control modal_select2" id="hour">
+                    <option value="">Please Select Hour</option>
+                    <option value="00">00:00</option>
+                    <option value="06">06:00</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
                 <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Plant</label>
                 <div class="col-lg-10 col-md-9 col-sm-12">
                   <select name="werks" class="form-control modal_select2" id="werks">
