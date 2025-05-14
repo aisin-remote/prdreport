@@ -17,7 +17,7 @@ if ($action == "api_get_ib") {
             (SELECT prd_dt FROM t_prd_daily_i
              WHERE line_id = :line_id
              AND TO_CHAR(real_dt,'YYYYMMDD') = :crt_dt
-             AND TO_CHAR(TO_TIMESTAMP(real_dt||' '||time_start,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end')
+             AND TO_CHAR(TO_TIMESTAMP(real_dt||' '||time_start,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' limit 1)
             and shift = :shift and line_id = :line_id";
   $stmt = $conn->prepare($query);
   $stmt->bindValue(":line_id", $param["line_id"], PDO::PARAM_STR);
@@ -35,7 +35,7 @@ if ($action == "api_get_ib") {
               (SELECT prd_dt FROM t_prd_daily_i
                WHERE line_id = :line_id
                AND TO_CHAR(real_dt,'YYYYMMDD') = :crt_dt
-               AND TO_CHAR(TO_TIMESTAMP(real_dt||' '||time_start,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end')
+               AND TO_CHAR(TO_TIMESTAMP(real_dt||' '||time_start,'YYYY-MM-DD HH24:MI'),'HH24') = '$jam_end' limit 1)
               and shift = :shift and line_id = :line_id";
   $stmt = $conn->prepare($query);
   $stmt->bindValue(":line_id", $param["line_id"], PDO::PARAM_STR);
