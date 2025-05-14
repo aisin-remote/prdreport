@@ -97,7 +97,7 @@ if ($action == "vl01n") {
   }
 
   $data["plants"] = $cPlant->getList();
-  $data["materials"] = $cMara->getListByType("FIN");
+  $data["materials"] = $cMara->getListByTypeMstr("FIN", null, null, "FINY");
   require( TEMPLATE_PATH . "/t_migo_gi_do.php" );
 }
 ?>

@@ -141,11 +141,11 @@ and open the template in the editor.
                                   } else {
                                     $backno = "";
                                   }
-                                  if ($grp["mtart"] == "FIN" && $grp["lgort"] == "ASAN" && !strpos($grp["name1"], "SUB")) {
+                                  // if ($grp["mtart"] == "FIN" && $grp["lgort"] == "ASAN" && !strpos($grp["name1"], "SUB")) {
                                     echo "<option value='" . $grp["matnr"] . "'>" . $grp["matnr"] . " - " . $grp["name1"] . $backno . "</option>";
-                                  } else if ($grp["lgort"] == "ASVP") {
-                                    echo "<option value='" . $grp["matnr"] . "'>" . $grp["matnr"] . " - " . $grp["name1"] . $backno . "</option>";
-                                  }
+                                  // } else if ($grp["lgort"] == "ASVP") {
+                                  //   echo "<option value='" . $grp["matnr"] . "'>" . $grp["matnr"] . " - " . $grp["name1"] . $backno . "</option>";
+                                  // }
                                 }
                               }
                               ?>
