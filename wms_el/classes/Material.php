@@ -69,7 +69,7 @@ class Material {
     left join wms.m_mara b on a.matnr = b.matnr
     left join wms.m_mtart c on b.mtart = c.mtart
     left join wms.m_matkl d on b.matkl = d.matkl
-    where 1=1 and a.lgort = 'MSTR' and a.clabs > 0 ";
+    where 1=1 and a.clabs > 0 ";
     if (!empty($type)) {
       $sql .= " and b.mtart = '$type' ";
     }
