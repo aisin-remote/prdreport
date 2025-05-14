@@ -180,6 +180,20 @@ if ($action == "temp_model") {
                 header("Location: ?action=" . $action . "&error=Part No. sudah pernah digunakan transaksi!");
             }
         }
+        if (isset($_GET["copy"])) {
+            $id = $_GET["copy"];
+            $cnt = $templ->countH($id);
+            $abjad = range('A', 'Z');
+            $newId = $id . "-" . $abjad[intval($cnt) - 1];
+            $header = $templ->copyHeader($id, $newId);
+            $grup = $templ->copyGrup($id, $newId);
+            $item = $templ->copyField($id, $newId);
+            if ($item["status"] == true) {
+                header("Location: ?action=" . $action . "&id=" . $newId . "&success=Data copied successfully");
+            } else {
+                header("Location: ?action=" . $action . "&error=Header: " . $item["message"]);
+            }
+        }
         $list = $templ->getList();
         require(TEMPLATE_PATH . "/t_temp_model.php");
     }

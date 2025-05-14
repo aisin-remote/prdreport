@@ -60,6 +60,20 @@ class TempModel
         $conn = null;
         return $result;
     }
+    public function countH($id)
+    {
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "select count(partno) as seq from qas.m_tmpl_h where partno like '" . $id . "%'";
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            while ($row = $stmt->fetch()) {
+                $result = $row["seq"];
+            }
+        }
+        $stmt = null;
+        $conn = null;
+        return $result;
+    }
 
     public function getItemById($grup, $id)
     {
@@ -97,6 +111,78 @@ class TempModel
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
         $sql = "insert into qas.m_tmpl_h (partno, name1, crtby, tmpfl, sign_pos, rasio_pos)
             values ('" . $param["partno"] . "', '" . $param["partname"] . "', '" . LOGIN_SESSION . "', '" . $param["excel"] . "', '" . $param["sign"] . "', '" . $param["rasio"] . "') returning partno";
+        // echo $sql;
+        // die();
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            // $return["id"] = $conn->lastInsertId("partno");
+            while ($row = $stmt->fetch()) {
+                $return["id"] = $row["partno"];
+            }
+            $return["status"] = true;
+        } else {
+            $error = $stmt->errorInfo();
+            $return["status"] = false;
+            $return["message"] = trim(str_replace("\n", " ", $error[2]));
+            error_log($error[2]);
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
+    public function copyHeader($id,$newId)
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "insert into qas.m_tmpl_h (partno,name1,crtdt,crtby,tmpfl,sign_pos,rasio_pos) select '$newId' as partno,name1,current_timestamp,'ADMIN' as crtby,tmpfl,sign_pos,rasio_pos from qas.m_tmpl_h where partno = '$id' returning partno";
+        // echo $sql;
+        // die();
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            // $return["id"] = $conn->lastInsertId("partno");
+            while ($row = $stmt->fetch()) {
+                $return["id"] = $row["partno"];
+            }
+            $return["status"] = true;
+        } else {
+            $error = $stmt->errorInfo();
+            $return["status"] = false;
+            $return["message"] = trim(str_replace("\n", " ", $error[2]));
+            error_log($error[2]);
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
+    public function copyGrup($id,$newId)
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "insert into qas.m_tmpl_i (partno,desc1,grupid,img,no) select '$newId' as partno,desc1,grupid,img,no from qas.m_tmpl_i where partno = '$id' returning partno";
+        // echo $sql;
+        // die();
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            // $return["id"] = $conn->lastInsertId("partno");
+            while ($row = $stmt->fetch()) {
+                $return["id"] = $row["partno"];
+            }
+            $return["status"] = true;
+        } else {
+            $error = $stmt->errorInfo();
+            $return["status"] = false;
+            $return["message"] = trim(str_replace("\n", " ", $error[2]));
+            error_log($error[2]);
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
+    public function copyField($id,$newId)
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "insert into qas.m_tmpl_map (partno, grupid, cellid, desc1, cell_map,std_min,std_max,std_uom,dev1,cat1,nominal) select '$newId' as partno, grupid, cellid, desc1, cell_map,std_min,std_max,std_uom,dev1,cat1,nominal from qas.m_tmpl_map where partno = '$id' returning partno";
         // echo $sql;
         // die();
         $stmt = $conn->prepare($sql);

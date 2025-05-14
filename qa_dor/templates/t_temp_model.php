@@ -88,6 +88,8 @@ and open the template in the editor.
                             . "<td>" . $row["partno"] . "</td>"
                             . "<td>" . $row["name1"] . "</td>"
                             . "<td class='text-center'>"
+                            . "<a onclick='modalCopy(\"".$row["partno"]."\")' class='btn btn-primary btn-sm mr-2'><span
+                              class='material-icons'>file_copy</span> Copy</a>"
                             . "<a href='?action=$action&id=" . $row["partno"] . "' class='btn btn-primary btn-sm mr-2'><span
                               class='material-icons'>edit</span> Edit</a>"
                             . "<a href='?action=$action&id=" . $row["partno"] . "&download=excel' class='btn btn-outline-primary btn-sm mr-2'><span
@@ -137,6 +139,33 @@ and open the template in the editor.
           </form>
         </div>
       </div>
+      <div class="modal fade" id="modal_copy" data-backdrop="static" data-keyboard="false" tabindex="-1"
+        aria-labelledby="modal_upload_label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <form method="GET" action="" enctype="multipart/form-data">
+              <div class="modal-header">
+                <h5 class="modal-title" id="modal_upload_label"><span class="material-icons">file_copy</span> Copy Data
+                  Template Model</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="input-group mb-3">
+                  <label class="custom-label" for="delete-confirmation">Apakah Anda yakin ingin mengcopy data ini
+                    ? [<span id="partno1"></span>]</label>
+                </div>
+                <input type="hidden" id="partno" value="">
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-outline-primary" onclick="copyData()">Copy</button>
+              </div>
+          </div>
+          </form>
+        </div>
+      </div>
       <?php include 'common/t_footer.php'; ?>
     </div>
   </div>
@@ -157,9 +186,17 @@ and open the template in the editor.
       $("#partno").val(partno);
       $("#modal_delete").modal("show");
     }
+    function modalCopy(partno) {
+      $("#partno").val(partno);
+      $("#partno1").html(partno);
+      $("#modal_copy").modal("show");
+    }
 
     function delData() {
       window.location.href = "?action=<?= $action ?>&delete=" + $("#partno").val();
+    }
+    function copyData() {
+      window.location.href = "?action=<?= $action ?>&copy=" + $("#partno").val();
     }
 
     $('input[type="file"]').change(function (e) {
