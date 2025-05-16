@@ -182,9 +182,29 @@ if ($action == "temp_model") {
         }
         if (isset($_GET["copy"])) {
             $id = $_GET["copy"];
-            $cnt = $templ->countH($id);
+            $tempId = explode("-", $id);
+            if (count($tempId) < 3) {
+                header("Location: ?action=" . $action . "&error=Part No. harus memiliki suffix A agar bisa dicopy!");
+                die();
+            }
+            $cnt = $templ->countH($tempId[0] . "-" . $tempId[1]);
             $abjad = range('A', 'Z');
-            $newId = $id . "-" . $abjad[intval($cnt) - 1];
+            if (count($tempId) == 3) {
+                $newId = $tempId[0] . "-" . $tempId[1] . "-" . $abjad[intval($cnt)];
+            } else if (count($tempId) == 4) {
+                $newId = $tempId[0] . "-" . $tempId[1] . "-" . $tempId[2] . "-" . $abjad[intval($cnt)];
+            }
+
+            // if (empty($tempId[2])) {
+            //     $newId = $tempId[0] . "-" . $tempId[1] . "-" . $abjad[intval($cnt) - 1];
+            // } else {
+            //     if ($tempId[2] != "A") {
+            //         $cnt = intval($cnt) - 1;
+            //         $newId = $id . "-" . $abjad[intval($cnt)];
+            //     } else {
+            //         $newId = $tempId[0] . "-" . $tempId[1] . "-" . $abjad[intval($cnt)];
+            //     }
+            // }
             $header = $templ->copyHeader($id, $newId);
             $grup = $templ->copyGrup($id, $newId);
             $item = $templ->copyField($id, $newId);

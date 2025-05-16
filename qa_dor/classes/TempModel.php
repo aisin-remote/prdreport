@@ -64,6 +64,7 @@ class TempModel
     {
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
         $sql = "select count(partno) as seq from qas.m_tmpl_h where partno like '" . $id . "%'";
+        // die($sql);
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch()) {
