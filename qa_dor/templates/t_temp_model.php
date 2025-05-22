@@ -76,6 +76,7 @@ and open the template in the editor.
                     <thead>
                       <tr>
                         <th>Part Number</th>
+                        <th>Model</th>
                         <th>Part Name</th>
                         <th class="text-center">Action</th>
                       </tr>
@@ -86,6 +87,7 @@ and open the template in the editor.
                         foreach ($list as $row) {
                           echo "<tr>"
                             . "<td>" . $row["partno"] . "</td>"
+                            . "<td>" . $row["mtart"] . "</td>"
                             . "<td>" . $row["name1"] . "</td>"
                             . "<td class='text-center'>"
                             . "<a onclick='modalCopy(\"".$row["partno"]."\")' class='btn btn-primary btn-sm mr-2'><span

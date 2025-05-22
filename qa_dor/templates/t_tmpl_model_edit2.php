@@ -66,6 +66,14 @@ and open the template in the editor.
 													</div>
 												</div>
 												<div class="form-group mb-2 row">
+													<label class="col-form-label col-lg-4 col-md-3 col-sm-12">Model</label>
+													<div class="col-lg-7 col-md-6 col-sm-12">
+														<input type="text" name="mtart" id="mtart"
+															class="form-control form-control-md"
+															value="<?= $header[0]["mtart"] ?>" required />
+													</div>
+												</div>
+												<div class="form-group mb-2 row">
 													<label class="col-form-label col-lg-4 col-md-3 col-sm-12">Part
 														Name</label>
 													<div class="col-lg-7 col-md-6 col-sm-12">
@@ -884,6 +892,9 @@ and open the template in the editor.
 		}
 
 		$("#partname").change(function () {
+			$("#btn_save").removeAttr("disabled");
+		});
+		$("#mtart").change(function () {
 			$("#btn_save").removeAttr("disabled");
 		});
 

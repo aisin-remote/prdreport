@@ -110,8 +110,8 @@ class TempModel
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "insert into qas.m_tmpl_h (partno, name1, crtby, tmpfl, sign_pos, rasio_pos)
-            values ('" . $param["partno"] . "', '" . $param["partname"] . "', '" . LOGIN_SESSION . "', '" . $param["excel"] . "', '" . $param["sign"] . "', '" . $param["rasio"] . "') returning partno";
+        $sql = "insert into qas.m_tmpl_h (partno, name1, crtby, tmpfl, sign_pos, rasio_pos, mtart)
+            values ('" . $param["partno"] . "', '" . $param["partname"] . "', '" . LOGIN_SESSION . "', '" . $param["excel"] . "', '" . $param["sign"] . "', '" . $param["rasio"] . "', '" . $param["mtart"] . "') returning partno";
         // echo $sql;
         // die();
         $stmt = $conn->prepare($sql);
@@ -264,7 +264,7 @@ class TempModel
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "update qas.m_tmpl_h set partno = '" . $param["partno"] . "', name1 = '" . $param["partname"] . "', chgby = '" . LOGIN_SESSION . "', chgdt = current_timestamp, tmpfl = '" . $param["excel"] . "', sign_pos = '".$param["sign"]."', rasio_pos = '".$param["rasio"]."' where partno = '$id' ";
+        $sql = "update qas.m_tmpl_h set partno = '" . $param["partno"] . "', name1 = '" . $param["partname"] . "', chgby = '" . LOGIN_SESSION . "', chgdt = current_timestamp, tmpfl = '" . $param["excel"] . "', sign_pos = '".$param["sign"]."', rasio_pos = '".$param["rasio"]."', mtart = '".$param["mtart"]."' where partno = '$id' ";
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             $return["status"] = true;
