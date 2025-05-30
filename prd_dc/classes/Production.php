@@ -198,6 +198,30 @@ class Production
     return $return;
   }
 
+  public function dandoriUntilLastItem($param = array()) {
+    $return = array();
+    if (empty($param)) {
+      $return["status"] = false;
+      $return["message"] = "Data Empty";
+    } else {
+      $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+      $sql = "UPDATE t_prd_daily_i SET dies_id = '".$param["dies_id"]."', cctime = '".$param["cctime"]."' ";
+      $sql .= "WHERE line_id = '".$param["line_id"]."' AND prd_dt = '".$param["prd_dt"]."' AND shift = '".$param["shift"]."' AND prd_seq BETWEEN '".$param["prd_seq"]."' and (select max(prd_seq) from t_prd_daily_i where line_id = '".$param["line_id"]."' AND prd_dt = '".$param["prd_dt"]."' AND shift = '".$param["shift"]."') ";
+      $stmt = $conn->prepare($sql);
+      if ($stmt->execute()) {
+        $return["status"] = true;
+      } else {
+        $error = $stmt->errorInfo();
+        $return["status"] = false;
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+        error_log($error[2]);
+      }
+      $stmt = null;
+      $conn = null;
+    }
+    return $return;
+  }
+
   public function appendItem($param = array())
   {
     $return = array();

@@ -118,6 +118,7 @@ if ($action == "daily_production_entry") {
           $param_2["prd_time"] = round($min_time_end - $min_time_dan);
           $param_2["pln_qty"] = round(($param_2["prd_time"] * 60) / floatval($param_2["cctime"]), 0, PHP_ROUND_HALF_UP);
           // $save3 = $class->deleteStop($line, $date, $shift, $seq, null);
+          $save3 = $class->dandoriUntilLastItem($param_2);
           $save2 = $class->appendItem($param_2);
           // $cek_data = $class->getPrdStop($line_id, date('Y-m-d', $date), $shift, $seq, null);
           // if ($cek_data["type2"] == "P") {
