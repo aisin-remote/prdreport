@@ -92,10 +92,8 @@ and open the template in the editor.
                             foreach ($time_list as $time) {
                               ?>
                               <option value="<?php echo $time["time_id"]; ?>" <?php
-                                      if ($time["time_id"] == $_GET["id2"]) {
+                                      if ($time["time_id"] === $_GET["id2"]) {
                                         echo "selected";
-                                      } else {
-                                        " ";
                                       }
                                       ?>><?php echo $time["time_id"] . " (" . $time["time_start"] . " - " . $time["time_end"] . ")"; ?></option>
   <?php
@@ -169,6 +167,8 @@ and open the template in the editor.
       });
 
       function getShiftTime(shift_id) {
+        let selectedTimeId = "<?php echo $_GET['id2']; ?>";
+        console.log("Selected Time ID: " + selectedTimeId);
         $.getJSON("?action=api_get_shift_time", {
           shift: shift_id
         }, function (data) {
@@ -177,7 +177,7 @@ and open the template in the editor.
 
           $.each(data, function (key, val) {
             console.log(val.time_id + " (" + val.time_start + " - " + val.time_end + ")");
-            items += "<option value='" + val.time_id + "'>" + val.time_id + " (" + val.time_start + " - " + val.time_end + ")" + "</option>";
+            items += "<option " + (val.time_id === selectedTimeId ? "selected" : "") + " value='" + val.time_id + "'>" + val.time_id + " (" + val.time_start + " - " + val.time_end + ")" + "</option>";
           });
 
           $("#time_id").html(items);

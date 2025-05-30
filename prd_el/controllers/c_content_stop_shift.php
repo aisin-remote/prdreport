@@ -20,9 +20,9 @@ if ($action == "content_stop_per_shift") {
             $param["stop_time"] = $diff_in_minutes;
             $param["id"] = $id;
             $save = array();
+            // var_dump($param);
+            // die();
             if ($id == "0") {
-                // var_dump($param);
-                // die();
                 $save = $class->insert($param);
             } else {
                 $save = $class->update($param);
@@ -30,7 +30,7 @@ if ($action == "content_stop_per_shift") {
             if ($save["status"] == true) {
                 header("Location: ?action=" . $action . "&success=Data%20Saved");
             } else {
-                header("Location: ?action=" . $action . "&id=" . $id . "&error=" . $save["message"]);
+                header("Location: ?action=" . $action . "&id=" . $id . "&id2=" . $param["time_id"]  . "&id3=" . $param["srna_id"] . "&error=" . $save["message"]);
             }
         } else {
             if ($id == "0") {

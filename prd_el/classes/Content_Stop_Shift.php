@@ -71,11 +71,11 @@ class ContentStopShift {
   public function getList() {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT a.*, b.name1 as srna_name, c.time_Start as start1, c.time_end as end1 "
+    $sql = "SELECT distinct a.*, b.name1 as srna_name, c.time_Start as start1, c.time_end as end1 "
             . "FROM m_prd_shift_stop a "
             . "LEFT JOIN m_prd_stop_reason_action b ON a.srna_id = b.srna_id "
             . "LEFT JOIN m_prd_shift c ON a.shift_id = c.shift_id and a.time_id = c.time_id "
-            . "WHERE a.app_id = '" . APP . "'  "
+            . "WHERE a.app_id = 'AISIN_ADN'  "
             . "ORDER BY a.shift_id ASC, a.srna_id ASC, a.time_id ASC ";
 
     // echo $sql;
@@ -168,7 +168,7 @@ class ContentStopShift {
               . "WHERE shift_id = :shift_id AND srna_id = :srna_id AND time_id = :time_id AND app_id = '" . APP . "' ";
 
       $stmt = $conn->prepare($sql);
-      $stmt->bindValue(":id", $param["id"], PDO::PARAM_STR);
+      // $stmt->bindValue(":id", $param["id"], PDO::PARAM_STR);
       $stmt->bindValue(":shift_id", $param["shift_id"], PDO::PARAM_STR);
       $stmt->bindValue(":srna_id", $param["srna_id"], PDO::PARAM_STR);
       $stmt->bindValue(":time_id", $param["time_id"], PDO::PARAM_STR);
