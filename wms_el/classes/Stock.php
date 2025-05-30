@@ -101,6 +101,8 @@ class Stock
 
   public function addStock($param = array())
   {
+    // var_dump($param);
+    // die();
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     //cek dulu apakah stok sudah ada
@@ -122,6 +124,7 @@ class Stock
       error_log($error[2]);
       return $return;
     }
+
     if ($is_exist > 0) {
       $sql = "UPDATE wms.t_mchb SET clabs = clabs + :clabs, cinsm = cinsm + :cinsm, chg_by = :chg_by, chg_dt = CURRENT_TIMESTAMP WHERE matnr = :matnr AND werks = :werks AND lgort = :lgort AND charg = :charg ";
       $stmt = $conn->prepare($sql);
