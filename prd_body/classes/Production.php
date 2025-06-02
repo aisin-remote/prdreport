@@ -218,8 +218,8 @@ class Production
     } else {
       try {
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "update body.m_prd_line set end_dt = CURRENT_TIMESTAMP "
-          . "where line_id = '".$param["line_id"]."' and end_dt is null";
+        $sql = "update body.t_prd_ib set end_dt = CURRENT_TIMESTAMP "
+          . "where line_id = '".$param["line_id"]."' and crt_dt = (select crt_dt from body.t_prd_ib where line_id = '".$param["line_id"]."' order by crt_dt desc limit 1)";
         // echo $param;
         // die();
         $stmt = $conn->prepare($sql);
