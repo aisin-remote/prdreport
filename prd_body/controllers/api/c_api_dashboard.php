@@ -376,12 +376,12 @@ if ($action == "api_dashboard_body") {
     $data = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $query = "select a.line_id,sum(c.menge) as actual,
-    EXTRACT(EPOCH FROM (CURRENT_TIMESTAMP - min(a.str_dt)))::bigint / sum(b.cctime) AS target
+    EXTRACT(EPOCH FROM (coalesce(a.end_dt,CURRENT_TIMESTAMP) - min(a.str_dt)))::bigint / sum(b.cctime) AS target
     from body.m_prd_line a
     left join body.m_mara b on b.matnr = a.matnr_dash
     left join body.t_prd_ib_sum c on c.line_id = a.line_id and c.str_dt = a.str_dt and c.matnr = a.matnr_dash
-    where to_char(a.str_dt, 'YYYY-MM-DD') between '".date('Y-m-d')."' and to_char(current_timestamp, 'YYYY-MM-DD')
-    and a.end_dt is null
+    where to_char(a.str_dt, 'YYYY-MM-DD') between '".date('Y-m-d')."' 
+    and to_char(coalesce(a.end_dt,current_timestamp), 'YYYY-MM-DD')
     group by a.line_id";
     $stmt = $conn->prepare($query);
     if ($stmt->execute() or die($stmt->errorInfo()[2])) {

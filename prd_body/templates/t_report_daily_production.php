@@ -58,20 +58,12 @@ and open the template in the editor.
                       <thead>
                         <tr>
                           <th class="align-middle">Date</th>
-                          <th class="align-middle">Year</th>
-                          <th class="align-middle">Month</th>
-                          <th class="align-middle">Shift</th>
-                          <th class="align-middle">Line DC</th>
-                          <th class="align-middle">Leader</th>
-                          <th class="align-middle">JP</th>
-                          <th class="text-center align-middle">Planning Qty</th>
-                          <th class="text-center align-middle">Prod. Qty</th>
-                          <th class="text-center align-middle">NG Qty</th>
-                          <th class="text-center align-middle">Lost Time(m)</th>
-                          <th class="text-center align-middle">RIL (%)</th>
-                          <th class="text-center align-middle">ROL (%)</th>
-                          <th class="text-center align-middle">Efficiency (%)</th>
-                          <th class="text-center align-middle">Details</th>
+                          <th class="align-middle">Line</th>
+                          <th class="align-middle">Material</th>
+                          <th class="align-middle">Back No.</th>
+                          <th class="align-middle">Start Date</th>
+                          <th class="align-middle">End Date</th>
+                          <th class="align-middle">Qty OK</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -155,7 +147,7 @@ and open the template in the editor.
               </div>
             </div>
             <div class="row my-2">
-              <div class="col-4"><label class="col-form-label">Line DC</label></div>
+              <div class="col-4"><label class="col-form-label">Line</label></div>
               <div class="col"><select name="line_id" id="line_id"
                   class="form-control select2" style="width: 300px">
                   <option value="" selected>Pilih Line</option>
@@ -198,12 +190,10 @@ and open the template in the editor.
           "<'row'<'col-sm-12'tr>>" +
           "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
         buttons: [{
-          extend: 'excel',
-          title: "daily_production_report",
           className: 'btn btn-pale-green btn-sm',
           text: '<i class="material-icons">download</i>Download Excel',
-          exportOptions: {
-            columns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+          action: function () {
+            window.location.href = "?action=<?= $action ?>&print=true";
           }
         },
         {

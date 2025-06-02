@@ -73,11 +73,11 @@ and open the template in the editor.
                       <table class="table table-sm table-striped" id="data-table-x">
                         <thead>
                           <tr>
-                            <th class="align-middle pl-2"><input id='checkAll' type='checkbox' style='height: 18px; width: 18px;' /></th>
+                            <!-- <th class="align-middle pl-2"><input id='checkAll' type='checkbox' style='height: 18px; width: 18px;' /></th> -->
                             <th class="">Employee ID</th>
                             <th class="">Role</th>
                             <th class="">Employee Name</th>
-                            <th class="">Status</th>
+                            <!-- <th class="">Status</th> -->
                             <th class="text-center pr-2">Action</th>
                           </tr>
                         </thead>
@@ -86,11 +86,11 @@ and open the template in the editor.
                           if (!empty($data["list"])) {
                             foreach ($data["list"] as $list) {
                               echo "<tr>"
-                                . "<td class='align-middle chkbox pl-2'><input name='chk_id[]' type='checkbox' value='" . $list["empid"] . "' style='height: 18px; width: 18px;' /></td>"
+                                // . "<td class='align-middle chkbox pl-2'><input name='chk_id[]' type='checkbox' value='" . $list["empid"] . "' style='height: 18px; width: 18px;' /></td>"
                                 . "<td class=''>" . $list["empid"] . "</td>"
                                 . "<td class=''>" . $list["role_name"] . "</td>"
                                 . "<td class=''>" . $list["name1"] . "</td>"
-                                . "<td class=''>" . $list["stats"] . "</td>"
+                                // . "<td class=''>" . $list["stats"] . "</td>"
                                 . "<td class='text-center'>"
                                 . "<a href='?action=$action&id=" . $list["empid"] . "' class='btn btn-outline-dark btn-xs'><i class='material-icons'>edit</i> Edit</a>"
                                 . "</td>"
@@ -100,7 +100,7 @@ and open the template in the editor.
                           ?>
                         </tbody>
                       </table>
-                      <button name="chg_status" type="submit" class="btn btn-dark-blue btn-sm mb-3">Change Status of Selected Row(s)</button>
+                      <!-- <button name="chg_status" type="submit" class="btn btn-dark-blue btn-sm mb-3">Change Status of Selected Row(s)</button> -->
                     </form>
                   </div>
                 </div>

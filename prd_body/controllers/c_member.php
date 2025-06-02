@@ -1,7 +1,7 @@
 <?php
-if ($action == "member_operator") {
+if ($action == "personel") {
   $template["group"] = "Master Data";
-  $template["menu"] = "Member Operator";
+  $template["menu"] = "Personel";
   $template["submenu"] = "New";
   $data["list"];
   $class = new Member();

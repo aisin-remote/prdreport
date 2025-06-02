@@ -2,22 +2,30 @@
 
 if ($action == "api_insert_inbound") {
   $class = new Production();
+  $logger = new Logger();
   $param = $_REQUEST;
   if (empty($param["data"])) {
-    $param = file_get_contents("php://input");
-    $paramJson = json_decode($param, true);
+    $raw = file_get_contents("php://input");
+    $paramJson = json_decode($raw, true);
+
     foreach ($paramJson["data"] as $key => $value) {
       $checkLine = $class->checkLine($value["line_id"]);
       if (!empty($checkLine["matnr_dash"])) {
         if ($checkLine["matnr_dash"] != $value["matnr"]) {
           $save["status"] = false;
           $save["message"] = "Material tidak sesuai dengan material yang sedang berjalan!";
+          $param["endpoint"] = $action;
+          $param["body"] = json_encode($paramJson);
+          $param["response"] = json_encode($save["message"]);
+          $param["status"] = "N";
+          $logger->insert($param);
           echo json_encode($save);
           die();
         }
       }
     }
     $save = $class->insertInbound($paramJson);
+    $logParam = $paramJson;
   } else {
     foreach ($param["data"] as $key => $value) {
       $checkLine = $class->checkLine($value["line_id"]);
@@ -25,12 +33,57 @@ if ($action == "api_insert_inbound") {
         if ($checkLine["matnr_dash"] != $value["matnr"]) {
           $save["status"] = false;
           $save["message"] = "Material tidak sesuai dengan material yang sedang berjalan!";
+          $param["endpoint"] = $action;
+          $param["body"] = json_encode($param);
+          $param["response"] = json_encode($save["message"]);
+          $param["status"] = "N";
+          $logger->insert($param);
           echo json_encode($save);
           die();
         }
       }
     }
     $save = $class->insertInbound($param);
+    $logParam = $param;
+  }
+
+  $param["endpoint"] = $action;
+  $param["body"] = json_encode($logParam);
+  $param["response"] = json_encode($save["message"]);
+  if ($save["status"] == true) {
+    $param["status"] = "Y";
+    $logger->insert($param);
+  } else {
+    $param["status"] = "N";
+    $logger->insert($param);
+  }
+
+  echo json_encode($save);
+}
+if ($action == "api_stop_inbound") {
+  $class = new Production();
+  $logger = new Logger();
+  $param = $_REQUEST;
+  if (empty($param["line_id"])) {
+    $raw = file_get_contents("php://input");
+    $paramJson = json_decode($raw, true);
+
+    $save = $class->stopInbound($paramJson);
+    $logParam = $paramJson;
+  } else {
+    $save = $class->stopInbound($param);
+    $logParam = $param;
+  }
+
+  $param["endpoint"] = $action;
+  $param["body"] = json_encode($logParam);
+  $param["response"] = json_encode($save["message"]);
+  if ($save["status"] == true) {
+    $param["status"] = "Y";
+    $logger->insert($param);
+  } else {
+    $param["status"] = "N";
+    $logger->insert($param);
   }
 
   echo json_encode($save);
@@ -53,9 +106,10 @@ if ($action == "api_list_ng") {
 }
 if ($action == "api_insert_inb_stop") {
   $class = new Production();
+  $logger = new Logger();
   $param = $_REQUEST;
   if (empty($param["data"])) {
-    $param = file_get_contents("php://input");
+    $raw = file_get_contents("php://input");
     $paramJson = json_decode($param, true);
     foreach ($paramJson["data"] as $key => $value) {
       $checkLine = $class->checkLine($value["line_id"]);
@@ -63,12 +117,18 @@ if ($action == "api_insert_inb_stop") {
         if ($checkLine["matnr_dash"] != $value["matnr"]) {
           $save["status"] = false;
           $save["message"] = "Material tidak sesuai dengan material yang sedang berjalan!";
+          $param["endpoint"] = $action;
+          $param["body"] = json_encode($paramJson);
+          $param["response"] = json_encode($save["message"]);
+          $param["status"] = "N";
+          $logger->insert($param);
           echo json_encode($save);
           die();
         }
       }
     }
     $save = $class->insertInbStop($paramJson);
+    $logParam = $paramJson;
   } else {
     foreach ($param["data"] as $key => $value) {
       $checkLine = $class->checkLine($value["line_id"]);
@@ -76,34 +136,58 @@ if ($action == "api_insert_inb_stop") {
         if ($checkLine["matnr_dash"] != $value["matnr"]) {
           $save["status"] = false;
           $save["message"] = "Material tidak sesuai dengan material yang sedang berjalan!";
+          $param["endpoint"] = $action;
+          $param["body"] = json_encode($param);
+          $param["response"] = json_encode($save["message"]);
+          $param["status"] = "N";
+          $logger->insert($param);
           echo json_encode($save);
           die();
         }
       }
     }
     $save = $class->insertInbStop($param);
+    $logParam = $param;
+  }
+
+  $param["endpoint"] = $action;
+  $param["body"] = json_encode($logParam);
+  $param["response"] = json_encode($save["message"]);
+  if ($save["status"] == true) {
+    $param["status"] = "Y";
+    $logger->insert($param);
+  } else {
+    $param["status"] = "N";
+    $logger->insert($param);
   }
 
   echo json_encode($save);
 }
 if ($action == "api_insert_inb_ng") {
   $class = new Production();
+  $logger = new Logger();
   $param = $_REQUEST;
   if (empty($param["data"])) {
-    $param = file_get_contents("php://input");
-    $paramJson = json_decode($param, true);
+    $raw = file_get_contents("php://input");
+    $paramJson = json_decode($raw, true);
     foreach ($paramJson["data"] as $key => $value) {
       $checkLine = $class->checkLine($value["line_id"]);
       if (!empty($checkLine["matnr_dash"])) {
         if ($checkLine["matnr_dash"] != $value["matnr"]) {
           $save["status"] = false;
           $save["message"] = "Material tidak sesuai dengan material yang sedang berjalan!";
+          $param["endpoint"] = $action;
+          $param["body"] = json_encode($paramJson);
+          $param["response"] = json_encode($save["message"]);
+          $param["status"] = "N";
+          $logger->insert($param);
           echo json_encode($save);
           die();
         }
       }
     }
     $save = $class->insertInbNG($paramJson);
+    $logParam = $paramJson;
   } else {
     foreach ($param["data"] as $key => $value) {
       $checkLine = $class->checkLine($value["line_id"]);
@@ -111,12 +195,29 @@ if ($action == "api_insert_inb_ng") {
         if ($checkLine["matnr_dash"] != $value["matnr"]) {
           $save["status"] = false;
           $save["message"] = "Material tidak sesuai dengan material yang sedang berjalan!";
+          $param["endpoint"] = $action;
+          $param["body"] = json_encode($param);
+          $param["response"] = json_encode($save["message"]);
+          $param["status"] = "N";
+          $logger->insert($param);
           echo json_encode($save);
           die();
         }
       }
     }
     $save = $class->insertInbNG($param);
+    $logParam = $param;
+  }
+
+  $param["endpoint"] = $action;
+  $param["body"] = json_encode($logParam);
+  $param["response"] = json_encode($save["message"]);
+  if ($save["status"] == true) {
+    $param["status"] = "Y";
+    $logger->insert($param);
+  } else {
+    $param["status"] = "N";
+    $logger->insert($param);
   }
 
   echo json_encode($save);
@@ -461,7 +562,7 @@ if ($action == "api_get_qty3") {
     $select
     COALESCE(AVG(a.cctime), 0) AS cycle_time,
     COALESCE(SUM(a.prd_time), 0) AS nett_operation,
-    COALESCE(SUM(a.pln_qty), (SELECT coalesce(SUM(pln_qty),0) FROM t_prd_daily_i where prd_dt = '".date('Y-m-d', strtotime($prd_dt . '-1 day'))."' $query1 and line_id = b.line_id)) AS planning_quantity,
+    COALESCE(SUM(a.pln_qty), (SELECT coalesce(SUM(pln_qty),0) FROM t_prd_daily_i where prd_dt = '" . date('Y-m-d', strtotime($prd_dt . '-1 day')) . "' $query1 and line_id = b.line_id)) AS planning_quantity,
     COALESCE(SUM(a.prd_qty), 0) AS total_product_ok,
     COALESCE((
         SELECT SUM(ng_qty)
@@ -509,7 +610,7 @@ if ($action == "api_get_qty3") {
     $select
     COALESCE(AVG(a.cctime), 0) AS cycle_time,
     COALESCE(SUM(a.prd_time), 0) AS nett_operation,
-    COALESCE(SUM(a.pln_qty), (SELECT coalesce(SUM(pln_qty),0) FROM t_prd_daily_i where prd_dt = '".date('Y-m-d', strtotime($prd_dt . '-1 day'))."' $query1 and line_id = b.line_id)) AS planning_quantity,
+    COALESCE(SUM(a.pln_qty), (SELECT coalesce(SUM(pln_qty),0) FROM t_prd_daily_i where prd_dt = '" . date('Y-m-d', strtotime($prd_dt . '-1 day')) . "' $query1 and line_id = b.line_id)) AS planning_quantity,
     COALESCE(SUM(a.prd_qty), 0) AS total_product_ok,
     COALESCE((
         SELECT SUM(ng_qty)
@@ -557,7 +658,7 @@ if ($action == "api_get_qty3") {
     $select
     COALESCE(AVG(a.cctime), 0) AS cycle_time,
     COALESCE(SUM(a.prd_time), 0) AS nett_operation,
-    COALESCE(SUM(a.pln_qty), (SELECT coalesce(SUM(pln_qty),0) FROM mach.t_prd_daily_i where prd_dt = '".date('Y-m-d', strtotime($prd_dt . '-1 day'))."' $query1 and line_id = b.line_id)) AS planning_quantity,
+    COALESCE(SUM(a.pln_qty), (SELECT coalesce(SUM(pln_qty),0) FROM mach.t_prd_daily_i where prd_dt = '" . date('Y-m-d', strtotime($prd_dt . '-1 day')) . "' $query1 and line_id = b.line_id)) AS planning_quantity,
     COALESCE(SUM(a.prd_qty), 0) AS total_product_ok,
     COALESCE((
         SELECT SUM(ng_qty)

@@ -515,7 +515,7 @@ class Dies {
   public function getLineByType() {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT * FROM body.m_prd_line where line_ty = 'DM' order by line_id asc ";
+    $sql = "SELECT * FROM body.m_prd_line order by line_id asc ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

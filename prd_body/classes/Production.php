@@ -193,6 +193,7 @@ class Production
         $stmt = $conn->prepare($sql);
         if ($stmt->execute($insertData)) {
           $return["status"] = true;
+          $return["message"] = "Inbound Success";
         } else {
           $error = $stmt->errorInfo();
           $return["status"] = false;
@@ -204,6 +205,41 @@ class Production
       } else {
         $return["status"] = false;
         $return["message"] = "Data Empty";
+      }
+    }
+    return $return;
+  }
+  public function stopInbound($param)
+  {
+    $return = array();
+    if (empty($param)) {
+      $return["status"] = false;
+      $return["message"] = "Data Empty";
+    } else {
+      try {
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "update body.m_prd_line set end_dt = CURRENT_TIMESTAMP "
+          . "where line_id = '".$param["line_id"]."' and end_dt is null";
+        // echo $param;
+        // die();
+        $stmt = $conn->prepare($sql);
+
+        if ($stmt->execute()) {
+          $return["status"] = true;
+          $return["message"] = "Inbound Stop Success";
+        } else {
+          $error = $stmt->errorInfo();
+          $return["status"] = false;
+          $return["message"] = $stmt->errorInfo();
+          error_log($error[2]);
+        }
+
+        $stmt = null;
+        $conn = null;
+      } catch (PDOException $e) {
+        $return["status"] = false;
+        $return["message"] = $e->getMessage();
+        error_log($e->getMessage());
       }
     }
     return $return;
@@ -281,6 +317,7 @@ class Production
         $stmt = $conn->prepare($sql);
         if ($stmt->execute($insertData)) {
           $return["status"] = true;
+          $return["message"] = "Inbound Stop Success";
         } else {
           $error = $stmt->errorInfo();
           $return["status"] = false;
@@ -369,6 +406,7 @@ class Production
         $stmt = $conn->prepare($sql);
         if ($stmt->execute($insertData)) {
           $return["status"] = true;
+          $return["message"] = "NG Insert Success";
         } else {
           $error = $stmt->errorInfo();
           $return["status"] = false;

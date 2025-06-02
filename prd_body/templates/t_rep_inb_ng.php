@@ -64,6 +64,7 @@ and open the template in the editor.
                           <th class="text-nowrap">Deskripsi</th>
                           <th class="text-nowrap">Qty</th>
                           <th class="text-nowrap">NG Type</th>
+                          <th class="text-nowrap">Start Date</th>
                           <th class="text-nowrap">Scan Date</th>
                           <th class="text-nowrap">Scan By</th>
                         </tr>
@@ -79,6 +80,7 @@ and open the template in the editor.
                               . "<td class='text-nowrap'>" . $list["maktx"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["menge"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["ng"] . "</td>"
+                              . "<td class='text-nowrap'>" . $list["str_dt"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["crtdt"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["name1"] . "</td>"
                               . "</tr>";

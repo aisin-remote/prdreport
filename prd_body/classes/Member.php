@@ -78,8 +78,8 @@ class Member
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "INSERT INTO m_prd_operator (empid, name1, role1, stats, app_id) "
-        . "values (:empid, :name1, :role1, 'A', '" . APP . "') ";
+      $sql = "INSERT INTO m_prd_operator (empid, name1, role1, app_id) "
+        . "values (:empid, :name1, :role1, '" . APP . "') ";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":empid", strtoupper(trim($param["empid"])), PDO::PARAM_STR);
       $stmt->bindValue(":name1", $param["name1"], PDO::PARAM_STR);
@@ -107,7 +107,7 @@ class Member
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "UPDATE m_prd_operator SET empid = :empid, name1 = :name1, role1 = :role1 "
+      $sql = "UPDATE m_prd_operator SET name1 = :name1, role1 = :role1 "
         . "WHERE empid = :empid AND app_id = '" . APP . "' ";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":empid", strtoupper($param["empid"]), PDO::PARAM_STR);

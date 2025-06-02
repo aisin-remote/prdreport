@@ -120,11 +120,53 @@ class Reporting
         $conn = null;
         return $return;
     }
+    public function getListBackno($id)
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "select a.line_id,b.matnr,b.name1,b.cctime,b.backno
+        from body.m_line_mara a
+        left join body.m_mara b on b.matnr = a.matnr
+        where a.line_id = '$id'
+        order by b.cctime asc ";
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $return[] = $row;
+            }
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
+    public function getListSum($date_from = "*", $date_to = "*")
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "select to_char(a.prd_dt,'DD-MM-YYYY') as dats,c.name1 as linename,b.name1 as maktx,b.backno,
+        to_char(a.str_dt,'DD-MM-YYYY HH24:MI') as strdats,to_char(a.end_dt,'DD-MM-YYYY HH24:MI') as enddats,a.menge
+        from body.t_prd_ib_sum a
+        left join body.m_mara b on b.matnr = a.matnr
+        left join body.m_prd_line c on c.line_id = a.line_id
+        where 1=1 ";
+        if ($date_from !== "*" && $date_to !== "*") {
+            $sql .= " AND TO_CHAR(a.prd_dt, 'YYYY-MM-DD') between '$date_from' AND '$date_to' ";
+        }
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $return[] = $row;
+            }
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
     public function getListInbOK($date_from = "*", $date_to = "*")
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "select a.ib_id,b.name1 as linename,to_char(a.prd_dt, 'DD-MM-YYYY') as prd_dt,a.matnr,c.name1 as maktx,
+        $sql = "select a.ib_id,b.name1 as linename,to_char(a.str_dt, 'DD-MM-YYYY HH24:MI') as str_dt,a.matnr,c.name1 as maktx,
         to_char(a.crt_dt, 'DD-MM-YYYY HH24:MI') as crtdt, d.name1,a.menge
         from body.t_prd_ib a 
         left join body.m_prd_line b on b.line_id = a.line_id
@@ -134,6 +176,26 @@ class Reporting
         if ($date_from !== "*" && $date_to !== "*") {
             $sql .= " AND TO_CHAR(a.prd_dt, 'YYYY-MM-DD') between '$date_from' AND '$date_to' ";
         }
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $return[] = $row;
+            }
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
+    public function getListLogApi($date_from = "*", $date_to = "*")
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "select *, to_char(a.crtdt, 'DD-MM-YYYY HH24:MI') as dats from body.t_log_api a
+        where 1=1 ";
+        if ($date_from !== "*" && $date_to !== "*") {
+            $sql .= " AND TO_CHAR(a.crtdt, 'YYYY-MM-DD') between '$date_from' AND '$date_to' ";
+        }
+        $sql .= " order by a.id desc ";
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -174,8 +236,8 @@ class Reporting
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "select a.id,b.name1 as linename,to_char(a.prd_dt, 'DD-MM-YYYY') as prd_dt,a.matnr,c.name1 as maktx,
-        to_char(a.crt_dt, 'DD-MM-YYYY HH24:MI') as crtdt, d.name1,a.menge,e.pval2 as ng
+        $sql = "select a.id,b.name1 as linename,to_char(a.str_dt, 'DD-MM-YYYY HH24:MI') as str_dt,a.matnr,c.name1 as maktx,
+        to_char(a.crt_dt, 'DD-MM-YYYY HH24:MI') as crtdt, d.name1,a.menge,e.pval2 as ng,to_char(a.prd_dt, 'YYYY-MM-DD') as prd_dt
         from body.t_prd_ng a 
         left join body.m_prd_line b on b.line_id = a.line_id
         left join body.m_mara c on c.matnr = a.matnr
