@@ -59,32 +59,23 @@ and open the template in the editor.
                         <tr>
                           <th class="align-middle">Date</th>
                           <th class="align-middle">Line</th>
-                          <th class="align-middle">Material</th>
                           <th class="align-middle">Back No.</th>
-                          <th class="align-middle">Start Date</th>
-                          <th class="align-middle">End Date</th>
                           <th class="align-middle">Qty OK</th>
+                          <th class="align-middle">Qty NG</th>
+                          <th class="align-middle">Excel</th>
                         </tr>
                       </thead>
                       <tbody>
                         <?php if (!empty($data["list"])) {
                           foreach ($data["list"] as $list) {
-                            echo "<tr>" . "<td class='align-middle'>" . $list["prd_dt"] . "</td>"
-                              . "<td class='align-middle'>" . $list["prd_year"] . "</td>"
-                              . "<td class='align-middle'>" . $list["prd_month"] . "</td>"
-                              . "<td class='align-middle'>" . $list["pval1"] . "</td>"
-                              . "<td class='align-middle'>" . $list["line_name"] . "</td>"
-                              . "<td class='align-middle'>" . $list["ld_name"] . "</td>"
-                              . "<td class='align-middle'>" . $list["jp_name"] . "</td>"
-                              . "<td class='text-center pr-3 align-middle'>" . $list["pln_qty"] . "</td>"
-                              . "<td class='text-center pr-3 align-middle'>" . $list["prd_qty"] . "</td>"
-                              . "<td class='text-center pr-3 align-middle'>" . $list["ng_tot"] . "</td>"
-                              . "<td class='text-center pr-3 align-middle'>" . $list["stop_time"] . "</td>"
-                              . "<td class='text-center pr-3 align-middle'>" . $list["ril%"] . "</td>"
-                              . "<td class='text-center pr-3 align-middle'>" . $list["rol%"] . "</td>"
-                              . "<td class='text-center pr-3 align-middle'>" . $list["eff"] . "</td>"
+                            echo "<tr>" 
+                              . "<td class='align-middle'>" . $list["dats"] . "</td>"
+                              . "<td class='align-middle'>" . $list["linename"] . "</td>"
+                              . "<td class='align-middle'>" . $list["backno"] . "</td>"
+                              . "<td class='align-middle'>" . $list["menge"] . "</td>"
+                              . "<td class='align-middle'>" . $list["mengeng"] . "</td>"
                               . "<td class='text-center pr-3'>"
-                              . "<a href='?action=$action&id=" . $list["line_id"] . "&id2=" . $list["prd_dt"] . "&id3=" . $list["shift"] . "&step=2" . "' class='btn btn-outline-dark btn-xs text-center mb-1'><i class='material-icons'>visibility</i> </a>"
+                              . "<a href='?action=$action&print=true&line_id=" . $list["line_id"] . "&prd_dt=" . $list["dats"] . "' class='btn btn-success btn-sm text-center mb-1'><i class='material-icons'>download</i> Download</a>"
                               . "</td>"
                               . "</tr>";
                           }
@@ -189,13 +180,14 @@ and open the template in the editor.
         dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
           "<'row'<'col-sm-12'tr>>" +
           "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
-        buttons: [{
-          className: 'btn btn-pale-green btn-sm',
-          text: '<i class="material-icons">download</i>Download Excel',
-          action: function () {
-            window.location.href = "?action=<?= $action ?>&print=true";
-          }
-        },
+        buttons: [
+        //   {
+        //   className: 'btn btn-pale-green btn-sm',
+        //   text: '<i class="material-icons">download</i>Download Excel',
+        //   action: function () {
+        //     window.location.href = "?action=<?= $action ?>&print=true";
+        //   }
+        // },
         {
           className: 'btn btn-pale-green-outlined btn-sm',
           text: '<i class="material-icons">filter_alt</i> Filter',

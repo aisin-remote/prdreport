@@ -135,11 +135,10 @@ if ($action == "daily_production") {
 
     if (isset($_GET["print"])) {
       // $fileName = "media/template.xlsx";
-      $line_id = $_GET["line"];
-      $date_from = $_GET["date_from"];
-      $date_to = $_GET["date_to"];
+      $line_id = $_GET["line_id"];
+      $date = $_GET["prd_dt"];
 
-      $listMara = $class->getListBackno('AS600');
+      $listMara = $class->getListBackno($line_id);
 
       require_once 'vendor/autoload.php';
       $spreadsheet = new PhpOffice\PhpSpreadsheet\Spreadsheet();
@@ -147,190 +146,298 @@ if ($action == "daily_production") {
       try {
         $shift1Arr = [
           [
-            "id" => "06:00",
-            "hour1" => "06:00",
-            "hour2" => "07:00"
+            "id" => "06:00.1",
+            "hour" => "06:00"
           ],
           [
-            "id" => "07:00",
-            "hour1" => "07:00",
-            "hour2" => "08:00"
+            "id" => "06:00.2",
+            "hour" => "07:00"
           ],
           [
-            "id" => "08:00",
-            "hour1" => "08:00",
-            "hour2" => "09:00"
+            "id" => "07:00.1",
+            "hour" => "07:00"
           ],
           [
-            "id" => "09:00",
-            "hour1" => "09:00",
-            "hour2" => "10:00"
+            "id" => "07:00.2",
+            "hour" => "08:00"
           ],
           [
-            "id" => "10:00",
-            "hour1" => "10:00",
-            "hour2" => "11:00"
+            "id" => "08:00.1",
+            "hour" => "08:00"
           ],
           [
-            "id" => "11:00",
-            "hour1" => "11:00",
-            "hour2" => "12:00"
+            "id" => "08:00.2",
+            "hour" => "09:00"
           ],
           [
-            "id" => "12:00",
-            "hour1" => "12:00",
-            "hour2" => "13:00"
+            "id" => "09:00.1",
+            "hour" => "09:00"
           ],
           [
-            "id" => "13:00",
-            "hour1" => "13:00",
-            "hour2" => "14:00"
+            "id" => "09:00.2",
+            "hour" => "10:00"
           ],
           [
-            "id" => "14:00",
-            "hour1" => "14:00",
-            "hour2" => "15:00"
+            "id" => "10:00.1",
+            "hour" => "10:00"
           ],
           [
-            "id" => "15:00",
-            "hour1" => "15:00",
-            "hour2" => "16:00"
+            "id" => "10:00.2",
+            "hour" => "11:00"
           ],
           [
-            "id" => "16:00",
-            "hour1" => "16:00",
-            "hour2" => "17:00"
+            "id" => "11:00.1",
+            "hour" => "11:00"
           ],
           [
-            "id" => "17:00",
-            "hour1" => "17:00",
-            "hour2" => "18:00"
+            "id" => "11:00.2",
+            "hour" => "12:00"
+          ],
+          [
+            "id" => "12:00.1",
+            "hour" => "12:00"
+          ],
+          [
+            "id" => "12:00.1",
+            "hour" => "13:00"
+          ],
+          [
+            "id" => "13:00.1",
+            "hour" => "13:00"
+          ],
+          [
+            "id" => "13:00.2",
+            "hour" => "14:00"
+          ],
+          [
+            "id" => "14:00.1",
+            "hour" => "14:00"
+          ],
+          [
+            "id" => "14:00.2",
+            "hour" => "15:00"
+          ],
+          [
+            "id" => "15:00.1",
+            "hour" => "15:00"
+          ],
+          [
+            "id" => "15:00.2",
+            "hour" => "16:00"
+          ],
+          [
+            "id" => "16:00.1",
+            "hour" => "16:00"
+          ],
+          [
+            "id" => "16:00.2",
+            "hour" => "17:00"
+          ],
+          [
+            "id" => "17:00.1",
+            "hour" => "17:00"
+          ],
+          [
+            "id" => "17:00.2",
+            "hour" => "18:00"
           ],
         ];
 
         $shift2Arr = [
           [
-            "id" => "14:00",
-            "hour1" => "14:00",
-            "hour2" => "15:00"
+            "id" => "14:00.1",
+            "hour" => "14:00"
           ],
           [
-            "id" => "15:00",
-            "hour1" => "15:00",
-            "hour2" => "16:00"
+            "id" => "14:00.2",
+            "hour" => "15:00"
           ],
           [
-            "id" => "16:00",
-            "hour1" => "16:00",
-            "hour2" => "17:00"
+            "id" => "15:00.1",
+            "hour" => "15:00"
           ],
           [
-            "id" => "17:00",
-            "hour1" => "17:00",
-            "hour2" => "18:00"
+            "id" => "15:00.2",
+            "hour" => "16:00"
           ],
           [
-            "id" => "18:00",
-            "hour1" => "18:00",
-            "hour2" => "19:00"
+            "id" => "16:00.1",
+            "hour" => "16:00"
           ],
           [
-            "id" => "19:00",
-            "hour1" => "19:00",
-            "hour2" => "20:00"
+            "id" => "16:00.2",
+            "hour" => "17:00"
           ],
           [
-            "id" => "20:00",
-            "hour1" => "20:00",
-            "hour2" => "21:00"
+            "id" => "17:00.1",
+            "hour" => "17:00"
           ],
           [
-            "id" => "21:00",
-            "hour1" => "21:00",
-            "hour2" => "22:00"
+            "id" => "17:00.2",
+            "hour" => "18:00"
           ],
           [
-            "id" => "22:00",
-            "hour1" => "22:00",
-            "hour2" => "23:00"
+            "id" => "18:00.1",
+            "hour" => "18:00"
           ],
           [
-            "id" => "23:00",
-            "hour1" => "23:00",
-            "hour2" => "00:00"
+            "id" => "18:00.2",
+            "hour" => "19:00"
           ],
           [
-            "id" => "00:00",
-            "hour1" => "00:00",
-            "hour2" => "01:00"
+            "id" => "19:00.1",
+            "hour" => "19:00"
           ],
           [
-            "id" => "01:00",
-            "hour1" => "01:00",
-            "hour2" => "02:00"
+            "id" => "19:00.2",
+            "hour" => "20:00"
+          ],
+          [
+            "id" => "20:00.1",
+            "hour" => "20:00"
+          ],
+          [
+            "id" => "20:00.2",
+            "hour" => "21:00"
+          ],
+          [
+            "id" => "21:00.1",
+            "hour" => "21:00"
+          ],
+          [
+            "id" => "21:00.2",
+            "hour" => "22:00"
+          ],
+          [
+            "id" => "22:00.1",
+            "hour" => "22:00"
+          ],
+          [
+            "id" => "22:00.2",
+            "hour" => "23:00"
+          ],
+          [
+            "id" => "23:00.1",
+            "hour" => "23:00"
+          ],
+          [
+            "id" => "23:00.2",
+            "hour" => "00:00"
+          ],
+          [
+            "id" => "00:00.1",
+            "hour" => "00:00"
+          ],
+          [
+            "id" => "00:00.2",
+            "hour" => "01:00"
+          ],
+          [
+            "id" => "01:00.1",
+            "hour" => "01:00"
+          ],
+          [
+            "id" => "01:00.2",
+            "hour" => "02:00"
           ],
         ];
 
         $shift3Arr = [
           [
-            "id" => "18:00",
-            "hour1" => "18:00",
-            "hour2" => "19:00"
+            "id" => "18:00.1",
+            "hour" => "18:00"
           ],
           [
-            "id" => "19:00",
-            "hour1" => "19:00",
-            "hour2" => "20:00"
+            "id" => "18:00.2",
+            "hour" => "19:00"
           ],
           [
-            "id" => "20:00",
-            "hour1" => "20:00",
-            "hour2" => "21:00"
+            "id" => "19:00.1",
+            "hour" => "19:00"
           ],
           [
-            "id" => "21:00",
-            "hour1" => "21:00",
-            "hour2" => "22:00"
+            "id" => "19:00.2",
+            "hour" => "20:00"
           ],
           [
-            "id" => "22:00",
-            "hour1" => "22:00",
-            "hour2" => "23:00"
+            "id" => "20:00.1",
+            "hour" => "20:00"
           ],
           [
-            "id" => "23:00",
-            "hour1" => "23:00",
-            "hour2" => "00:00"
+            "id" => "20:00.2",
+            "hour" => "21:00"
           ],
           [
-            "id" => "00:00",
-            "hour1" => "00:00",
-            "hour2" => "01:00"
+            "id" => "21:00.1",
+            "hour" => "21:00"
           ],
           [
-            "id" => "01:00",
-            "hour1" => "01:00",
-            "hour2" => "02:00"
+            "id" => "21:00.2",
+            "hour" => "22:00"
           ],
           [
-            "id" => "02:00",
-            "hour1" => "02:00",
-            "hour2" => "03:00"
+            "id" => "22:00.1",
+            "hour" => "22:00"
           ],
           [
-            "id" => "03:00",
-            "hour1" => "03:00",
-            "hour2" => "04:00"
+            "id" => "22:00.2",
+            "hour" => "23:00"
           ],
           [
-            "id" => "04:00",
-            "hour1" => "04:00",
-            "hour2" => "05:00"
+            "id" => "23:00.1",
+            "hour" => "23:00"
           ],
           [
-            "id" => "05:00",
-            "hour1" => "05:00",
-            "hour2" => "06:00"
+            "id" => "23:00.2",
+            "hour" => "00:00"
+          ],
+          [
+            "id" => "00:00.1",
+            "hour" => "00:00"
+          ],
+          [
+            "id" => "00:00.2",
+            "hour" => "01:00"
+          ],
+          [
+            "id" => "01:00.1",
+            "hour" => "01:00"
+          ],
+          [
+            "id" => "01:00.2",
+            "hour" => "02:00"
+          ],
+          [
+            "id" => "02:00.1",
+            "hour" => "02:00"
+          ],
+          [
+            "id" => "02:00.2",
+            "hour" => "03:00"
+          ],
+          [
+            "id" => "03:00.1",
+            "hour" => "03:00"
+          ],
+          [
+            "id" => "03:00.2",
+            "hour" => "04:00"
+          ],
+          [
+            "id" => "04:00.1",
+            "hour" => "04:00"
+          ],
+          [
+            "id" => "04:00.2",
+            "hour" => "05:00"
+          ],
+          [
+            "id" => "05:00.1",
+            "hour" => "05:00"
+          ],
+          [
+            "id" => "05:00.2",
+            "hour" => "06:00"
           ],
         ];
 
@@ -360,9 +467,9 @@ if ($action == "daily_production") {
         $sheet->mergeCells('D2:D3');
         $sheet->mergeCells('D4:D5');
 
-        $sheet->setCellValue('A1', 'AS600');
+        $sheet->setCellValue('A1', $line_id);
         $sheet->setCellValue('A2', 'WAKTU');
-        $sheet->setCellValue('A4', 'N.SHIFT' . PHP_EOL . 'SHIFT 1');
+        $sheet->setCellValue('A4', 'SHIFT 1');
         $sheet->setCellValue('B4', 'SHIFT 2');
         $sheet->setCellValue('C4', 'SHIFT 3');
         $sheet->setCellValue('D2', 'BACK NO.');
@@ -401,7 +508,7 @@ if ($action == "daily_production") {
         $row1 = 6;
         for ($i = 0; $i < count($shift1Arr); $i++) {
           $sheet->getRowDimension($row1)->setRowHeight(30);
-          $sheet->setCellValue('A' . $row1, $shift1Arr[$i]["hour1"] . PHP_EOL . $shift1Arr[$i]["hour2"]);
+          $sheet->setCellValue('A' . $row1, $shift1Arr[$i]["hour"] );
           $sheet->getStyle('A' . $row1)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
           $sheet->getStyle('A' . $row1)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
           $sheet->getStyle('A' . $row1)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
@@ -410,7 +517,7 @@ if ($action == "daily_production") {
         $row2 = 6;
         for ($i = 0; $i < count($shift2Arr); $i++) {
           $sheet->getRowDimension($row2)->setRowHeight(30);
-          $sheet->setCellValue('B' . $row2, $shift2Arr[$i]["hour1"] . PHP_EOL . $shift2Arr[$i]["hour2"]);
+          $sheet->setCellValue('B' . $row2, $shift2Arr[$i]["hour"]);
           $sheet->getStyle('B' . $row2)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
           $sheet->getStyle('B' . $row2)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
           $sheet->getStyle('B' . $row2)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
@@ -419,7 +526,7 @@ if ($action == "daily_production") {
         $row3 = 6;
         for ($i = 0; $i < count($shift3Arr); $i++) {
           $sheet->getRowDimension($row3)->setRowHeight(30);
-          $sheet->setCellValue('C' . $row3, $shift3Arr[$i]["hour1"] . PHP_EOL . $shift3Arr[$i]["hour2"]);
+          $sheet->setCellValue('C' . $row3, $shift3Arr[$i]["hour"]);
           $sheet->getStyle('C' . $row3)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
           $sheet->getStyle('C' . $row3)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
           $sheet->getStyle('C' . $row3)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
@@ -427,16 +534,23 @@ if ($action == "daily_production") {
         }
         $row4 = 6;
         for ($i = 0; $i < count($shift3Arr); $i++) {
-          $sheet->getRowDimension($row4)->setRowHeight(30);
-          $sheet->setCellValue('D' . $row4, 'QTY' . PHP_EOL . 'TIME');
-          $sheet->getStyle('D' . $row4)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
-          $sheet->getStyle('D' . $row4)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
-          $sheet->getStyle('D' . $row4)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
-          $row4++;
+          if ($row4 <= (count($shift3Arr) + 5)) {
+            $sheet->getRowDimension($row4)->setRowHeight(30);
+            $sheet->setCellValue('D' . $row4, 'QTY');
+            $sheet->getStyle('D' . $row4)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle('D' . $row4)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+            $sheet->getStyle('D' . $row4)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+            $row4++;
+            $sheet->setCellValue('D' . $row4, 'TIME');
+            $sheet->getStyle('D' . $row4)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle('D' . $row4)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+            $sheet->getStyle('D' . $row4)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+            $row4++;
+          }
         }
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-        header('Content-Disposition: attachment; filename="daily_production.xlsx"');
+        header('Content-Disposition: attachment; filename="daily_production_'.$line_id.'_'.$date.'.xlsx"');
         header('Cache-Control: max-age=0');
         ob_end_clean();
         $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);

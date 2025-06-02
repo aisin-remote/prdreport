@@ -143,15 +143,16 @@ class Reporting
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "select to_char(a.prd_dt,'DD-MM-YYYY') as dats,c.name1 as linename,b.name1 as maktx,b.backno,
-        to_char(a.str_dt,'DD-MM-YYYY HH24:MI') as strdats,to_char(a.end_dt,'DD-MM-YYYY HH24:MI') as enddats,a.menge
+        $sql = "select a.line_id,to_char(a.prd_dt,'DD-MM-YYYY') as dats,c.name1 as linename,string_agg(distinct b.backno, ',') as backno,sum(a.menge) as menge,
+        (select sum(menge) from body.t_prd_ng where line_id = a.line_id and to_char(prd_dt, 'DD-MM-YYYY') = to_char(a.prd_dt,'DD-MM-YYYY')) as mengeng
         from body.t_prd_ib_sum a
         left join body.m_mara b on b.matnr = a.matnr
         left join body.m_prd_line c on c.line_id = a.line_id
         where 1=1 ";
         if ($date_from !== "*" && $date_to !== "*") {
-            $sql .= " AND TO_CHAR(a.prd_dt, 'YYYY-MM-DD') between '$date_from' AND '$date_to' ";
+            $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
         }
+        $sql .= " group by a.prd_dt, c.name1, a.line_id order by a.prd_dt desc ";
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -167,7 +168,7 @@ class Reporting
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
         $sql = "select a.ib_id,b.name1 as linename,to_char(a.str_dt, 'DD-MM-YYYY HH24:MI') as str_dt,a.matnr,c.name1 as maktx,
-        to_char(a.crt_dt, 'DD-MM-YYYY HH24:MI') as crtdt, d.name1,a.menge
+        to_char(a.crt_dt, 'DD-MM-YYYY HH24:MI') as crtdt, d.name1,a.menge,to_char(a.prd_dt, 'YYYY-MM-DD') as prd_dt
         from body.t_prd_ib a 
         left join body.m_prd_line b on b.line_id = a.line_id
         left join body.m_mara c on c.matnr = a.matnr
@@ -212,7 +213,7 @@ class Reporting
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
         $sql = "select a.id,b.name1 as linename,to_char(a.prd_dt, 'DD-MM-YYYY') as prd_dt,to_char(a.str_dt, 'DD-MM-YYYY HH24:MI') as str_dt
         ,to_char(a.end_dt, 'DD-MM-YYYY HH24:MI') as end_dt,a.matnr,c.name1 as maktx,to_char(a.crt_dt, 'DD-MM-YYYY HH24:MI') as crtdt, 
-        d.name1,e.name1 as stopname
+        d.name1,e.name1 as stopname,to_char(a.prd_dt, 'YYYY-MM-DD') as prd_dt
         from body.t_prd_stop a 
         left join body.m_prd_line b on b.line_id = a.line_id
         left join body.m_mara c on c.matnr = a.matnr
