@@ -10,12 +10,12 @@ if ($action == "daily_production") {
   $dies = new Dies();
   $stop = new Stop();
 
-  $date_from = date('Ymd');
+  $date_from = date('Y-m-d');
   if (!empty($_GET["date_from"])) {
     $date_from = $_GET["date_from"];
   }
 
-  $date_to = date('Ymd');
+  $date_to = date('Y-m-d');
   if (!empty($_GET["date_to"])) {
     $date_to = $_GET["date_to"];
   }
@@ -138,7 +138,8 @@ if ($action == "daily_production") {
       $line_id = $_GET["line_id"];
       $date = $_GET["prd_dt"];
 
-      $listMara = $class->getListBackno($line_id);
+      // $listMara = $class->getListBackno($line_id);
+      $listMara1 = $class->getListMatnrPrd($date_from, $date_to, $line_id);
 
       require_once 'vendor/autoload.php';
       $spreadsheet = new PhpOffice\PhpSpreadsheet\Spreadsheet();
@@ -476,12 +477,79 @@ if ($action == "daily_production") {
         $sheet->setCellValue('D4', 'CT');
 
         $col = 5;
-        foreach ($listMara as $row) {
-          $sheet->mergeCellsByColumnAndRow($col,2, $col, 3);
-          $sheet->mergeCellsByColumnAndRow($col,4, $col, 5);
-          $sheet->setCellValueByColumnAndRow($col, 2, $row['backno']);
-          $sheet->setCellValueByColumnAndRow($col, 4, $row['cctime']);
-          $col++;
+        // echo '<pre>';
+        // print_r($listMara1);
+        // die();
+        // echo '</pre>';
+        // foreach ($listMara1 as $row) {
+        //   $sheet->mergeCellsByColumnAndRow($col,2, $col, 3);
+        //   $sheet->mergeCellsByColumnAndRow($col,4, $col, 5);
+        //   $sheet->setCellValueByColumnAndRow($col, 2, $row['backno']);
+        //   $sheet->setCellValueByColumnAndRow($col, 4, $row['cctime']);
+        //   $col++;
+        // }
+        // Daftar jam dalam urutan yang konsisten
+        $col = 6; // Kolom awal setelah header shift
+
+        foreach ($listMara1 as $row) {
+            // Merge dan isi header backno + cctime
+            $sheet->mergeCellsByColumnAndRow($col, 2, $col, 3);
+            $sheet->mergeCellsByColumnAndRow($col, 4, $col, 5);
+            $sheet->setCellValueByColumnAndRow($col, 2, $row['backno']);
+            $sheet->setCellValueByColumnAndRow($col, 4, $row['cctime']);
+
+            $qty1 = (
+                ($row['qty_06_07'] ?? 0) + ($row['qty_14_15'] ?? 0) + ($row['qty_18_19'] ?? 0)
+            );
+            $qty2 = (
+                ($row['qty_07_08'] ?? 0) + ($row['qty_15_16'] ?? 0) + ($row['qty_19_20'] ?? 0)
+            );
+            $qty3 = (
+                ($row['qty_08_09'] ?? 0) + ($row['qty_16_17'] ?? 0) + ($row['qty_20_21'] ?? 0)
+            );
+            $qty4 = (
+                ($row['qty_09_10'] ?? 0) + ($row['qty_17_18'] ?? 0) + ($row['qty_21_22'] ?? 0)
+            );
+            $qty5 = (
+                ($row['qty_10_11'] ?? 0) + ($row['qty_18_19'] ?? 0) + ($row['qty_22_23'] ?? 0)
+            );
+            $qty6 = (
+                ($row['qty_11_12'] ?? 0) + ($row['qty_19_20'] ?? 0) + ($row['qty_23_00'] ?? 0)
+            );
+            $qty7 = (
+                ($row['qty_12_13'] ?? 0) + ($row['qty_20_21'] ?? 0) + ($row['qty_00_01'] ?? 0)
+            );
+            $qty8 = (
+                ($row['qty_13_14'] ?? 0) + ($row['qty_21_22'] ?? 0) + ($row['qty_01_02'] ?? 0)
+            );
+            $qty9 = (
+                ($row['qty_14_15'] ?? 0) + ($row['qty_22_23'] ?? 0) + ($row['qty_02_03'] ?? 0)
+            );
+            $qty10 = (
+                ($row['qty_15_16'] ?? 0) + ($row['qty_23_00'] ?? 0) + ($row['qty_03_04'] ?? 0)
+            );
+            $qty11 = (
+                ($row['qty_16_17'] ?? 0) + ($row['qty_00_01'] ?? 0) + ($row['qty_04_05'] ?? 0)
+            );
+            $qty12 = (
+                ($row['qty_17_18'] ?? 0) + ($row['qty_01_02'] ?? 0) + ($row['qty_05_06'] ?? 0)
+            );
+            // Tulis total per shift di baris 6 (Shift 1), 7 (Shift 2), 8 (Shift 3)
+            $sheet->setCellValueByColumnAndRow($col, 6, $qty1); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 8, $qty2); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 10, $qty3); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 12, $qty4); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 14, $qty5); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 16, $qty6); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 18, $qty7); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 20, $qty8); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 22, $qty9); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 24, $qty10); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 26, $qty11); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 28, $qty12); // Total per shift per matnr
+
+
+            $col++; // Pindah ke kolom produk berikutnya
         }
 
         $sheet->mergeCellsByColumnAndRow($col,2, $col+1, 3);

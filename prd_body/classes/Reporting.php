@@ -163,6 +163,67 @@ class Reporting
         $conn = null;
         return $return;
     }
+
+    public function getListMatnrPrd($date_from, $date_to, $line_id)
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "SELECT 
+            a.matnr, 
+            b.backno, 
+            b.cctime,
+            c.line_id, 
+
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '06:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '07:00' THEN a.menge ELSE 0 END) AS qty_06_07, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '07:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '08:00' THEN a.menge ELSE 0 END) AS qty_07_08, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '08:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '09:00' THEN a.menge ELSE 0 END) AS qty_08_09, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '09:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '10:00' THEN a.menge ELSE 0 END) AS qty_09_10, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '10:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '11:00' THEN a.menge ELSE 0 END) AS qty_10_11, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '11:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '12:00' THEN a.menge ELSE 0 END) AS qty_11_12, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '12:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '13:00' THEN a.menge ELSE 0 END) AS qty_12_13, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '13:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '14:00' THEN a.menge ELSE 0 END) AS qty_13_14, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '14:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '15:00' THEN a.menge ELSE 0 END) AS qty_14_15, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '15:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '16:00' THEN a.menge ELSE 0 END) AS qty_15_16, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '16:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '17:00' THEN a.menge ELSE 0 END) AS qty_16_17, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '17:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '18:00' THEN a.menge ELSE 0 END) AS qty_17_18, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '18:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '19:00' THEN a.menge ELSE 0 END) AS qty_18_19, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '19:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '20:00' THEN a.menge ELSE 0 END) AS qty_19_20, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '20:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '21:00' THEN a.menge ELSE 0 END) AS qty_20_21, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '21:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '22:00' THEN a.menge ELSE 0 END) AS qty_21_22, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '22:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '23:00' THEN a.menge ELSE 0 END) AS qty_22_23, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '23:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '00:00' THEN a.menge ELSE 0 END) AS qty_23_00, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '00:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '01:00' THEN a.menge ELSE 0 END) AS qty_00_01, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '01:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '02:00' THEN a.menge ELSE 0 END) AS qty_01_02,
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '02:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '03:00' THEN a.menge ELSE 0 END) AS qty_02_03, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '03:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '04:00' THEN a.menge ELSE 0 END) AS qty_03_04,
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '04:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '05:00' THEN a.menge ELSE 0 END) AS qty_04_05, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '05:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '06:00' THEN a.menge ELSE 0 END) AS qty_05_06 
+
+            FROM body.t_prd_ib a
+            LEFT JOIN body.m_mara b ON b.matnr = a.matnr
+            LEFT JOIN body.m_line_mara c ON c.matnr = a.matnr
+            WHERE 1=1 
+            ";
+        if ($line_id !== "") {
+            $sql .= " AND c.line_id = '$line_id'";
+        }
+        if ($date_from !== "" && $date_to !== "") {
+            $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') BETWEEN '$date_from' AND '$date_to'";
+        }
+        $sql .= " GROUP BY a.matnr, b.backno, c.line_id, b.cctime";
+        // print_r($sql);
+        // die();
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $return[] = $row;
+            }
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
+
     public function getListInbOK($date_from = "*", $date_to = "*")
     {
         $return = array();

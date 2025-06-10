@@ -75,7 +75,7 @@ and open the template in the editor.
                               . "<td class='align-middle'>" . $list["menge"] . "</td>"
                               . "<td class='align-middle'>" . $list["mengeng"] . "</td>"
                               . "<td class='text-center pr-3'>"
-                              . "<a href='?action=$action&print=true&line_id=" . $list["line_id"] . "&prd_dt=" . $list["dats"] . "' class='btn btn-success btn-sm text-center mb-1'><i class='material-icons'>download</i> Download</a>"
+                              . "<a href='?action=$action&print=true&line_id=" . $list["line_id"] . "&prd_dt=" . $list["dats"] . "&date_from=" . $date_from ."&date_to=" . $date_to ."' class='btn btn-success btn-sm text-center mb-1'><i class='material-icons'>download</i> Download</a>"
                               . "</td>"
                               . "</tr>";
                           }
