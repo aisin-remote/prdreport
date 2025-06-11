@@ -1,4 +1,5 @@
 <?php
+
 if ($action == "t_tag") {
   $template["group"] = "Temuan";
   $template["menu"] = "Buat Tag";
@@ -110,12 +111,12 @@ if ($action == "t_tag") {
             $dept = $param["dept"];
           }
           $message = "*PT. Aisin Indonesia Automotive*" . PHP_EOL
-            . "Temuan Abnormal Baru!" . PHP_EOL
-            . "Line : " . $param["line"] . PHP_EOL
-            . "Area : " . $param["area"] . PHP_EOL
-            . "Tanggal : " . $param["date"] . PHP_EOL
-            . "Penemu : " . $param["finder"] . PHP_EOL
-            . "Temuan Problem : " . $param["abnormal"] . PHP_EOL;
+                  . "Temuan Abnormal Baru!" . PHP_EOL
+                  . "Line : " . $param["line"] . PHP_EOL
+                  . "Area : " . $param["area"] . PHP_EOL
+                  . "Tanggal : " . $param["date"] . PHP_EOL
+                  . "Penemu : " . $param["finder"] . PHP_EOL
+                  . "Temuan Problem : " . $param["abnormal"] . PHP_EOL;
           $list_number = $bc->getByRole($dept);
           foreach ($list_number as $nomer) {
             $wa_no = preg_replace('/^0/', '+62', $nomer["phone"]);
@@ -127,7 +128,7 @@ if ($action == "t_tag") {
           header("Location: ?action=" . $action . "&error=" . $save["message"]);
         }
       } else {
-        $data["dept"] = $dept->getList();
+        $data["dept"] = $dept->getList('SUP');
         $data["plant"] = $plant->getById($id);
         $data["line"] = $mach->getLine($id);
         require(TEMPLATE_PATH . "/t_create_tag1.php");
@@ -202,7 +203,7 @@ if ($action == "t_decline") {
     require(TEMPLATE_PATH . "/t_update_tag.php");
   } else {
     $data["dept"] = $dept->getList();
-    $data["list"] = $tag->getListByStats("","",["D"], $filter_dept, $filter_plant);
+    $data["list"] = $tag->getListByStats("", "", ["D"], $filter_dept, $filter_plant);
     $role = $user->getUserRole($_SESSION[LOGIN_SESSION]);
     require(TEMPLATE_PATH . "/t_decline.php");
   }
@@ -279,7 +280,7 @@ if ($action == "t_new") {
     if (!empty($_GET["date_to"])) {
       $date_to = $_GET["date_to"];
     }
-    $data["list"] = $tag->getListByStats($date_from,$date_to,["N"], $filter_dept, $filter_plant);
+    $data["list"] = $tag->getListByStats($date_from, $date_to, ["N"], $filter_dept, $filter_plant);
     if (isset($_GET["excel"])) {
       require_once 'vendor/autoload.php';
       $spreadsheet = new PhpOffice\PhpSpreadsheet\Spreadsheet();
@@ -296,28 +297,28 @@ if ($action == "t_new") {
       if (!empty($data["list"])) {
         $exc_row = 2;
         foreach ($data["list"] as $dt) {
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('A' . $exc_row, $dt["docno"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('B' . $exc_row, $dt["abnormal"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('C' . $exc_row, ucfirst($dt["tag"]),\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('D' . $exc_row, $dt["dept_name"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('E' . $exc_row, $dt["date1"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('A' . $exc_row, $dt["docno"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('B' . $exc_row, $dt["abnormal"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('C' . $exc_row, ucfirst($dt["tag"]), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('D' . $exc_row, $dt["dept_name"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('E' . $exc_row, $dt["date1"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
           // $spreadsheet->getActiveSheet()->setCellVaExsetCellValueExplicitlue('F' . $exc_row, $dt["order_id"]);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('F' . $exc_row, $dt["finder"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('G' . $exc_row, $dt["desc1"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('H' . $exc_row, $dt["loc_code"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('I' . $exc_row, $dt["status2"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('F' . $exc_row, $dt["finder"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('G' . $exc_row, $dt["desc1"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('H' . $exc_row, $dt["loc_code"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('I' . $exc_row, $dt["status2"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
           $exc_row++;
         }
         $spreadsheet->getActiveSheet()->getStyle('A1:I1')->getFont()->setBold(true);
         $spreadsheet->getActiveSheet()->getStyle('I2:I' . $exc_row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
         foreach (range('A', 'I') as $columnID) {
           $spreadsheet->getActiveSheet()->getColumnDimension($columnID)
-            ->setAutoSize(true);
+                  ->setAutoSize(true);
         }
-  
+
         $spreadsheet->getActiveSheet()->getStyle('A1:I' . $exc_row)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
       }
-  
+
       header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
       header('Content-Disposition: attachment;filename="temuan_baru.xlsx"');
       header('Cache-Control: max-age=0');
@@ -326,7 +327,7 @@ if ($action == "t_new") {
       $writer->save('php://output');
       die();
     }
-    
+
     require(TEMPLATE_PATH . "/t_new_tag.php");
   }
 }
@@ -627,7 +628,7 @@ if ($action == "t_plan_close") {
       $date_to = $_GET["date_to"];
     }
     $data["dept"] = $dept->getList();
-    $data["list"] = $tag->getListByStats($date_from,$date_to,["R", "P", "F"], $filter_dept, $filter_plant);
+    $data["list"] = $tag->getListByStats($date_from, $date_to, ["R", "P", "F"], $filter_dept, $filter_plant);
     $role = $user->getUserRole($_SESSION[LOGIN_SESSION]);
     if (isset($_GET["excel"])) {
       require_once 'vendor/autoload.php';
@@ -645,28 +646,28 @@ if ($action == "t_plan_close") {
       if (!empty($data["list"])) {
         $exc_row = 2;
         foreach ($data["list"] as $dt) {
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('A' . $exc_row, $dt["docno"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('B' . $exc_row, $dt["abnormal"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('C' . $exc_row, ucfirst($dt["tag"]),\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('D' . $exc_row, $dt["dept_name"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('E' . $exc_row, $dt["date1"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('A' . $exc_row, $dt["docno"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('B' . $exc_row, $dt["abnormal"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('C' . $exc_row, ucfirst($dt["tag"]), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('D' . $exc_row, $dt["dept_name"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('E' . $exc_row, $dt["date1"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
           // $spreadsheet->getActiveSheet()->setCellVaExsetCellValueExplicitlue('F' . $exc_row, $dt["order_id"]);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('F' . $exc_row, $dt["finder"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('G' . $exc_row, $dt["desc1"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('H' . $exc_row, $dt["loc_code"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('I' . $exc_row, $dt["status2"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('F' . $exc_row, $dt["finder"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('G' . $exc_row, $dt["desc1"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('H' . $exc_row, $dt["loc_code"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('I' . $exc_row, $dt["status2"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
           $exc_row++;
         }
         $spreadsheet->getActiveSheet()->getStyle('A1:I1')->getFont()->setBold(true);
         $spreadsheet->getActiveSheet()->getStyle('I2:I' . $exc_row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
         foreach (range('A', 'I') as $columnID) {
           $spreadsheet->getActiveSheet()->getColumnDimension($columnID)
-            ->setAutoSize(true);
+                  ->setAutoSize(true);
         }
-  
+
         $spreadsheet->getActiveSheet()->getStyle('A1:I' . $exc_row)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
       }
-  
+
       header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
       header('Content-Disposition: attachment;filename="lihat_temuan.xlsx"');
       header('Cache-Control: max-age=0');
@@ -887,7 +888,7 @@ if ($action == "t_close") {
       $date_to = $_GET["date_to"];
     }
     $data["dept"] = $dept->getList();
-    $data["list"] = $tag->getListByStats($date_from,$date_to,["F"], $filter_dept, $filter_plant);
+    $data["list"] = $tag->getListByStats($date_from, $date_to, ["F"], $filter_dept, $filter_plant);
     $role = $user->getUserRole($_SESSION[LOGIN_SESSION]);
     if (isset($_GET["excel"])) {
       require_once 'vendor/autoload.php';
@@ -905,28 +906,28 @@ if ($action == "t_close") {
       if (!empty($data["list"])) {
         $exc_row = 2;
         foreach ($data["list"] as $dt) {
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('A' . $exc_row, $dt["docno"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('B' . $exc_row, $dt["abnormal"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('C' . $exc_row, ucfirst($dt["tag"]),\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('D' . $exc_row, $dt["dept_name"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('E' . $exc_row, $dt["date1"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('A' . $exc_row, $dt["docno"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('B' . $exc_row, $dt["abnormal"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('C' . $exc_row, ucfirst($dt["tag"]), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('D' . $exc_row, $dt["dept_name"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('E' . $exc_row, $dt["date1"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
           // $spreadsheet->getActiveSheet()->setCellVaExsetCellValueExplicitlue('F' . $exc_row, $dt["order_id"]);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('F' . $exc_row, $dt["finder"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('G' . $exc_row, $dt["desc1"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('H' . $exc_row, $dt["loc_code"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
-          $spreadsheet->getActiveSheet()->setCellValueExplicit('I' . $exc_row, $dt["status2"],\PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('F' . $exc_row, $dt["finder"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('G' . $exc_row, $dt["desc1"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('H' . $exc_row, $dt["loc_code"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
+          $spreadsheet->getActiveSheet()->setCellValueExplicit('I' . $exc_row, $dt["status2"], \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING2);
           $exc_row++;
         }
         $spreadsheet->getActiveSheet()->getStyle('A1:I1')->getFont()->setBold(true);
         $spreadsheet->getActiveSheet()->getStyle('I2:I' . $exc_row)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_RIGHT);
         foreach (range('A', 'I') as $columnID) {
           $spreadsheet->getActiveSheet()->getColumnDimension($columnID)
-            ->setAutoSize(true);
+                  ->setAutoSize(true);
         }
-  
+
         $spreadsheet->getActiveSheet()->getStyle('A1:I' . $exc_row)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
       }
-  
+
       header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
       header('Content-Disposition: attachment;filename="lihat_temuan.xlsx"');
       header('Cache-Control: max-age=0');
