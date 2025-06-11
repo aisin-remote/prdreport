@@ -30,6 +30,7 @@ if ($action == "planning") {
             }
         } else {
             $data["templ"] = $templ->getList();
+            $data["model"] = $templ->getListModel();
             $data["data"] = $class->getPlanById($id, $month, $year);
             require(TEMPLATE_PATH . "/t_planning_edit.php");
         }

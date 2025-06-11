@@ -239,3 +239,18 @@ if ($action == "api_insert_field_excel") {
 
     echo json_encode($return);
 }
+if ($action == "api_partno_model") {
+    $model = $_POST["model"];
+
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select * from qas.m_tmpl_h where mtart = '$model'";
+    $stmt = $conn->prepare($sql);
+    while ($row = $stmt->fetch()) {
+        $return[] = $row;
+    }
+    $conn = null;
+    $sql = null;
+
+    echo json_encode($return);
+}

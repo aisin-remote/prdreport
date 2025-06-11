@@ -36,7 +36,8 @@ and open the template in the editor.
                     </div>';
                     }
                     ?>
-                    <form method="post" action="?action=<?php echo $action; ?>&id=<?php echo $id; ?>&month=<?= $data["data"]["month"] ?>&year=<?= $data["data"]["year"] ?>">
+                    <form method="post"
+                        action="?action=<?php echo $action; ?>&id=<?php echo $id; ?>&month=<?= $data["data"]["month"] ?>&year=<?= $data["data"]["year"] ?>">
 
                         <div class="row">
                             <div class="col-12">
@@ -45,20 +46,39 @@ and open the template in the editor.
                                         <!-- Edit Here -->
 
                                         <div class="form-group row">
-                                            <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Part No.</label>
+                                            <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Model</label>
                                             <div class="col-lg-3 col-md-5 col-sm-12">
                                                 <!-- <input type="text" name="partno" class="form-control" maxlength="100"
                                                     value="<?php echo $data["data"]["partno"]; ?>" required> -->
-                                                    <select name="partno" class="form-control select2" required>
-                                                        <option value="">Select Part No.</option>
-                                                        <?php
-                                                        foreach ($data["templ"] as $temp) {
+                                                <select name="model" id="model" class="form-control select2" required>
+                                                    <option value="">Select Model</option>
+                                                    <?php
+                                                    foreach ($data["model"] as $temp) {
                                                         ?>
-                                                        <option value="<?= $temp["partno"] ?>"><?= $temp["name1"] ?></option>
+                                                        <option value="<?= $temp["mtart"] ?>"><?= $temp["mtart"] ?>
+                                                        </option>
                                                         <?php
-                                                        }
+                                                    }
+                                                    ?>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Part Name</label>
+                                            <div class="col-lg-3 col-md-5 col-sm-12">
+                                                <!-- <input type="text" name="partno" class="form-control" maxlength="100"
+                                                    value="<?php echo $data["data"]["partno"]; ?>" required> -->
+                                                <select name="partno" id="partno" class="form-control select2" required>
+                                                    <option value="">Select Part Name</option>
+                                                    <?php
+                                                    foreach ($data["templ"] as $temp) {
                                                         ?>
-                                                    </select>
+                                                        <option value="<?= $temp["partno"] ?>"><?= $temp["name1"] ?>
+                                                        </option>
+                                                        <?php
+                                                    }
+                                                    ?>
+                                                </select>
                                             </div>
                                         </div>
 
@@ -70,7 +90,8 @@ and open the template in the editor.
                                                     <?php
                                                     foreach (['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] as $monthNumber => $month) {
                                                         ?>
-                                                        <option value='<?= $monthNumber + 1 ?>' <?= ($data["data"]["month"] == ($monthNumber + 1)) ? "selected" : "" ?>><?= $month ?></option>
+                                                        <option value='<?= $monthNumber + 1 ?>'
+                                                            <?= ($data["data"]["month"] == ($monthNumber + 1)) ? "selected" : "" ?>><?= $month ?></option>
                                                         <?php
                                                     }
                                                     ?>
@@ -114,6 +135,17 @@ and open the template in the editor.
         $(document).ready(function () {
 
         });
+
+        $("#model").on("change", function () {
+            let html = "<option value=''>Select Part Name</option>";
+            $.getJSON("?action=api_partno_model", { model: $("#model").val() }, function (result) {
+                $.each(result, function (i, field) {
+                    html += "<option value='<?= $temp["partno"] ?>'><?= $temp["name1"] ?></option>";
+                    // $(".lgort").append("<option value='" + field.lgort + "'>" + field.lgort + " - " + field.name1 + "</option>");
+                });
+            });
+            $("#partno").html(html);
+        })
     </script>
 </body>
 
