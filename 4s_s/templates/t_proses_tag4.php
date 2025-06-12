@@ -231,7 +231,7 @@ and open the template in the editor.
                 <tr>
                   <td>
                     <?php
-                    if (in_array("LEADER", $role) || in_array("ADMIN", $role)) {
+                    if (in_array("LDR-PRD", $role) || in_array("LDR-SUPPORT", $role) || in_array("ADMIN", $role)) {
                       $disable = "";
                     } else {
                       $disable = "disabled";
@@ -259,7 +259,7 @@ and open the template in the editor.
                   </td>
                   <td>
                     <?php
-                    if (in_array("LEADER", $role) || in_array("ADMIN", $role)) {
+                    if (in_array("LDR-PRD", $role) || in_array("LDR-SUPPORT", $role) || in_array("ADMIN", $role)) {
                       $disable = "";
                     } else {
                       $disable = "disabled";
@@ -287,7 +287,7 @@ and open the template in the editor.
                   </td>
                   <td>
                     <?php
-                    if (in_array("LEADER", $role) || in_array("ADMIN", $role)) {
+                    if (in_array("LDR-PRD", $role) || in_array("LDR-SUPPORT", $role) || in_array("ADMIN", $role)) {
                       $disable = "";
                     } else {
                       $disable = "disabled";
@@ -323,7 +323,7 @@ and open the template in the editor.
           <form method="post"
             action="?action=<?= $action ?>&plant=<?= $_GET["plant"] ?>&sign=<?= $_GET["sign"] ?>&comment=true">
             <textarea class="form-control form-control-md mb-2" name="comment" placeholder="Tulis Komentar..." id=""
-              rows="4" <?= (in_array("LEADER", $role) || in_array("ADMIN", $role)) ? "" : "readonly" ?>
+              rows="4" <?= (in_array("LDR-PRD", $role) || in_array("LDR-SUPPORT", $role) || in_array("ADMIN", $role)) ? "" : "readonly" ?>
               required></textarea>
             <button type="submit" class="btn btn-sm btn-primary" <?= (in_array("LEADER", $role) || in_array("ADMIN", $role)) ? "" : "disabled" ?>>Tambah
               Komen</button>
