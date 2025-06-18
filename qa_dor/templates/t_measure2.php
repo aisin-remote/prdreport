@@ -299,8 +299,8 @@ and open the template in the editor.
 			}
 			$("#result_" + itm_id).html(result1);
 			$("#result1_" + itm_id).val(result1);
-			$("#deviasi_" + itm_id).text(deviasi.toFixed(1));
-			$("#deviasi1_" + itm_id).val(deviasi.toFixed(1));
+			$("#deviasi_" + itm_id).text(deviasi.toFixed(2));
+			$("#deviasi1_" + itm_id).val(deviasi.toFixed(2));
 		}
 
 		var inputValue = $("#prd_dt").val();
