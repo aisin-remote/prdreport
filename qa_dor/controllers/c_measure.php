@@ -257,6 +257,81 @@ if ($action == "measure") {
             }
         }
 
+        if (isset($_GET["approve"])) {
+            $id = $_GET["id"];
+            $date = $_GET["date"];
+            $shift = $_GET["shift"];
+            // $excel = $_POST["excel"];
+            $header = $measure->getHeaderById($id);
+            $cell = $measure->getListMap($id);
+            $data = array();
+
+            $decoded = base64_decode($header["tmpfl"]);
+
+            file_put_contents("media/" . $id . "_" . $shift . ".xlsx", $decoded);
+            $fileName = "media/" . $id . "_" . $shift . ".xlsx";
+
+            require_once 'vendor/autoload.php';
+            $spreadsheet = new PhpOffice\PhpSpreadsheet\Spreadsheet();
+            try {
+                //code...
+                $sheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($fileName);
+
+                $sheet->getActiveSheet()->setCellValue('S1', 'Doc No    : ' . $id);
+                $sheet->getActiveSheet()->setCellValue('Q4', 'Inspection Date : ' . date_format(new DateTime($date), 'd-m-Y'));
+                $sheet->getActiveSheet()->setCellValue('Q5', 'Inspector             : ' . $header["inspector"]);
+
+                foreach ($cell as $row) {
+                    $sheet->getActiveSheet()->setCellValue($row["cell_map"], $row["deviasi"]);
+                }
+
+                // $sheet->getActiveSheet()->setCellValue('AL4', '=COUNTIF(AH2:AH85;"O")');
+
+                // header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+                // header('Content-Disposition: attachment;filename="' . $id . '_' . $shift . '.xlsx"');
+                // header('Cache-Control: max-age=0');
+
+                // $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($sheet);
+                // ob_end_clean();
+                // $writer->save('php://output');
+
+                $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($sheet);
+                $writer->save($fileName);
+                $calc = \PhpOffice\PhpSpreadsheet\Calculation\Calculation::getInstance($sheet);
+                $calc->disableCalculationCache();
+                // $reader = \PhpOffice\PhpSpreadsheet\IOFactory::load($fileName);
+                $reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader('Xlsx');
+                // $reader->setReadDataOnly(true);
+                $load = $reader->setReadDataOnly(true)->load($fileName);
+                $load->getActiveSheet()->setCellValue('AL4', '=COUNTIF(AH2:AH85,"O")');
+                $data["al5"] = $load->getActiveSheet()->getCell('AL5')->getFormattedValue();
+                $data["al4"] = $load->getActiveSheet()->getCell('AL4')->getFormattedValue();
+                $data["al4form"] = $load->getActiveSheet()->getCell('AL4')->getValue();
+                $data["al3"] = $load->getActiveSheet()->getCell('AL3')->getFormattedValue();
+                $data["al3form"] = $load->getActiveSheet()->getCell('AL3')->getValue();
+                $data["akurasi"] = $load->getActiveSheet()->getCell($header["rasio_pos"])->getFormattedValue();
+                unlink($fileName);
+                // die();
+            } catch (\Throwable $th) {
+                //throw $th;
+                header("Location: ?action=" . $action . "&error=" . $th->getMessage());
+            }
+            // echo "Formula AL4: " . $data["al4form"] . "<br>";
+            // echo "Value: " . $data["al4"] . "<br>";
+            // echo "Formula AL3: " . $data["al3form"] . "<br>";
+            // echo "Value: " . $data["al3"] . "<br>";
+            // echo "Akurasi: " . $data["akurasi"] * 100 . "<br>";
+            // die();
+            $ttd = $user->getById($_SESSION[LOGIN_SESSION]);
+            $accur = round($data["akurasi"] * 100, 2);
+            $approve = $measure->approve($id, $ttd["ttd"], $accur);
+            if ($approve["status"] == true) {
+                header("Location: ?action=" . $action . "&success=Data approved successfully");
+            } else {
+                header("Location: ?action=" . $action . "&error=Approve: " . $approve["message"]);
+            }
+        }
+
         $list_header = $report->getListHeader('*', '*', '*');
         $data_part = $tmp->getList();
         $data_shift = $param->getListShift();

@@ -42,7 +42,7 @@ if ($action == "api_dashboard") {
     } else {
         $sql1 .= " and a.month = to_char(current_timestamp, 'MM') and a.year = to_char(current_timestamp, 'YYYY') ";
     }
-    $sql .= " order by REPLACE(a.partno, '-', '') asc";
+    $sql1 .= " order by REPLACE(a.partno, '-', '') asc";
     $stmt1 = $conn->prepare($sql1);
     if ($stmt1->execute()) {
         while ($row1 = $stmt1->fetch(PDO::FETCH_ASSOC)) {

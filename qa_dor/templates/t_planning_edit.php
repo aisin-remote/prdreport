@@ -50,7 +50,7 @@ and open the template in the editor.
                                             <div class="col-lg-3 col-md-5 col-sm-12">
                                                 <!-- <input type="text" name="partno" class="form-control" maxlength="100"
                                                     value="<?php echo $data["data"]["partno"]; ?>" required> -->
-                                                <select name="model" id="model" class="form-control select2" required>
+                                                <select name="model" id="model" class="form-control select2">
                                                     <option value="">Select Model</option>
                                                     <?php
                                                     foreach ($data["model"] as $temp) {
