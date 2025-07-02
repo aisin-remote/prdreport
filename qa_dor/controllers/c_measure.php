@@ -278,7 +278,7 @@ if ($action == "measure") {
                 $sheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($fileName);
 
                 $sheet->getActiveSheet()->setCellValue('S1', 'Doc No    : ' . $id);
-                $sheet->getActiveSheet()->setCellValue('Q4', 'Inspection Date : ' . date_format(new DateTime($date), 'd-m-Y'));
+                $sheet->getActiveSheet()->setCellValue('Q4', 'Inspection Date : ' . DateTime::createFromFormat('Ymd', $date)->format('d-m-Y'));
                 $sheet->getActiveSheet()->setCellValue('Q5', 'Inspector             : ' . $header["inspector"]);
 
                 foreach ($cell as $row) {

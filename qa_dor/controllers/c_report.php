@@ -58,7 +58,7 @@ if ($action == "r_inspection") {
             $sheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($fileName);
 
             $sheet->getActiveSheet()->setCellValue('S1', 'Doc No    : ' . $id);
-            $sheet->getActiveSheet()->setCellValue('T4', date_format(new DateTime($date), 'd-m-Y'));
+            $sheet->getActiveSheet()->setCellValue('Q4', date_format(new DateTime($date), 'd-m-Y'));
             $sheet->getActiveSheet()->setCellValue('T5', $header["inspector"]);
 
             foreach ($cell as $row) {
