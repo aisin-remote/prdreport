@@ -489,7 +489,7 @@ if ($action == "daily_production") {
         //   $col++;
         // }
         // Daftar jam dalam urutan yang konsisten
-        $col = 6; // Kolom awal setelah header shift
+        // $col = 6; // Kolom awal setelah header shift
 
         foreach ($listMara1 as $row) {
             // Merge dan isi header backno + cctime
@@ -534,19 +534,69 @@ if ($action == "daily_production") {
             $qty12 = (
                 ($row['qty_17_18'] ?? 0) + ($row['qty_01_02'] ?? 0) + ($row['qty_05_06'] ?? 0)
             );
+
+            $intv1 = (
+                ($row['intv_06_07'] ?? 0) + ($row['intv_14_15'] ?? 0) + ($row['intv_18_19'] ?? 0)
+            );
+            $intv2 = (
+                ($row['intv_07_08'] ?? 0) + ($row['intv_15_16'] ?? 0) + ($row['intv_19_20'] ?? 0)
+            );
+            $intv3 = (
+                ($row['intv_08_09'] ?? 0) + ($row['intv_16_17'] ?? 0) + ($row['intv_20_21'] ?? 0)
+            );
+            $intv4 = (
+                ($row['intv_09_10'] ?? 0) + ($row['intv_17_18'] ?? 0) + ($row['intv_21_22'] ?? 0)
+            );
+            $intv5 = (
+                ($row['intv_10_11'] ?? 0) + ($row['intv_18_19'] ?? 0) + ($row['intv_22_23'] ?? 0)
+            );
+            $intv6 = (
+                ($row['intv_11_12'] ?? 0) + ($row['intv_19_20'] ?? 0) + ($row['intv_23_00'] ?? 0)
+            );
+            $intv7 = (
+                ($row['intv_12_13'] ?? 0) + ($row['intv_20_21'] ?? 0) + ($row['intv_00_01'] ?? 0)
+            );
+            $intv8 = (
+                ($row['intv_13_14'] ?? 0) + ($row['intv_21_22'] ?? 0) + ($row['intv_01_02'] ?? 0)
+            );
+            $intv9 = (
+                ($row['intv_14_15'] ?? 0) + ($row['intv_22_23'] ?? 0) + ($row['intv_02_03'] ?? 0)
+            );
+            $intv10 = (
+                ($row['intv_15_16'] ?? 0) + ($row['intv_23_00'] ?? 0) + ($row['intv_03_04'] ?? 0)
+            );
+            $intv11 = (
+                ($row['intv_16_17'] ?? 0) + ($row['intv_00_01'] ?? 0) + ($row['intv_04_05'] ?? 0)
+            );
+            $intv12 = (
+                ($row['intv_17_18'] ?? 0) + ($row['intv_01_02'] ?? 0) + ($row['intv_05_06'] ?? 0)
+            );
+
             // Tulis total per shift di baris 6 (Shift 1), 7 (Shift 2), 8 (Shift 3)
             $sheet->setCellValueByColumnAndRow($col, 6, $qty1); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 7, floor($intv1)); // Total per shift per matnr
             $sheet->setCellValueByColumnAndRow($col, 8, $qty2); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 9, floor($intv2)); // Total per shift per matnr
             $sheet->setCellValueByColumnAndRow($col, 10, $qty3); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 11, floor($intv3)); // Total per shift per matnr
             $sheet->setCellValueByColumnAndRow($col, 12, $qty4); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 13, floor($intv4)); // Total per shift per matnr
             $sheet->setCellValueByColumnAndRow($col, 14, $qty5); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 15, floor($intv5)); // Total per shift per matnr
             $sheet->setCellValueByColumnAndRow($col, 16, $qty6); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 17, floor($intv6)); // Total per shift per matnr
             $sheet->setCellValueByColumnAndRow($col, 18, $qty7); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 19, floor($intv7)); // Total per shift per matnr
             $sheet->setCellValueByColumnAndRow($col, 20, $qty8); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 21, floor($intv8)); // Total per shift per matnr
             $sheet->setCellValueByColumnAndRow($col, 22, $qty9); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 23, floor($intv9)); // Total per shift per matnr
             $sheet->setCellValueByColumnAndRow($col, 24, $qty10); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 25, floor($intv10)); // Total per shift per matnr
             $sheet->setCellValueByColumnAndRow($col, 26, $qty11); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 27, floor($intv11)); // Total per shift per matnr
             $sheet->setCellValueByColumnAndRow($col, 28, $qty12); // Total per shift per matnr
+            $sheet->setCellValueByColumnAndRow($col, 29, floor($intv12)); // Total per shift per matnr
 
 
             $col++; // Pindah ke kolom produk berikutnya
@@ -630,6 +680,148 @@ if ($action == "daily_production") {
         header("Location: ?action=" . $action . "&error=" . $th->getMessage());
       }
     }
+
+    if (isset($_GET["printTotal"])) {
+      $line_id = $_GET["line_id"];
+      $date = $_GET["prd_dt"];
+
+      $listMara1 = $class->getListMatnrPrdTotal($date_from, $date_to, $line_id);
+
+      require_once 'vendor/autoload.php';
+      $spreadsheet = new PhpOffice\PhpSpreadsheet\Spreadsheet();
+      $sheet = $spreadsheet->getActiveSheet();
+
+      try {
+          // Merge untuk header
+          $sheet->mergeCells('A1:A3'); // NO
+          $sheet->mergeCells('B1:B3'); // PART NO
+          $sheet->mergeCells('C1:C3'); // BACK NO
+          $sheet->mergeCells('D1:D3'); // CT
+          $sheet->mergeCells('E1:F1'); // TOTAL
+          $sheet->mergeCells('E2:E3'); // QTY
+          $sheet->mergeCells('F2:F3'); // TIME
+
+          // Set header
+          $sheet->setCellValue('A1', 'No.');
+          $sheet->setCellValue('B1', 'Part No.');
+          $sheet->setCellValue('C1', 'BACK NO.');
+          $sheet->setCellValue('D1', 'CT');
+          $sheet->setCellValue('E1', 'TOTAL');
+          $sheet->setCellValue('E2', 'QTY');
+          $sheet->setCellValue('F2', 'TIME');
+
+          // Style center untuk header
+          $styleArray = [
+              'alignment' => [
+                  'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                  'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+              ],
+              'borders' => [
+                  'allBorders' => [
+                      'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                  ],
+              ],
+          ];
+          $sheet->getStyle('A1:F3')->applyFromArray($styleArray);
+
+          // Data mulai dari baris ke-4
+          $rowIndex = 4;
+          $totalQty = 0;
+          $totalTime = 0;
+          $no = 1;
+          foreach ($listMara1 as $row) {
+              $sheet->setCellValue("A$rowIndex", $no++);
+              $sheet->setCellValue("B$rowIndex", "");
+              $sheet->setCellValue("C$rowIndex", $row['backno']);
+              $sheet->setCellValue("D$rowIndex", $row['cctime']);
+              $sheet->setCellValue("E$rowIndex", $row['qty']);
+              $sheet->setCellValue("F$rowIndex", floor($row['intv']));
+              $rowIndex++;
+              $totalQty+= $row['qty'];
+              $totalTime+= floor($row['intv']);
+          }
+
+          // Setelah looping $listMara1 selesai
+          $sheet->mergeCells("A{$rowIndex}:F{$rowIndex}");
+          $rowIndex += 1; // Jeda 1 baris
+
+          // AKTUAL PRODUKSI/JAM
+          $sheet->mergeCells("A{$rowIndex}:D{$rowIndex}");
+          $sheet->setCellValue("A{$rowIndex}", 'AKTUAL PRODUKSI/JAM');
+          $sheet->setCellValue("E{$rowIndex}", $totalQty);
+          $sheet->setCellValue("F{$rowIndex}", $totalTime);
+          $rowIndex++;
+          
+          // TOTAL MP
+          $sheet->mergeCells("A{$rowIndex}:D{$rowIndex}");
+          $sheet->setCellValue("A{$rowIndex}", 'TOTAL MP');
+          $sheet->mergeCells("E{$rowIndex}:F{$rowIndex}");
+          $sheet->setCellValue("E{$rowIndex}", 0);
+          $rowIndex++;
+
+          // NG PART
+          $sheet->mergeCells("A{$rowIndex}:D{$rowIndex}");
+          $sheet->setCellValue("A{$rowIndex}", 'NG PART');
+          $sheet->mergeCells("E{$rowIndex}:F{$rowIndex}");
+          $sheet->setCellValue("E{$rowIndex}", 0);
+          $rowIndex++;
+
+
+          // LINE STOP HEADER
+          $sheet->mergeCells("A{$rowIndex}:A" . ($rowIndex + 13));
+          $sheet->setCellValue("A{$rowIndex}", 'LINE STOP');
+          $sheet->getStyle("A{$rowIndex}")->getAlignment()->setTextRotation(90);
+          $sheet->getStyle("A{$rowIndex}")->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+          $sheet->getStyle("A{$rowIndex}")->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+
+          // Line Stop Items
+          $lineStops = [
+              'BRIEFING', 'CHECK MESIN', '5S', 'DANDORY', 'CHECK QA',
+              'NO. MATERIAL', 'NO. KANBAN', 'TROUBLE MESIN', 'TROUBLE JIG',
+              'QUALITY PROBLEM', 'TRIAL ENG/TS (SET UP)', 'IMPROVE', 'OTHER'
+          ];
+
+          $startLineStopRow = $rowIndex;
+          foreach ($lineStops as $item) {
+              $sheet->mergeCells("B{$rowIndex}:D{$rowIndex}");
+              $sheet->mergeCells("E{$rowIndex}:F{$rowIndex}");
+              $sheet->setCellValue("B{$rowIndex}", $item);
+              $sheet->setCellValue("E{$rowIndex}", 0); // Set 0 atau isi jika ada data
+              $rowIndex++;
+          }
+
+          // TOTAL LINE STOP
+          $sheet->mergeCells("B{$rowIndex}:D{$rowIndex}");
+          $sheet->setCellValue("B{$rowIndex}", 'TOTAL');
+          $sheet->mergeCells("E{$rowIndex}:F{$rowIndex}");
+          $sheet->setCellValue("E{$rowIndex}", 0);
+          $rowIndex++;
+
+          // TOTAL WH
+          $sheet->mergeCells("A{$rowIndex}:D{$rowIndex}");
+          $sheet->setCellValue("A{$rowIndex}", 'TOTAL WH');
+          $sheet->mergeCells("E{$rowIndex}:F{$rowIndex}");
+          $sheet->setCellValue("E{$rowIndex}", 0);
+
+          // Styling (opsional)
+          $sheet->getStyle("A{$startLineStopRow}:F{$rowIndex}")->applyFromArray($styleArray);
+
+
+          // Apply border and alignment to all data rows
+          $sheet->getStyle("A4:F" . ($rowIndex - 1))->applyFromArray($styleArray);
+
+          header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+          header("Content-Disposition: attachment; filename=\"daily_production_total_{$line_id}_{$date}.xlsx\"");
+          header('Cache-Control: max-age=0');
+          ob_end_clean();
+          $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
+          $writer->save('php://output');
+          die();
+      } catch (\Throwable $th) {
+          header("Location: ?action=" . $action . "&error=" . $th->getMessage());
+      }
+  }
+
 
     $data["list"] = $class->getListSum($date_from, $date_to);
     $line = $dies->getLineByType();

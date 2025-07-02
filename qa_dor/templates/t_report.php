@@ -123,23 +123,39 @@ and open the template in the editor.
             </div>
             <div class="row my-2">
               <div class="col-4"><label class="col-form-label">Shift</label></div>
-              <div class="col"><select name="shift" id="shift"
-                  class="form-control select2" style="width: 300px">
+              <div class="col"><select name="shift" id="shift" class="form-control select2" style="width: 300px">
                   <option value="" selected>Pilih Shift</option>
                   <?php
                   foreach ($data_shift as $shift) {
                     ?>
-                    <option value="<?php echo $shift["seq"]; ?>" <?= ($shift["seq"] == $_GET["shift"]) ? 'selected' : '' ?>><?php echo $shift["pval1"]; ?></option>
+                    <option value="<?php echo $shift["seq"]; ?>" <?= ($shift["seq"] == $_GET["shift"]) ? 'selected' : '' ?>>
+                      <?php echo $shift["pval1"]; ?>
+                    </option>
                     <?php
                   }
                   ?>
                 </select></div>
             </div>
             <div class="row my-2">
+              <div class="col-4"><label class="col-form-label">Model</label></div>
+              <div class="col">
+                <select name="model" id="model" class="form-control select2" required>
+                  <option value="">Select Model</option>
+                  <?php
+                  foreach ($data["model"] as $temp) {
+                    ?>
+                    <option value="<?= $temp["mtart"] ?>"><?= $temp["mtart"] ?>
+                    </option>
+                    <?php
+                  }
+                  ?>
+                </select>
+              </div>
+            </div>
+            <div class="row my-2">
               <div class="col-4"><label class="col-form-label">Part Name</label></div>
               <div class="col">
-                <select name="partname" id="partname"
-                  class="form-control select2" style="width: 300px">
+                <select name="partname" id="partname" class="form-control select2" style="width: 300px">
                   <option value="" selected>Pilih Part Name</option>
                   <?php
                   foreach ($data_part as $row) {
@@ -148,18 +164,19 @@ and open the template in the editor.
                     <?php
                   }
                   ?>
-                </select></div>
+                </select>
+              </div>
             </div>
             <div class="row my-2">
               <div class="col-4"><label class="col-form-label">Part Name</label></div>
               <div class="col">
-                <select name="status" id="status"
-                  class="form-control select2" style="width: 300px">
+                <select name="status" id="status" class="form-control select2" style="width: 300px">
                   <option value="" selected>All</option>
                   <option value="C">Completed</option>
                   <option value="N">On Progress</option>
-                  
-                </select></div>
+
+                </select>
+              </div>
             </div>
           </div>
           <div class="modal-footer">
@@ -214,6 +231,19 @@ and open the template in the editor.
           $(this).css('color', 'red');
         }
       });
+
+      $("#model").on("change", function () {
+        let html = "<option value=''>Select Part Name</option>";
+        $.getJSON("?action=api_partno_model", { "model": $("#model").val() }, function (result) {
+          console.log(result);
+          result.map(function (field) {
+            html += "<option value='" + field.partno + "'>" + field.name1 + "</option>";
+            // $(".lgort").append("<option value='" + field.lgort + "'>" + field.lgort + " - " + field.name1 + "</option>");
+          });
+          console.log(html);
+          $("#partname").html(html);
+        });
+      })
     });
   </script>
 </body>

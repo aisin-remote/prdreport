@@ -138,13 +138,15 @@ and open the template in the editor.
 
         $("#model").on("change", function () {
             let html = "<option value=''>Select Part Name</option>";
-            $.getJSON("?action=api_partno_model", { model: $("#model").val() }, function (result) {
-                $.each(result, function (i, field) {
-                    html += "<option value='<?= $temp["partno"] ?>'><?= $temp["name1"] ?></option>";
+            $.getJSON("?action=api_partno_model", { "model": $("#model").val() }, function (result) {
+                console.log(result);
+                result.map(function (field) {
+                    html += "<option value='" + field.partno + "'>" + field.name1 + "</option>";
                     // $(".lgort").append("<option value='" + field.lgort + "'>" + field.lgort + " - " + field.name1 + "</option>");
                 });
+                console.log(html);
+                $("#partno").html(html);
             });
-            $("#partno").html(html);
         })
     </script>
 </body>

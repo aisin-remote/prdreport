@@ -163,6 +163,31 @@ class Reporting
         $conn = null;
         return $return;
     }
+    public function getListSum2($date_from = "*")
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "select a.matnr,a.line_id,to_char(a.prd_dt,'MM-YYYY') as dats,c.name1 as linename,b.backno,b.name1,sum(a.menge) as menge
+--,sum(d.menge) as mengeng
+        from body.t_prd_ib_sum a
+        left join body.m_mara b on b.matnr = a.matnr
+        left join body.m_prd_line c on c.line_id = a.line_id
+        --left join body.t_prd_ng d on d.line_id = a.line_id and to_char(d.prd_dt, 'MM-YYYY') = to_char(a.prd_dt,'MM-YYYY') and d.matnr = a.matnr
+        where 1=1 ";
+        if ($date_from !== "*") {
+            $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMM') = '$date_from' ";
+        }
+        $sql .= " group by a.matnr,to_char(a.prd_dt,'MM-YYYY'), c.name1, a.line_id,b.backno,b.name1 ";
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $return[] = $row;
+            }
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
 
     public function getListMatnrPrd($date_from, $date_to, $line_id)
     {
@@ -173,35 +198,188 @@ class Reporting
             b.backno, 
             b.cctime,
             c.line_id, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '06:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '07:00' THEN a.menge ELSE 0 END) AS qty_06_07, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '07:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '08:00' THEN a.menge ELSE 0 END) AS qty_07_08, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '08:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '09:00' THEN a.menge ELSE 0 END) AS qty_08_09, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '09:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '10:00' THEN a.menge ELSE 0 END) AS qty_09_10, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '10:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '11:00' THEN a.menge ELSE 0 END) AS qty_10_11, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '11:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '12:00' THEN a.menge ELSE 0 END) AS qty_11_12, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '12:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '13:00' THEN a.menge ELSE 0 END) AS qty_12_13, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '13:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '14:00' THEN a.menge ELSE 0 END) AS qty_13_14, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '14:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '15:00' THEN a.menge ELSE 0 END) AS qty_14_15, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '15:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '16:00' THEN a.menge ELSE 0 END) AS qty_15_16, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '16:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '17:00' THEN a.menge ELSE 0 END) AS qty_16_17, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '17:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '18:00' THEN a.menge ELSE 0 END) AS qty_17_18, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '18:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '19:00' THEN a.menge ELSE 0 END) AS qty_18_19, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '19:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '20:00' THEN a.menge ELSE 0 END) AS qty_19_20, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '20:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '21:00' THEN a.menge ELSE 0 END) AS qty_20_21, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '21:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '22:00' THEN a.menge ELSE 0 END) AS qty_21_22, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '22:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '23:00' THEN a.menge ELSE 0 END) AS qty_22_23, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '23:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '00:00' THEN a.menge ELSE 0 END) AS qty_23_00, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '00:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '01:00' THEN a.menge ELSE 0 END) AS qty_00_01, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '01:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '02:00' THEN a.menge ELSE 0 END) AS qty_01_02,
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '02:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '03:00' THEN a.menge ELSE 0 END) AS qty_02_03, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '03:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '04:00' THEN a.menge ELSE 0 END) AS qty_03_04,
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '04:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '05:00' THEN a.menge ELSE 0 END) AS qty_04_05, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '05:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '06:00' THEN a.menge ELSE 0 END) AS qty_05_06, 
 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '06:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '07:00' THEN a.menge ELSE 0 END) AS qty_06_07, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '07:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '08:00' THEN a.menge ELSE 0 END) AS qty_07_08, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '08:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '09:00' THEN a.menge ELSE 0 END) AS qty_08_09, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '09:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '10:00' THEN a.menge ELSE 0 END) AS qty_09_10, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '10:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '11:00' THEN a.menge ELSE 0 END) AS qty_10_11, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '11:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '12:00' THEN a.menge ELSE 0 END) AS qty_11_12, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '12:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '13:00' THEN a.menge ELSE 0 END) AS qty_12_13, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '13:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '14:00' THEN a.menge ELSE 0 END) AS qty_13_14, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '14:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '15:00' THEN a.menge ELSE 0 END) AS qty_14_15, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '15:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '16:00' THEN a.menge ELSE 0 END) AS qty_15_16, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '16:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '17:00' THEN a.menge ELSE 0 END) AS qty_16_17, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '17:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '18:00' THEN a.menge ELSE 0 END) AS qty_17_18, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '18:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '19:00' THEN a.menge ELSE 0 END) AS qty_18_19, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '19:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '20:00' THEN a.menge ELSE 0 END) AS qty_19_20, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '20:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '21:00' THEN a.menge ELSE 0 END) AS qty_20_21, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '21:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '22:00' THEN a.menge ELSE 0 END) AS qty_21_22, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '22:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '23:00' THEN a.menge ELSE 0 END) AS qty_22_23, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '23:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '00:00' THEN a.menge ELSE 0 END) AS qty_23_00, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '00:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '01:00' THEN a.menge ELSE 0 END) AS qty_00_01, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '01:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '02:00' THEN a.menge ELSE 0 END) AS qty_01_02,
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '02:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '03:00' THEN a.menge ELSE 0 END) AS qty_02_03, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '03:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '04:00' THEN a.menge ELSE 0 END) AS qty_03_04,
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '04:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '05:00' THEN a.menge ELSE 0 END) AS qty_04_05, 
-            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '05:00' AND TO_CHAR(a.end_dt, 'HH24:MI') <= '06:00' THEN a.menge ELSE 0 END) AS qty_05_06 
+
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '06:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '07:00' ) AS intv_06_07,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '07:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '08:00' ) AS intv_07_08,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '08:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '09:00' ) AS intv_08_09,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '09:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '10:00' ) AS intv_09_10,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '10:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '11:00' ) AS intv_10_11,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '11:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '12:00' ) AS intv_11_12,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '12:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '13:00' ) AS intv_12_13,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '13:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '14:00' ) AS intv_13_14,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '14:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '15:00' ) AS intv_14_15,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '15:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '16:00' ) AS intv_15_16,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '16:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '17:00' ) AS intv_16_17,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '17:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '18:00' ) AS intv_17_18,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '18:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '19:00' ) AS intv_18_19,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '19:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '20:00' ) AS intv_19_20,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '20:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '21:00' ) AS intv_20_21,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '21:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '22:00' ) AS intv_21_22,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '22:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '23:00' ) AS intv_22_23,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '23:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '00:00' ) AS intv_23_00,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '00:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '01:00' ) AS intv_00_01,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '01:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '02:00' ) AS intv_01_02,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '02:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '03:00' ) AS intv_02_03,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '03:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '04:00' ) AS intv_03_04,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '04:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '05:00' ) AS intv_04_05,
+            ( SELECT COALESCE(SUM(EXTRACT(EPOCH FROM (c.end_dt - c.str_dt)) / 60), 0) FROM body.t_prd_ib_sum c WHERE c.line_id = a.line_id AND c.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '05:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '06:00' ) AS intv_05_06,
+
+
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '06:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '07:00' ) AS ng_06_07,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '07:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '08:00' ) AS ng_07_08,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '08:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '09:00' ) AS ng_08_09,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '09:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '10:00' ) AS ng_09_10,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '10:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '11:00' ) AS ng_10_11,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '11:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '12:00' ) AS ng_11_12,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '12:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '13:00' ) AS ng_12_13,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '13:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '14:00' ) AS ng_13_14,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '14:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '15:00' ) AS ng_14_15,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '15:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '16:00' ) AS ng_15_16,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '16:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '17:00' ) AS ng_16_17,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '17:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '18:00' ) AS ng_17_18,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '18:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '19:00' ) AS ng_18_19,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '19:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '20:00' ) AS ng_19_20,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '20:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '21:00' ) AS ng_20_21,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '21:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '22:00' ) AS ng_21_22,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '22:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '23:00' ) AS ng_22_23,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '23:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '00:00' ) AS ng_23_00,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '00:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '01:00' ) AS ng_00_01,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '01:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '02:00' ) AS ng_01_02,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '02:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '03:00' ) AS ng_02_03,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '03:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '04:00' ) AS ng_03_04,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '04:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '05:00' ) AS ng_04_05,
+            ( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(a.str_dt, 'HH24:MI') >= '05:00'AND TO_CHAR(a.str_dt, 'HH24:MI') < '06:00' ) AS ng_05_06
+
 
             FROM body.t_prd_ib a
             LEFT JOIN body.m_mara b ON b.matnr = a.matnr
             LEFT JOIN body.m_line_mara c ON c.matnr = a.matnr
+            LEFT JOIN body.t_prd_ib_sum d ON d.matnr =  a.matnr AND d.line_id = a.line_id
+            WHERE 1=1 
+            ";
+        if ($line_id !== "") {
+            $sql .= " AND c.line_id = '$line_id'";
+        }
+        if ($date_from !== "" && $date_to !== "") {
+            $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') BETWEEN '$date_from' AND '$date_to'";
+        }
+        $sql .= " GROUP BY a.str_dt,
+        a.end_dt,
+        a.line_id,
+        a.matnr, 
+        b.backno, 
+        c.line_id, 
+        b.cctime";
+        // print_r($sql);
+        // die();
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $return[] = $row;
+            }
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
+
+    public function getListMatnrPrd2($date_from, $day, $line_id, $matnr)
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "SELECT 
+a.line_id,
+            TO_CHAR(a.prd_dt, 'YYYYMMDD'), 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '06:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '07:00' THEN a.menge ELSE 0 END) AS qty_06_07, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '07:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '08:00' THEN a.menge ELSE 0 END) AS qty_07_08, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '08:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '09:00' THEN a.menge ELSE 0 END) AS qty_08_09, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '09:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '10:00' THEN a.menge ELSE 0 END) AS qty_09_10, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '10:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '11:00' THEN a.menge ELSE 0 END) AS qty_10_11, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '11:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '12:00' THEN a.menge ELSE 0 END) AS qty_11_12, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '12:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '13:00' THEN a.menge ELSE 0 END) AS qty_12_13, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '13:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '14:00' THEN a.menge ELSE 0 END) AS qty_13_14, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '14:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '15:00' THEN a.menge ELSE 0 END) AS qty_14_15, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '15:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '16:00' THEN a.menge ELSE 0 END) AS qty_15_16, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '16:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '17:00' THEN a.menge ELSE 0 END) AS qty_16_17, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '17:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '18:00' THEN a.menge ELSE 0 END) AS qty_17_18, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '18:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '19:00' THEN a.menge ELSE 0 END) AS qty_18_19, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '19:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '20:00' THEN a.menge ELSE 0 END) AS qty_19_20, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '20:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '21:00' THEN a.menge ELSE 0 END) AS qty_20_21, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '21:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '22:00' THEN a.menge ELSE 0 END) AS qty_21_22, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '22:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '23:00' THEN a.menge ELSE 0 END) AS qty_22_23, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '23:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '00:00' THEN a.menge ELSE 0 END) AS qty_23_00, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '00:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '01:00' THEN a.menge ELSE 0 END) AS qty_00_01, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '01:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '02:00' THEN a.menge ELSE 0 END) AS qty_01_02,
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '02:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '03:00' THEN a.menge ELSE 0 END) AS qty_02_03, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '03:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '04:00' THEN a.menge ELSE 0 END) AS qty_03_04,
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '04:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '05:00' THEN a.menge ELSE 0 END) AS qty_04_05, 
+            SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '05:00' AND TO_CHAR(a.str_dt, 'HH24:MI') < '06:00' THEN a.menge ELSE 0 END) AS qty_05_06
+            FROM body.t_prd_ib_sum a
+            WHERE 1=1 
+            ";
+        if ($line_id !== "") {
+            $sql .= " AND a.line_id = '$line_id'";
+        }
+        if ($matnr !== "") {
+            $sql .= " AND a.matnr = '$matnr'";
+        }
+        if ($date_from !== "" && $day !== "") {
+            $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') = '" . $date_from . "" . $day . "'";
+        }
+        $sql .= " GROUP BY a.line_id,TO_CHAR(a.prd_dt, 'YYYYMMDD')";
+        // print_r($sql);
+        // die();
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $return[] = $row;
+            }
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
+
+    public function getListMatnrPrdTotal($date_from, $date_to, $line_id)
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "SELECT 
+            a.matnr, 
+            b.backno, 
+            b.cctime,
+            c.line_id, 
+            COALESCE(SUM(a.menge),0) AS qty, 
+            COALESCE(SUM(EXTRACT(EPOCH FROM (d.end_dt - d.str_dt)) / 60),0) AS intv
+            FROM body.t_prd_ib a
+            LEFT JOIN body.m_mara b ON b.matnr = a.matnr
+            LEFT JOIN body.m_line_mara c ON c.matnr = a.matnr
+            LEFT JOIN body.t_prd_ib_sum d ON d.matnr =  a.matnr AND d.line_id = a.line_id
             WHERE 1=1 
             ";
         if ($line_id !== "") {

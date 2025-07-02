@@ -240,14 +240,19 @@ if ($action == "api_insert_field_excel") {
     echo json_encode($return);
 }
 if ($action == "api_partno_model") {
-    $model = $_POST["model"];
+    $model = $_REQUEST["model"];
 
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "select * from qas.m_tmpl_h where mtart = '$model'";
+    $sql = "select partno,name1 from qas.m_tmpl_h where mtart = '$model'";
     $stmt = $conn->prepare($sql);
-    while ($row = $stmt->fetch()) {
-        $return[] = $row;
+    if ($stmt->execute()) {
+        while ($row = $stmt->fetch()) {
+            $return[] = $row;
+        }
+    } else {
+        $return["status"] = false;
+        $return["message"] = "Error: " . $sql . "<br>" . $conn->errorInfo();
     }
     $conn = null;
     $sql = null;

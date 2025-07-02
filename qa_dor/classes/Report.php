@@ -5,7 +5,7 @@ class Report
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "select a.*, TO_CHAR(a.prd_dt, 'DD-MM-YYYY') as date, TO_CHAR(a.prd_dt, 'HH24:MI:SS') as time, b.partno, b.name1 as partname, c.name1 as inspector, c.empid, d.pval1 from qas.t_tmpl_h a
+        $sql = "select a.*,b.mtart as model, TO_CHAR(a.prd_dt, 'DD-MM-YYYY') as date, TO_CHAR(a.prd_dt, 'HH24:MI:SS') as time, b.partno, b.name1 as partname, c.name1 as inspector, c.empid, d.pval1 from qas.t_tmpl_h a
         left join qas.m_tmpl_h b on b.partno = a.partno
         left join m_prd_operator c on c.empid = a.inspector
         left join m_param d on d.seq = a.shift and d.pid = 'SHIFT'

@@ -100,11 +100,30 @@ and open the template in the editor.
                                                 </select>
                                             </div>
                                         </div>
+                                        
+                                        <div class="form-group row">
+                                            <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Model</label>
+                                            <div class="col-lg-3 col-md-5 col-sm-12">
+                                                <!-- <input type="text" name="partno" class="form-control" maxlength="100"
+                                                    value="<?php echo $data["data"]["partno"]; ?>" required> -->
+                                                <select name="model" id="model" class="form-control select2">
+                                                    <option value="">Select Model</option>
+                                                    <?php
+                                                    foreach ($data_model as $temp) {
+                                                        ?>
+                                                        <option value="<?= $temp["mtart"] ?>"><?= $temp["mtart"] ?>
+                                                        </option>
+                                                        <?php
+                                                    }
+                                                    ?>
+                                                </select>
+                                            </div>
+                                        </div>
 
                                         <div class="form-group row">
                                             <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Part Name</label>
                                             <div class="col-lg-4 col-md-5 col-sm-12">
-                                                <select name="partid" class="form-control select2">
+                                                <select name="partid" id="partno" class="form-control select2">
                                                     <?php
                                                     foreach ($list_tmpl as $row) {
                                                         ?>
@@ -161,6 +180,19 @@ and open the template in the editor.
             $("#btn_save").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
             $("button").attr("disabled", "disabled");
         });
+
+        $("#model").on("change", function () {
+            let html = "<option value=''>Select Part Name</option>";
+            $.getJSON("?action=api_partno_model", { "model": $("#model").val() }, function (result) {
+                console.log(result);
+                result.map(function (field) {
+                    html += "<option value='" + field.partno + "'>" + field.name1 + "</option>";
+                    // $(".lgort").append("<option value='" + field.lgort + "'>" + field.lgort + " - " + field.name1 + "</option>");
+                });
+                console.log(html);
+                $("#partno").html(html);
+            });
+        })
     </script>
 </body>
 

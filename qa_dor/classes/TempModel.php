@@ -18,7 +18,7 @@ class TempModel
     public function getListModel()
     {
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "select distinct mtart from qas.m_tmpl_h where mtart is not null";
+        $sql = "select distinct mtart from qas.m_tmpl_h";
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch()) {

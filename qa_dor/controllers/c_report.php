@@ -120,6 +120,7 @@ if ($action == "r_inspection") {
                 die();
             }
         }
+        $data["model"] = $tmpl->getListModel();
         require(TEMPLATE_PATH . "/t_report.php");
     }
 }

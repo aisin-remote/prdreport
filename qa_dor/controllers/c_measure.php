@@ -8,6 +8,7 @@ if ($action == "measure") {
     $measure = new Measure();
     $report = new Report();
     $user = new User();
+    $templ = new TempModel();
 
     if (isset($_GET["id"])) {
         $id = $_GET["id"];
@@ -85,6 +86,7 @@ if ($action == "measure") {
                 $list_tmpl = $tmp->getList();
                 $operator_list = $operator->getList();
                 $shift_list = $param->getListShift();
+                $data_model = $templ->getListModel();
                 require(TEMPLATE_PATH . "/t_measure.php");
             }
         } else {

@@ -81,6 +81,7 @@ and open the template in the editor.
                                                     <th class="">Doc. No.</th>
                                                     <th class="">Inspection Date</th>
                                                     <th class="">Shift</th>
+                                                    <th class="">Model</th>
                                                     <th class="">Part No.</th>
                                                     <th class="">Part Name</th>
                                                     <th class="text-center">Inspector</th>
@@ -101,6 +102,7 @@ and open the template in the editor.
                                                             . "<td class='align-middle '>" . $list["doc_no"] . "</td>"
                                                             . "<td class='align-middle '>" . $list["date"] . "</td>"
                                                             . "<td class='align-middle '>" . $list["pval1"] . "</td>"
+                                                            . "<td class='align-middle '>" . $list["model"] . "</td>"
                                                             . "<td class='align-middle '>" . $list["partno"] . "</td>"
                                                             . "<td class='align-middle '>" . $list["partname"] . "</td>"
                                                             . "<td class='align-middle text-center'>" . $list["inspector"] . "</td>"
