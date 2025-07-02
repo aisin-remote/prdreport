@@ -460,6 +460,36 @@ if ($action == "daily_production") {
           "TOTAL"
         ];
 
+        $highestRow = $sheet->getHighestDataRow();
+        $highestColumn = $sheet->getHighestDataColumn();
+
+        // Debug: lihat hasilnya
+        
+        // $sheet->getStyle("A1:{$highestColumn}{$highestRow}")->applyFromArray([
+        //     'borders' => [
+        //         'allBorders' => [
+        //             'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+        //         ],
+        //     ],
+        //     'alignment' => [
+        //         'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+        //         'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+        //         'wrapText' => true,
+        //     ],
+        // ]);
+        
+        $styleArray = [
+          'alignment' => [
+            'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+            'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+          ],
+          'borders' => [
+            'allBorders' => [
+              'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+            ],
+          ],
+        ];
+
         $sheet->mergeCells('A1:B1');
         $sheet->mergeCells('A2:C3');
         $sheet->mergeCells('A4:A5');
@@ -491,124 +521,276 @@ if ($action == "daily_production") {
         // Daftar jam dalam urutan yang konsisten
         // $col = 6; // Kolom awal setelah header shift
 
+        $total_OK1 = 0;
+        $total_OK2 = 0;
+        $total_OK3 = 0;
+        $total_OK4 = 0;
+        $total_OK5 = 0;
+        $total_OK6 = 0;
+        $total_OK7 = 0;
+        $total_OK8 = 0;
+        $total_OK9 = 0;
+        $total_OK10 = 0;
+        $total_OK11 = 0;
+        $total_OK12 = 0;
+
+        $total_NG1 = 0;
+        $total_NG2 = 0;
+        $total_NG3 = 0;
+        $total_NG4 = 0;
+        $total_NG5 = 0;
+        $total_NG6 = 0;
+        $total_NG7 = 0;
+        $total_NG8 = 0;
+        $total_NG9 = 0;
+        $total_NG10 = 0;
+        $total_NG11 = 0;
+        $total_NG12 = 0;
+
+
         foreach ($listMara1 as $row) {
-            // Merge dan isi header backno + cctime
-            $sheet->mergeCellsByColumnAndRow($col, 2, $col, 3);
-            $sheet->mergeCellsByColumnAndRow($col, 4, $col, 5);
-            $sheet->setCellValueByColumnAndRow($col, 2, $row['backno']);
-            $sheet->setCellValueByColumnAndRow($col, 4, $row['cctime']);
+          // Merge dan isi header backno + cctime
+          $sheet->mergeCellsByColumnAndRow($col, 2, $col, 3);
+          $sheet->mergeCellsByColumnAndRow($col, 4, $col, 5);
+          $sheet->setCellValueByColumnAndRow($col, 2, $row['backno']);
+          $sheet->setCellValueByColumnAndRow($col, 4, $row['cctime']);
 
-            $qty1 = (
-                ($row['qty_06_07'] ?? 0) + ($row['qty_14_15'] ?? 0) + ($row['qty_18_19'] ?? 0)
-            );
-            $qty2 = (
-                ($row['qty_07_08'] ?? 0) + ($row['qty_15_16'] ?? 0) + ($row['qty_19_20'] ?? 0)
-            );
-            $qty3 = (
-                ($row['qty_08_09'] ?? 0) + ($row['qty_16_17'] ?? 0) + ($row['qty_20_21'] ?? 0)
-            );
-            $qty4 = (
-                ($row['qty_09_10'] ?? 0) + ($row['qty_17_18'] ?? 0) + ($row['qty_21_22'] ?? 0)
-            );
-            $qty5 = (
-                ($row['qty_10_11'] ?? 0) + ($row['qty_18_19'] ?? 0) + ($row['qty_22_23'] ?? 0)
-            );
-            $qty6 = (
-                ($row['qty_11_12'] ?? 0) + ($row['qty_19_20'] ?? 0) + ($row['qty_23_00'] ?? 0)
-            );
-            $qty7 = (
-                ($row['qty_12_13'] ?? 0) + ($row['qty_20_21'] ?? 0) + ($row['qty_00_01'] ?? 0)
-            );
-            $qty8 = (
-                ($row['qty_13_14'] ?? 0) + ($row['qty_21_22'] ?? 0) + ($row['qty_01_02'] ?? 0)
-            );
-            $qty9 = (
-                ($row['qty_14_15'] ?? 0) + ($row['qty_22_23'] ?? 0) + ($row['qty_02_03'] ?? 0)
-            );
-            $qty10 = (
-                ($row['qty_15_16'] ?? 0) + ($row['qty_23_00'] ?? 0) + ($row['qty_03_04'] ?? 0)
-            );
-            $qty11 = (
-                ($row['qty_16_17'] ?? 0) + ($row['qty_00_01'] ?? 0) + ($row['qty_04_05'] ?? 0)
-            );
-            $qty12 = (
-                ($row['qty_17_18'] ?? 0) + ($row['qty_01_02'] ?? 0) + ($row['qty_05_06'] ?? 0)
-            );
+          $qty1 = (
+              ($row['qty_06_07'] ?? 0) + ($row['qty_14_15'] ?? 0) + ($row['qty_18_19'] ?? 0)
+          );
+          $qty2 = (
+              ($row['qty_07_08'] ?? 0) + ($row['qty_15_16'] ?? 0) + ($row['qty_19_20'] ?? 0)
+          );
+          $qty3 = (
+              ($row['qty_08_09'] ?? 0) + ($row['qty_16_17'] ?? 0) + ($row['qty_20_21'] ?? 0)
+          );
+          $qty4 = (
+              ($row['qty_09_10'] ?? 0) + ($row['qty_17_18'] ?? 0) + ($row['qty_21_22'] ?? 0)
+          );
+          $qty5 = (
+              ($row['qty_10_11'] ?? 0) + ($row['qty_18_19'] ?? 0) + ($row['qty_22_23'] ?? 0)
+          );
+          $qty6 = (
+              ($row['qty_11_12'] ?? 0) + ($row['qty_19_20'] ?? 0) + ($row['qty_23_00'] ?? 0)
+          );
+          $qty7 = (
+              ($row['qty_12_13'] ?? 0) + ($row['qty_20_21'] ?? 0) + ($row['qty_00_01'] ?? 0)
+          );
+          $qty8 = (
+              ($row['qty_13_14'] ?? 0) + ($row['qty_21_22'] ?? 0) + ($row['qty_01_02'] ?? 0)
+          );
+          $qty9 = (
+              ($row['qty_14_15'] ?? 0) + ($row['qty_22_23'] ?? 0) + ($row['qty_02_03'] ?? 0)
+          );
+          $qty10 = (
+              ($row['qty_15_16'] ?? 0) + ($row['qty_23_00'] ?? 0) + ($row['qty_03_04'] ?? 0)
+          );
+          $qty11 = (
+              ($row['qty_16_17'] ?? 0) + ($row['qty_00_01'] ?? 0) + ($row['qty_04_05'] ?? 0)
+          );
+          $qty12 = (
+              ($row['qty_17_18'] ?? 0) + ($row['qty_01_02'] ?? 0) + ($row['qty_05_06'] ?? 0)
+          );
 
-            $intv1 = (
-                ($row['intv_06_07'] ?? 0) + ($row['intv_14_15'] ?? 0) + ($row['intv_18_19'] ?? 0)
-            );
-            $intv2 = (
-                ($row['intv_07_08'] ?? 0) + ($row['intv_15_16'] ?? 0) + ($row['intv_19_20'] ?? 0)
-            );
-            $intv3 = (
-                ($row['intv_08_09'] ?? 0) + ($row['intv_16_17'] ?? 0) + ($row['intv_20_21'] ?? 0)
-            );
-            $intv4 = (
-                ($row['intv_09_10'] ?? 0) + ($row['intv_17_18'] ?? 0) + ($row['intv_21_22'] ?? 0)
-            );
-            $intv5 = (
-                ($row['intv_10_11'] ?? 0) + ($row['intv_18_19'] ?? 0) + ($row['intv_22_23'] ?? 0)
-            );
-            $intv6 = (
-                ($row['intv_11_12'] ?? 0) + ($row['intv_19_20'] ?? 0) + ($row['intv_23_00'] ?? 0)
-            );
-            $intv7 = (
-                ($row['intv_12_13'] ?? 0) + ($row['intv_20_21'] ?? 0) + ($row['intv_00_01'] ?? 0)
-            );
-            $intv8 = (
-                ($row['intv_13_14'] ?? 0) + ($row['intv_21_22'] ?? 0) + ($row['intv_01_02'] ?? 0)
-            );
-            $intv9 = (
-                ($row['intv_14_15'] ?? 0) + ($row['intv_22_23'] ?? 0) + ($row['intv_02_03'] ?? 0)
-            );
-            $intv10 = (
-                ($row['intv_15_16'] ?? 0) + ($row['intv_23_00'] ?? 0) + ($row['intv_03_04'] ?? 0)
-            );
-            $intv11 = (
-                ($row['intv_16_17'] ?? 0) + ($row['intv_00_01'] ?? 0) + ($row['intv_04_05'] ?? 0)
-            );
-            $intv12 = (
-                ($row['intv_17_18'] ?? 0) + ($row['intv_01_02'] ?? 0) + ($row['intv_05_06'] ?? 0)
-            );
+          $intv1 = (
+              ($row['intv_06_07'] ?? 0) + ($row['intv_14_15'] ?? 0) + ($row['intv_18_19'] ?? 0)
+          );
+          $intv2 = (
+              ($row['intv_07_08'] ?? 0) + ($row['intv_15_16'] ?? 0) + ($row['intv_19_20'] ?? 0)
+          );
+          $intv3 = (
+              ($row['intv_08_09'] ?? 0) + ($row['intv_16_17'] ?? 0) + ($row['intv_20_21'] ?? 0)
+          );
+          $intv4 = (
+              ($row['intv_09_10'] ?? 0) + ($row['intv_17_18'] ?? 0) + ($row['intv_21_22'] ?? 0)
+          );
+          $intv5 = (
+              ($row['intv_10_11'] ?? 0) + ($row['intv_18_19'] ?? 0) + ($row['intv_22_23'] ?? 0)
+          );
+          $intv6 = (
+              ($row['intv_11_12'] ?? 0) + ($row['intv_19_20'] ?? 0) + ($row['intv_23_00'] ?? 0)
+          );
+          $intv7 = (
+              ($row['intv_12_13'] ?? 0) + ($row['intv_20_21'] ?? 0) + ($row['intv_00_01'] ?? 0)
+          );
+          $intv8 = (
+              ($row['intv_13_14'] ?? 0) + ($row['intv_21_22'] ?? 0) + ($row['intv_01_02'] ?? 0)
+          );
+          $intv9 = (
+              ($row['intv_14_15'] ?? 0) + ($row['intv_22_23'] ?? 0) + ($row['intv_02_03'] ?? 0)
+          );
+          $intv10 = (
+              ($row['intv_15_16'] ?? 0) + ($row['intv_23_00'] ?? 0) + ($row['intv_03_04'] ?? 0)
+          );
+          $intv11 = (
+              ($row['intv_16_17'] ?? 0) + ($row['intv_00_01'] ?? 0) + ($row['intv_04_05'] ?? 0)
+          );
+          $intv12 = (
+              ($row['intv_17_18'] ?? 0) + ($row['intv_01_02'] ?? 0) + ($row['intv_05_06'] ?? 0)
+          );
 
-            // Tulis total per shift di baris 6 (Shift 1), 7 (Shift 2), 8 (Shift 3)
-            $sheet->setCellValueByColumnAndRow($col, 6, $qty1); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 7, floor($intv1)); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 8, $qty2); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 9, floor($intv2)); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 10, $qty3); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 11, floor($intv3)); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 12, $qty4); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 13, floor($intv4)); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 14, $qty5); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 15, floor($intv5)); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 16, $qty6); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 17, floor($intv6)); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 18, $qty7); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 19, floor($intv7)); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 20, $qty8); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 21, floor($intv8)); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 22, $qty9); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 23, floor($intv9)); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 24, $qty10); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 25, floor($intv10)); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 26, $qty11); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 27, floor($intv11)); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 28, $qty12); // Total per shift per matnr
-            $sheet->setCellValueByColumnAndRow($col, 29, floor($intv12)); // Total per shift per matnr
+          $ng1 = (
+              ($row['ng_06_07'] ?? 0) + ($row['ng_14_15'] ?? 0) + ($row['ng_18_19'] ?? 0)
+          );
+          $ng2 = (
+              ($row['ng_07_08'] ?? 0) + ($row['ng_15_16'] ?? 0) + ($row['ng_19_20'] ?? 0)
+          );
+          $ng3 = (
+              ($row['ng_08_09'] ?? 0) + ($row['ng_16_17'] ?? 0) + ($row['ng_20_21'] ?? 0)
+          );
+          $ng4 = (
+              ($row['ng_09_10'] ?? 0) + ($row['ng_17_18'] ?? 0) + ($row['ng_21_22'] ?? 0)
+          );
+          $ng5 = (
+              ($row['ng_10_11'] ?? 0) + ($row['ng_18_19'] ?? 0) + ($row['ng_22_23'] ?? 0)
+          );
+          $ng6 = (
+              ($row['ng_11_12'] ?? 0) + ($row['ng_19_20'] ?? 0) + ($row['ng_23_00'] ?? 0)
+          );
+          $ng7 = (
+              ($row['ng_12_13'] ?? 0) + ($row['ng_20_21'] ?? 0) + ($row['ng_00_01'] ?? 0)
+          );
+          $ng8 = (
+              ($row['ng_13_14'] ?? 0) + ($row['ng_21_22'] ?? 0) + ($row['ng_01_02'] ?? 0)
+          );
+          $ng9 = (
+              ($row['ng_14_15'] ?? 0) + ($row['ng_22_23'] ?? 0) + ($row['ng_02_03'] ?? 0)
+          );
+          $ng10 = (
+              ($row['ng_15_16'] ?? 0) + ($row['ng_23_00'] ?? 0) + ($row['ng_03_04'] ?? 0)
+          );
+          $ng11 = (
+              ($row['ng_16_17'] ?? 0) + ($row['ng_00_01'] ?? 0) + ($row['ng_04_05'] ?? 0)
+          );
+          $ng12 = (
+              ($row['ng_17_18'] ?? 0) + ($row['ng_01_02'] ?? 0) + ($row['ng_05_06'] ?? 0)
+          );
+
+          $ok1 = (
+              ($row['qty_06_07'] ?? 0) + ($row['qty_14_15'] ?? 0) + ($row['qty_18_19'] ?? 0)
+          );
+          $ok2 = (
+              ($row['qty_07_08'] ?? 0) + ($row['qty_15_16'] ?? 0) + ($row['qty_19_20'] ?? 0)
+          );
+          $ok3 = (
+              ($row['qty_08_09'] ?? 0) + ($row['qty_16_17'] ?? 0) + ($row['qty_20_21'] ?? 0)
+          );
+          $ok4 = (
+              ($row['qty_09_10'] ?? 0) + ($row['qty_17_18'] ?? 0) + ($row['qty_21_22'] ?? 0)
+          );
+          $ok5 = (
+              ($row['qty_10_11'] ?? 0) + ($row['qty_18_19'] ?? 0) + ($row['qty_22_23'] ?? 0)
+          );
+          $ok6 = (
+              ($row['qty_11_12'] ?? 0) + ($row['qty_19_20'] ?? 0) + ($row['qty_23_00'] ?? 0)
+          );
+          $ok7 = (
+              ($row['qty_12_13'] ?? 0) + ($row['qty_20_21'] ?? 0) + ($row['qty_00_01'] ?? 0)
+          );
+          $ok8 = (
+              ($row['qty_13_14'] ?? 0) + ($row['qty_21_22'] ?? 0) + ($row['qty_01_02'] ?? 0)
+          );
+          $ok9 = (
+              ($row['qty_14_15'] ?? 0) + ($row['qty_22_23'] ?? 0) + ($row['qty_02_03'] ?? 0)
+          );
+          $ok10 = (
+              ($row['qty_15_16'] ?? 0) + ($row['qty_23_00'] ?? 0) + ($row['qty_03_04'] ?? 0)
+          );
+          $ok11 = (
+              ($row['qty_16_17'] ?? 0) + ($row['qty_00_01'] ?? 0) + ($row['qty_04_05'] ?? 0)
+          );
+          $ok12 = (
+              ($row['qty_17_18'] ?? 0) + ($row['qty_01_02'] ?? 0) + ($row['qty_05_06'] ?? 0)
+          );
+
+          // Tulis total per shift di baris 6 (Shift 1), 7 (Shift 2), 8 (Shift 3)
+          $sheet->setCellValueByColumnAndRow($col, 6, $qty1); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 7, floor($intv1)); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 8, $qty2); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 9, floor($intv2)); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 10, $qty3); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 11, floor($intv3)); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 12, $qty4); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 13, floor($intv4)); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 14, $qty5); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 15, floor($intv5)); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 16, $qty6); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 17, floor($intv6)); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 18, $qty7); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 19, floor($intv7)); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 20, $qty8); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 21, floor($intv8)); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 22, $qty9); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 23, floor($intv9)); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 24, $qty10); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 25, floor($intv10)); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 26, $qty11); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 27, floor($intv11)); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 28, $qty12); // Total per shift per matnr
+          $sheet->setCellValueByColumnAndRow($col, 29, floor($intv12)); // Total per shift per matnr
+
+          $total_OK1 =+ $ok1;
+          $total_OK2 =+ $ok2;
+          $total_OK3 =+ $ok3;
+          $total_OK4 =+ $ok4;
+          $total_OK5 =+ $ok5;
+          $total_OK6 =+ $ok6;
+          $total_OK7 =+ $ok7;
+          $total_OK8 =+ $ok8;
+          $total_OK9 =+ $ok9;
+          $total_OK10 =+ $ok10;
+          $total_OK11 =+ $ok11;
+          $total_OK12 =+ $ok12;
+
+          $total_NG1 += $ng1;
+          $total_NG2 += $ng2;
+          $total_NG3 += $ng3;
+          $total_NG4 += $ng4;
+          $total_NG5 += $ng5;
+          $total_NG6 += $ng6;
+          $total_NG7 += $ng7;
+          $total_NG8 += $ng8;
+          $total_NG9 += $ng9;
+          $total_NG10 += $ng10;
+          $total_NG11 += $ng11;
+          $total_NG12 += $ng12;
 
 
-            $col++; // Pindah ke kolom produk berikutnya
+          $col++; // Pindah ke kolom produk berikutnya
         }
-
         $sheet->mergeCellsByColumnAndRow($col,2, $col+1, 3);
         $sheet->mergeCellsByColumnAndRow($col,4, $col, 5);
         $sheet->mergeCellsByColumnAndRow($col+1,4, $col+1, 5);
-
+        
         $sheet->setCellValueByColumnAndRow($col, 2, 'TOTAL');
         $sheet->setCellValueByColumnAndRow($col, 4, 'OK');
         $sheet->setCellValueByColumnAndRow($col+1, 4, 'NG');
+        
+        $sheet->setCellValueByColumnAndRow($col, 6, $total_OK1); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 8, $total_OK2); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 10, $total_OK3); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 12, $total_OK4); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 14, $total_OK5); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 16, $total_OK6); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 18, $total_OK7); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 20, $total_OK8); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 22, $total_OK9); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 24, $total_OK10); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 26, $total_OK11); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 28, $total_OK12); // Total per shift per matnr
+        
+        $sheet->setCellValueByColumnAndRow($col+1, 6, $total_NG1); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col+1, 8, $total_NG2); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col+1, 10, $total_NG3); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col+1, 12, $total_NG4); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col+1, 14, $total_NG5); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col+1, 16, $total_NG6); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col+1, 18, $total_NG7); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col+1, 20, $total_NG8); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col+1, 22, $total_NG9); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col+1, 24, $total_NG10); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col+1, 26, $total_NG11); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col+1, 28, $total_NG12); // Total per shift per matnr
 
         $col = $col+2;
         foreach ($lossArr as $loss) {
@@ -666,6 +848,8 @@ if ($action == "daily_production") {
             $row4++;
           }
         }
+
+        $sheet->getStyle("A2:V50")->applyFromArray($styleArray);
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="daily_production_'.$line_id.'_'.$date.'.xlsx"');
