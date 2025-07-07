@@ -58,8 +58,8 @@ if ($action == "r_inspection") {
             $sheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($fileName);
 
             $sheet->getActiveSheet()->setCellValue('S1', 'Doc No    : ' . $id);
-            $sheet->getActiveSheet()->setCellValue('Q4', 'Inspection Date : ' . date_format(new DateTime($date), 'd-m-Y'));
-            $sheet->getActiveSheet()->setCellValue('Q5', 'Inspector             : ' . $header["inspector"]);
+            $sheet->getActiveSheet()->setCellValue('S4', date_format(new DateTime($date), 'd-m-Y'));
+            $sheet->getActiveSheet()->setCellValue('S5', $header["inspector"]);
 
             foreach ($cell as $row) {
                 $sheet->getActiveSheet()->setCellValue($row["cell_map"], $row["deviasi"]);
