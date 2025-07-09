@@ -276,7 +276,22 @@ if ($action == "api_save_ldlist_s") {
       $param_avc["customer"] = $data_header["lifnr"];
       $param_avc["npk"] = $data_kanban["crt_by"];
       //$param_avc["access_token"] = $cAvic->getAuthToken($data_kanban["crt_by"]);
-      $cAvic->insertAvicenna2($param_avc);
+      $ins_avc = $cAvic->insertAvicenna2($param_avc);
+      $arr_res_avc = json_decode($ins_avc);
+      if (json_last_error() === JSON_ERROR_NONE) {
+        // JSON is valid
+        if ($arr_res_avc["code"] == "0") {
+          $return["status"] = false;
+          $return["message"] = "Kanban Avicenna Seri [" . $arr_res_avc["seri"] . "] Kosong, Periksa Kanban!";
+          echo json_encode($return);
+          die();
+        }
+      } else {
+        $return["status"] = false;
+        $return["message"] = $ins_avc;
+        echo json_encode($return);
+        die();
+      }
 
       //$cAvic->hitApiRts("PULL", $param_avc["back_number"], $loading_list[0]["perpack"], $data_kanban["crt_by"]);
     }

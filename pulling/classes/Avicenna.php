@@ -154,6 +154,7 @@ class Avicenna {
     $method = "";
     $post = false;
     $stmt = $conn->prepare($sql);
+    $result = "";
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $url = $row["pval1"];
@@ -199,9 +200,9 @@ class Avicenna {
       $this->insertApiLog($param_log);
 
       curl_close($curl);
-      $data = json_decode($result, 1);
+      //$data = json_decode($result, 1);
     }
-    return json_encode($data);
+    return $result;
     //return $url;
   }
 
