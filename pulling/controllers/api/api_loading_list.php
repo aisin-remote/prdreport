@@ -277,7 +277,7 @@ if ($action == "api_save_ldlist_s") {
       $param_avc["npk"] = $data_kanban["crt_by"];
       //$param_avc["access_token"] = $cAvic->getAuthToken($data_kanban["crt_by"]);
       $ins_avc = $cAvic->insertAvicenna2($param_avc);
-      $arr_res_avc = json_decode($ins_avc);
+      $arr_res_avc = json_decode($ins_avc, 1);
       if (json_last_error() === JSON_ERROR_NONE) {
         // JSON is valid
         if ($arr_res_avc["code"] == "0") {
