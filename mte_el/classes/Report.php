@@ -146,6 +146,43 @@ class Report {
     $conn = null;
     return $return;
   }
+
+  public function getDailyMonitoring($month1, $scnt1) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "
+      SELECT * FROM emte.v_rep_dmsl
+      WHERE 1=1 
+    ";
+
+    if (!empty($month1)) {
+      $sql .= " AND TO_CHAR(date1, 'MM-YYYY') = '". $month1 ."'";
+    }
+    if ($scnt1 != "") {
+      $sql .= " AND sctn1 = '" . $scnt1 . "'";
+    }
+    $sql .= " ORDER BY date1 ASC";
+
+    // echo $sql;
+    // die();
+
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+
+    // echo "<pre>";
+    // print_r($return);
+    // echo "</pre>";
+    // die();
+    
+
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
 }
 
 ?>
