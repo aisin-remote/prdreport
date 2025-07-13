@@ -1,4 +1,5 @@
 <?php
+
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Color;
 
@@ -8,8 +9,9 @@ if ($action == "rep_daily_monitoring") {
   $class = new Report();
   $cOrder = new OrderRepair();
 
-  $list_sctn1 = $cOrder->getMasterSection();
+  $stdval = $class->getMasterDailyStd();
 
+  $list_sctn1 = $cOrder->getMasterSection();
 
   $month = date("m-Y");
   if (isset($_GET["date_from"])) {
@@ -21,20 +23,18 @@ if ($action == "rep_daily_monitoring") {
     $sctn1 = $_GET["sctn1"];
   }
 
-
+  $list = $class->getDailyMonitoring($month1, $sctn1);
   if (isset($_GET["download_excel"])) {
     $month1 = $_GET["date_from"] ?? date("m-Y");
     $sctn1 = $_GET["sctn1"] ?? "";
-
     $class = new Report();
-    $list = $class->getDailyMonitoring($month1, $sctn1);
 
     [$month, $year] = explode("-", $month1);
-    $daysInMonth = cal_days_in_month(CAL_GREGORIAN, (int)$month, (int)$year);
+    $daysInMonth = cal_days_in_month(CAL_GREGORIAN, (int) $month, (int) $year);
 
     $dateHeaders = [];
     for ($i = 1; $i <= $daysInMonth; $i++) {
-        $dateHeaders[] = sprintf("%04d-%02d-%02d", $year, $month, $i);
+      $dateHeaders[] = sprintf("%04d-%02d-%02d", $year, $month, $i);
     }
 
     $kinds = [
@@ -53,25 +53,60 @@ if ($action == "rep_daily_monitoring") {
 
     $dataByKind = [];
     foreach ($kinds as $kind) {
-        foreach ($dateHeaders as $date) {
-            $dataByKind[$kind][$date] = 0;
-        }
+      foreach ($dateHeaders as $date) {
+        $dataByKind[$kind][$date] = 0;
+      }
     }
 
     foreach ($list as $row) {
-        $tgl = $row["date1"];
-        foreach ($kinds as $kind) {
-            if (isset($row[$kind])) {
-                $dataByKind[$kind][$tgl] = $row[$kind];
-            }
+      $tgl = $row["date1"];
+      foreach ($kinds as $kind) {
+        if (isset($row[$kind])) {
+          $dataByKind[$kind][$tgl] = $row[$kind];
         }
+      }
     }
 
     // Kumulatif Comm B/D
     $cumulative = 0;
     foreach ($dateHeaders as $date) {
-        $cumulative += $dataByKind['B/D Time (Min)'][$date] ?? 0;
-        $dataByKind['Comm B/D'][$date] = $cumulative;
+      $cumulative += $dataByKind['B/D Time (Min)'][$date] ?? 0;
+      $dataByKind['Comm B/D'][$date] = $cumulative;
+      if (empty($dataByKind['STD B/D Time'][$date])) {
+        foreach ($stdval as $stdv) {
+          if ($stdv["stdid"] == "B/D Time") {
+            $dataByKind['STD B/D Time'][$date] = $stdv["stdval"];
+            break;
+          }
+        }
+      }
+
+      if (empty($dataByKind['STD ≥0.5H'][$date])) {
+        foreach ($stdval as $stdv) {
+          if ($stdv["stdid"] == "≥0.5H") {
+            $dataByKind['STD ≥0.5H'][$date] = $stdv["stdval"];
+            break;
+          }
+        }
+      }
+
+      if (empty($dataByKind['STD ≥1H'][$date])) {
+        foreach ($stdval as $stdv) {
+          if ($stdv["stdid"] == "≥1H") {
+            $dataByKind['STD ≥1H'][$date] = $stdv["stdval"];
+            break;
+          }
+        }
+      }
+
+      if (empty($dataByKind['STD ≥2H'][$date])) {
+        foreach ($stdval as $stdv) {
+          if ($stdv["stdid"] == "≥2H") {
+            $dataByKind['STD ≥2H'][$date] = $stdv["stdval"];
+            break;
+          }
+        }
+      }
     }
 
     require_once 'vendor/autoload.php';
@@ -88,36 +123,44 @@ if ($action == "rep_daily_monitoring") {
     $sheet->getStyle('A1')->getAlignment()->setHorizontal('center');
 
     $styleArray = [
-      'borders' => [
-        'allBorders' => [
-          'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-          'color' => ['rgb' => 'FFFFFF'], // Warna putih
+        'borders' => [
+            'allBorders' => [
+                'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                'color' => ['rgb' => 'FFFFFF'], // Warna putih
+            ],
         ],
-      ],
     ];
     $styleArray2 = [
-      'borders' => [
-        'allBorders' => [
-          'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-          'color' => ['rgb' => '00000'], // Warna hitam
+        'borders' => [
+            'allBorders' => [
+                'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                'color' => ['rgb' => '00000'], // Warna hitam
+            ],
         ],
-      ],
     ];
+    if ($daysInMonth == "28") {
+      $sheet->getStyle("A4:AF11")->applyFromArray($styleArray2);
+    } else if ($daysInMonth == "29") {
+      $sheet->getStyle("A4:AF12")->applyFromArray($styleArray2);
+    } else if ($daysInMonth == "30") {
+      $sheet->getStyle("A4:AF13")->applyFromArray($styleArray2);
+    } else if ($daysInMonth == "31") {
+      $sheet->getStyle("A4:AF14")->applyFromArray($styleArray2);
+    }
 
-    $sheet->getStyle("A4:AF14")->applyFromArray($styleArray2);
     $sheet->getStyle("A2:A3")->applyFromArray($styleArray);
     $sheet->getStyle("B2")->applyFromArray($styleArray);
-    
+
     // Merge Kind dan Date
     $sheet->mergeCells('A2:A3'); // Kind
     $sheet->mergeCellsByColumnAndRow(2, 2, $totalCols, 2); // Date
 
     $sheet->setCellValue('A2', 'Kind');
     $sheet->setCellValue('B2', 'Date');
-    
+
     // Baris tanggal (B3, C3, dst)
     foreach ($dateHeaders as $colIdx => $dateStr) {
-      $dayOnly = (int)substr($dateStr, -2);
+      $dayOnly = (int) substr($dateStr, -2);
       $col = $colIdx + 2; // Mulai dari kolom ke-2 (kolom B)
       $sheet->setCellValueByColumnAndRow($col, 3, $dayOnly); // Isi tanggal di baris 3
 
@@ -136,7 +179,7 @@ if ($action == "rep_daily_monitoring") {
     foreach ($dataByKind as $kind => $dailyData) {
       $sheet->setCellValue("A{$rowIdx}", $kind);
       foreach ($dateHeaders as $colIdx => $date) {
-          $sheet->setCellValueByColumnAndRow($colIdx + 2, $rowIdx, $dailyData[$date]);
+        $sheet->setCellValueByColumnAndRow($colIdx + 2, $rowIdx, $dailyData[$date]);
       }
 
       $rowRange = "A{$rowIdx}:" . $sheet->getCellByColumnAndRow($totalCols, $rowIdx)->getColumn() . $rowIdx;
@@ -162,10 +205,10 @@ if ($action == "rep_daily_monitoring") {
     exit;
   }
 
-    
+
 
   $monthYear = isset($_GET["date_from"]) ? $_GET["date_from"] : date("m-Y");
-  
+
   list($month, $year) = explode("-", $monthYear);
   $startDate = new DateTime("$year-$month-01");
   $daysInMonth = cal_days_in_month(CAL_GREGORIAN, $month, $year);
@@ -175,20 +218,20 @@ if ($action == "rep_daily_monitoring") {
     $headers[] = $d;
   }
 
-  $rawList = $class->getDailyMonitoring($monthYear, $sctn1);
+  $rawList = $list;
 
   $kinds = [
-    'B/D Time (Min)',
-    'Freq B/D (Case)',
-    '≤0.5H (Case)',
-    '≥0.5H (Case)',
-    '≥1H (Case)',
-    '≥2H (Case)',
-    'Comm B/D',              
-    'STD B/D Time',
-    'STD ≥0.5H',
-    'STD ≥1H',
-    'STD ≥2H',
+      'B/D Time (Min)',
+      'Freq B/D (Case)',
+      '≤0.5H (Case)',
+      '≥0.5H (Case)',
+      '≥1H (Case)',
+      '≥2H (Case)',
+      'Comm B/D',
+      'STD B/D Time',
+      'STD ≥0.5H',
+      'STD ≥1H',
+      'STD ≥2H',
   ];
 
   $dataByKind = [];
@@ -211,6 +254,41 @@ if ($action == "rep_daily_monitoring") {
   foreach ($headers as $day) {
     $cumulative += $dataByKind['B/D Time (Min)'][$day];
     $dataByKind['Comm B/D'][$day] = $cumulative;
+    if (empty($dataByKind['STD B/D Time'][$day])) {
+      foreach ($stdval as $stdv) {
+        if ($stdv["stdid"] == "B/D Time") {
+          $dataByKind['STD B/D Time'][$day] = $stdv["stdval"];
+          break;
+        }
+      }
+    }
+
+    if (empty($dataByKind['STD ≥0.5H'][$day])) {
+      foreach ($stdval as $stdv) {
+        if ($stdv["stdid"] == "≥0.5H") {
+          $dataByKind['STD ≥0.5H'][$day] = $stdv["stdval"];
+          break;
+        }
+      }
+    }
+
+    if (empty($dataByKind['STD ≥1H'][$day])) {
+      foreach ($stdval as $stdv) {
+        if ($stdv["stdid"] == "≥1H") {
+          $dataByKind['STD ≥1H'][$day] = $stdv["stdval"];
+          break;
+        }
+      }
+    }
+
+    if (empty($dataByKind['STD ≥2H'][$day])) {
+      foreach ($stdval as $stdv) {
+        if ($stdv["stdid"] == "≥2H") {
+          $dataByKind['STD ≥2H'][$day] = $stdv["stdval"];
+          break;
+        }
+      }
+    }
   }
 
   $data["headers"] = $headers;
