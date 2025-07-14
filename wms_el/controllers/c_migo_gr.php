@@ -306,7 +306,7 @@ if ($action == "migo_gr_po") {
       $detail = array();
 
       foreach ($activeSheetData as $row) {
-        if (empty($row["L"])) {
+        if (empty($row["A"])) {
           break;
         }
         if ($i > 0) {
@@ -334,7 +334,7 @@ if ($action == "migo_gr_po") {
           $mkpf["crt_by"] = $_SESSION[LOGIN_SESSION];
           $matnr = trim($row["L"]);
           $lgort = $row["AI"];
-          $menge = (intval($row["AA"]) ?? 0) * (intval($row["AC"]) ?? 0);
+          $menge = (intval($row["AC"]) ?? 0);
           $ng = $row["ng"];
           $werks = "JE10";
           // $ebeln = $row["B"];
