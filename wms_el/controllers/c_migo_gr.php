@@ -330,7 +330,7 @@ if ($action == "migo_gr_po") {
           $mjahr = date("Y");
           $mkpf["mblnr"] = $mblnr;
           $mkpf["mjahr"] = $mjahr;
-          $mkpf["budat"] = $date;
+          $mkpf["budat"] = date("Y-m-d");
           $mkpf["crt_by"] = $_SESSION[LOGIN_SESSION];
           $matnr = trim($row["L"]);
           $lgort = $row["AI"];
