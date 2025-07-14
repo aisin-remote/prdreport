@@ -287,6 +287,7 @@ if ($action == "migo_gr_po") {
     require_once 'classes/PHPExcel.php';
     require_once 'classes/PHPExcel/IOFactory.php';
     $fileName = $_FILES["excel"]["tmp_name"];
+
     try {
       $objPHPExcel = PHPExcel_IOFactory::load($fileName);
     } catch (Exception $e) {
@@ -304,7 +305,6 @@ if ($action == "migo_gr_po") {
     if (!empty($activeSheetData)) {
       $header = array();
       $detail = array();
-      $mblnr = $cMatDoc->generateID();
       foreach ($activeSheetData as $row) {
         if (empty($row["A"])) {
           break;
@@ -326,7 +326,7 @@ if ($action == "migo_gr_po") {
           //check if exist
 
           $mkpf = [];
-          
+          $mblnr = $cMatDoc->generateID();
           $mjahr = date("Y");
           $mkpf["mblnr"] = $mblnr;
           $mkpf["mjahr"] = $mjahr;
