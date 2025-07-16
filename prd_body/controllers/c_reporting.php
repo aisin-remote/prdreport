@@ -1,4 +1,8 @@
 <?php
+use PhpOffice\PhpSpreadsheet\Style\Fill;
+use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
+
+
 if ($action == "daily_production") {
   $template["group"] = "Report";
   $template["menu"] = "Daily Production";
@@ -12,13 +16,18 @@ if ($action == "daily_production") {
 
   $date_from = date('Y-m-d');
   if (!empty($_GET["date_from"])) {
-    $date_from = $_GET["date_from"];
+    $date_from = date('Ymd', strtotime($_GET["date_from"]));
   }
 
   $date_to = date('Y-m-d');
   if (!empty($_GET["date_to"])) {
-    $date_to = $_GET["date_to"];
+    $date_to = date('Ymd', strtotime($_GET["date_to"]));
   }
+
+  $line_id = "";
+  if (!empty($_GET["line_id"])) {
+    $line_id = $_GET["line_id"];
+  };
 
   if (isset($_GET["id"])) {
     $step = $_GET["step"];
@@ -132,6 +141,9 @@ if ($action == "daily_production") {
     $line_id = $_GET["line_id"];
     $ldid = $_GET["ldid"];
     $jpid = $_GET["jpid"];
+    $prd_dt = $_GET["prd_dt"];
+    $backno = $_GET["backno"];
+    $formatted_prddt = date('Ymd', strtotime($prd_dt));
 
     if (isset($_GET["print"])) {
       // $fileName = "media/template.xlsx";
@@ -139,7 +151,7 @@ if ($action == "daily_production") {
       $date = $_GET["prd_dt"];
 
       // $listMara = $class->getListBackno($line_id);
-      $listMara1 = $class->getListMatnrPrd($date_from, $date_to, $line_id);
+      $listMara1 = $class->getListMatnrPrd($date_from, $date_to, $line_id, $formatted_prddt, $backno);
 
       require_once 'vendor/autoload.php';
       $spreadsheet = new PhpOffice\PhpSpreadsheet\Spreadsheet();
@@ -499,6 +511,20 @@ if ($action == "daily_production") {
         $sheet->mergeCells('D4:D5');
 
         $sheet->setCellValue('A1', $line_id);
+        $sheet->getStyle('A1')->applyFromArray([
+          'fill' => [
+              'fillType' => Fill::FILL_SOLID,
+              'startColor' => [
+                  'rgb' => '375623',
+              ],
+          ],
+          'font' => [
+              'color' => ['rgb' => 'FFFFFF'],
+              'bold' => true,
+              'size' => 14,
+          ],
+        ]);
+
         $sheet->setCellValue('A2', 'WAKTU');
         $sheet->setCellValue('A4', 'SHIFT 1');
         $sheet->setCellValue('B4', 'SHIFT 2');
@@ -729,18 +755,18 @@ if ($action == "daily_production") {
           $sheet->setCellValueByColumnAndRow($col, 28, $qty12); // Total per shift per matnr
           $sheet->setCellValueByColumnAndRow($col, 29, floor($intv12)); // Total per shift per matnr
 
-          $total_OK1 =+ $ok1;
-          $total_OK2 =+ $ok2;
-          $total_OK3 =+ $ok3;
-          $total_OK4 =+ $ok4;
-          $total_OK5 =+ $ok5;
-          $total_OK6 =+ $ok6;
-          $total_OK7 =+ $ok7;
-          $total_OK8 =+ $ok8;
-          $total_OK9 =+ $ok9;
-          $total_OK10 =+ $ok10;
-          $total_OK11 =+ $ok11;
-          $total_OK12 =+ $ok12;
+          $total_OK1 += $ok1;
+          $total_OK2 += $ok2;
+          $total_OK3 += $ok3;
+          $total_OK4 += $ok4;
+          $total_OK5 += $ok5;
+          $total_OK6 += $ok6;
+          $total_OK7 += $ok7;
+          $total_OK8 += $ok8;
+          $total_OK9 += $ok9;
+          $total_OK10 += $ok10;
+          $total_OK11 += $ok11;
+          $total_OK12 += $ok12;
 
           $total_NG1 += $ng1;
           $total_NG2 += $ng2;
@@ -758,6 +784,11 @@ if ($action == "daily_production") {
 
           $col++; // Pindah ke kolom produk berikutnya
         }
+
+        // echo '<pre>';
+        // print_r("Total OK1: $total_OK1, Total OK2: $total_OK2, Total OK3: $total_OK3, Total OK4: $total_OK4, Total OK5: $total_OK5, Total OK6: $total_OK6, Total OK7: $total_OK7, Total OK8: $total_OK8, Total OK9: $total_OK9, Total OK10: $total_OK10, Total OK11: $total_OK11, Total OK12: $total_OK12");
+        // echo '</pre>';
+        // die();
         $sheet->mergeCellsByColumnAndRow($col,2, $col+1, 3);
         $sheet->mergeCellsByColumnAndRow($col,4, $col, 5);
         $sheet->mergeCellsByColumnAndRow($col+1,4, $col+1, 5);
@@ -765,6 +796,34 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col, 2, 'TOTAL');
         $sheet->setCellValueByColumnAndRow($col, 4, 'OK');
         $sheet->setCellValueByColumnAndRow($col+1, 4, 'NG');
+        // OK -> hijau
+        $okCell = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($col) . '4';
+        $sheet->getStyle($okCell)->applyFromArray([
+            'fill' => [
+                'fillType' => Fill::FILL_SOLID,
+                'startColor' => ['rgb' => '00B050'],
+            ],
+            'font' => [
+                'color' => ['rgb' => 'FFFFFF'],
+                'bold' => true,
+                'size' => 14,
+            ],
+        ]);
+
+        // NG -> merah
+        $ngCell = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($col + 1) . '4';
+        $sheet->getStyle($ngCell)->applyFromArray([
+            'fill' => [
+                'fillType' => Fill::FILL_SOLID,
+                'startColor' => ['rgb' => 'FF0000'],
+            ],
+            'font' => [
+                'color' => ['rgb' => 'FFFFFF'],
+                'bold' => true,
+                'size' => 14,
+            ],
+        ]);
+
         
         $sheet->setCellValueByColumnAndRow($col, 6, $total_OK1); // Total per shift per matnr
         $sheet->setCellValueByColumnAndRow($col, 8, $total_OK2); // Total per shift per matnr
@@ -796,6 +855,13 @@ if ($action == "daily_production") {
         foreach ($lossArr as $loss) {
           $sheet->mergeCellsByColumnAndRow($col,2, $col, 5);
           $sheet->setCellValueByColumnAndRow($col, 2, $loss);
+          // Ambil style dari kolom dan baris tersebut
+          $style = $sheet->getStyleByColumnAndRow($col, 2)->getAlignment();
+          $style->setTextRotation(90);
+          $style->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+          $style->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+          $style->setWrapText(true);
+
           $col++;
         }
 
@@ -849,7 +915,14 @@ if ($action == "daily_production") {
           }
         }
 
-        $sheet->getStyle("A2:V50")->applyFromArray($styleArray);
+        // Hitung kolom terakhir dan ubah ke huruf Excel
+        $lastColLetter = Coordinate::stringFromColumnIndex($col - 1); // kolom terakhir
+        $sheet->mergeCells("A1:{$lastColLetter}1");
+        $sheet->getStyle("A2:{$lastColLetter}50")->applyFromArray($styleArray);
+        // $sheet->getStyle("A2:AS50")->applyFromArray($styleArray);
+        for ($row = 2; $row <= 50; $row++) {
+          $sheet->getRowDimension($row)->setRowHeight(15);
+        }
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         header('Content-Disposition: attachment; filename="daily_production_'.$line_id.'_'.$date.'.xlsx"');
@@ -869,7 +942,7 @@ if ($action == "daily_production") {
       $line_id = $_GET["line_id"];
       $date = $_GET["prd_dt"];
 
-      $listMara1 = $class->getListMatnrPrdTotal($date_from, $date_to, $line_id);
+      $listMara1 = $class->getListMatnrPrdTotal($date_from, $date_to, $line_id, $formatted_prddt, $backno);
 
       require_once 'vendor/autoload.php';
       $spreadsheet = new PhpOffice\PhpSpreadsheet\Spreadsheet();
@@ -877,22 +950,37 @@ if ($action == "daily_production") {
 
       try {
           // Merge untuk header
-          $sheet->mergeCells('A1:A3'); // NO
-          $sheet->mergeCells('B1:B3'); // PART NO
-          $sheet->mergeCells('C1:C3'); // BACK NO
-          $sheet->mergeCells('D1:D3'); // CT
-          $sheet->mergeCells('E1:F1'); // TOTAL
-          $sheet->mergeCells('E2:E3'); // QTY
-          $sheet->mergeCells('F2:F3'); // TIME
+          $sheet->mergeCells('A1:F1'); // LINE ID
+          $sheet->mergeCells('A2:A4'); // NO
+          $sheet->mergeCells('B2:B4'); // PART NO
+          $sheet->mergeCells('C2:C4'); // BACK NO
+          $sheet->mergeCells('D2:D4'); // CT
+          $sheet->mergeCells('E2:F2'); // TOTAL
+          $sheet->mergeCells('E3:E4'); // QTY
+          $sheet->mergeCells('F3:F4'); // TIME
 
           // Set header
-          $sheet->setCellValue('A1', 'No.');
-          $sheet->setCellValue('B1', 'Part No.');
-          $sheet->setCellValue('C1', 'BACK NO.');
-          $sheet->setCellValue('D1', 'CT');
-          $sheet->setCellValue('E1', 'TOTAL');
-          $sheet->setCellValue('E2', 'QTY');
-          $sheet->setCellValue('F2', 'TIME');
+          $sheet->setCellValue('A1', $line_id);
+          $sheet->getStyle('A1')->applyFromArray([
+          'fill' => [
+              'fillType' => Fill::FILL_SOLID,
+              'startColor' => [
+                  'rgb' => '375623',
+              ],
+          ],
+          'font' => [
+              'color' => ['rgb' => 'FFFFFF'],
+              'bold' => true,
+              'size' => 14,
+          ],
+        ]);
+          $sheet->setCellValue('A2', 'No.');
+          $sheet->setCellValue('B2', 'Part No.');
+          $sheet->setCellValue('C2', 'BACK NO.');
+          $sheet->setCellValue('D2', 'CT');
+          $sheet->setCellValue('E2', 'TOTAL');
+          $sheet->setCellValue('E3', 'QTY');
+          $sheet->setCellValue('F3', 'TIME');
 
           // Style center untuk header
           $styleArray = [
@@ -906,10 +994,10 @@ if ($action == "daily_production") {
                   ],
               ],
           ];
-          $sheet->getStyle('A1:F3')->applyFromArray($styleArray);
+          $sheet->getStyle('A2:F4')->applyFromArray($styleArray);
 
           // Data mulai dari baris ke-4
-          $rowIndex = 4;
+          $rowIndex = 5;
           $totalQty = 0;
           $totalTime = 0;
           $no = 1;
@@ -932,6 +1020,13 @@ if ($action == "daily_production") {
           // AKTUAL PRODUKSI/JAM
           $sheet->mergeCells("A{$rowIndex}:D{$rowIndex}");
           $sheet->setCellValue("A{$rowIndex}", 'AKTUAL PRODUKSI/JAM');
+          $sheet->getStyle("A{$rowIndex}:F{$rowIndex}")->applyFromArray([
+              'fill' => [
+                  'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                  'startColor' => ['rgb' => 'E2EFDA'],
+              ],
+          ]);
+
           $sheet->setCellValue("E{$rowIndex}", $totalQty);
           $sheet->setCellValue("F{$rowIndex}", $totalTime);
           $rowIndex++;
@@ -939,6 +1034,12 @@ if ($action == "daily_production") {
           // TOTAL MP
           $sheet->mergeCells("A{$rowIndex}:D{$rowIndex}");
           $sheet->setCellValue("A{$rowIndex}", 'TOTAL MP');
+          $sheet->getStyle("A{$rowIndex}:F{$rowIndex}")->applyFromArray([
+              'fill' => [
+                  'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                  'startColor' => ['rgb' => 'E2EFDA'],
+              ],
+          ]);
           $sheet->mergeCells("E{$rowIndex}:F{$rowIndex}");
           $sheet->setCellValue("E{$rowIndex}", 0);
           $rowIndex++;
@@ -946,6 +1047,12 @@ if ($action == "daily_production") {
           // NG PART
           $sheet->mergeCells("A{$rowIndex}:D{$rowIndex}");
           $sheet->setCellValue("A{$rowIndex}", 'NG PART');
+          $sheet->getStyle("A{$rowIndex}:F{$rowIndex}")->applyFromArray([
+              'fill' => [
+                  'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                  'startColor' => ['rgb' => 'E2EFDA'],
+              ],
+          ]);
           $sheet->mergeCells("E{$rowIndex}:F{$rowIndex}");
           $sheet->setCellValue("E{$rowIndex}", 0);
           $rowIndex++;
@@ -1006,8 +1113,7 @@ if ($action == "daily_production") {
       }
   }
 
-
-    $data["list"] = $class->getListSum($date_from, $date_to);
+    $data["list"] = $class->getListSum($date_from, $date_to, $line_id);
     $line = $dies->getLineByType();
     $shiftlist = $class->getListShift();
     require(TEMPLATE_PATH . "/t_report_daily_production.php");

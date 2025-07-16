@@ -119,9 +119,8 @@ and open the template in the editor.
             </div>
             <!-- <div clas
            -->
-           <div class="row my-2">
+           <!-- <div class="row my-2">
               <div class="col-4"><label class="col-form-label">Shift</label></div>
-              <!-- <div class="col"><input type="text" name="shift" class="form-control" value="<?php echo $shift; ?>"></div> -->
               <div class="col">
                 <select name="shift" id="shift" class="form-control select2" style="width: 300px">
                   <option value="" selected>Select Shift</option>
@@ -136,7 +135,7 @@ and open the template in the editor.
                   ?>
                 </select>
               </div>
-            </div>
+            </div> -->
             <div class="row my-2">
               <div class="col-4"><label class="col-form-label">Line</label></div>
               <div class="col"><select name="line_id" id="line_id"
