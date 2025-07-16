@@ -837,6 +837,59 @@ class OrderRepair {
     $conn = null;
     return $docno;
   }
+
+  public function getMasterDailyRepStd() {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "
+      SELECT stdid, stdval
+      FROM emte.m_bdstd;
+    ";
+
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+
+
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
+  public function updateMasterDailyRepStd($param = []) {
+    $return = array();
+    if (empty($param)) {
+      $return["status"] = false;
+      $return["message"] = "Empty Parameter";
+    } else {
+      try {
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $sql = "
+                UPDATE emte.m_bdstd
+                SET stdval = ?
+                WHERE stdid = ?
+              ";
+
+        $stmt = $conn->prepare($sql);
+        foreach ($param as $key => $value) {
+          $stmt->execute([$value, $key]);
+        }
+
+
+        $stmt = null;
+        $conn = null;
+        $return["status"] = true;
+      } catch (Exception $ex) {
+        $return["status"] = false;
+        $return["message"] = $ex->getMessage();
+      }
+    }
+    return $return;
+  }
 }
 
 ?>
