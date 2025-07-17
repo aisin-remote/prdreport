@@ -75,8 +75,8 @@ and open the template in the editor.
                               . "<td class='align-middle'>" . $list["menge"] . "</td>"
                               . "<td class='align-middle'>" . $list["mengeng"] . "</td>"
                               . "<td class='d-flex text-center'>"
-                              . "<a href='?action=$action&print=true&line_id=" . $list["line_id"] . "&prd_dt=" . $list["dats"] . "&date_from=" . $date_from ."&date_to=" . $date_to ."' class='btn btn-success btn-sm text-center mb-1 mr-2'><i class='material-icons'>download</i> Download</a>"
-                              . "<a href='?action=$action&printTotal=true&line_id=" . $list["line_id"] . "&prd_dt=" . $list["dats"] . "&date_from=" . $date_from ."&date_to=" . $date_to ."' class='btn btn-success btn-sm text-center mb-1'><i class='material-icons'>download</i> Download Total</a>"
+                              . "<a href='?action=$action&print=true&line_id=" . $list["line_id"] . "&prd_dt=" . $list["dats"] . "&date_from=" . $date_from ."&date_to=" . $date_to ."&prd_dt=" . $list["dats"] . "&backno=". $list["backno"] ."' class='btn btn-success btn-sm text-center mb-1 mr-2'><i class='material-icons'>download</i> Download</a>"
+                              . "<a href='?action=$action&printTotal=true&line_id=" . $list["line_id"] . "&prd_dt=" . $list["dats"] . "&date_from=" . $date_from ."&date_to=" . $date_to . "&backno=". $list["backno"] ."' class='btn btn-success btn-sm text-center mb-1'><i class='material-icons'>download</i> Download Total</a>"
                               . "</td>"
                               . "</tr>";
                           }
@@ -113,16 +113,14 @@ and open the template in the editor.
             <div class="row my-2">
               <div class="col-4"><label class="col-form-label">Start Date</label></div>
               <div class="col"><input type="text" name="date_from" class="form-control datepicker"
-                  value="<?php echo $date_from; ?>"></div>
+                  value="<?php echo isset($_GET['date_from']) ? $_GET['date_from'] : $date_from; ?>"></div>
               <label class="col-form-label px-3">to</label>
               <div class="col"><input type="text" name="date_to" class="form-control datepicker"
-                  value="<?php echo $date_to; ?>"></div>
+                  value="<?php echo isset($_GET['date_to']) ? $_GET['date_to'] : $date_to; ?>"></div>
             </div>
-            <!-- <div clas
-           -->
-           <div class="row my-2">
+
+           <!-- <div class="row my-2">
               <div class="col-4"><label class="col-form-label">Shift</label></div>
-              <!-- <div class="col"><input type="text" name="shift" class="form-control" value="<?php echo $shift; ?>"></div> -->
               <div class="col">
                 <select name="shift" id="shift" class="form-control select2" style="width: 300px">
                   <option value="" selected>Select Shift</option>
@@ -137,7 +135,7 @@ and open the template in the editor.
                   ?>
                 </select>
               </div>
-            </div>
+            </div> -->
             <div class="row my-2">
               <div class="col-4"><label class="col-form-label">Line</label></div>
               <div class="col"><select name="line_id" id="line_id"
@@ -146,7 +144,14 @@ and open the template in the editor.
                   <?php
                   foreach ($line as $group) {
                     ?>
-                    <option value="<?php echo $group["line_id"]; ?>" ><?php echo $group["name1"]; ?></option>
+                    <option value="<?php echo $group["line_id"]; ?>" 
+                    <?php 
+                      if (isset($_GET["line_id"])) {
+                        if ($_GET["line_id"] == $group["line_id"] ) {
+                          echo "selected";
+                        }
+                      }
+                    ?> ><?php echo $group["name1"]; ?></option>
                     <?php
                   }
                   ?>
@@ -203,7 +208,7 @@ and open the template in the editor.
       $(".datepicker").flatpickr({
         altInput: true,
         altFormat: "d-m-Y",
-        dateFormat: "Ymd"
+        dateFormat: "Y-m-d"
       });
 
       $('td').each(function () {

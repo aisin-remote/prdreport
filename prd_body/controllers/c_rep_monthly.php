@@ -1,4 +1,7 @@
 <?php
+use PhpOffice\PhpSpreadsheet\Style\Fill;
+use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
+
 if ($action == "rep_monthly") {
     $template["group"] = "Report";
     $template["menu"] = "Monthly Production";
@@ -143,7 +146,8 @@ if ($action == "rep_monthly") {
             $spreadsheet = new PhpOffice\PhpSpreadsheet\Spreadsheet();
             $sheet = $spreadsheet->getActiveSheet();
             try {
-                $shift1Arr = [
+                $shift1Arr = 
+                [
                     [
                         "id" => "06:00.1",
                         "hour" => "06:00 - 07:00"
@@ -194,7 +198,8 @@ if ($action == "rep_monthly") {
                     ],
                 ];
 
-                $shift2Arr = [
+                $shift2Arr = 
+                [
                     [
                         "id" => "10:00.2",
                         "hour" => "10:00 - 11:00"
@@ -245,7 +250,8 @@ if ($action == "rep_monthly") {
                     ],
                 ];
 
-                $shift3Arr = [
+                $shift3Arr = 
+                [
                     [
                         "id" => "18:00.2",
                         "hour" => "18:00 - 19:00"
@@ -348,17 +354,47 @@ if ($action == "rep_monthly") {
                     "01",
                     "TOTAL"
                 ];
+                $styleArray = [
+                    'alignment' => [
+                        'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                        'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+                    ],
+                    'borders' => [
+                        'allBorders' => [
+                        'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                        ],
+                    ],
+                ];
 
-                $sheet->mergeCells('A1:B1');
+                $sheet->mergeCells('B1:F1');
                 $sheet->mergeCells('A2:C3');
                 $sheet->mergeCells('A4:A5');
                 $sheet->mergeCells('B4:B5');
                 $sheet->mergeCells('C4:C5');
                 $sheet->mergeCells('D4:D5');
+                $headerStyle1 = [
+                    'fill' => [
+                        'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                        'startColor' => [
+                            'rgb' => '375623',
+                        ],
+                    ],
+                    'font' => [
+                        'color' => ['rgb' => 'FFFFFF'],
+                        'bold' => true,
+                        'size' => 14,
+                    ],
+                ];
 
                 $sheet->setCellValue('A1', $line_id);
-                $sheet->setCellValue('C1', $marafirst["name1"]);
-                $sheet->setCellValue('D1', $marafirst["cctime"]);
+                $sheet->setCellValue('B1', $marafirst["name1"]);
+                $sheet->setCellValue('G1', $marafirst["cctime"]);
+
+                $sheet->getStyle('A1')->applyFromArray($headerStyle1);
+                $sheet->getStyle('B1')->applyFromArray($headerStyle1);
+                $sheet->getStyle('C1')->applyFromArray($headerStyle1);
+                $sheet->getStyle('G1')->applyFromArray($headerStyle1);
+                
                 $sheet->setCellValue('A2', 'Rasio Produktivitas (%)');
                 $sheet->setCellValue('A4', 'SHIFT 1');
                 $sheet->setCellValue('B4', 'SHIFT 2');
@@ -588,6 +624,17 @@ if ($action == "rep_monthly") {
                 $totalsum2 = $tot_qty1 + $tot_qty2 + $tot_qty3 + $tot_qty4 + $tot_qty5 + $tot_qty6 + $tot_qty7 + $tot_qty8 + $tot_qty9 + $tot_qty10 + $tot_qty11 + $tot_qty12;
 
                 $sheet->setCellValueByColumnAndRow(($col - 1), $row2, $totalsum2);
+
+                $lastColLetter = Coordinate::stringFromColumnIndex($col - 1); // kolom terakhir
+                $sheet->getStyle("A2:{$lastColLetter}35")->applyFromArray($styleArray);
+                for ($row = 2; $row <= 36; $row++) {
+                    $sheet->getRowDimension($row)->setRowHeight(15);
+                }
+                for ($c = 1; $c < $col; $c++) {
+                    $columnLetter = Coordinate::stringFromColumnIndex($c);
+                    $sheet->getColumnDimension($columnLetter)->setWidth(17.2);
+                }
+                
 
                 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
                 header('Content-Disposition: attachment; filename="monthly_production_' . $line_id . '_' . $date . '.xlsx"');
