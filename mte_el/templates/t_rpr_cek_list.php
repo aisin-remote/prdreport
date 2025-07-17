@@ -71,7 +71,7 @@ and open the template in the editor.
                             <th class='text-nowrap'>Sign MTE</th>
                             <th class='text-nowrap'>Foto MTE</th>
                             <th class='text-nowrap'>Status</th>
-                            <th class='text-nowrap text-center'>Check Sign</th>
+                            <!--<th class='text-nowrap text-center'>Check Sign</th>-->
                           </tr>
                         </thead>
                         <tbody>
@@ -105,7 +105,7 @@ and open the template in the editor.
                                 . "<td class='text-nowrap text-center'>" . $sign_mte . "</td>"
                                 . "<td class='text-nowrap text-center'>" . $img_mte . "</td>"
                                 . "<td class='text-nowrap'>" . $list["stats_tx"] . "</td>"
-                                . "<td class='text-nowrap text-center'>" . $btn_cek . "</td>"
+                                //. "<td class='text-nowrap text-center'>" . $btn_cek . "</td>"
                                 . "</tr>";
                               }
                             }

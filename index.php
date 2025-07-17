@@ -46,7 +46,7 @@
                 </div>
                 <hr class="bg-secondary">
                 <a href="prd_el">
-                  <h4 class="link"><i class="material-icons-outlined">bolt</i> ELECTRICAL LINE</h4>
+                  <h4 class="link"><i class="material-icons-outlined">bolt</i> PRODUCTION</h4>
                 </a>
                 <a href="wms_el">
                   <h4 class="link text-nowrap text-truncate"><i class="material-icons-outlined">inventory</i> INVENTORY MANAGEMENT</h4>

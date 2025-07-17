@@ -11,6 +11,7 @@ and open the template in the editor.
     <link href="vendors/flatpickr/plugins/confirmDate/confirmDate.css" rel="stylesheet" type="text/css" />
     <link href="vendors/ega/css/styles.css" rel="stylesheet" type="text/css" />
     <link href="vendors/ega/css/fab.css" rel="stylesheet" type="text/css"/>
+    <link href="vendors/ega/css/esign.css" rel="stylesheet" type="text/css"/>
   </head>
 
   <body>
@@ -667,8 +668,12 @@ and open the template in the editor.
                       </div>
                       <div class="row">
                         <div class="d-none d-md-block d-lg-block col-lg-2 col-md-3">&nbsp;</div>
-                        <div class="col-lg-10 col-md-9 col-sm-12"><button type="submit" name="save_btn" value="save" id="save_btn" class="btn btn-primary"><span
-                              class="material-icons">save</span> Save</button></div>
+                        <div class="col-lg-10 col-md-9 col-sm-12">
+                          <button type="submit" name="save_btn" value="save" id="save_btn" class="btn btn-primary mr-2"><span
+                              class="material-icons">save</span> Save</button>
+                          <button type="button" id="sign_btn" class="btn btn-success mr-2"><span
+                              class="material-icons">check</span> Sign</button>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -954,231 +959,309 @@ and open the template in the editor.
         </div>
       </div>
     </div>
+    <div class="modal fade" id="modal_cek" tabindex="-1" data-backdrop="static" data-keyboard="false"
+         aria-labelledby="modal_spartLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <form id="form_cek" method="post" action="?action=<?= $action ?>&cek_ttd=true" enctype="multipart/form-data">
+            <input type="hidden" class="enabled" name="id" id="id" value="<?= $id ?>">
+            <input type="hidden" class="enabled" name="save_ttd" id="save_ttd" value="true">
+            <input type="hidden" class="enabled" id="sig-dataUrl" name="cek_ttd">
+            <div class="modal-header">
+              <h5 class="modal-title" id="modal_spartLabel">Please Check Before Sign</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div class="form-group">
+                <label for="cek_name">Nama</label>
+                <input class="form-control" type="text" id="cek_name" name="cek_name" required="required">
+              </div>
+              <div class="form-group">
+                <label for="sig-canvas">Sign Here</label><br>
+                <canvas id="sig-canvas" >
+                  Browser Not Supported
+                </canvas>
+              </div>
+              <div class="form-group">
+                <label for="cek_img">Foto</label>
+                <input type="file" class="form-control-file enabled" id="cek_img" name="cek_img" accept=".png,.jpg,.jpeg">
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary enabled spnr" data-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-secondary enabled spnr" onclick="clearCanvas()">Clear</button>
+              <button type="button" class="btn btn-primary enabled spnr" onclick="submitTTD()">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <canvas id='blank' style='display:none'></canvas>
+    </div>
     <input type="hidden" id="editable" value="<?= $editable ?>">
     <?php include 'common/t_js.php'; ?>
     <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
     <script src="vendors/flatpickr/plugins/confirmDate/confirmDate.js"></script>
+    <script src="vendors/ega/js/esign.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
     <script type="text/javascript">
-              var table_spart = $("#data-table-x").DataTable({
-                stateSave: true,
-                ordering: false,
-                searching: false,
-                paging: false,
-                dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
-                        "<'row'<'col-sm-12'tr>>" +
-                        "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
-                buttons: [
-                  {
-                    className: 'btn btn-info btn-sm',
-                    text: '<i class="material-icons">add</i> Add Spare Part',
-                    action: function () {
-                      $('#modal_spart').modal("show");
+                var table_spart = $("#data-table-x").DataTable({
+                  stateSave: true,
+                  ordering: false,
+                  searching: false,
+                  paging: false,
+                  dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
+                          "<'row'<'col-sm-12'tr>>" +
+                          "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+                  buttons: [
+                    {
+                      className: 'btn btn-info btn-sm',
+                      text: '<i class="material-icons">add</i> Add Spare Part',
+                      action: function () {
+                        $('#modal_spart').modal("show");
+                      }
                     }
-                  }
-                ]
-              });
-
-              $(document).ready(function () {
-                if ($("#editable").val() == true) {
-
-                } else {
-                  $(".btn").attr("disabled", "disabled");
-                  $(".fab-action").attr("disabled", "disabled");
-                  $("input, textarea").attr("disabled", "disabled");
-                }
-                $(".date_time").flatpickr({
-                  allowInput: true,
-                  enableTime: true,
-                  time_24hr: true,
-                  altInput: true,
-                  defaultHour: 6,
-                  altFormat: "d-m-Y | H:i",
-                  dateFormat: "Y-m-d H:i",
-                  plugins: [new confirmDatePlugin({
-                      confirmIcon: "<i class='material-icons'>check</i>", // your icon's html, if you wish to override
-                      confirmText: "",
-                      showAlways: true,
-                      theme: "light" // or "dark"
-                    })]
+                  ]
                 });
 
-                $(".date-picker").flatpickr({
-                  allowInput: false,
-                  altInput: true,
-                  defaultHour: 6,
-                  altFormat: "d-m-Y",
-                  dateFormat: "Y-m-d",
-                  plugins: [new confirmDatePlugin({
-                      confirmIcon: "<i class='material-icons'>check</i>", // your icon's html, if you wish to override
-                      confirmText: "",
-                      showAlways: true,
-                      theme: "light" // or "dark"
-                    })]
-                });
+                $(document).ready(function () {
+                  if ($("#editable").val() == true) {
 
-                $(".select2_spart").select2({
-                  dropdownParent: $('#modal_spart'),
-                  theme: 'bootstrap4',
-                  width: '100%'
-                });
-
-                // jQuery.fn.rotate = function (degrees) {
-                //   $(this).css({ 'transform': 'rotate(' + degrees + 'deg)' });
-                // };
-                // $('.label_rclas').rotate("-90");
-                for (var i = 1; i <= 6; i++) {
-                  calculateWaktuKerja(i);
-                }
-
-                if ($('.view_img').length > 0) {
-                  $('.view_img').EZView();
-                }
-
-              });
-
-              $("#my_form").submit(function () {
-                $(".btn").attr("disabled", "disabled");
-                $(".btn").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
-                $(".fab-action").attr("disabled", "disabled");
-                $(".fab-action").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>');
-              });
-
-              function addSparePart() {
-                var part_id = $("#mspart").val();
-                var old_new = $('input[name="new_old"]:checked').val();
-                var qty = $("#qty").val();
-                if ($("#part_id_" + part_id).val()) {
-                  alert("Part " + part_id + " sudah pernah ada");
-                  return false;
-                }
-                if (part_id && old_new && qty) {
-                  var baru = "";
-                  if (old_new == "new") {
-                    baru = "<input class='form-control-plaintext text-center' type='text' name='new[" + part_id + "]' value='X' readonly>";
                   } else {
-                    baru = "<input class='form-control-plaintext text-center' type='text' name='new[" + part_id + "]' value='' readonly>";
+                    $(".btn").attr("disabled", "disabled");
+                    $(".fab-action").attr("disabled", "disabled");
+                    $("input, textarea").attr("disabled", "disabled");
+                    $("#sign_btn, #cek_name, #sig-canvas, .enabled").removeAttr("disabled");
                   }
-                  var old = "";
-                  if (old_new == "old") {
-                    old = "<input class='form-control-plaintext text-center' type='text' name='old[" + part_id + "]' value='X' readonly>";
-                  } else {
-                    old = "<input class='form-control-plaintext text-center' type='text' name='old[" + part_id + "]' value='' readonly>";
-                  }
-                  var name1 = "";
-                  var vendor = "";
-                  var uom = "";
-                  var type1 = "";
-                  var price = 0;
-                  var del = "<i class='material-icons text-danger icon-delete'>delete</i>";
-                  $("#btn-add-spart").attr("disabled", "disabled");
-                  $("#btn-add-spart").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
-                  $.getJSON("?action=api_get_mspart", {part_id: part_id}, function (data, textStatus, jqXHR) {
-                    if (data.name1) {
-                      name1 = data.name1;
-                    }
-                    if (data.vendor) {
-                      vendor = data.vendor;
-                    }
-                    if (data.type1) {
-                      type1 = data.type1;
-                    }
-                    if (data.meins) {
-                      uom = data.meins;
-                    }
-                    if (data.price) {
-                      price = data.price;
-                    }
-                    table_spart.row
-                            .add([
-                              '<input class="form-control-plaintext" type="text" readonly id="part_id_' + part_id + '" name="part_id[]" value="' + part_id + '">',
-                              '<input class="form-control-plaintext" type="text" readonly id="name1_' + part_id + '" name="name1[' + part_id + ']" value="' + name1 + '">',
-                              '<p class="mb-0 pt-2">' + vendor + '</p>',
-                              '<p class="mb-0 pt-2">' + type1 + '</p>',
-                              baru,
-                              old,
-                              '<input class="form-control-plaintext text-right" type="number" name="part_qty[' + part_id + ']" value="' + qty + '">',
-                              '<p class="mb-0 pt-2 text-center">' + uom + '</p>',
-                              '<input readonly class="form-control-plaintext text-right" type="number" name="part_price[' + part_id + ']" value="' + price + '">',
-                              '<p class="mb-0 pt-2 text-center">' + del + '</p>'
-                            ])
-                            .draw(true);
-                    $('#modal_spart').modal('hide');
-                    $("#btn-add-spart").removeAttr("disabled");
-                    $("#btn-add-spart").html("Add");
-                  }).fail(function () {
-                    $("#btn-add-spart").removeAttr("disabled");
-                    $("#btn-add-spart").html("Add");
-                    alert("Request Error!");
+                  $(".date_time").flatpickr({
+                    allowInput: true,
+                    enableTime: true,
+                    time_24hr: true,
+                    altInput: true,
+                    defaultHour: 6,
+                    altFormat: "d-m-Y | H:i",
+                    dateFormat: "Y-m-d H:i",
+                    plugins: [new confirmDatePlugin({
+                        confirmIcon: "<i class='material-icons'>check</i>", // your icon's html, if you wish to override
+                        confirmText: "",
+                        showAlways: true,
+                        theme: "light" // or "dark"
+                      })]
                   });
 
-                } else {
-                  alert("Semua field harus diisi!");
-                }
-              }
+                  $(".date-picker").flatpickr({
+                    allowInput: false,
+                    altInput: true,
+                    defaultHour: 6,
+                    altFormat: "d-m-Y",
+                    dateFormat: "Y-m-d",
+                    plugins: [new confirmDatePlugin({
+                        confirmIcon: "<i class='material-icons'>check</i>", // your icon's html, if you wish to override
+                        confirmText: "",
+                        showAlways: true,
+                        theme: "light" // or "dark"
+                      })]
+                  });
 
-              $('#data-table-x tbody').on('click', 'i.icon-delete', function () {
-                table_spart
-                        .row($(this).parents('tr'))
-                        .remove()
-                        .draw();
-              });
+                  $(".select2_spart").select2({
+                    dropdownParent: $('#modal_spart'),
+                    theme: 'bootstrap4',
+                    width: '100%'
+                  });
 
-              function calculateWaktuKerja(col_no) {
-                var time = parseFloat($("#wk" + col_no + "_tm").val());
-                var mp = parseFloat($("#wk" + col_no + "_mp").val());
-                var total = time * mp;
-                $("#wk" + col_no + "_tot").val(total);
-                calculateWaktuKerjaTotal();
-              }
-
-              function calculateWaktuKerjaTotal() {
-                var total_time = 0;
-                var grand_total = 0;
-                for (var i = 1; i <= 6; i++) {
-                  if ($("#wk" + i + "_tm").val()) {
-                    total_time += parseFloat($("#wk" + i + "_tm").val());
+                  // jQuery.fn.rotate = function (degrees) {
+                  //   $(this).css({ 'transform': 'rotate(' + degrees + 'deg)' });
+                  // };
+                  // $('.label_rclas').rotate("-90");
+                  for (var i = 1; i <= 6; i++) {
+                    calculateWaktuKerja(i);
                   }
-                  if ($("#wk" + i + "_tot").val()) {
-                    grand_total += parseFloat($("#wk" + i + "_tot").val());
+
+                  if ($('.view_img').length > 0) {
+                    $('.view_img').EZView();
+                  }
+
+                });
+
+                $("#my_form").submit(function () {
+                  $(".btn").attr("disabled", "disabled");
+                  $(".btn").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+                  $(".fab-action").attr("disabled", "disabled");
+                  $(".fab-action").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>');
+                });
+
+                function addSparePart() {
+                  var part_id = $("#mspart").val();
+                  var old_new = $('input[name="new_old"]:checked').val();
+                  var qty = $("#qty").val();
+                  if ($("#part_id_" + part_id).val()) {
+                    alert("Part " + part_id + " sudah pernah ada");
+                    return false;
+                  }
+                  if (part_id && old_new && qty) {
+                    var baru = "";
+                    if (old_new == "new") {
+                      baru = "<input class='form-control-plaintext text-center' type='text' name='new[" + part_id + "]' value='X' readonly>";
+                    } else {
+                      baru = "<input class='form-control-plaintext text-center' type='text' name='new[" + part_id + "]' value='' readonly>";
+                    }
+                    var old = "";
+                    if (old_new == "old") {
+                      old = "<input class='form-control-plaintext text-center' type='text' name='old[" + part_id + "]' value='X' readonly>";
+                    } else {
+                      old = "<input class='form-control-plaintext text-center' type='text' name='old[" + part_id + "]' value='' readonly>";
+                    }
+                    var name1 = "";
+                    var vendor = "";
+                    var uom = "";
+                    var type1 = "";
+                    var price = 0;
+                    var del = "<i class='material-icons text-danger icon-delete'>delete</i>";
+                    $("#btn-add-spart").attr("disabled", "disabled");
+                    $("#btn-add-spart").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+                    $.getJSON("?action=api_get_mspart", {part_id: part_id}, function (data, textStatus, jqXHR) {
+                      if (data.name1) {
+                        name1 = data.name1;
+                      }
+                      if (data.vendor) {
+                        vendor = data.vendor;
+                      }
+                      if (data.type1) {
+                        type1 = data.type1;
+                      }
+                      if (data.meins) {
+                        uom = data.meins;
+                      }
+                      if (data.price) {
+                        price = data.price;
+                      }
+                      table_spart.row
+                              .add([
+                                '<input class="form-control-plaintext" type="text" readonly id="part_id_' + part_id + '" name="part_id[]" value="' + part_id + '">',
+                                '<input class="form-control-plaintext" type="text" readonly id="name1_' + part_id + '" name="name1[' + part_id + ']" value="' + name1 + '">',
+                                '<p class="mb-0 pt-2">' + vendor + '</p>',
+                                '<p class="mb-0 pt-2">' + type1 + '</p>',
+                                baru, old,
+                                '<input class="form-control-plaintext text-right" type="number" name="part_qty[' + part_id + ']" value="' + qty + '">',
+                                '<p class="mb-0 pt-2 text-center">' + uom + '</p>',
+                                '<input readonly class="form-control-plaintext text-right" type="number" name="part_price[' + part_id + ']" value="' + price + '">',
+                                '<p class="mb-0 pt-2 text-center">' + del + '</p>'
+                              ]).draw(true);
+                      $('#modal_spart').modal('hide');
+                      $("#btn-add-spart").removeAttr("disabled");
+                      $("#btn-add-spart").html("Add");
+                    }).fail(function () {
+                      $("#btn-add-spart").removeAttr("disabled");
+                      $("#btn-add-spart").html("Add");
+                      alert("Request Error!");
+                    });
+
+                  } else {
+                    alert("Semua field harus diisi!");
                   }
                 }
-                $("#tot_tm").val(total_time);
-                $("#tot_all").val(grand_total);
-              }
 
-              $("#dt_rprs").change(function () {
-                calculateWaitTime();
-                calculateNoLineStop();
-              });
+                $('#data-table-x tbody').on('click', 'i.icon-delete', function () {
+                  table_spart
+                          .row($(this).parents('tr'))
+                          .remove()
+                          .draw();
+                });
 
-              $("#dt_rprf").change(function () {
-                calculateNoLineStop();
-              });
+                function calculateWaktuKerja(col_no) {
+                  var time = parseFloat($("#wk" + col_no + "_tm").val());
+                  var mp = parseFloat($("#wk" + col_no + "_mp").val());
+                  var total = time * mp;
+                  $("#wk" + col_no + "_tot").val(total);
+                  calculateWaktuKerjaTotal();
+                }
 
-              $("#ln_stop").change(function () {
-                calculateNoLineStop();
-              });
-
-              function calculateNoLineStop() {
-                if ($("#dt_rprs").val() && $("#dt_rprf").val()) {
-                  var dt_rprs = new Date($("#dt_rprs").val()).getTime();
-                  var dt_rprf = new Date($("#dt_rprf").val()).getTime();
-                  var tidak_linestop = (dt_rprf - dt_rprs) / 60000;
-                  if ($("#ln_stop").val()) {
-                    var ln_stop = $("#ln_stop").val();
-                    tidak_linestop -= ln_stop;
+                function calculateWaktuKerjaTotal() {
+                  var total_time = 0;
+                  var grand_total = 0;
+                  for (var i = 1; i <= 6; i++) {
+                    if ($("#wk" + i + "_tm").val()) {
+                      total_time += parseFloat($("#wk" + i + "_tm").val());
+                    }
+                    if ($("#wk" + i + "_tot").val()) {
+                      grand_total += parseFloat($("#wk" + i + "_tot").val());
+                    }
                   }
-                  $("#no_stop").val(tidak_linestop);
+                  $("#tot_tm").val(total_time);
+                  $("#tot_all").val(grand_total);
                 }
-              }
 
-              function calculateWaitTime() {
-                if ($("#dt_recv").val() && $("#dt_rprs").val()) {
-                  var dt_recv = new Date($("#dt_recv").val()).getTime();
-                  var dt_rprs = new Date($("#dt_rprs").val()).getTime();
-                  $("#wait_tm").val((dt_rprs - dt_recv) / 60000);
+                $("#dt_rprs").change(function () {
+                  calculateWaitTime();
+                  calculateNoLineStop();
+                });
+
+                $("#dt_rprf").change(function () {
+                  calculateNoLineStop();
+                });
+
+                $("#ln_stop").change(function () {
+                  calculateNoLineStop();
+                });
+
+                function calculateNoLineStop() {
+                  if ($("#dt_rprs").val() && $("#dt_rprf").val()) {
+                    var dt_rprs = new Date($("#dt_rprs").val()).getTime();
+                    var dt_rprf = new Date($("#dt_rprf").val()).getTime();
+                    var tidak_linestop = (dt_rprf - dt_rprs) / 60000;
+                    if ($("#ln_stop").val()) {
+                      var ln_stop = $("#ln_stop").val();
+                      tidak_linestop -= ln_stop;
+                    }
+                    $("#no_stop").val(tidak_linestop);
+                  }
                 }
-              }
+
+                function calculateWaitTime() {
+                  if ($("#dt_recv").val() && $("#dt_rprs").val()) {
+                    var dt_recv = new Date($("#dt_recv").val()).getTime();
+                    var dt_rprs = new Date($("#dt_rprs").val()).getTime();
+                    $("#wait_tm").val((dt_rprs - dt_recv) / 60000);
+                  }
+                }
+
+
+
+                var canvas = document.getElementById("sig-canvas");
+                var sigText = document.getElementById("sig-dataUrl");
+
+                $("#sign_btn").click(openModalCek);
+
+                function openModalCek() {
+                  $('#modal_cek').modal("show");
+                }
+
+                function submitTTD() {
+                  processCanvas();
+                  console.log(document.getElementById('blank').toDataURL());
+                  if (canvas.toDataURL() == document.getElementById('blank').toDataURL()) {
+                    alert("Sign Required");
+                    canvas.focus();
+                  } else {
+                    $("#form_cek").submit();
+                  }
+                }
+
+                function processCanvas() {
+                  var dataUrl = canvas.toDataURL();
+                  sigText.value = dataUrl;
+                }
+
+                function clearCanvas() {
+                  canvas.width = canvas.width;
+                  sigText.value = "";
+                }
+
+                $("#form_cek").on("submit", function () {
+                  $(".spnr").attr("disabled", "disabled");
+                  $(".spnr").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+                });
     </script>
   </body>
 
