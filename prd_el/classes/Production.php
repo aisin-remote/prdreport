@@ -260,6 +260,7 @@ class Production {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
       $sql = "UPDATE t_prd_daily_i SET dies_id = '".$param["dies_id"]."', cctime = '".$param["cctime"]."' ";
       $sql .= "WHERE line_id = '".$param["line_id"]."' AND prd_dt = '".$param["prd_dt"]."' AND shift = '".$param["shift"]."' AND time_start BETWEEN '".$param["time_start"]."' and (select max(time_start) from t_prd_daily_i where line_id = '".$param["line_id"]."' AND prd_dt = '".$param["prd_dt"]."' AND shift = '".$param["shift"]."') ";
+      // die($sql);
       $stmt = $conn->prepare($sql);
       if ($stmt->execute()) {
         $return["status"] = true;

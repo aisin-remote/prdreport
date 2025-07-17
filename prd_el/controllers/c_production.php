@@ -40,18 +40,20 @@ if ($action == "daily_production_entry") {
         $prev_data = $class->getItemById($line, $date, $shift, $seq);
         $prev_dies_id = $prev_data["dies_id"];
         $prev_prd_qty = $prev_data["prd_qty"];
+        $param["time_start"] = $prev_data["time_start"];
         if (empty($prev_prd_qty)) {
           $prev_prd_qty = 0;
         }
 
         $save = $class->updateItem($param);
         if ($save["status"] == true) {
+          $save3 = $class->dandoriUntilLastItem($param);
           // $dies->updateStroke($prev_dies_id, $param["dies_id"], $prev_prd_qty, $param["prd_qty"]);
           $success = "Data Saved";
-          header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&prd_seq=" . $seq . "&success=" . $success);
+          header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&success=" . $success);
         } else {
           $error = $save["message"];
-          header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&prd_seq=" . $seq . "&error=" . $error);
+          header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&error=" . $error);
         }
       }
 

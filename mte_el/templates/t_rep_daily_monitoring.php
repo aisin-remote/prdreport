@@ -62,7 +62,7 @@ and open the template in the editor.
                           </tr>
                           <tr>
                             <?php foreach ($data["headers"] as $day): ?>
-                              <th class="text-center" style="min-width: 12px;"><?= (int)$day ?></th>
+                              <th class="text-center" style="min-width: 12px;"><?= (int) $day ?></th>
                             <?php endforeach; ?>
                           </tr>
                         </thead>
@@ -70,7 +70,7 @@ and open the template in the editor.
                           <?php foreach ($data["list"] as $kind => $rowData): ?>
                             <tr>
                               <td class="sticky1" style="min-width: 110px;"><strong><?= $kind ?></strong></td>
-                              <?php foreach ($data["headers"] as $day): ?>
+                                  <?php foreach ($data["headers"] as $day): ?>
                                 <td><?= $rowData[$day] ?? 0 ?></td>
                               <?php endforeach; ?>
                             </tr>
@@ -82,8 +82,10 @@ and open the template in the editor.
                 </div>
               </div>
             </div>
-            <div class="row">
-
+            <div class="row mt-3">
+              <div class="col-12">
+                <div id="chart1" class="bg-white"></div>
+              </div>
             </div>
           </div>
         </main>
@@ -141,11 +143,11 @@ and open the template in the editor.
       $(document).ready(function () {
         $("#data-table-x").DataTable({
           stateSave: true,
-          paging:false,
+          paging: false,
           ordering: false,
           dom: "<'row'<'col-sm-12 col-md-6'B><'col-sm-12 col-md-2'l><'col-sm-12 col-md-4'f>>" +
-            "<'row'<'col-sm-12'tr>>" +
-            "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+                  "<'row'<'col-sm-12'tr>>" +
+                  "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
           buttons: [
             {
               className: 'btn btn-success btn-sm',
@@ -166,13 +168,11 @@ and open the template in the editor.
             }
           ]
         });
-
         $('.modal_select2').select2({
           dropdownParent: $('#modal_filter'),
           theme: 'bootstrap4',
           width: '100%'
         });
-
         $(".datepicker").flatpickr({
           altInput: true,
           altFormat: "M Y",
@@ -187,10 +187,56 @@ and open the template in the editor.
           ]
         });
       });
-
       $("input, select").change(function () {
         $(":submit").removeAttr("disabled");
       });
+      var options = {
+        series: [{
+            name: 'B/D Time (Min)',
+            type: 'column',
+            data: [<?php
+    if (!empty($data["list"]["B/D Time (Min)"])) {
+      echo implode(",", $data["list"]["B/D Time (Min)"]);
+    }
+    ?>]
+          }, {
+            name: 'Comm B/D',
+            type: 'line',
+            data: [<?php
+    if (!empty($data["list"]["Comm B/D"])) {
+      echo implode(",", $data["list"]["Comm B/D"]);
+    }
+    ?>]
+          }, {
+            name: 'STD B/D Time',
+            type: 'line',
+            data: [<?php
+    if (!empty($data["list"]["STD B/D Time"])) {
+      echo implode(",", $data["list"]["STD B/D Time"]);
+    }
+    ?>]}],
+        chart: {
+          height: 350,
+          type: 'line',
+        },
+        stroke: {
+          width: [0, 2, 2]
+        },
+        title: {
+          text: 'Breakdown Time'
+        },
+        dataLabels: {
+          enabled: false
+        },
+        labels: [<?php
+    for ($i = 1; $i <= $daysInMonth; $i++) {
+      echo $i . ",";
+    }
+    ?>],
+      };
+      var chart = new ApexCharts(document.querySelector("#chart1"), options);
+      chart.render();
+
     </script>
   </body>
 </html>

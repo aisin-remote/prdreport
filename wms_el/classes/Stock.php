@@ -48,7 +48,7 @@ class Stock
     $conn = null;
     return $return;
   }
-  public function getList2($date = null,$matnr = null, $werks = null, $lgort = null, $type = null, $matkl = null, $backno_like = null, $hour = null)
+  public function getList2($date = null, $matnr = null, $werks = null, $lgort = null, $type = null, $matkl = null, $backno_like = null, $hour = null)
   {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -127,6 +127,67 @@ class Stock
 
     if ($is_exist > 0) {
       $sql = "UPDATE wms.t_mchb SET clabs = clabs + :clabs, cinsm = cinsm + :cinsm, chg_by = :chg_by, chg_dt = CURRENT_TIMESTAMP WHERE matnr = :matnr AND werks = :werks AND lgort = :lgort AND charg = :charg ";
+      $stmt = $conn->prepare($sql);
+      $stmt->bindValue(":clabs", $param["clabs"], PDO::PARAM_STR);
+      $stmt->bindValue(":cinsm", $param["cinsm"], PDO::PARAM_STR);
+      $stmt->bindValue(":matnr", $param["matnr"], PDO::PARAM_STR);
+      $stmt->bindValue(":werks", $param["werks"], PDO::PARAM_STR);
+      $stmt->bindValue(":lgort", $param["lgort"], PDO::PARAM_STR);
+      $stmt->bindValue(":charg", $param["charg"], PDO::PARAM_STR);
+      $stmt->bindValue(":chg_by", $param["chg_by"], PDO::PARAM_STR);
+    } else {
+      $sql = "INSERT INTO wms.t_mchb (matnr,werks,lgort,charg,clabs,cinsm,meins,crt_by,crt_dt) "
+        . "VALUES (:matnr,:werks,:lgort,:charg,:clabs,:cinsm,(select meins FROM wms.m_mara WHERE matnr = :matnr2),:crt_by,CURRENT_TIMESTAMP)";
+      $stmt = $conn->prepare($sql);
+      $stmt->bindValue(":matnr", $param["matnr"], PDO::PARAM_STR);
+      $stmt->bindValue(":werks", $param["werks"], PDO::PARAM_STR);
+      $stmt->bindValue(":lgort", $param["lgort"], PDO::PARAM_STR);
+      $stmt->bindValue(":charg", $param["charg"], PDO::PARAM_STR);
+      $stmt->bindValue(":clabs", $param["clabs"], PDO::PARAM_STR);
+      $stmt->bindValue(":cinsm", $param["cinsm"], PDO::PARAM_STR);
+      $stmt->bindValue(":matnr2", $param["matnr"], PDO::PARAM_STR);
+      $stmt->bindValue(":crt_by", $param["crt_by"], PDO::PARAM_STR);
+    }
+    if ($stmt->execute()) {
+      $return["status"] = true;
+    } else {
+      $error = $stmt->errorInfo();
+      $return["status"] = false;
+      $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      error_log($error[2]);
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  public function addStock2($param = array())
+  {
+    // var_dump($param);
+    // die();
+    $return = [];
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    //cek dulu apakah stok sudah ada
+    $sql = "SELECT count(*) as cnt FROM wms.t_mchb WHERE matnr = :matnr AND werks = :werks AND lgort = :lgort AND charg = :charg ";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(":matnr", $param["matnr"], PDO::PARAM_STR);
+    $stmt->bindValue(":werks", $param["werks"], PDO::PARAM_STR);
+    $stmt->bindValue(":lgort", $param["lgort"], PDO::PARAM_STR);
+    $stmt->bindValue(":charg", $param["charg"], PDO::PARAM_STR);
+    $is_exist = 0;
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $is_exist = $row["cnt"];
+      }
+    } else {
+      $error = $stmt->errorInfo();
+      $return["status"] = false;
+      $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      error_log($error[2]);
+      return $return;
+    }
+
+    if ($is_exist > 0) {
+      $sql = "UPDATE wms.t_mchb SET clabs = :clabs, cinsm = :cinsm, chg_by = :chg_by, chg_dt = CURRENT_TIMESTAMP WHERE matnr = :matnr AND werks = :werks AND lgort = :lgort AND charg = :charg ";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":clabs", $param["clabs"], PDO::PARAM_STR);
       $stmt->bindValue(":cinsm", $param["cinsm"], PDO::PARAM_STR);
