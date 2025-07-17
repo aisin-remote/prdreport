@@ -351,7 +351,6 @@ if ($action == "rep_monthly") {
                     "28",
                     "29",
                     "30",
-                    "01",
                     "TOTAL"
                 ];
                 $styleArray = [
@@ -396,12 +395,19 @@ if ($action == "rep_monthly") {
                 $sheet->getStyle('G1')->applyFromArray($headerStyle1);
                 
                 $sheet->setCellValue('A2', 'Rasio Produktivitas (%)');
+                $sheet->getStyle('A2')->getFont()->setBold(true);
                 $sheet->setCellValue('A4', 'SHIFT 1');
+                $sheet->getStyle('A4')->getFont()->setBold(true);
                 $sheet->setCellValue('B4', 'SHIFT 2');
+                $sheet->getStyle('B4')->getFont()->setBold(true);
                 $sheet->setCellValue('C4', 'SHIFT 3');
+                $sheet->getStyle('C4')->getFont()->setBold(true);
                 $sheet->setCellValue('D2', 'Target');
+                $sheet->getStyle('D2')->getFont()->setBold(true);
                 $sheet->setCellValue('D3', '100%');
+                $sheet->getStyle('D3')->getFont()->setBold(true);
                 $sheet->setCellValue('D4', 'SHIFT');
+                $sheet->getStyle('D4')->getFont()->setBold(true);
 
                 $col = 5;
                 // echo '<pre>';
@@ -419,6 +425,7 @@ if ($action == "rep_monthly") {
                 for ($i = 0; $i < count($shift1Arr); $i++) {
                     $sheet->getRowDimension($row1)->setRowHeight(30);
                     $sheet->setCellValue('A' . $row1, $shift1Arr[$i]["hour"]);
+                    $sheet->getStyle('A' . $row1)->getFont()->setBold(true);
                     $sheet->getStyle('A' . $row1)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                     $sheet->getStyle('A' . $row1)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
                     $sheet->getStyle('A' . $row1)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
@@ -428,6 +435,7 @@ if ($action == "rep_monthly") {
                 for ($i = 0; $i < count($shift2Arr); $i++) {
                     $sheet->getRowDimension($row2)->setRowHeight(30);
                     $sheet->setCellValue('B' . $row2, $shift2Arr[$i]["hour"]);
+                    $sheet->getStyle('B' . $row2)->getFont()->setBold(true);
                     $sheet->getStyle('B' . $row2)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                     $sheet->getStyle('B' . $row2)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
                     $sheet->getStyle('B' . $row2)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
@@ -437,6 +445,7 @@ if ($action == "rep_monthly") {
                 for ($i = 0; $i < count($shift3Arr); $i++) {
                     $sheet->getRowDimension($row3)->setRowHeight(30);
                     $sheet->setCellValue('C' . $row3, $shift3Arr[$i]["hour"]);
+                    $sheet->getStyle('C' . $row3)->getFont()->setBold(true);
                     $sheet->getStyle('C' . $row3)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                     $sheet->getStyle('C' . $row3)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
                     $sheet->getStyle('C' . $row3)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
@@ -446,6 +455,7 @@ if ($action == "rep_monthly") {
                 for ($i = 0; $i < count($shift3Arr); $i++) {
                     $sheet->getRowDimension($row4)->setRowHeight(30);
                     $sheet->setCellValue('D' . $row4, '/');
+                    $sheet->getStyle('D' . $row4)->getFont()->setBold(true);
                     $sheet->getStyle('D' . $row4)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                     $sheet->getStyle('D' . $row4)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
                     $sheet->getStyle('D' . $row4)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
@@ -455,67 +465,90 @@ if ($action == "rep_monthly") {
                 $sheet->getStyle('A' . $row1)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                 $sheet->getStyle('A' . $row1)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
                 $sheet->getStyle('A' . $row1)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+                $sheet->getStyle('A' . $row1)->getFont()->setBold(true);
                 $sheet->setCellValue('A' . $row1, 'Jumlah Produksi');
+                
                 $sheet->mergeCells('C' . $row1 . ':D' . $row1);
                 $sheet->getStyle('C' . $row1)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                 $sheet->getStyle('C' . $row1)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
                 $sheet->getStyle('C' . $row1)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+                $sheet->getStyle('C' . $row1)->getFont()->setBold(true);
                 $sheet->setCellValue('C' . $row1, 'Total per shift');
                 $row1 += 1;
                 $sheet->mergeCells('A' . $row1 . ':B' . $row1);
                 $sheet->getStyle('A' . $row1)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                 $sheet->getStyle('A' . $row1)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
                 $sheet->getStyle('A' . $row1)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+                $sheet->getStyle('A' . $row1)->getFont()->setBold(true);
                 $sheet->setCellValue('A' . $row1, 'Jumlah NG');
                 $sheet->mergeCells('C' . $row1 . ':D' . $row1);
                 $sheet->getStyle('C' . $row1)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
                 $sheet->getStyle('C' . $row1)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
                 $sheet->getStyle('C' . $row1)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+                $sheet->getStyle('C' . $row1)->getFont()->setBold(true);
                 $sheet->setCellValue('C' . $row1, 'Total per shift');
-
+                
                 $row1 += 1;
                 // Judul utama
                 $sheet->mergeCells('A'.$row1.':D'.$row1);
+                $sheet->getStyle('A' . $row1)->getFont()->setBold(true);
                 $sheet->setCellValue('A' . $row1, 'CT rata2 (produk variasi)');
                 $row1 += 1;
                 $sheet->mergeCells('A'.$row1.':D'.$row1);
+                $sheet->getStyle('A' . $row1)->getFont()->setBold(true);
                 $sheet->setCellValue('A' . $row1, 'Jumlah MP');
                 $row1 += 1;
                 // Subjudul - Break Time
                 $sheet->mergeCells('A'.$row1.':A'.($row1+1));
                 $sheet->setCellValue('A'.$row1, 'Break Time (menit)');
+                $sheet->getStyle('A' . $row1)->getFont()->setBold(true);
                 $sheet->mergeCells('B'.$row1.':D'.$row1);
                 $sheet->setCellValue('B'.$row1, 'Break');
+                $sheet->getStyle('B' . $row1)->getFont()->setBold(true);
                 $sheet->mergeCells('B'.($row1+1).':D'.($row1+1));
                 $sheet->setCellValue('B'.($row1+1), 'Briefing + Senam');
+                $sheet->getStyle('B' .($row1+1))->getFont()->setBold(true);
                 $row1 += 1;
                 // Subjudul - Loss Time
                 $sheet->mergeCells('A'.($row1+1).':A'.($row1+10));
                 $sheet->setCellValue('A'.($row1+1), 'Loss-Time (menit)');
+                $sheet->getStyle('A' .($row1+1))->getFont()->setBold(true);
                 $sheet->mergeCells('B'.($row1+1).':D'.($row1+1));
                 $sheet->setCellValue('B'.($row1+1), '5S');
+                $sheet->getStyle('B' . ($row1+1))->getFont()->setBold(true);
                 $sheet->mergeCells('B'.($row1+2).':D'.($row1+2));
                 $sheet->setCellValue('B'.($row1+2), 'Preventive mesin / Trial');
+                $sheet->getStyle('B' . ($row1+2))->getFont()->setBold(true);
                 $sheet->mergeCells('B'.($row1+3).':D'.($row1+3));
                 $sheet->setCellValue('B'.($row1+3), 'Set-Up / Check Mesin');
+                $sheet->getStyle('B' . ($row1+3))->getFont()->setBold(true);
                 $sheet->mergeCells('B'.($row1+4).':D'.($row1+4));
                 $sheet->setCellValue('B'.($row1+4), 'Quality Check');
+                $sheet->getStyle('B' . ($row1+4))->getFont()->setBold(true);
                 $sheet->mergeCells('B'.($row1+5).':D'.($row1+5));
                 $sheet->setCellValue('B'.($row1+5), 'Dandori');
+                $sheet->getStyle('B' . ($row1+5))->getFont()->setBold(true);
                 $sheet->mergeCells('B'.($row1+6).':D'.($row1+6));
                 $sheet->setCellValue('B'.($row1+6), 'Tidak Ada Kanban');
+                $sheet->getStyle('B' . ($row1+6))->getFont()->setBold(true);
                 $sheet->mergeCells('B'.($row1+7).':D'.($row1+7));
                 $sheet->setCellValue('B'.($row1+7), 'Tidak Ada Material');
+                $sheet->getStyle('B' . ($row1+7))->getFont()->setBold(true);
                 $sheet->mergeCells('B'.($row1+8).':D'.($row1+8));
                 $sheet->setCellValue('B'.($row1+8), 'Problem Mesin & Tools');
+                $sheet->getStyle('B' . ($row1+8))->getFont()->setBold(true);
                 $sheet->mergeCells('B'.($row1+9).':D'.($row1+9));
                 $sheet->setCellValue('B'.($row1+9), 'dll');
+                $sheet->getStyle('B' . ($row1+9))->getFont()->setBold(true);
                 $sheet->mergeCells('B'.($row1+10).':D'.($row1+10));
                 $sheet->setCellValue('B'.($row1+10), 'Sub-Total Loss-Time');
+                $sheet->getStyle('B' . ($row1+10))->getFont()->setBold(true);
                 $sheet->mergeCells('A'.($row1+11).':D'.($row1+11));
                 $sheet->setCellValue('A'.($row1+11), 'Waktu Nett Operasi (menit)');
+                $sheet->getStyle('A' . ($row1+11))->getFont()->setBold(true);
                 $sheet->mergeCells('A'.($row1+12).':D'.($row1+12));
                 $sheet->setCellValue('A'.($row1+12), 'Total Waktu Kerja per Shift (menit)');
+                $sheet->getStyle('A' . ($row1+12))->getFont()->setBold(true);
 
                 $tot_qty1 = 0;
                 $tot_qty2 = 0;
@@ -529,48 +562,100 @@ if ($action == "rep_monthly") {
                 $tot_qty10 = 0;
                 $tot_qty11 = 0;
                 $tot_qty12 = 0;
+
+                $total_NG1 = 0;
+                $total_NG2 = 0;
+                $total_NG3 = 0;
+                $total_NG4 = 0;
+                $total_NG5 = 0;
+                $total_NG6 = 0;
+                $total_NG7 = 0;
+                $total_NG8 = 0;
+                $total_NG9 = 0;
+                $total_NG10 = 0;
+                $total_NG11 = 0;
+                $total_NG12 = 0;
+
                 foreach ($dateArr as $dt) {
                     $totalsum = 0;
                     $sheet->setCellValueByColumnAndRow($col, 2, $dt);
                     $sheet->mergeCellsByColumnAndRow($col, 4, $col, 5);
+                    $sheet->getStyleByColumnAndRow($col, 2)->getFont()->setBold(true);
                     $listMara1 = $class->getListMatnrPrd2($date_from, $dt, $line_id, $matnr);
 
                     foreach ($listMara1 as $list) {
                         $qty1 = (
-                            ($list['qty_06_07'] ?? 0) + ($list['qty_10_11'] ?? 0) + ($list['qty_18_19'] ?? 0)
+                            ($list["qty_06_07_". $dt .""] ?? 0) + ($list["qty_10_11_". $dt .""] ?? 0) + ($list["qty_18_19_". $dt .""] ?? 0)
                         );
                         $qty2 = (
-                            ($list['qty_07_08'] ?? 0) + ($list['qty_11_12'] ?? 0) + ($list['qty_19_20'] ?? 0)
+                            ($list["qty_07_08_". $dt .""] ?? 0) + ($list["qty_11_12_". $dt .""] ?? 0) + ($list["qty_19_20_". $dt .""] ?? 0)
                         );
                         $qty3 = (
-                            ($list['qty_08_09'] ?? 0) + ($list['qty_12_13'] ?? 0) + ($list['qty_20_21'] ?? 0)
+                            ($list["qty_08_09_". $dt .""] ?? 0) + ($list["qty_12_13_". $dt .""] ?? 0) + ($list["qty_20_21_". $dt .""] ?? 0)
                         );
                         $qty4 = (
-                            ($list['qty_09_10'] ?? 0) + ($list['qty_13_14'] ?? 0) + ($list['qty_21_22'] ?? 0)
+                            ($list["qty_09_10_". $dt .""] ?? 0) + ($list["qty_13_14_". $dt .""] ?? 0) + ($list["qty_21_22_". $dt .""] ?? 0)
                         );
                         $qty5 = (
-                            ($list['qty_10_11'] ?? 0) + ($list['qty_14_15'] ?? 0) + ($list['qty_22_23'] ?? 0)
+                            ($list["qty_10_11_". $dt .""] ?? 0) + ($list["qty_14_15_". $dt .""] ?? 0) + ($list["qty_22_23_". $dt .""] ?? 0)
                         );
                         $qty6 = (
-                            ($list['qty_11_12'] ?? 0) + ($list['qty_15_16'] ?? 0) + ($list['qty_23_00'] ?? 0)
+                            ($list["qty_11_12_". $dt .""] ?? 0) + ($list["qty_15_16_". $dt .""] ?? 0) + ($list["qty_23_00_". $dt .""] ?? 0)
                         );
                         $qty7 = (
-                            ($list['qty_12_13'] ?? 0) + ($list['qty_16_17'] ?? 0) + ($list['qty_00_01'] ?? 0)
+                            ($list["qty_12_13_". $dt .""] ?? 0) + ($list["qty_16_17_". $dt .""] ?? 0) + ($list["qty_00_01_". $dt .""] ?? 0)
                         );
                         $qty8 = (
-                            ($list['qty_13_14'] ?? 0) + ($list['qty_17_18'] ?? 0) + ($list['qty_01_02'] ?? 0)
+                            ($list["qty_13_14_". $dt .""] ?? 0) + ($list["qty_17_18_". $dt .""] ?? 0) + ($list["qty_01_02_". $dt .""] ?? 0)
                         );
                         $qty9 = (
-                            ($list['qty_14_15'] ?? 0) + ($list['qty_18_19'] ?? 0) + ($list['qty_02_03'] ?? 0)
+                            ($list["qty_14_15_". $dt .""] ?? 0) + ($list["qty_18_19_". $dt .""] ?? 0) + ($list["qty_02_03_". $dt .""] ?? 0)
                         );
                         $qty10 = (
-                            ($list['qty_15_16'] ?? 0) + ($list['qty_19_20'] ?? 0) + ($list['qty_03_04'] ?? 0)
+                            ($list["qty_15_16_". $dt .""] ?? 0) + ($list["qty_19_20_". $dt .""] ?? 0) + ($list["qty_03_04_". $dt .""] ?? 0)
                         );
                         $qty11 = (
-                            ($list['qty_16_17'] ?? 0) + ($list['qty_20_21'] ?? 0) + ($list['qty_04_05'] ?? 0)
+                            ($list["qty_16_17_". $dt .""] ?? 0) + ($list["qty_20_21_". $dt .""] ?? 0) + ($list["qty_04_05_". $dt .""] ?? 0)
                         );
                         $qty12 = (
-                            ($list['qty_17_18'] ?? 0) + ($list['qty_21_22'] ?? 0) + ($list['qty_05_06'] ?? 0)
+                            ($list["qty_17_18_". $dt .""] ?? 0) + ($list["qty_21_22_". $dt .""] ?? 0) + ($list['qty_05_06'] ?? 0)
+                        );
+
+                        $ng1 = (
+                            ($row["ng_06_07_". $dt .""] ?? 0) + ($row["ng_14_15_". $dt .""] ?? 0) + ($row["ng_18_19_". $dt .""] ?? 0)
+                        );
+                        $ng2 = (
+                            ($row["ng_07_08_". $dt .""] ?? 0) + ($row["ng_15_16_". $dt .""] ?? 0) + ($row["ng_19_20_". $dt .""] ?? 0)
+                        );
+                        $ng3 = (
+                            ($row["ng_08_09_". $dt .""] ?? 0) + ($row["ng_16_17_". $dt .""] ?? 0) + ($row["ng_20_21_". $dt .""] ?? 0)
+                        );
+                        $ng4 = (
+                            ($row["ng_09_10_". $dt .""] ?? 0) + ($row["ng_17_18_". $dt .""] ?? 0) + ($row["ng_21_22_". $dt .""] ?? 0)
+                        );
+                        $ng5 = (
+                            ($row["ng_10_11_". $dt .""] ?? 0) + ($row["ng_18_19_". $dt .""] ?? 0) + ($row["ng_22_23_". $dt .""] ?? 0)
+                        );
+                        $ng6 = (
+                            ($row["ng_11_12_". $dt .""] ?? 0) + ($row["ng_19_20_". $dt .""] ?? 0) + ($row["ng_23_00_". $dt .""] ?? 0)
+                        );
+                        $ng7 = (
+                            ($row["ng_12_13_". $dt .""] ?? 0) + ($row["ng_20_21_". $dt .""] ?? 0) + ($row["ng_00_01_". $dt .""] ?? 0)
+                        );
+                        $ng8 = (
+                            ($row["ng_13_14_". $dt .""] ?? 0) + ($row["ng_21_22_". $dt .""] ?? 0) + ($row["ng_01_02_". $dt .""] ?? 0)
+                        );
+                        $ng9 = (
+                            ($row["ng_14_15_". $dt .""] ?? 0) + ($row["ng_22_23_". $dt .""] ?? 0) + ($row["ng_02_03_". $dt .""] ?? 0)
+                        );
+                        $ng10 = (
+                            ($row["ng_15_16_". $dt .""] ?? 0) + ($row["ng_23_00_". $dt .""] ?? 0) + ($row["ng_03_04_". $dt .""] ?? 0)
+                        );
+                        $ng11 = (
+                            ($row["ng_16_17_". $dt .""] ?? 0) + ($row["ng_00_01_". $dt .""] ?? 0) + ($row["ng_04_05_". $dt .""] ?? 0)
+                        );
+                        $ng12 = (
+                            ($row["ng_17_18_". $dt .""] ?? 0) + ($row["ng_01_02_". $dt .""] ?? 0) + ($row["ng_05_06_". $dt .""] ?? 0)
                         );
 
                         $tot_qty1 += $qty1;
@@ -586,6 +671,19 @@ if ($action == "rep_monthly") {
                         $tot_qty11 += $qty11;
                         $tot_qty12 += $qty12;
 
+                        $total_NG1 += $ng1;
+                        $total_NG2 += $ng2;
+                        $total_NG3 += $ng3;
+                        $total_NG4 += $ng4;
+                        $total_NG5 += $ng5;
+                        $total_NG6 += $ng6;
+                        $total_NG7 += $ng7;
+                        $total_NG8 += $ng8;
+                        $total_NG9 += $ng9;
+                        $total_NG10 += $ng10;
+                        $total_NG11 += $ng11;
+                        $total_NG12 += $ng12;
+
                         $sheet->setCellValueByColumnAndRow($col, 6, $qty1); // Total per shift per matnr // Total per shift per matnr
                         $sheet->setCellValueByColumnAndRow($col, 7, $qty2); // Total per shift per matnr // Total per shift per matnr
                         $sheet->setCellValueByColumnAndRow($col, 8, $qty3); // Total per shift per matnr // Total per shift per matnr
@@ -600,12 +698,28 @@ if ($action == "rep_monthly") {
                         $sheet->setCellValueByColumnAndRow($col, 17, $qty12); // Total per shift per matnr
                         $sheet->setCellValueByColumnAndRow($col, 18, $qty12); // Total per shift per matnr
 
+                        // $sheet->setCellValueByColumnAndRow(($col), 19, $total_NG1); // Total per shift per matnr // Total per shift per matnr
+                        // $sheet->setCellValueByColumnAndRow(($col), 20, $total_NG2); // Total per shift per matnr // Total per shift per matnr
+                        // $sheet->setCellValueByColumnAndRow(($col), 21, $total_NG3); // Total per shift per matnr // Total per shift per matnr
+                        // $sheet->setCellValueByColumnAndRow(($col), 22, $total_NG4); // Total per shift per matnr // Total per shift per matnr
+                        // $sheet->setCellValueByColumnAndRow(($col), 23, $total_NG5); // Total per shift per matnr // Total per shift per matnr
+                        // $sheet->setCellValueByColumnAndRow(($col), 24, $total_NG6); // Total per shift per matnr // Total per shift per matnr
+                        // $sheet->setCellValueByColumnAndRow(($col), 25, $total_NG7); // Total per shift per matnr // Total per shift per matnr
+                        // $sheet->setCellValueByColumnAndRow(($col), 26, $total_NG8); // Total per shift per matnr // Total per shift per matnr
+                        // $sheet->setCellValueByColumnAndRow(($col), 27, $total_NG9); // Total per shift per matnr // Total per shift per matnr
+                        // $sheet->setCellValueByColumnAndRow(($col), 28, $total_NG10); // Total per shift per matnr // Total per shift per matnr
+                        // $sheet->setCellValueByColumnAndRow(($col), 29, $total_NG11); // Total per shift per matnr // Total per shift per matnr
+                        // $sheet->setCellValueByColumnAndRow(($col), 30, $total_NG12); // Total per shift per matnr
+                        // $sheet->setCellValueByColumnAndRow(($col), 31, $total_NG112);
                         $totalsum = $qty1 + $qty2 + $qty3 + $qty4 + $qty5 + $qty6 + $qty7 + $qty8 + $qty9 + $qty10 + $qty11 + $qty12;
+                        $totalsumNg = $ng1 + $ng2 + $ng3 + $ng4 + $ng5 + $ng6 + $ng7 + $ng8 + $ng9 + $ng10 + $ng11 + $ng12;
 
                         $sheet->setCellValueByColumnAndRow($col, $row2, $totalsum);
+                        $sheet->setCellValueByColumnAndRow($col, $row2 +1, $totalsumNg);
                     }
                     $col++;
                 }
+
 
                 $sheet->setCellValueByColumnAndRow(($col - 1), 6, $tot_qty1); // Total per shift per matnr // Total per shift per matnr
                 $sheet->setCellValueByColumnAndRow(($col - 1), 7, $tot_qty2); // Total per shift per matnr // Total per shift per matnr
@@ -621,21 +735,36 @@ if ($action == "rep_monthly") {
                 $sheet->setCellValueByColumnAndRow(($col - 1), 17, $tot_qty12); // Total per shift per matnr
                 $sheet->setCellValueByColumnAndRow(($col - 1), 18, $tot_qty12);
 
+
                 $totalsum2 = $tot_qty1 + $tot_qty2 + $tot_qty3 + $tot_qty4 + $tot_qty5 + $tot_qty6 + $tot_qty7 + $tot_qty8 + $tot_qty9 + $tot_qty10 + $tot_qty11 + $tot_qty12;
 
                 $sheet->setCellValueByColumnAndRow(($col - 1), $row2, $totalsum2);
 
                 $lastColLetter = Coordinate::stringFromColumnIndex($col - 1); // kolom terakhir
                 $sheet->getStyle("A2:{$lastColLetter}35")->applyFromArray($styleArray);
+                // $sheet->getStyle("E2:AI35")->setWidth(15);
                 for ($row = 2; $row <= 36; $row++) {
                     $sheet->getRowDimension($row)->setRowHeight(15);
                 }
-                for ($c = 1; $c < $col; $c++) {
-                    $columnLetter = Coordinate::stringFromColumnIndex($c);
-                    $sheet->getColumnDimension($columnLetter)->setWidth(17.2);
+
+                // for ($c = 1; $c < $col; $c++) {
+                //     $columnLetter = Coordinate::stringFromColumnIndex($c);
+                //     $sheet->getColumnDimension($columnLetter)->setWidth(15);
+                // }
+                $maxCol = Coordinate::columnIndexFromString('AI'); // konversi 'AI' jadi angka kolom (contoh: 35)
+                
+                for ($c = 1; $c <= $maxCol; $c++) {
+                    $columnLetter = Coordinate::stringFromColumnIndex($c); // contoh: 1 = A, 2 = B, ..., 35 = AI
+                    $sheet->getColumnDimension($columnLetter)->setWidth(7);
+                }
+
+                $maxCol2 = Coordinate::columnIndexFromString('D'); // konversi 'AI' jadi angka kolom (contoh: 35)
+                
+                for ($c2 = 1; $c2 <= $maxCol2; $c2++) {
+                    $columnLetter2 = Coordinate::stringFromColumnIndex($c2); // contoh: 1 = A, 2 = B, ..., 35 = AI
+                    $sheet->getColumnDimension($columnLetter2)->setWidth(16.5);
                 }
                 
-
                 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
                 header('Content-Disposition: attachment; filename="monthly_production_' . $line_id . '_' . $date . '.xlsx"');
                 header('Cache-Control: max-age=0');
