@@ -9,6 +9,11 @@ if ($action == "t_rpr_req") {
   $cNumber = new BroadcastNumber();
   $data = [];
   $frm_no = $class->getStaticDocumentNumber();
+  $cUser = new User();
+  $user_section = $cUser->getUserSection($_SESSION[LOGIN_SESSION]);
+  if (empty($user_section)) {
+    $user_section[0] = "~";
+  }
   if (isset($_GET["id"])) {
     $id = $_GET["id"];
     if (isset($_POST["save"])) {
@@ -98,7 +103,7 @@ if ($action == "t_rpr_req") {
     $list_type1 = $class->getMasterType();
     $list_stats = $class->getMasterStatusRequest();
     $list_sctn1 = $class->getMasterSection();
-    $data["list"] = $class->getRequestList($date_from, $date_to, $stats, $type1, $sctn1);
+    $data["list"] = $class->getRequestList($date_from, $date_to, $stats, $type1, $sctn1, $user_section);
     require(TEMPLATE_PATH . "/t_rpr_req_list.php");
   }
 }

@@ -22,7 +22,10 @@ class User {
   public function getList() {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT a.*, (select string_agg(roleid, ' , ') from m_user_role where usrid = a.usrid and app_id = '" . APP . "') as roles FROM m_user a";
+    $sql = "SELECT a.*, "
+            . "(select string_agg(roleid, ' , ') from m_user_role where usrid = a.usrid and app_id = '" . APP . "') as roles, "
+            . "(select string_agg(sctn1, ' , ') from emte.m_user_sctn where usrid = a.usrid and app_id = '" . APP . "') as sections "
+            . "FROM m_user a";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -110,6 +113,9 @@ class User {
         if (!empty($data["user_role"])) {
           $this->insertUserRole($data["usrid"], $data["user_role"]);
         }
+        if (!empty($data["user_section"])) {
+          $this->insertUserSection($data["usrid"], $data["user_section"]);
+        }
       } else {
         $error = $stmt->errorInfo();
         $return["status"] = false;
@@ -152,6 +158,11 @@ class User {
         $this->deleteUserRole($data["usrid"]);
         if (!empty($data["user_role"])) {
           $this->insertUserRole($data["usrid"], $data["user_role"]);
+        }
+
+        $this->deleteUserSection($data["usrid"]);
+        if (!empty($data["user_section"])) {
+          $this->insertUserSection($data["usrid"], $data["user_section"]);
         }
       } else {
         $return["status"] = false;
@@ -385,6 +396,76 @@ class User {
     }
     $stmt = null;
     $conn = null;
+    return $return;
+  }
+
+  public function getUserSection($id) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT * FROM emte.m_user_sctn WHERE UPPER(usrid) = :id and app_id = '" . APP . "' ";
+    // echo $sql;
+    // echo $id;
+    // die();
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(":id", strtoupper($id), PDO::PARAM_STR);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row["sctn1"];
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
+  public function insertUserSection($userid, $data) {
+    $return = array();
+    if (empty($userid) || empty($data)) {
+      $return["status"] = false;
+      $return["msg"] = "One of Parameter Empty";
+    } else {
+      $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+      $sql = "INSERT INTO emte.m_user_sctn (usrid, sctn1, app_id) VALUES ";
+      $arr_insert = array();
+      $userid = strtoupper(trim($userid));
+      foreach ($data as $role) {
+        $role = trim($role);
+        $arr_insert[] = "('$userid','$role','" . APP . "')";
+      }
+      $sql .= implode(",", $arr_insert);
+      $stmt = $conn->prepare($sql);
+      if ($stmt->execute()) {
+        $return["status"] = true;
+      } else {
+        $return["status"] = false;
+        $error = $stmt->errorInfo();
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      }
+      $stmt = null;
+      $conn = null;
+    }
+    return $return;
+  }
+
+  public function deleteUserSection($userid) {
+    $return = array();
+    if (empty($userid)) {
+      $return["status"] = false;
+      $return["msg"] = "ID Empty";
+    } else {
+      $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+      $sql = "DELETE FROM emte.m_user_sctn WHERE UPPER(usrid) = '" . strtoupper($userid) . "' AND app_id = '" . APP . "'";
+      $stmt = $conn->prepare($sql);
+      if ($stmt->execute()) {
+        $return["status"] = true;
+      } else {
+        $return["status"] = false;
+        $error = $stmt->errorInfo();
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      }
+      $stmt = null;
+      $conn = null;
+    }
     return $return;
   }
 }

@@ -7,6 +7,11 @@ if ($action == "t_rpr_apr_mte") {
   $class = new OrderRepair();
   $cManPower = new ManPower();
   $cSPart = new Sparepart();
+  $cUser = new User();
+  $user_section = $cUser->getUserSection($_SESSION[LOGIN_SESSION]);
+  if (empty($user_section)) {
+    $user_section[0] = "~";
+  }
   $frm_no = $class->getStaticDocumentNumber();
 
   if (isset($_POST["save_ttd"])) {
@@ -238,7 +243,7 @@ if ($action == "t_rpr_apr_mte") {
     $list_stats = $class->getMasterStatusRequest();
     $list_sctn1 = $class->getMasterSection();
     $data["list"] = $class->getRequestListWithImage($date_from, $date_to, $stats, $type1, $sctn1,
-            null, null, null, $cek);
+            null, null, null, $cek, $user_section);
     require(TEMPLATE_PATH . "/t_rpr_cek_list.php");
   }
 }

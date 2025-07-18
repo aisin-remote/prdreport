@@ -46,7 +46,8 @@ and open the template in the editor.
                     </div>';
             }
             ?>
-            <form method="post" enctype="multipart/form-data" action="?action=<?php echo $action; ?>&id=<?php echo $id; ?>">
+            <form id="my_form" method="post" enctype="multipart/form-data" action="?action=<?php echo $action; ?>&id=<?php echo $id; ?>">
+              <input type="hidden" name="save" value="save">
               <div class="row">
                 <div class="col-12">
                   <div class="card">
@@ -59,7 +60,7 @@ and open the template in the editor.
                         <div class="col-lg-6 col-sm-12">
                           <div class="d-flex justify-content-end">
                             <!-- button placement -->
-                            <button type="submit" name="save" value="save" class="btn btn-primary"><span
+                            <button id="btn_save" type="submit" name="save" value="save" class="btn btn-primary"><span
                                 class="material-icons">save</span> Save</button>
                           </div>
                         </div>
@@ -127,26 +128,29 @@ and open the template in the editor.
                         </div>
                       </div>
 
-                      <!--div class="form-group row">
-                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Link to Vendor</label>
-                        <div class="col-lg-10 col-md-9 col-sm-12">
-                          <select name="lifnr" class="form-control select2" data-live-search="true">
-                            <option value="">Please Select Vendor</option>
-                      <?php
-                      /* foreach($data["vendor"] as $val) {
-                        ?>
-                        <option value="<?php echo $val["lifnr"]; ?>"
-                        <?php
-                        if($data["data"]["lifnr"] == $val["lifnr"]){
-                        echo "selected";
-                        }
-                        ?>><?php echo $val["lifnr"]." - ".$val["name1"]; ?></option>
-                        <?php
-                        } */
-                      ?>
+                      <div class="form-group row">
+                        <label class="col-form-label col-lg-2 col-md-3 col-sm-12">User Section</label>
+                        <div class="col-lg-8 col-md-9 col-sm-12">
+                          <select name="sections[]" class="form-control select2" multiple="">
+                            <?php
+                            foreach ($data["section"] as $val) {
+                              ?>
+                              <option value="<?php echo $val["type1"]; ?>" <?php
+                              if (!empty($data["user_section"])) {
+                                foreach ($data["user_section"] as $val2) {
+                                  if ($val2 == $val["type1"]) {
+                                    echo "selected";
+                                    break;
+                                  }
+                                }
+                              }
+                              ?>><?php echo $val["type1"] . " - " . $val["name1"]; ?></option>
+                                      <?php
+                                    }
+                                    ?>
                           </select>
                         </div>
-                      </div-->
+                      </div>
 
                       <div class="form-group row">
                         <label class="col-form-label col-lg-2 col-md-3 col-sm-12">User Status</label>
@@ -270,6 +274,11 @@ and open the template in the editor.
                                 }
                               });
                             }
+
+                            $("#my_form").submit(function () {
+                              $("#btn_save").attr("disabled", "disabled");
+                              $("#btn_save").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+                            });
     </script>
   </body>
 
