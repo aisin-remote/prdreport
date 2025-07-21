@@ -55,6 +55,7 @@ and open the template in the editor.
                             <th>User Name</th>
                             <th>Phone</th>
                             <th>Roles</th>
+                            <th>Sections</th>
                             <th>Status</th>
                             <th class='text-center'>Delete</th>
                           </tr>
@@ -69,6 +70,7 @@ and open the template in the editor.
                               . "<td>" . $list["name1"] . "</td>"
                               . "<td>" . $list["phone"] . "</td>"
                               . "<td>" . $list["roles"] . "</td>"
+                              . "<td>" . $list["sections"] . "</td>"
                               . "<td>" . $list["status_text"] . "</td>"
                               . "<td class='text-center'>$delete</td>"
                               . "</tr>";

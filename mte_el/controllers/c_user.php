@@ -5,6 +5,7 @@ if ($action == "user") {
   $template["menu"] = "User";
   $class = new User();
   $role = new Role();
+  $cOrder = new OrderRepair();
   $data["list"];
 
   if (isset($_GET['upload'])) {
@@ -61,6 +62,7 @@ if ($action == "user") {
     if (isset($_POST["save"])) {
       $param = $_POST;
       $param["user_role"] = $_POST["roles"];
+      $param["user_section"] = $_POST["sections"];
       $param["user_device"] = $_POST["devices"];
       $save = array();
 
@@ -153,8 +155,10 @@ if ($action == "user") {
       } else {
         $data["data"] = $class->getById($id);
         $data["user_role"] = $class->getUserRole($id);
+        $data["user_section"] = $class->getUserSection($id);
       }
       $data["role"] = $role->getList();
+      $data["section"] = $cOrder->getMasterSection();
       require(TEMPLATE_PATH . "/t_user_edit.php");
     }
   } else {

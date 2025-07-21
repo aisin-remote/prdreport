@@ -213,7 +213,7 @@ class OrderRepair {
     return $return;
   }
 
-  public function getRequestList($date_from = null, $date_to = null, $stats = null, $type1 = null, $sctn1 = null) {
+  public function getRequestList($date_from = null, $date_to = null, $stats = null, $type1 = null, $sctn1 = null, $user_section = []) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, b.name1 as type1_tx, c.name1 as sctn1_tx, d.name1 as stats_tx, act.act_id FROM emte.t_rpr_req a "
@@ -237,6 +237,11 @@ class OrderRepair {
     if (!empty($sctn1)) {
       $sql .= " AND a.sctn1 = '$sctn1' ";
     }
+
+    if (!empty($user_section)) {
+      $sql .= " AND a.sctn1 IN ('" . implode("','", $user_section) . "') ";
+    }
+
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -249,7 +254,7 @@ class OrderRepair {
   }
 
   public function getRequestListWithImage($date_from = null, $date_to = null, $stats = null, $type1 = null, $sctn1 = null,
-          $cek_prd_ttd = null, $cek_qas_ttd = null, $cek_mte_ttd = null, $emp_jp_ttd = null) {
+          $cek_prd_ttd = null, $cek_qas_ttd = null, $cek_mte_ttd = null, $emp_jp_ttd = null, $user_section = []) {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, b.name1 as type1_tx, c.name1 as sctn1_tx, d.name1 as stats_tx, act.act_id, "
@@ -307,6 +312,10 @@ class OrderRepair {
       } else {
         $sql .= " AND act.emp_jp_ttd is null";
       }
+    }
+
+    if (!empty($user_section)) {
+      $sql .= " AND a.sctn1 IN ('" . implode("','", $user_section) . "') ";
     }
 
     $stmt = $conn->prepare($sql);
@@ -836,6 +845,59 @@ class OrderRepair {
     $stmt = null;
     $conn = null;
     return $docno;
+  }
+
+  public function getMasterDailyRepStd() {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "
+      SELECT stdid, stdval
+      FROM emte.m_bdstd;
+    ";
+
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+
+
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
+  public function updateMasterDailyRepStd($param = []) {
+    $return = array();
+    if (empty($param)) {
+      $return["status"] = false;
+      $return["message"] = "Empty Parameter";
+    } else {
+      try {
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $sql = "
+                UPDATE emte.m_bdstd
+                SET stdval = ?
+                WHERE stdid = ?
+              ";
+
+        $stmt = $conn->prepare($sql);
+        foreach ($param as $key => $value) {
+          $stmt->execute([$value, $key]);
+        }
+
+
+        $stmt = null;
+        $conn = null;
+        $return["status"] = true;
+      } catch (Exception $ex) {
+        $return["status"] = false;
+        $return["message"] = $ex->getMessage();
+      }
+    }
+    return $return;
   }
 }
 

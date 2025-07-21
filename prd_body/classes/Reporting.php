@@ -325,17 +325,73 @@ class Reporting
         $stmtDaily = $conn->query($queryDaily);
         $row = $stmtDaily->fetch(PDO::FETCH_ASSOC);
         $daysInMonth = (int)$row['days_in_month'];
-        $selectCases = '';
-        for ($day = 1; $day <= $daysInMonth; $day++) {
-            $dayFormatted = str_pad($day, 2, '0', STR_PAD_LEFT); // '01', '02', ...
-            $fullDate = $date_from . $dayFormatted; // misalnya: '20250701'
-            $selectCases .= "SUM(CASE WHEN TO_CHAR(a.prd_dt, 'YYYYMMDD') = '$fullDate' THEN a.menge ELSE 0 END) AS qty_$dayFormatted,\n";
+        // $selectCases = '';
+        $selectCases2 = '';
+        $selectCasesNG = '';
+        // $hours = range(0, 23); // 00 to 23
+
+        // for ($day = 1; $day <= $daysInMonth; $day++) {
+        //     $dayFormatted = str_pad($day, 2, '0', STR_PAD_LEFT); // '01', '02', ...
+        //     $fullDate = $date_from . $dayFormatted; // contoh: '20250701'
+
+        //     foreach ($hours as $hour) {
+        //         $startHour = str_pad($hour, 2, '0', STR_PAD_LEFT) . ':00';
+        //         $endHour = str_pad(($hour + 1) % 24, 2, '0', STR_PAD_LEFT) . ':00';
+
+        //         $labelStart = str_pad($hour, 2, '0', STR_PAD_LEFT);
+        //         $labelEnd = str_pad(($hour + 1) % 24, 2, '0', STR_PAD_LEFT);
+
+        //         $alias = "qty_{$labelStart}_{$labelEnd}_{$dayFormatted}";
+
+        //         $selectCases2 .= "SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '$startHour' AND TO_CHAR(a.str_dt, 'HH24:MI') < '$endHour' AND TO_CHAR(a.prd_dt, 'YYYYMMDD') = '$fullDate' THEN a.menge ELSE 0 END) AS $alias,\n";
+        //     }
+        // }
+
+        $timeSlots = [];
+
+        for ($i = 6; $i < 30; $i++) {
+            $startHour = $i % 24;
+            $endHour = ($i + 1) % 24;
+
+            $labelStart = str_pad($startHour, 2, '0', STR_PAD_LEFT);
+            $labelEnd = str_pad($endHour, 2, '0', STR_PAD_LEFT);
+
+            $timeSlots[] = [$labelStart, $labelEnd];
         }
+
+        for ($day = 1; $day <= $daysInMonth; $day++) {
+            $dayFormatted = str_pad($day, 2, '0', STR_PAD_LEFT); // ex: '01'
+            $fullDate = $date_from . $dayFormatted; // ex: '20250701'
+
+            foreach ($timeSlots as [$start, $end]) {
+                $startTime = $start . ':00';
+                $endTime = $end . ':00';
+                $alias = "qty_{$start}_{$end}_{$dayFormatted}";
+                $aliasNg = "ng_{$start}_{$end}_{$dayFormatted}";
+
+                $selectCases2 .= "SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '$startTime' AND TO_CHAR(a.str_dt, 'HH24:MI') < '$endTime' AND TO_CHAR(a.prd_dt, 'YYYYMMDD') = '$fullDate' THEN a.menge ELSE 0 END) AS $alias,\n";
+    
+                $selectCasesNG .= "( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(d.str_dt, 'HH24:MI') >= '$startTime' AND TO_CHAR(d.str_dt, 'HH24:MI') < '$endTime' ) AS $aliasNg,\n";
+            }
+        }
+        
+        // foreach ($timeSlots as [$start, $end]) {
+        //     $startTime = $start . ':00';
+        //     $endTime = $end . ':00';
+        //     $aliasNg = "ng_{$start}_{$end}";
+        // }
+        // echo '<pre>';
+        // print_r($selectCases2);
+        // print_r($selectCasesNG);
+        // echo '</pre>';
+        // die();
+        
         $sql = "
             SELECT 
         a.line_id,
         TO_CHAR(a.prd_dt, 'YYYYMMDD') AS prd_dt,
-        $selectCases
+        $selectCases2
+        $selectCasesNG
         SUM(CASE WHEN TO_CHAR(a.prd_dt, 'YYYYMM') = '$date_from' THEN a.menge ELSE 0 END) AS total_qty 
         FROM body.t_prd_ib_sum a
         WHERE 1=1 AND TO_CHAR(a.prd_dt, 'YYYYMM') = '$date_from' ";
@@ -348,15 +404,21 @@ class Reporting
         // if ($date_from !== "" && $day !== "") {
         //     $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') = '" . $date_from . "" . $day . "'";
         // }
-        $sql .= " GROUP BY a.line_id,TO_CHAR(a.prd_dt, 'YYYYMMDD') ORDER BY a.line_id, prd_dt";
-        // print_r($sql);
-        // die();
+        $sql .= " GROUP BY a.line_id, a.matnr, TO_CHAR(a.prd_dt, 'YYYYMMDD') ORDER BY a.line_id, prd_dt";
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 $return[] = $row;
             }
         }
+        // echo '<pre>';
+        // print_r($sql);
+        // echo '</pre>';
+        // die();
+        // echo '<pre>';
+        // print_r($return);
+        // echo '</pre>';
+        // die();
         $stmt = null;
         $conn = null;
         return $return;
