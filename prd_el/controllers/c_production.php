@@ -110,7 +110,7 @@ if ($action == "daily_production_entry") {
             $min_time_dan = strtotime("1900-01-01 " . $dandori_time) / 60;
             $min_time_end = strtotime("1900-01-02 " . $time_end) / 60;
           }
-          
+
           $param_2 = $data_item_dtl;
           $param_2["dies_id"] = $_GET["dies_id"];
           $param_2["cctime"] = ($data_dies["cctime"] < 1 || empty($data_dies["cctime"])) ? 60 : $data_dies["cctime"];
@@ -224,6 +224,81 @@ if ($action == "daily_production_entry") {
             header("Location: ?action=" . $action . "&error=" . $error);
           }
         }
+        if (isset($_GET["stophour"])) {
+          $line = $_GET["line"];
+          $date = $_GET["date"];
+          $shift = $_GET["shift"];
+          $seq = $_GET["seq"];
+          $data_stop = $class->getStopList($line, $date, $shift, $seq);
+          $data_item_dtl = $class->getItemById($line, $date, $shift, $seq);
+          if (empty($data_stop)) {
+            $param["line_id"] = $line;
+            $param["prd_dt"] = $date;
+            $param["shift"] = $shift;
+            $param["prd_seq"] = $seq;
+            $param["start_time"] = $data_item_dtl["time_start"];
+            $param["end_time"] = $data_item_dtl["time_end"];
+            $param["stop_time"] = 60;
+            $param["qty_stc"] = 0;
+            $param["stop_id"] = "STOP";
+            $param["exe_empid"] = [$_SESSION[LOGIN_SESSION]];
+            $cctime = $data_item_dtl["cctime"];
+            $prd_time = floatval($data_item_dtl["prd_time"]);
+            $prd_time -= floatval($param["stop_time"]);
+            $target_per_jam = ($prd_time * 60) / floatval($cctime);
+            $pln_qty = round($target_per_jam, 0, PHP_ROUND_HALF_UP);
+            $save = $class->updateTargetDailyI($param["line_id"], $param["prd_dt"], $param["shift"], $param["prd_seq"], $prd_time, $pln_qty);
+            if ($save["status"] == true) {
+              $save1 = $class->insertStop($param);
+              if ($save1["status"] == true) {
+                $success = "Data Stop success!";
+                header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&success=" . $success);
+              } else {
+                $error = $save["message"];
+                header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&error=" . $error);
+              }
+            } else {
+              $error = $save["message"];
+              header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&error=" . $error);
+            }
+          } else {
+            $cek_data = $class->getPrdStopArr($line, $date, $shift, $seq);
+            $param["line_id"] = $line;
+            $param["prd_dt"] = $date;
+            $param["shift"] = $shift;
+            $param["prd_seq"] = $seq;
+            $param["start_time"] = $data_item_dtl["time_start"];
+            $param["end_time"] = $data_item_dtl["time_end"];
+            $param["stop_time"] = 60;
+            $param["qty_stc"] = 0;
+            $param["stop_id"] = "STOP";
+            $param["exe_empid"] = [$_SESSION[LOGIN_SESSION]];
+            foreach ($cek_data as $cek) {
+              //e-calculate production time dan planning Qty
+              $cctime = $data_item_dtl["cctime"];
+              $prd_time = floatval($data_item_dtl["prd_time"]);
+              $prd_time += floatval($cek["stop_time"]);
+              $target_per_jam = ($prd_time * 60) / floatval($cctime);
+              $pln_qty = round($target_per_jam, 0, PHP_ROUND_HALF_UP);
+              $del = $class->updateTargetDailyI($line, $date, $shift, $seq, 0, 0);
+              if ($del["status"] == true) {
+                $del = $class->deleteStop($line, $date, $shift, $seq, $cek["stop_seq"]);
+                $del = $class->deleteExeStop($line, $date, $shift, $seq, $cek["stop_seq"]);
+                $save1 = $class->insertStop($param);
+                if ($save1["status"] == true) {
+                  $success = "Data Stop success!";
+                  header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&success=" . $success);
+                } else {
+                  $error = $save["message"];
+                  header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&error=" . $error);
+                }
+              } else {
+                $error = $save["message"];
+                header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&error=" . $error);
+              }
+            }
+          }
+        }
         //end of cek apakah user ada role leader
         require(TEMPLATE_PATH . "/t_production_entry_step2.php");
       } else {
@@ -231,7 +306,7 @@ if ($action == "daily_production_entry") {
         if (isset($_POST["save"])) {
           //mulai generate data
           $param = $_POST;
-//          $param["prd_dt"] = substr($param["prd_dt"], 0, 4) . "-" . substr($param["prd_dt"], 4, 2) . "-" . substr($param["prd_dt"], 6, 2);
+          //          $param["prd_dt"] = substr($param["prd_dt"], 0, 4) . "-" . substr($param["prd_dt"], 4, 2) . "-" . substr($param["prd_dt"], 6, 2);
 //          print_r($param);
 //          die();
           // $dies->updateZonaByLine($param["line_id"]);
@@ -241,17 +316,17 @@ if ($action == "daily_production_entry") {
             $curl = curl_init();
 
             curl_setopt_array(
-                    $curl,
-                    array(
-                        CURLOPT_URL => 'http://trace-e/api/shift/' . $param["shift"],
-                        CURLOPT_RETURNTRANSFER => true,
-                        CURLOPT_ENCODING => '',
-                        CURLOPT_MAXREDIRS => 10,
-                        CURLOPT_TIMEOUT => 0,
-                        CURLOPT_FOLLOWLOCATION => true,
-                        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                        CURLOPT_CUSTOMREQUEST => 'GET',
-                    )
+              $curl,
+              array(
+                CURLOPT_URL => 'http://trace-e/api/shift/' . $param["shift"],
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => '',
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => 'GET',
+              )
             );
 
             $response = curl_exec($curl);

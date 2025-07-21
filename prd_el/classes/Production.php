@@ -538,6 +538,22 @@ class Production {
     $conn = null;
     return $return;
   }
+  public function getPrdStopArr($line, $date, $shift, $prd_seq) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT a.*, b.type1, b.type2 FROM t_prd_daily_stop a "
+            . "INNER JOIN m_prd_stop_reason_action b ON b.srna_id = a.stop_id AND b.app_id = '" . APP . "' "
+            . "WHERE a.line_id = '$line' AND a.prd_dt = '$date' AND a.shift = '$shift' AND a.prd_seq = '$prd_seq' ";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute() or die($stmt->errorInfo()[2])) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
 
   public function getPersonById($line, $date, $shift) {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -800,7 +816,6 @@ class Production {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "UPDATE t_prd_daily_i SET pln_qty = '$pln_qty', prd_time = '$prd_time' "
             . "WHERE line_id = '$line' AND prd_dt = '$date' AND shift = '$shift' AND prd_seq = '$seq'";
-
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       $return["status"] = true;
