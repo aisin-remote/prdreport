@@ -30,7 +30,7 @@ and open the template in the editor.
               if (!empty($line["end_dt"]) || empty($line["str_dt"])) {
                 ?>
                 <div class="col-2 mb-2">
-                  <div class="card" style="height: 265px">
+                  <div class="card" style="height: 310px">
                     <div class="card-body bg-danger text-center"
                       id="card-body-<?= str_replace(" ", "", $line["line_id"]) ?>">
                       <p class="mb-2 font-weight-bold h4 text-white"
@@ -52,7 +52,7 @@ and open the template in the editor.
               } else if (empty($line["end_dt"])) {
                 ?>
                   <div class="col-2">
-                    <div class="card" style="height: 265px">
+                    <div class="card" style="height: 310px">
                       <div class="card-body bg-ega-blue text-center"
                         id="card-body-<?= str_replace(" ", "", $line["line_id"]) ?>">
                         <p class="mb-2 font-weight-bold h4" id="title-<?= str_replace(" ", "", $line["line_id"]) ?>">

@@ -375,14 +375,92 @@ if ($action == "api_dash_line") {
 if ($action == "api_dashboard_body") {
     $data = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $query = "select a.line_id,sum(c.menge) as actual,
-    EXTRACT(EPOCH FROM (coalesce(a.end_dt,CURRENT_TIMESTAMP) - min(a.str_dt)))::bigint / sum(b.cctime) AS target
-    from body.m_prd_line a
-    left join body.m_mara b on b.matnr = a.matnr_dash
-    left join body.t_prd_ib_sum c on c.line_id = a.line_id and c.str_dt = a.str_dt and c.matnr = a.matnr_dash
-    where to_char(a.str_dt, 'YYYY-MM-DD') between '".date('Y-m-d')."' 
-    and to_char(coalesce(a.end_dt,current_timestamp), 'YYYY-MM-DD')
-    group by a.line_id";
+    $query = "SELECT
+  a.line_id,
+  SUM(c.menge) AS actual,
+
+  (
+    /* (1) Durasi dari produksi start (MIN(a.str_dt)) sampai STOP terakhir
+          atau, jika sudah resume, sampai end_dt */
+    EXTRACT(
+      EPOCH FROM (
+        COALESCE(
+          /* last_end_dt jika ada, else last_str_dt */
+          (
+            SELECT s.end_dt
+            FROM body.t_prd_stop s
+            WHERE s.line_id = a.line_id
+              AND s.matnr   = a.matnr_dash
+              AND to_char(s.prd_dt,'YYYYMMDD') = to_char(a.str_dt,'YYYYMMDD')
+              AND s.srna_id = 'SWITCH'
+            ORDER BY s.str_dt DESC
+            LIMIT 1
+          ),
+          (
+            SELECT s.str_dt
+            FROM body.t_prd_stop s
+            WHERE s.line_id = a.line_id
+              AND s.matnr   = a.matnr_dash
+              AND to_char(s.prd_dt,'YYYYMMDD') = to_char(a.str_dt,'YYYYMMDD')
+              AND s.srna_id = 'SWITCH'
+            ORDER BY s.str_dt DESC
+            LIMIT 1
+          )
+        )
+        - MIN(a.str_dt)
+      )
+    )
+
+    /* (2) Tambahan waktu setelah resume terakhir (end_dt → NOW) */
+    + COALESCE(
+        CASE
+          WHEN (
+            SELECT s.end_dt
+            FROM body.t_prd_stop s
+            WHERE s.line_id = a.line_id
+              AND s.matnr   = a.matnr_dash
+              AND to_char(s.prd_dt,'YYYYMMDD') = to_char(a.str_dt,'YYYYMMDD')
+              AND s.srna_id = 'SWITCH'
+            ORDER BY s.str_dt DESC
+            LIMIT 1
+          ) IS NOT NULL
+          THEN
+            EXTRACT(
+              EPOCH FROM (
+                CURRENT_TIMESTAMP
+                - (
+                  SELECT s2.end_dt
+                  FROM body.t_prd_stop s2
+                  WHERE s2.line_id = a.line_id
+                    AND s2.matnr   = a.matnr_dash
+                    AND to_char(s2.prd_dt,'YYYYMMDD') = to_char(a.str_dt,'YYYYMMDD')
+                    AND s2.srna_id = 'SWITCH'
+                  ORDER BY s2.str_dt DESC
+                  LIMIT 1
+                )
+              )
+            )
+          ELSE 0
+        END,
+      0
+      )
+  )::bigint
+  / NULLIF(SUM(b.cctime), 0) AS target
+
+FROM body.m_prd_line a
+
+LEFT JOIN body.m_mara b
+  ON b.matnr = a.matnr_dash
+
+LEFT JOIN body.t_prd_ib_sum c
+  ON c.line_id = a.line_id
+ AND c.str_dt  = a.str_dt
+ AND c.matnr   = a.matnr_dash
+
+WHERE to_char(a.str_dt,'YYYY-MM-DD')
+      = '".date('Y-m-d')."'
+
+GROUP BY a.line_id";
     $stmt = $conn->prepare($query);
     if ($stmt->execute() or die($stmt->errorInfo()[2])) {
       $i = 0;
@@ -390,7 +468,7 @@ if ($action == "api_dashboard_body") {
         $data[$i]["line_id"] = $row["line_id"];
         $data[$i]["actual"] = $row["actual"];
         $data[$i]["target"] = $row["target"];
-        $data[$i]["eff"] = (round(($row["actual"] / $row["target"]) * 100, 2) > 100 ? 100 : round(($row["actual"] / $row["target"]) * 100, 2));
+        $data[$i]["eff"] = $row["target"] == 0 ? 0 : (round(($row["actual"] / $row["target"]) * 100, 2) > 100 ? 100 : round(($row["actual"] / $row["target"]) * 100, 2));
         $i++;
       }
     }

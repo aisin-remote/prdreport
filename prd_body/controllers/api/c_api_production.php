@@ -104,13 +104,88 @@ if ($action == "api_list_ng") {
   $data["data"] = $save;
   echo json_encode($data);
 }
+if ($action == "api_start") {
+  $class = new Production();
+  $logger = new Logger();
+  $stop = new Stop();
+  $param = $_REQUEST;
+  if (empty($param["data"])) {
+    $raw = file_get_contents("php://input");
+    $paramJson = json_decode($raw, true);
+
+    foreach ($paramJson["data"] as $key => $value) {
+      $checkLine = $class->checkLine($value["line_id"]);
+      $checkStop = $stop->getStopSwitchLine($value["line_id"], $value["prd_dt"], $value["matnr"]);
+      if (!empty($checkLine["matnr_dash"])) {
+        if ($checkLine["matnr_dash"] != $value["matnr"]) {
+          $save["status"] = false;
+          $save["message"] = "Material tidak sesuai dengan material yang sedang berjalan!";
+          $param["endpoint"] = $action;
+          $param["body"] = json_encode($paramJson);
+          $param["response"] = json_encode($save["message"]);
+          $param["status"] = "N";
+          $logger->insert($param);
+          echo json_encode($save);
+          die();
+        }
+      }
+      if (!empty($checkStop)) {
+        $param["line_id"] = $value["line_id"];
+        $param["prd_dt"] = $value["prd_dt"];
+        $param["matnr"] = $value["matnr"];
+        $stop->updateEndStop($param);
+      }
+    }
+    $save = $class->insertStartPrd($paramJson);
+    $logParam = $paramJson;
+  } else {
+    foreach ($param["data"] as $key => $value) {
+      $checkLine = $class->checkLine($value["line_id"]);
+      $checkStop = $stop->getStopSwitchLine($value["line_id"], $value["prd_dt"], $value["matnr"]);
+      if (!empty($checkLine["matnr_dash"])) {
+        if ($checkLine["matnr_dash"] != $value["matnr"]) {
+          $save["status"] = false;
+          $save["message"] = "Material tidak sesuai dengan material yang sedang berjalan!";
+          $param["endpoint"] = $action;
+          $param["body"] = json_encode($param);
+          $param["response"] = json_encode($save["message"]);
+          $param["status"] = "N";
+          $logger->insert($param);
+          echo json_encode($save);
+          die();
+        }
+      }
+      if (!empty($checkStop)) {
+        $param["line_id"] = $value["line_id"];
+        $param["prd_dt"] = $value["prd_dt"];
+        $param["matnr"] = $value["matnr"];
+        $stop->updateEndStop($param);
+      }
+    }
+    $save = $class->insertStartPrd($param);
+    $logParam = $param;
+  }
+
+  $param["endpoint"] = $action;
+  $param["body"] = json_encode($logParam);
+  $param["response"] = json_encode($save["message"]);
+  if ($save["status"] == true) {
+    $param["status"] = "Y";
+    $logger->insert($param);
+  } else {
+    $param["status"] = "N";
+    $logger->insert($param);
+  }
+
+  echo json_encode($save);
+}
 if ($action == "api_insert_inb_stop") {
   $class = new Production();
   $logger = new Logger();
   $param = $_REQUEST;
   if (empty($param["data"])) {
     $raw = file_get_contents("php://input");
-    $paramJson = json_decode($param, true);
+    $paramJson = json_decode($raw, true);
     foreach ($paramJson["data"] as $key => $value) {
       $checkLine = $class->checkLine($value["line_id"]);
       if (!empty($checkLine["matnr_dash"])) {

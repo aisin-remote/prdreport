@@ -46,6 +46,50 @@ class Stop
     return $return;
   }
 
+  public function getStopSwitchLine($line, $prddt, $matnr)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select * from body.t_prd_stop where line_id = '$line' and to_char(prd_dt, 'YYYY-MM-DD') = '$prddt' and matnr = '$matnr' and srna_id = 'SWITCH' and end_dt is null";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+
+  public function updateEndStop($param = array())
+  {
+    $return = array();
+    if (empty($param)) {
+      $return["status"] = false;
+      $return["message"] = "Data Empty";
+    } else {
+      $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+      $sql = "UPDATE body.t_prd_stop SET
+    end_dt = CURRENT_TIMESTAMP,
+    interval = EXTRACT(EPOCH FROM (COALESCE(end_dt, NOW()) - str_dt))::bigint WHERE line_id = '" . $param["line_id"] . "' AND to_char(prd_dt, 'YYYY-MM-DD') = '" . $param["prd_dt"] . "' AND matnr = '" . $param["matnr"] . "' AND srna_id = 'SWITCH' AND end_dt IS NULL";
+      // die($sql);
+      $stmt = $conn->prepare($sql);
+
+      if ($stmt->execute()) {
+        $return["status"] = true;
+      } else {
+        $error = $stmt->errorInfo();
+        $return["status"] = false;
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+        error_log($error[2]);
+      }
+      $stmt = null;
+      $conn = null;
+    }
+    return $return;
+  }
+
   public function getListType()
   {
     $return = array();

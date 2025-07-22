@@ -21,7 +21,6 @@ class Production
     $conn = null;
     return $return;
   }
-
   public function getListLine()
   {
     $return = array();
@@ -209,6 +208,52 @@ class Production
     }
     return $return;
   }
+  public function insertStartPrd($param = array())
+  {
+    $return = array();
+    if (empty($param)) {
+      $return["status"] = false;
+      $return["message"] = "Data Empty";
+    } else {
+      $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+      $sql = "INSERT INTO body.t_prd_ib (line_id,prd_dt,str_dt,end_dt,matnr,menge,crt_dt,crt_by) "
+        . "values ";
+
+      $insertQuery = array();
+      $insertData = array();
+
+      foreach ($param["data"] as $row) {
+        $insertQuery[] = "(?, TO_DATE(?,'YYYY-MM-DD'), ?, ?, ?, ?, CURRENT_TIMESTAMP, ?)";
+        $insertData[] = $row["line_id"];
+        $insertData[] = $row["prd_dt"];
+        $insertData[] = $row["str_dt"];
+        $insertData[] = empty($row["end_dt"]) ? null : $row["end_dt"];
+        $insertData[] = $row["matnr"];
+        $insertData[] = 0;
+        $insertData[] = $row["crtby"];
+      }
+
+      if (!empty($insertQuery)) {
+        $sql .= implode(', ', $insertQuery);
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute($insertData)) {
+          $return["status"] = true;
+          $return["message"] = "Start Production Success";
+        } else {
+          $error = $stmt->errorInfo();
+          $return["status"] = false;
+          $return["message"] = trim(str_replace("\n", " ", $error[2]));
+          error_log($error[2]);
+        }
+        $stmt = null;
+        $conn = null;
+      } else {
+        $return["status"] = false;
+        $return["message"] = "Data Empty";
+      }
+    }
+    return $return;
+  }
   public function stopInbound($param)
   {
     $return = array();
@@ -306,7 +351,7 @@ class Production
         $insertData[] = $row["line_id"];
         $insertData[] = $row["prd_dt"];
         $insertData[] = $row["str_dt"];
-        $insertData[] = $row["end_dt"];
+        $insertData[] = empty($row["end_dt"]) ? null : $row["end_dt"];
         $insertData[] = $row["matnr"];
         $insertData[] = $row["srna_id"];
         $insertData[] = $row["crtby"];

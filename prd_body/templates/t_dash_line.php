@@ -30,7 +30,7 @@ and open the template in the editor.
               if (!empty($line["end_dt"]) || empty($line["str_dt"])) {
                 ?>
                 <div class="col-2 mb-2">
-                  <div class="card" style="height: 265px">
+                  <div class="card">
                     <div class="card-body bg-danger text-center" id="card-body-<?= str_replace(" ","", $line["line_id"]) ?>">
                       <p class="mb-2 font-weight-bold h4 text-white" id="title-<?= str_replace(" ","", $line["line_id"]) ?>"><?= $line["name1"] ?></p>
                       <p class="mb-2 text-white" id="status-<?= str_replace(" ","", $line["line_id"]) ?>">STOP</p>
@@ -49,7 +49,7 @@ and open the template in the editor.
                   if ($data["line_id"] == $line["line_id"] && empty($data["end_dt"]) && $data["matnr"] == $line["matnr_dash"]) {
                   ?>
                   <div class="col-2">
-                    <div class="card" style="height: 265px">
+                    <div class="card">
                       <div class="card-body bg-ega-blue text-center" id="card-body-<?= str_replace(" ","", $line["line_id"]) ?>">
                         <p class="mb-2 font-weight-bold h4" id="title-<?= str_replace(" ","", $line["line_id"]) ?>"><?= $line["name1"] ?></p>
                         <p class="mb-2" id="status-<?= str_replace(" ","", $line["line_id"]) ?>">RUNNING</p>
