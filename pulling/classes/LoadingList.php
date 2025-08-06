@@ -334,7 +334,7 @@ class LoadingList {
             INT_SUR_SYUUYOU AS perpack_qty,
             INT_SUR_JYUCYUU AS total_qty
             FROM dbo.tt_gig_sykmeisai
-            WHERE CHR_COD_TKS_NOUBAN = '$dnnum'";
+            WHERE CHR_COD_TKS_NOUBAN = '$dnnum' AND  CHR_COD_SYKMNO LIKE 'E%' ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
