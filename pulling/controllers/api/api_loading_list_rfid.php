@@ -44,7 +44,7 @@ if ($action == "api_save_ldlist_rfid") {
       die();
     }
     //cek apakah kode RFID sudah pernah di scan
-    $is_scanned = $class->isKanbanRFIDScanned($ldnum, $rf);
+    $is_scanned = $class->isKanbanRFIDScanned($ldnum, kanban_e: $rf);
     if ($is_scanned > 0) {
       $return["status"] = false;
       $return["message"] = "Kanban RFID tag [$rf] sudah pernah di scan!";
@@ -114,6 +114,29 @@ if ($action == "api_save_ldlist_rfid") {
     $return = $insert_detail;
     echo json_encode($return);
     die();
+  }
+
+  foreach ($arr_rfid as $rf) {
+    $bellaApi["dn_number"] = $data_header["pdsno"];
+    $bellaApi["back_no"] = substr($rf, 11, 4);
+    $bellaApi["direct_pulling_qty"] = 1;
+    $bellaApi["stock_chute_qty"] = 0;
+    $bella = $cAvic->insertBella($bellaApi);
+    $arr_bella = json_decode($bella, 1);
+    if (json_last_error() === JSON_ERROR_NONE) {
+      // JSON is valid
+      if ($arr_bella["code"] == "0") {
+        $return["status"] = false;
+        $return["message"] = "Something went wrong!";
+        echo json_encode($return);
+        die();
+      }
+    } else {
+      $return["status"] = false;
+      $return["message"] = $bella;
+      echo json_encode($return);
+      die();
+    }
   }
 
   //cek apakah semua qty sudah terpenuhi

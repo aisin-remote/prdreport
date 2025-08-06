@@ -268,6 +268,11 @@ if ($action == "api_save_ldlist_s") {
     $str_kanban = str_replace(".", "", $str_kanban);
     $data_kanban_i = $cAvic->explodeKanbanInternal($str_kanban);
 
+    $bellaApi["dn_number"] = $data_header["pdsno"];
+    $bellaApi["back_no"] = $data_kanban_i[9];
+    $bellaApi["direct_pulling_qty"] = 1;
+    $bellaApi["stock_chute_qty"] = 0;
+
     $data_header = $class->getHeaderById($data_kanban["ldnum"]);
     if ($interlock == "1") {
       $param_avc["kanban_serial"] = substr($data_kanban_i[10], -4);
@@ -356,7 +361,24 @@ if ($action == "api_save_ldlist_s") {
       die();
     }
 
-//  //update loading list item wmeng
+    $bella = $cAvic->insertBella($bellaApi);
+    $arr_bella = json_decode($bella, 1);
+    if (json_last_error() === JSON_ERROR_NONE) {
+      // JSON is valid
+      if ($arr_bella["code"] == "0") {
+        $return["status"] = false;
+        $return["message"] = "Something went wrong!";
+        echo json_encode($return);
+        die();
+      }
+    } else {
+      $return["status"] = false;
+      $return["message"] = $bella;
+      echo json_encode($return);
+      die();
+    }
+
+    //  //update loading list item wmeng
 //  $update_wmeng = $class->updateWmeng($data_kanban["ldnum"], $data_kanban["ldseq"], 1);
 //  if ($update_wmeng["status"] == true) {
 //    //lanjut
@@ -636,7 +658,7 @@ if ($action == "api_rfid_set_delivered") {
               echo json_encode($ex);
               die();
             }
-//            foreach ($rfids as $lrow2) {
+            //            foreach ($rfids as $lrow2) {
 //              $cnt = 0;
 //              $sql_cek = "SELECT COUNT(*) AS cnt FROM t_io_ldlist_dtl WHERE TRIM(ldnum) = TRIM('" . $lrow["ldnum"] . "') AND TRIM(kanban_e) = TRIM('" . $lrow2 . "')";
 //              try {
