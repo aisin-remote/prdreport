@@ -122,21 +122,21 @@ if ($action == "api_save_ldlist_rfid") {
     $bellaApi["direct_pulling_qty"] = 1;
     $bellaApi["stock_chute_qty"] = 0;
     $bella = $cAvic->insertBella($bellaApi);
-    $arr_bella = json_decode($bella, 1);
-    if (json_last_error() === JSON_ERROR_NONE) {
-      // JSON is valid
-      if ($arr_bella["code"] == "0") {
-        $return["status"] = false;
-        $return["message"] = "Something went wrong!";
-        echo json_encode($return);
-        die();
-      }
-    } else {
-      $return["status"] = false;
-      $return["message"] = $bella;
-      echo json_encode($return);
-      die();
-    }
+    // $arr_bella = json_decode($bella, 1);
+    // if (json_last_error() === JSON_ERROR_NONE) {
+    //   // JSON is valid
+    //   if ($arr_bella["code"] == "0") {
+    //     $return["status"] = false;
+    //     $return["message"] = "Something went wrong!";
+    //     echo json_encode($return);
+    //     die();
+    //   }
+    // } else {
+    //   $return["status"] = false;
+    //   $return["message"] = $bella;
+    //   echo json_encode($return);
+    //   die();
+    // }
   }
 
   //cek apakah semua qty sudah terpenuhi
