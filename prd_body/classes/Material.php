@@ -107,8 +107,8 @@ class Material {
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "INSERT INTO body.m_mara (matnr, name1, meins, ematn, crt_by, crt_dt, cctime, backno) "
-              . "values (:matnr, :name1, :meins, :ematn, :crt_by, CURRENT_TIMESTAMP, :cctime, :backno) ";
+      $sql = "INSERT INTO body.m_mara (matnr, name1, meins, ematn, crt_by, crt_dt, cctime, backno, mtart, qty_persheet, eff) "
+              . "values (:matnr, :name1, :meins, :ematn, :crt_by, CURRENT_TIMESTAMP, :cctime, :backno, :mtart, :qty_persheet, :eff) ";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":matnr", strtoupper(trim($param["matnr"])), PDO::PARAM_STR);
       $stmt->bindValue(":name1", $param["name1"], PDO::PARAM_STR);
@@ -117,6 +117,9 @@ class Material {
       $stmt->bindValue(":crt_by", $param["crt_by"], PDO::PARAM_STR);
       $stmt->bindValue(":cctime", $param["cctime"], PDO::PARAM_STR);
       $stmt->bindValue(":backno", $param["backno"], PDO::PARAM_STR);
+      $stmt->bindValue(":mtart", $param["mtart"], PDO::PARAM_STR);
+      $stmt->bindValue(":qty_persheet", $param["qty"], PDO::PARAM_STR);
+      $stmt->bindValue(":eff", $param["eff"], PDO::PARAM_STR);
 
       if ($stmt->execute()) {
         $return["status"] = true;
@@ -139,7 +142,7 @@ class Material {
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "UPDATE body.m_mara SET name1 = :name1, "
+      $sql = "UPDATE body.m_mara SET name1 = :name1, mtart = :mtart, qty_persheet = :qty, eff = :eff, "
               . "meins = :meins, ematn = :ematn, chg_by = :chg_by, chg_dt = CURRENT_TIMESTAMP, "
               . "cctime = :cctime, backno = :backno "
               . "WHERE matnr = :matnr";
@@ -151,6 +154,9 @@ class Material {
       $stmt->bindValue(":chg_by", $param["chg_by"], PDO::PARAM_STR);
       $stmt->bindValue(":cctime", $param["cctime"], PDO::PARAM_STR);
       $stmt->bindValue(":backno", $param["backno"], PDO::PARAM_STR);
+      $stmt->bindValue(":mtart", $param["mtart"], PDO::PARAM_STR);
+      $stmt->bindValue(":qty", $param["qty"], PDO::PARAM_STR);
+      $stmt->bindValue(":eff", $param["eff"], PDO::PARAM_STR);
 
       if ($stmt->execute()) {
         $return["status"] = true;

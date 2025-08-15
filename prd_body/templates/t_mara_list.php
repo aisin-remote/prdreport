@@ -70,7 +70,7 @@ and open the template in the editor.
                         <tr>
                           
                           <th class="text-nowrap">Material No.</th>
-                          <th class="text-nowrap">External Material No.</th>
+                          <!-- <th class="text-nowrap">External Material No.</th> -->
                           <th class="text-nowrap">Material Description</th>
                           <th class="text-nowrap">Back No.</th>
                           <th class="text-nowrap">UoM</th>
@@ -85,7 +85,7 @@ and open the template in the editor.
                           foreach($data["list"] as $list) {
                             echo "<tr class=''>"
                             . "<td>".$list["matnr"]."</td>"
-                            . "<td>".$list["ematn"]."</td>"
+                            // . "<td>".$list["ematn"]."</td>"
                             . "<td>".$list["name1"]."</td>"                                 
                             . "<td>".$list["backno"]."</td>"                                 
                             . "<td>".$list["meins"]."</td>"                                
@@ -121,7 +121,7 @@ and open the template in the editor.
               </button>
             </div>
             <div class="modal-body">
-              <a href="media/template/template_material.xlsx">Download Template</a>
+              <a href="media/template/template_material.xlsx?date=<?= date("YmdHis") ?>">Download Template</a>
               <div class="input-group mb-3">
                 <div class="custom-file">
                   <input type="file" class="custom-file-input" id="excel" name="excel" accept=".xls, .xlsx">

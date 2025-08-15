@@ -75,10 +75,13 @@ if ($action == "mara") {
             break;
           }
           $param["matnr"] = trim($row["A"]);
-          $param["name1"] = trim($row["C"]);
-          $param["meins"] = trim($row["D"]);
-          $param["backno"] = trim($row["B"]);
-          $param["cctime"] = trim($row["E"]);
+          $param["mtart"] = trim($row["B"]);
+          $param["name1"] = trim($row["D"]);
+          $param["meins"] = trim($row["E"]);
+          $param["backno"] = trim($row["C"]);
+          $param["cctime"] = trim($row["G"]);
+          $param["qty"] = trim($row["F"]);
+          $param["eff"] = trim($row["H"]);
           if (empty($param["cctime"])) {
             $param["cctime"] = 0;
           }
