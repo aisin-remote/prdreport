@@ -139,7 +139,7 @@ and open the template in the editor.
             <div class="row my-2">
               <div class="col-4"><label class="col-form-label">Model</label></div>
               <div class="col">
-                <select name="model" id="model" class="form-control select2" required>
+                <select name="model" id="model" class="form-control select2">
                   <option value="">Select Model</option>
                   <?php
                   foreach ($data["model"] as $temp) {

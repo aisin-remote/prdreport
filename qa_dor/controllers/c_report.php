@@ -6,6 +6,7 @@ if ($action == "r_inspection") {
     $report = new Report();
     $measure = new Measure();
     $param = new Param();
+    $usr = new User();
 
     // $date_from = date('Ymd');
     if (!empty($_GET["date_from"])) {
@@ -17,17 +18,17 @@ if ($action == "r_inspection") {
         $date_to = $_GET["date_to"];
     }
 
-    $shift = "*";
+    // $shift = "*";
     if (!empty($_GET["shift"])) {
         $shift = $_GET["shift"];
     }
 
-    $partid = "*";
+    // $partid = "*";
     if (!empty($_GET["partname"])) {
         $partid = $_GET["partname"];
     }
 
-    $status = "*";
+    // $status = "*";
     if (!empty($_GET["status"])) {
         $status = $_GET["status"];
     }
@@ -39,9 +40,10 @@ if ($action == "r_inspection") {
         // $excel = $_POST["excel"];
         $header = $measure->getHeaderById($id);
         $cell = $measure->getListMap($id);
+        $ttdString = $usr->getById($_SESSION[LOGIN_SESSION]);
 
         $decoded = base64_decode($header["tmpfl"]);
-        $img = base64_decode($header["ttd"]);
+        $img = base64_decode($ttdString);
         $imgPath = "media/" . $id . "_" . $shift . ".jpeg";
         file_put_contents($imgPath, $img);
 
@@ -60,6 +62,7 @@ if ($action == "r_inspection") {
             $sheet->getActiveSheet()->setCellValue('S1', 'Doc No    : ' . $id);
             $sheet->getActiveSheet()->setCellValue('S4', date_format(new DateTime($date), 'd-m-Y'));
             $sheet->getActiveSheet()->setCellValue('S5', $header["inspector"]);
+            $sheet->getActiveSheet()->setCellValue('K4', $header["cavity"]);
 
             foreach ($cell as $row) {
                 $sheet->getActiveSheet()->setCellValue($row["cell_map"], $row["deviasi"]);

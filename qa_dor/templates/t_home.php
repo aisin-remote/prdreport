@@ -170,7 +170,15 @@ and open the template in the editor.
       yaxis: {
         title: {
           text: 'Passing Rasio'
-        }
+        },
+        min: 0,
+        max: 100,
+        tickAmount: 10,
+        labels: {
+          formatter: function (value) {
+            return value;
+          }
+        },
       },
       fill: {
         opacity: 1

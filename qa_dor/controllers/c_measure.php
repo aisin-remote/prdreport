@@ -9,6 +9,7 @@ if ($action == "measure") {
     $report = new Report();
     $user = new User();
     $templ = new TempModel();
+    $cvt = new Cavity();
 
     if (isset($_GET["id"])) {
         $id = $_GET["id"];
@@ -19,6 +20,7 @@ if ($action == "measure") {
                 $date = $_POST["date"];
                 $shift = $_POST["shift"];
                 $operator = $_POST["inspector"];
+                $cavityArr = $_POST["cavity"];
 
                 $grup_list = $tmp->getGrupById($id);
                 $item_list = $tmp->getListItemById($id);
@@ -36,7 +38,7 @@ if ($action == "measure") {
 
                 if (!empty($grup_list)) {
                     // if (!empty($item_list)) {
-                    $save = $measure->insertHeader($id, $date, $shift, $operator, $doc_no, $head[0]["sign_pos"], $head[0]["rasio_pos"]);
+                    $save = $measure->insertHeader($id, $date, $shift, $operator, $doc_no, $head[0]["sign_pos"], $head[0]["rasio_pos"], implode(",", $cavityArr));
                     // } else {
                     //     header("Location: ?action=" . $action . "&error=Field in Model ".$id." doesnt exist!");
                     //     die();
@@ -87,6 +89,7 @@ if ($action == "measure") {
                 $operator_list = $operator->getList();
                 $shift_list = $param->getListShift();
                 $data_model = $templ->getListModel();
+                $data_cavity = $cvt->getList();
                 require(TEMPLATE_PATH . "/t_measure.php");
             }
         } else {

@@ -1,7 +1,7 @@
 <?php
 class Report
 {
-    public function getListHeader($date_from = "*", $date_to = "*", $shift = "*", $partid = "*", $status = "*")
+    public function getListHeader($date_from, $date_to, $shift, $partid, $status)
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -9,17 +9,17 @@ class Report
         left join qas.m_tmpl_h b on b.partno = a.partno
         left join m_prd_operator c on c.empid = a.inspector
         left join m_param d on d.seq = a.shift and d.pid = 'SHIFT'
-        where a.del is null ";
-        if ($date_from !== "*" && $date_to !== "*") {
+        where 1=1 ";
+        if (!empty($date_from) && !empty($date_to)) {
             $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
         }
-        if ($shift !== "*") {
+        if (!empty($shift)) {
             $sql .= " AND a.shift = '$shift' ";
         }
-        if ($partid !== "*") {
+        if (!empty($partid)) {
             $sql .= " AND a.partno = '$partid' ";
         }
-        if ($status !== "*") {
+        if (!empty($status)) {
             $sql .= " AND a.approval = '$status' ";
         }
         // echo $sql;
@@ -40,7 +40,7 @@ class Report
         return $return;
     }
 
-    public function getListTrans($date_from = "*", $date_to = "*", $shift = "*", $partid = "*", $status = "*")
+    public function getListTrans($date_from, $date_to, $shift, $partid, $status)
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -48,16 +48,16 @@ class Report
         left join qas.m_tmpl_h b on b.partno = a.partno
         left join m_prd_operator c on c.empid = a.inspector
         where 1=1 ";
-        if ($date_from !== "*" && $date_to !== "*") {
+        if (!empty($date_from) && !empty($date_to)) {
             $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
         }
-        if ($shift !== "*") {
+        if (!empty($shift)) {
             $sql .= " AND a.shift = '$shift' ";
         }
-        if ($partid !== "*") {
+        if (!empty($partid)) {
             $sql .= " AND a.partno = '$partid' ";
         }
-        if ($status !== "*") {
+        if (!empty($status)) {
             $sql .= " AND a.approval = '$status' ";
         }
         // echo $sql;

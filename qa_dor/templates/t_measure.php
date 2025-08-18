@@ -144,6 +144,22 @@ and open the template in the editor.
                                         </div>
 
                                         <div class="form-group row">
+                                            <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Cavity</label>
+                                            <div class="col-lg-3 col-md-5 col-sm-12">
+                                                <select name="cavity[]" id="cavity" class="form-control select2" multiple="">
+                                                    <?php
+                                                    foreach ($data_cavity as $cvt) {
+                                                        ?>
+                                                        <option value="<?= $cvt["name1"] ?>"><?= $cvt["name1"] ?>
+                                                        </option>
+                                                        <?php
+                                                    }
+                                                    ?>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
                                             <div class="col-lg-2 col-md-3 col-sm-12 d-sm-none d-md-block"></div>
                                             <div class="col-lg-5 col-md-5 col-sm-12">
                                                 <input type="hidden" name="save" value="true">
