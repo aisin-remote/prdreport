@@ -41,6 +41,36 @@ class User {
     $conn = null;
     return $return;
   }
+
+  public function loginMobile($userid){
+    $return = array();
+    // if(empty($userid)) {
+    //   $return["status"] = false;
+    //   $return["message"] = "Parameter empty";
+    // } else {
+      $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
+      $sql = "SELECT * FROM m_user a WHERE UPPER(a.usrid) = :usrid";
+      $stmt = $conn->prepare($sql);
+      $stmt->bindValue(":usrid", strtoupper($userid), PDO::PARAM_STR);
+      if($stmt->execute()) {
+        if($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+          $return["status"] = true;
+          $return["data"] = $row;
+        } else {
+          $return["status"] = false;
+          $return["message"] = "User Not Found!";
+        }
+      } else {
+        $return["status"] = false;
+        $error = $stmt->errorInfo();
+        $return["message"] = "SQL Error : ".trim(str_replace("\n", " ", $error[2]));
+      }
+      $stmt = null;
+      $conn = null;
+    // }
+    
+    return $return;
+  }
   
   public function login($userid,$userpw) {
     $return = array();
@@ -79,36 +109,6 @@ class User {
         $return["status"] = false;
         $error = $stmt->errorInfo();
         $return["message"] = trim(str_replace("\n", " ", $error[2]));
-      }
-      $stmt = null;
-      $conn = null;
-    }
-    
-    return $return;
-  }
-  
-  public function loginMobile($userid) {
-    $return = array();
-    if(empty($userid)) {
-      $return["status"] = false;
-      $return["message"] = "Parameter empty";
-    } else {
-      $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
-      $sql = "SELECT * FROM m_user a WHERE UPPER(a.usrid) = :usrid";
-      $stmt = $conn->prepare($sql);
-      $stmt->bindValue(":usrid", strtoupper($userid), PDO::PARAM_STR);
-      if($stmt->execute()) {
-        if($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-          $return["status"] = true;
-          $return["data"] = $row;
-        } else {
-          $return["status"] = false;
-          $return["message"] = "User Not Found!";
-        }
-      } else {
-        $return["status"] = false;
-        $error = $stmt->errorInfo();
-        $return["message"] = "SQL Error : ".trim(str_replace("\n", " ", $error[2]));
       }
       $stmt = null;
       $conn = null;
