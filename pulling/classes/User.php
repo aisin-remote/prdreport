@@ -108,7 +108,7 @@ class User {
       } else {
         $return["status"] = false;
         $error = $stmt->errorInfo();
-        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+        $return["message"] = "SQL Error : ".trim(str_replace("\n", " ", $error[2]));
       }
       $stmt = null;
       $conn = null;
