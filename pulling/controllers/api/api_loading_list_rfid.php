@@ -44,7 +44,7 @@ if ($action == "api_save_ldlist_rfid") {
       die();
     }
     //cek apakah kode RFID sudah pernah di scan
-    $is_scanned = $class->isKanbanRFIDScanned($ldnum, kanban_e: $rf);
+    $is_scanned = $class->isKanbanRFIDScanned($ldnum, $rf);
     if ($is_scanned > 0) {
       $return["status"] = false;
       $return["message"] = "Kanban RFID tag [$rf] sudah pernah di scan!";

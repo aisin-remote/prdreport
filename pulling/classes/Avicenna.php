@@ -1,12 +1,10 @@
 <?php
 
-class Avicenna
-{
+class Avicenna {
 
   //put your code here
 
-  public function getInterlockAvicenna()
-  {
+  public function getInterlockAvicenna() {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM m_param WHERE pid = 'AVICENNA_API' AND seq = 'ON' ";
     $status = "0";
@@ -21,8 +19,7 @@ class Avicenna
     return $status;
   }
 
-  public function getAuthToken($usrid)
-  {
+  public function getAuthToken($usrid) {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM m_param WHERE pid = 'AVICENNA_API' AND seq = '1' ";
     $url = "";
@@ -47,10 +44,10 @@ class Avicenna
       $curl = curl_init();
 
       $headers = [
-        "Content-Type: application/json",
-        "User-Agent: PostmanRuntime/7.31.1",
-        "Accept: appication/json",
-        "Connection: keep-alive"
+          "Content-Type: application/json",
+          "User-Agent: PostmanRuntime/7.31.1",
+          "Accept: appication/json",
+          "Connection: keep-alive"
       ];
 
       $arr_body = [];
@@ -84,14 +81,12 @@ class Avicenna
     return $access_token;
   }
 
-  public function explodeKanbanInternal($kanban)
-  {
+  public function explodeKanbanInternal($kanban) {
     $arr_kanban = preg_split('/\s+/', $kanban);
     return $arr_kanban;
   }
 
-  public function insertAvicenna($param = [])
-  {
+  public function insertAvicenna($param = []) {
     $data = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM m_param WHERE pid = 'AVICENNA_API' AND seq = '2' ";
@@ -121,10 +116,10 @@ class Avicenna
       $curl = curl_init();
 
       $headers = [
-        "Authorization: Bearer " . $param["access_token"],
-        "User-Agent: PostmanRuntime/7.31.1",
-        "Accept: appication/json",
-        "Connection: keep-alive"
+          "Authorization: Bearer " . $param["access_token"],
+          "User-Agent: PostmanRuntime/7.31.1",
+          "Accept: appication/json",
+          "Connection: keep-alive"
       ];
 
       curl_setopt($curl, CURLOPT_URL, $url);
@@ -151,8 +146,7 @@ class Avicenna
     //return $url;
   }
 
-  public function insertAvicenna2($param = [])
-  {
+  public function insertAvicenna2($param = []) {
     $data = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM m_param WHERE pid = 'AVICENNA_API' AND seq = '3' ";
@@ -183,9 +177,9 @@ class Avicenna
       $curl = curl_init();
 
       $headers = [
-        "User-Agent: PostmanRuntime/7.31.1",
-        "Accept: appication/json",
-        "Connection: keep-alive"
+          "User-Agent: PostmanRuntime/7.31.1",
+          "Accept: appication/json",
+          "Connection: keep-alive"
       ];
 
       curl_setopt($curl, CURLOPT_URL, $url);
@@ -211,8 +205,8 @@ class Avicenna
     return $result;
     //return $url;
   }
-  public function insertBella($param = [])
-  {
+
+  public function insertBella($param = []) {
     $data = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM m_param WHERE pid = 'BELLA_API' AND seq = '1' ";
@@ -238,15 +232,15 @@ class Avicenna
       $curl = curl_init();
 
       $headers = [
-        "User-Agent: PostmanRuntime/7.31.1",
-        "Accept: appication/json",
-        "Connection: keep-alive"
+          "User-Agent: PostmanRuntime/7.31.1",
+          "Accept: appication/json",
+          "Connection: keep-alive"
       ];
 
       $body = '{
-          "dn_number": "'.$param["dn_number"].'",
-          "back_no": "'.$param["back_no"].'",
-          "direct_pulling_qty": '.$param["direct_pulling_qty"].',
+          "dn_number": "' . $param["dn_number"] . '",
+          "back_no": "' . $param["back_no"] . '",
+          "direct_pulling_qty": ' . $param["direct_pulling_qty"] . ',
           "stock_chute_qty": 0
       }';
 
@@ -263,7 +257,7 @@ class Avicenna
       $result = curl_exec($curl);
       $param_log = [];
       $param_log["api_url"] = $url;
-      $param_log["api_body"] = is_array($body) ? json_encode($body) : (string)$body;;
+      $param_log["api_body"] = is_array($body) ? json_encode($body) : (string) $body;
       $param_log["api_response"] = $result;
       $param_log["crt_by"] = $param["npk"];
       $this->insertApiLog($param_log);
@@ -275,8 +269,7 @@ class Avicenna
     //return $url;
   }
 
-  public function insertAvicenna3($param = [])
-  {
+  public function insertAvicenna3($param = []) {
     $data = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM m_param WHERE pid = 'AVICENNA_API' AND seq = '3' ";
@@ -306,9 +299,9 @@ class Avicenna
       $mh = curl_multi_init();
 
       $headers = [
-        "User-Agent: PostmanRuntime/7.31.1",
-        "Accept: appication/json",
-        "Connection: keep-alive"
+          "User-Agent: PostmanRuntime/7.31.1",
+          "Accept: appication/json",
+          "Connection: keep-alive"
       ];
       foreach ($arr_url as $i => $urlz) {
 
@@ -356,8 +349,7 @@ class Avicenna
     return json_encode($data);
   }
 
-  public function insertApiLog($param = [])
-  {
+  public function insertApiLog($param = []) {
     $return = [];
     if (empty($param)) {
       $return["status"] = false;
@@ -388,8 +380,7 @@ class Avicenna
     return $return;
   }
 
-  public function getInterlockKanbanI()
-  {
+  public function getInterlockKanbanI() {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM m_param WHERE pid = 'CEK_KANBAN_I' AND seq = '1' ";
     $status = 0;
@@ -404,8 +395,7 @@ class Avicenna
     return $status;
   }
 
-  public function hitApiRts($line, $back_no, $qty_per_box, $crt_by)
-  {
+  public function hitApiRts($line, $back_no, $qty_per_box, $crt_by) {
     $data = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM m_param WHERE pid = 'AIIA_API' AND seq = '1' ";
@@ -432,10 +422,10 @@ class Avicenna
       $curl = curl_init();
 
       $headers = [
-        "Content-Type: application/json",
-        "User-Agent: PostmanRuntime/7.31.1",
-        "Accept: appication/json",
-        "Connection: keep-alive"
+          "Content-Type: application/json",
+          "User-Agent: PostmanRuntime/7.31.1",
+          "Accept: appication/json",
+          "Connection: keep-alive"
       ];
 
       curl_setopt($curl, CURLOPT_URL, $url);
