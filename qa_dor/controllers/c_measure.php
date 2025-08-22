@@ -335,7 +335,7 @@ if ($action == "measure") {
             }
         }
 
-        $list_header = $report->getListHeader('*', '*', '*');
+        $list_header = $report->getListHeader('*', '*', '*','','');
         $data_part = $tmp->getList();
         $data_shift = $param->getListShift();
         require(TEMPLATE_PATH . "/t_measure_list.php");
