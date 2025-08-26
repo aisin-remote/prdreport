@@ -232,8 +232,9 @@ class Avicenna {
       $curl = curl_init();
 
       $headers = [
+          "Content-Type: application/json", // WAJIB untuk mengirim body JSON
+          "Accept: application/json",       // Typo diperbaiki (sebelumnya appication)
           "User-Agent: PostmanRuntime/7.31.1",
-          "Accept: appication/json",
           "Connection: keep-alive"
       ];
 
@@ -244,8 +245,10 @@ class Avicenna {
           "stock_chute_qty": 0
       }';
 
+      $headers[] = 'Content-Length: ' . strlen($body);
+
       curl_setopt($curl, CURLOPT_URL, $url);
-      curl_setopt($curl, CURLOPT_POST, $post);
+      curl_setopt($curl, CURLOPT_POST, true);
       curl_setopt($curl, CURLOPT_POSTFIELDS, $body);
       curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
       curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 30);
