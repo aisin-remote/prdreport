@@ -9,7 +9,7 @@ class Report
         left join qas.m_tmpl_h b on b.partno = a.partno
         left join m_prd_operator c on c.empid = a.inspector
         left join m_param d on d.seq = a.shift and d.pid = 'SHIFT'
-        where 1=1 ";
+        where 1=1 and a.del <> 'X' ";
         if (!empty($date_from) && !empty($date_to)) {
             $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') between '$date_from' AND '$date_to' ";
         }
