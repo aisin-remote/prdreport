@@ -132,7 +132,7 @@ class Measure
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
         $sql = "insert into qas.t_tmpl_h (prd_dt, shift, partno, inspector, doc_no, status, sign_pos, rasio_pos, cavity) 
-        values (current_timestamp, '" . $shift . "', '" . $id . "', '" . $operator . "', '" . $doc_no . "', 'N', '" . $sign . "', '" . $rasio . "', '$cavity') 
+        values ('" . $date . "', '" . $shift . "', '" . $id . "', '" . $operator . "', '" . $doc_no . "', 'N', '" . $sign . "', '" . $rasio . "', '$cavity') 
         returning doc_no";
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
