@@ -43,7 +43,7 @@ if ($action == "r_inspection") {
         $ttdString = $usr->getById($_SESSION[LOGIN_SESSION]);
 
         $decoded = base64_decode($header["tmpfl"]);
-        $img = base64_decode($ttdString);
+        $img = base64_decode($ttdString["ttd"]);
         $imgPath = "media/" . $id . "_" . $shift . ".jpeg";
         file_put_contents($imgPath, $img);
 
