@@ -10,11 +10,11 @@ if ($action == "api_dashboard") {
     }
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "select a.partno, b.name1, to_char(a.prd_dt, 'YYYYMM') as prd_month, a.doc_no,
-    avg(coalesce(a.accur,0)) as rasio
+    $sql = "select a.partno, b.name1, to_char(a.prd_dt, 'YYYYMM') as prd_month,  
+    avg(coalesce(a.accur,0)) as rasio    
     from qas.t_tmpl_h a    
-    left join qas.m_tmpl_h b on b.partno = a.partno
-    where 1=1 and a.del <> 'X' ";
+    left join qas.m_tmpl_h b on b.partno = a.partno    
+    where 1=1 and a.del <> 'X' and a.status = 'C' ";
     if (!empty($_REQUEST["month"])) {
         $month = $_REQUEST["month"];
         $year = $_REQUEST["year"];
@@ -23,7 +23,7 @@ if ($action == "api_dashboard") {
     } else {
         $sql .= " and to_char(a.prd_dt, 'YYYYMM') = to_char(current_timestamp, 'YYYYMM')";
     }
-    $sql .= " group by a.partno, b.name1, to_char(a.prd_dt, 'YYYYMM'), a.doc_no
+    $sql .= " group by a.partno, b.name1, to_char(a.prd_dt, 'YYYYMM')
     order by REPLACE(a.partno, '-', '') asc";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {

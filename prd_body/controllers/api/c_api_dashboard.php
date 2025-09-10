@@ -378,74 +378,15 @@ if ($action == "api_dashboard_body") {
     $query = "SELECT
   a.line_id,
   SUM(c.menge) AS actual,
-
-  (
-    /* (1) Durasi dari produksi start (MIN(a.str_dt)) sampai STOP terakhir
-          atau, jika sudah resume, sampai end_dt */
-    EXTRACT(
-      EPOCH FROM (
-        COALESCE(
-          /* last_end_dt jika ada, else last_str_dt */
-          (
-            SELECT s.end_dt
-            FROM body.t_prd_stop s
-            WHERE s.line_id = a.line_id
-              AND s.matnr   = a.matnr_dash
-              AND to_char(s.prd_dt,'YYYYMMDD') = to_char(a.str_dt,'YYYYMMDD')
-              AND s.srna_id = 'SWITCH'
-            ORDER BY s.str_dt DESC
-            LIMIT 1
-          ),
-          (
-            SELECT s.str_dt
-            FROM body.t_prd_stop s
-            WHERE s.line_id = a.line_id
-              AND s.matnr   = a.matnr_dash
-              AND to_char(s.prd_dt,'YYYYMMDD') = to_char(a.str_dt,'YYYYMMDD')
-              AND s.srna_id = 'SWITCH'
-            ORDER BY s.str_dt DESC
-            LIMIT 1
-          )
-        )
-        - MIN(a.str_dt)
-      )
-    )
-
-    /* (2) Tambahan waktu setelah resume terakhir (end_dt → NOW) */
-    + COALESCE(
-        CASE
-          WHEN (
-            SELECT s.end_dt
-            FROM body.t_prd_stop s
-            WHERE s.line_id = a.line_id
-              AND s.matnr   = a.matnr_dash
-              AND to_char(s.prd_dt,'YYYYMMDD') = to_char(a.str_dt,'YYYYMMDD')
-              AND s.srna_id = 'SWITCH'
-            ORDER BY s.str_dt DESC
-            LIMIT 1
-          ) IS NOT NULL
-          THEN
-            EXTRACT(
-              EPOCH FROM (
-                CURRENT_TIMESTAMP
-                - (
-                  SELECT s2.end_dt
-                  FROM body.t_prd_stop s2
-                  WHERE s2.line_id = a.line_id
-                    AND s2.matnr   = a.matnr_dash
-                    AND to_char(s2.prd_dt,'YYYYMMDD') = to_char(a.str_dt,'YYYYMMDD')
-                    AND s2.srna_id = 'SWITCH'
-                  ORDER BY s2.str_dt DESC
-                  LIMIT 1
-                )
-              )
-            )
-          ELSE 0
-        END,
-      0
-      )
-  )::bigint
-  / NULLIF(SUM(b.cctime), 0) AS target
+  EXTRACT(EPOCH FROM (
+  coalesce(
+    coalesce(
+      (select crt_dt from body.t_prd_stop where line_id = a.line_id and str_dt = a.str_dt and end_dt is null)
+      ,a.end_dt),
+    CURRENT_TIMESTAMP
+  ) 
+  - min(a.str_dt)))::bigint / sum(b.cctime) 
+  AS target
 
 FROM body.m_prd_line a
 
