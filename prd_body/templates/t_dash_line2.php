@@ -26,49 +26,47 @@ and open the template in the editor.
 
           <div class="row justify-content-center">
             <?php
+            // Cukup satu loop pada array 'line'
             foreach ($data["line"] as $line) {
-              if ($line["line_st"] == "2" || $line["line_st"] == "0") {
-                ?>
-                <div class="col-2 mb-2">
-                  <div class="card">
-                    <div class="card-body bg-danger text-center" id="card-body-<?= str_replace(" ","", $line["line_id"]) ?>">
-                      <p class="mb-2 font-weight-bold h4 text-white" id="title-<?= str_replace(" ","", $line["line_id"]) ?>"><?= $line["name1"] ?></p>
-                      <p class="mb-2 text-white" id="status-<?= str_replace(" ","", $line["line_id"]) ?>">STOP</p>
-                      <p class="mb-1 text-ega-abu">Material</p>
-                      <p class="mb-1 text-white" id="matnr-<?= str_replace(" ","", $line["line_id"]) ?>" style="font-size: 12px">-</p>
-                      <p class="mb-1 text-ega-abu">Start Date</p>
-                      <p class="mb-1 text-white" id="start-<?= str_replace(" ","", $line["line_id"]) ?>" style="font-size: 12px">-</p>
-                      <p class="mb-1 text-ega-abu">QTY OK</p>
-                      <p class="mb-0 text-white" id="ok-<?= str_replace(" ","", $line["line_id"]) ?>" style="font-size: 12px">-</p>
-                    </div>
-                  </div>
-                </div>
-                <?php
-              } else {
-                foreach ($data["list"] as $data) {
-                  if ($data["line_id"] == $line["line_id"] && $line["line_st"] == "1" && $data["matnr"] == $line["matnr_dash"]) {
-                  ?>
-                  <div class="col-2">
-                    <div class="card">
-                      <div class="card-body bg-ega-blue text-center" id="card-body-<?= str_replace(" ","", $line["line_id"]) ?>">
-                        <p class="mb-2 font-weight-bold h4" id="title-<?= str_replace(" ","", $line["line_id"]) ?>"><?= $line["name1"] ?></p>
-                        <p class="mb-2" id="status-<?= str_replace(" ","", $line["line_id"]) ?>">RUNNING</p>
-                        <p class="mb-1 text-ega-abu">Material</p>
-                        <p class="mb-1" id="matnr-<?= str_replace(" ","", $line["line_id"]) ?>" style="font-size: 12px"><?= $data["maktx"] ?> (<?= $data["backno"] ?>)</p>
-                        <p class="mb-1 text-ega-abu">Start Date</p>
-                        <p class="mb-1" id="start-<?= str_replace(" ","", $line["line_id"]) ?>" style="font-size: 12px"><?= $data["str_dt"] ?></p>
-                        <p class="mb-1 text-ega-abu">QTY OK</p>
-                        <p class="mb-0" id="ok-<?= str_replace(" ","", $line["line_id"]) ?>" style="font-size: 12px"><?= $data["menge"] ?></p>
-                      </div>
-                    </div>
-                  </div>
-                  <?php
-                  }
-                }
-              }
-            }
+                
+                // Bersihkan ID sekali saja
+                $lineIdClean = str_replace([' ', '(', ')'], '', $line["line_id"]);
+
+                // Tentukan variabel berdasarkan status untuk mempermudah
+                $isStop = ($line["line_st"] == 0 || $line["line_st"] == 2);
+                
+                $cardColor = $isStop ? 'bg-danger' : 'bg-ega-blue';
+                $textColor = $isStop ? 'text-white' : '';
+                $statusText = $isStop ? 'STOP' : 'RUNNING';
+                
+                // Gunakan data dari $line jika running, atau '-' jika stop
+                $matnrText = $isStop ? '-' : htmlspecialchars($line["maktx"]) . ' (' . htmlspecialchars($line["backno"]) . ')';
+                $startDate = $isStop ? '-' : $line["str_dt"];
+                $qtyOk = $isStop ? '-' : $line["menge"];
             ?>
-          </div>
+            
+                <div class="col-2 mb-2">
+                    <div class="card">
+                        <div class="card-body <?= $cardColor ?> text-center" id="card-body-<?= $lineIdClean ?>">
+                            <p class="mb-2 font-weight-bold h4 <?= $textColor ?>" id="title-<?= $lineIdClean ?>"><?= $line["name1"] ?></p>
+                            <p class="mb-2 <?= $textColor ?>" id="status-<?= $lineIdClean ?>"><?= $statusText ?></p>
+                            
+                            <p class="mb-1 text-ega-abu">Material</p>
+                            <p class="mb-1 <?= $textColor ?>" id="matnr-<?= $lineIdClean ?>" style="font-size: 12px;"><?= $matnrText ?></p>
+                            
+                            <p class="mb-1 text-ega-abu">Start Date</p>
+                            <p class="mb-1 <?= $textColor ?>" id="start-<?= $lineIdClean ?>" style="font-size: 12px;"><?= $startDate ?></p>
+                            
+                            <p class="mb-1 text-ega-abu">QTY OK</p>
+                            <p class="mb-0 <?= $textColor ?>" id="ok-<?= $lineIdClean ?>" style="font-size: 12px;"><?= $qtyOk ?></p>
+                        </div>
+                    </div>
+                </div>
+
+            <?php
+            } // Akhir dari foreach
+            ?>
+        </div>
         </div>
       </main>
       <?php include 'common/t_footer.php'; ?>
@@ -94,8 +92,8 @@ and open the template in the editor.
 
           line.map(function (row1) {
             const lineIdClean = row1.line_id.replace(/\s+/g, '');
-
-            if (row1.line_st == "2" || row1.line_st == "0") {
+            if (row1.line_st === 2 || row1.line_st === 0) {
+              console.log("masuk 2")
               // Gunakan attribute selector [id="..."] dan method chaining
               $(`[id="card-body-${lineIdClean}"]`).removeClass("bg-ega-blue").addClass("bg-danger");
               $(`[id="title-${lineIdClean}"]`).addClass("text-white");
@@ -110,7 +108,8 @@ and open the template in the editor.
 
             } else {
               list.map(function (row2) {
-                if (row1.line_id === row2.line_id && row1.line_st == "1" && row2.matnr === row1.matnr_dash) {
+                if (row1.line_id === row2.line_id && row2.matnr === row1.matnr_dash) {
+                  console.log("masuk 4")
                   // Gunakan attribute selector [id="..."] dan method chaining
                   $(`[id="card-body-${lineIdClean}"]`).removeClass("bg-danger").addClass("bg-ega-blue");
                   

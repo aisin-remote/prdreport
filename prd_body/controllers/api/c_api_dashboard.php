@@ -381,7 +381,7 @@ if ($action == "api_dashboard_body") {
   EXTRACT(EPOCH FROM (
   coalesce(
     coalesce(
-      (select crt_dt from body.t_prd_stop where line_id = a.line_id and str_dt = a.str_dt and end_dt is null)
+      (select crt_dt from body.t_prd_stop where line_id = a.line_id and str_dt = a.str_dt and srna_id = 'SWITCH' and end_dt is null)
       ,a.end_dt),
     CURRENT_TIMESTAMP
   ) 
