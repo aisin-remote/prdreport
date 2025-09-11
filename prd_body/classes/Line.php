@@ -66,6 +66,31 @@ class Line
         return $return;
       }
       
+      public function updateStats($param = array()) {
+        $return = array();
+        if(empty($param)) {
+          $return["status"] = false;
+          $return["message"] = "Data Empty";
+        } else {
+          $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
+          $sql = "UPDATE body.m_prd_line SET line_st = :line_st "
+                  . "WHERE line_id = :lineid ";
+          $stmt = $conn->prepare($sql);
+          $stmt->bindValue(":lineid", strtoupper($param["lineid"]), PDO::PARAM_STR);
+          $stmt->bindValue(":line_st", $param["line_st"], PDO::PARAM_STR);
+          if($stmt->execute()) {
+            $return["status"] = true;
+          } else {
+            $error = $stmt->errorInfo();
+            $return["status"] = false;
+            $return["message"] = trim(str_replace("\n", " ", $error[2]));
+            error_log($error[2]);
+          }
+          $stmt = null;
+          $conn = null;
+        }
+        return $return;
+      }
       public function update($param = array()) {
         $return = array();
         if(empty($param)) {

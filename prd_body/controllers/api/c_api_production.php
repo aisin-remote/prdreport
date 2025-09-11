@@ -182,6 +182,7 @@ if ($action == "api_start") {
 if ($action == "api_insert_inb_stop") {
   $class = new Production();
   $logger = new Logger();
+  $ln = new Line();
   $param = $_REQUEST;
   if (empty($param["data"])) {
     $raw = file_get_contents("php://input");
@@ -203,6 +204,11 @@ if ($action == "api_insert_inb_stop") {
       }
     }
     $save = $class->insertInbStop($paramJson);
+    if ($save["status"] == true && $paramJson["data"][0]["srna_id"] == "SWITCH") {
+      $param["lineid"] = $paramJson["data"][0]["line_id"];
+      $param["line_st"] = 2;
+      $ln->updateStats($param);
+    }
     $logParam = $paramJson;
   } else {
     foreach ($param["data"] as $key => $value) {
@@ -222,6 +228,11 @@ if ($action == "api_insert_inb_stop") {
       }
     }
     $save = $class->insertInbStop($param);
+    if ($save["status"] == true && $param["data"][0]["srna_id"] == "SWITCH") {
+      $param["lineid"] = $param["data"][0]["line_id"];
+      $param["line_st"] = 2;
+      $ln->updateStats($param);
+    }
     $logParam = $param;
   }
 

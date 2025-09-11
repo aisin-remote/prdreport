@@ -73,6 +73,7 @@ class Stop
       $sql = "UPDATE body.t_prd_stop SET
     end_dt = CURRENT_TIMESTAMP,
     interval = EXTRACT(EPOCH FROM (COALESCE(end_dt, NOW()) - str_dt))::bigint WHERE line_id = '" . $param["line_id"] . "' AND to_char(prd_dt, 'YYYY-MM-DD') = '" . $param["prd_dt"] . "' AND matnr = '" . $param["matnr"] . "' AND srna_id = 'SWITCH' AND end_dt IS NULL";
+      $conn->exec("update body.m_prd_line set line_st = 1 where line_id = '" . $param["line_id"] . "'");
       // die($sql);
       $stmt = $conn->prepare($sql);
 

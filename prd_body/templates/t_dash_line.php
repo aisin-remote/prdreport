@@ -27,7 +27,7 @@ and open the template in the editor.
           <div class="row justify-content-center">
             <?php
             foreach ($data["line"] as $line) {
-              if (!empty($line["end_dt"]) || empty($line["str_dt"])) {
+              if ($line["line_st"] == "2" || $line["line_st"] == "0") {
                 ?>
                 <div class="col-2 mb-2">
                   <div class="card">
@@ -46,7 +46,7 @@ and open the template in the editor.
                 <?php
               } else {
                 foreach ($data["list"] as $data) {
-                  if ($data["line_id"] == $line["line_id"] && empty($data["end_dt"]) && $data["matnr"] == $line["matnr_dash"]) {
+                  if ($data["line_id"] == $line["line_id"] && $line["line_st"] == "1" && $data["matnr"] == $line["matnr_dash"]) {
                   ?>
                   <div class="col-2">
                     <div class="card">
@@ -93,27 +93,36 @@ and open the template in the editor.
           let list = data.list;
 
           line.map(function (row1) {
-            if (row1.end_dt != null || row1.str_dt == null) {
-              $("#card-body-" + row1.line_id.replace(/\s+/g, '')).removeClass("bg-ega-blue");
-              $("#card-body-" + row1.line_id.replace(/\s+/g, '')).addClass("bg-danger");
-              $("#status-" + row1.line_id.replace(/\s+/g, '')).html("STOP");
-              $("#matnr-" + row1.line_id.replace(/\s+/g, '')).html("-");
-              $("#start-" + row1.line_id.replace(/\s+/g, '')).html("-");
-              $("#ok-" + row1.line_id.replace(/\s+/g, '')).html("-");
-              $("#title-" + row1.line_id.replace(/\s+/g, '')).addClass("text-white");
-              $("#status-" + row1.line_id.replace(/\s+/g, '')).addClass("text-white");
-              $("#matnr-" + row1.line_id.replace(/\s+/g, '')).addClass("text-white");
-              $("#start-" + row1.line_id.replace(/\s+/g, '')).addClass("text-white");
-              $("#ok-" + row1.line_id.replace(/\s+/g, '')).addClass("text-white");
+            console.log(row1.line_st);
+            const lineIdClean = row1.line_id.replace(/\s+/g, '');
+
+            if (row1.line_st == "2" || row1.line_st == "0") {
+              // Gunakan attribute selector [id="..."] dan method chaining
+              $(`[id="card-body-${lineIdClean}"]`).removeClass("bg-ega-blue").addClass("bg-danger");
+              $(`[id="title-${lineIdClean}"]`).addClass("text-white");
+              
+              // Update elemen status dan tambahkan class dalam satu baris
+              $(`[id="status-${lineIdClean}"]`).html("STOP").addClass("text-white");
+              
+              // Update elemen lainnya dan tambahkan class
+              $(`[id="matnr-${lineIdClean}"]`).html("-").addClass("text-white");
+              $(`[id="start-${lineIdClean}"]`).html("-").addClass("text-white");
+              $(`[id="ok-${lineIdClean}"]`).html("-").addClass("text-white");
+
             } else {
               list.map(function (row2) {
-                if (row1.line_id == row2.line_id && row2.end_dt == null) {
-                  $("#card-body-" + row1.line_id.replace(/\s+/g, '')).removeClass("bg-danger");
-                  $("#card-body-" + row1.line_id.replace(/\s+/g, '')).addClass("bg-ega-blue");
-                  $("#status-" + row1.line_id.replace(/\s+/g, '')).html("RUNNING");
-                  $("#matnr-" + row1.line_id.replace(/\s+/g, '')).html(row2.maktx + " (" + row2.backno + ")");
-                  $("#start-" + row1.line_id.replace(/\s+/g, '')).html(row2.str_dt);
-                  $("#ok-" + row1.line_id.replace(/\s+/g, '')).html(row2.menge);
+                if (row1.line_id === row2.line_id && row1.line_st == "1" && row2.matnr === row1.matnr_dash) {
+                  // Gunakan attribute selector [id="..."] dan method chaining
+                  $(`[id="card-body-${lineIdClean}"]`).removeClass("bg-danger").addClass("bg-ega-blue");
+                  
+                  // Hapus class 'text-white' dari semua elemen teks saat RUNNING
+                  $(`[id*="${lineIdClean}"]`).removeClass("text-white");
+                  
+                  // Update elemen dengan informasi baru
+                  $(`[id="status-${lineIdClean}"]`).html("RUNNING");
+                  $(`[id="matnr-${lineIdClean}"]`).html(`${row2.maktx} (${row2.backno})`);
+                  $(`[id="start-${lineIdClean}"]`).html(row2.str_dt);
+                  $(`[id="ok-${lineIdClean}"]`).html(row2.menge);
                 }
               });
             }
