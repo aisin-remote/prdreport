@@ -111,7 +111,7 @@ and open the template in the editor.
 
             } else {
               list.map(function (row2) {
-                if (row1.line_id === row2.line_id && row1.line_st == "1" && row2.matnr === row1.matnr_dash) {
+                if (row1.line_id === row2.line_id && row2.matnr === row1.matnr_dash) {
                   // Gunakan attribute selector [id="..."] dan method chaining
                   $(`[id="card-body-${lineIdClean}"]`).removeClass("bg-danger").addClass("bg-ega-blue");
                   

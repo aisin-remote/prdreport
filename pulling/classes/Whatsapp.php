@@ -14,7 +14,7 @@
 class Whatsapp {
 
   protected $token_ruang_wa = "";
-  protected $url_api_ruang_wa = "https://app.ruangwa.id/api/";
+  protected $url_api_ruang_wa = "https://app.fastwa.com/api/v1/4D9AF7CE224B91C9CE14FFDDB55D248D/";
 
   public function __construct() {
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -59,7 +59,7 @@ class Whatsapp {
   public function sendViaRuangWA($number, $message) {
 
     $curl = curl_init();
-    $url = $this->url_api_ruang_wa . "send_message";
+    $url = $this->url_api_ruang_wa . "send_text";
 
     curl_setopt_array($curl, array(
         CURLOPT_URL => $url,
@@ -70,8 +70,8 @@ class Whatsapp {
         CURLOPT_TIMEOUT => 30,
         CURLOPT_POST => 1,
         CURLOPT_POSTFIELDS => array(
-            'token' => $this->token_ruang_wa,
-            'number' => $number,
+            'api_key' => $this->token_ruang_wa,
+            'phone' => $number,
             'message' => $message,
         ),
         CURLOPT_HTTPHEADER => array(
