@@ -61,6 +61,7 @@ and open the template in the editor.
                           <th class="text-nowrap">Inspection Time</th>
                           <th class="text-nowrap">Shift</th>
                           <th class="text-nowrap">Part No</th>
+                          <th class="text-nowrap">Model</th>
                           <th class="text-nowrap">Part Name</th>
                           <th class="text-nowrap">Inspector</th>
                           <th class="text-nowrap">Status</th>
@@ -75,6 +76,7 @@ and open the template in the editor.
                               . "<td class='text-nowrap align-middle'>" . $list["time"] . "</td>"
                               . "<td class='text-nowrap align-middle'>" . $list["pval1"] . "</td>"
                               . "<td class='text-nowrap align-middle'>" . $list["partno"] . "</td>"
+                              . "<td class='text-nowrap align-middle'>" . $list["model"] . "</td>"
                               . "<td class='text-nowrap align-middle'>" . $list["partname"] . "</td>"
                               . "<td class='text-nowrap align-middle'>" . $list["inspector"] . "</td>"
                               . "<td class='text-nowrap align-middle'>" . $list["stats"] . "</td>"

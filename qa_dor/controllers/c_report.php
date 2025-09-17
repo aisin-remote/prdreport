@@ -32,6 +32,9 @@ if ($action == "r_inspection") {
     if (!empty($_GET["status"])) {
         $status = $_GET["status"];
     }
+    if (!empty($_GET["model"])) {
+        $model = $_GET["model"];
+    }
 
     if (isset($_GET["export"])) {
         $id = $_GET["id"];
@@ -112,7 +115,7 @@ if ($action == "r_inspection") {
     } else {
         $data_part = $tmpl->getList();
         $data_shift = $param->getListShift();
-        $data_header = $report->getListHeader($date_from, $date_to, $shift, $partid, 'Y');
+        $data_header = $report->getListHeader($date_from, $date_to, $shift, $partid, 'Y', $model);
         $data_trans = $report->getListTrans($date_from, $date_to, $shift, $partid, 'Y');
 
         if (isset($_GET["download"])) {

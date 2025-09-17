@@ -1,7 +1,7 @@
 <?php
 class Report
 {
-    public function getListHeader($date_from, $date_to, $shift, $partid, $status)
+    public function getListHeader($date_from, $date_to, $shift, $partid, $status, $model)
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -21,6 +21,9 @@ class Report
         }
         if (!empty($status)) {
             $sql .= " AND a.approval = '$status' ";
+        }
+        if (!empty($model)) {
+            $sql .= " AND b.mtart = '$model' ";
         }
         // echo $sql;
         // die();
