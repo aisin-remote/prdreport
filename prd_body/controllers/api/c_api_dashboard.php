@@ -386,7 +386,16 @@ if ($action == "api_dashboard_body") {
     CURRENT_TIMESTAMP
   ) 
   - min(a.str_dt)))::bigint / sum(b.cctime) 
-  AS target
+  AS target,
+  sum(b.cctime) * SUM(c.menge) / EXTRACT(EPOCH FROM (
+  coalesce(
+    coalesce(
+      (select crt_dt from body.t_prd_stop where line_id = a.line_id and str_dt = a.str_dt and srna_id = 'SWITCH' and end_dt is null)
+      ,a.end_dt),
+    CURRENT_TIMESTAMP
+  ) 
+  - min(a.str_dt)))::bigint
+  AS eff
 
 FROM body.m_prd_line a
 
@@ -409,7 +418,8 @@ GROUP BY a.line_id";
         $data[$i]["line_id"] = $row["line_id"];
         $data[$i]["actual"] = $row["actual"];
         $data[$i]["target"] = $row["target"];
-        $data[$i]["eff"] = $row["target"] == 0 ? 0 : (round(($row["actual"] / $row["target"]) * 100, 2) > 100 ? 100 : round(($row["actual"] / $row["target"]) * 100, 2));
+        $data[$i]["eff"] = $row["actual"] == 0 ? 0 : (round($row["eff"] * 100, 2) > 100 ? 100 : round($row["eff"] * 100, 2));
+        // $data[$i]["eff"] = $row["target"] == 0 ? 0 : (round(($row["actual"] / $row["target"]) * 100, 2) > 100 ? 100 : round(($row["actual"] / $row["target"]) * 100, 2));
         $i++;
       }
     }

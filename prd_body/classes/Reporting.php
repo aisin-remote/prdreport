@@ -369,7 +369,7 @@ class Reporting
                 $alias = "qty_{$start}_{$end}_{$dayFormatted}";
                 $aliasNg = "ng_{$start}_{$end}_{$dayFormatted}";
 
-                $selectCases2 .= "SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '$startTime' AND TO_CHAR(a.str_dt, 'HH24:MI') < '$endTime' AND TO_CHAR(a.prd_dt, 'YYYYMMDD') = '$fullDate' THEN a.menge ELSE 0 END) AS $alias,\n";
+                $selectCases2 .= "SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '$startTime' AND TO_CHAR(a.str_dt, 'HH24:MI') < '$endTime' AND TO_CHAR(b.crt_dt, 'YYYYMMDD') = '$fullDate' THEN a.menge ELSE 0 END) AS $alias,\n";
     
                 $selectCasesNG .= "( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(d.str_dt, 'HH24:MI') >= '$startTime' AND TO_CHAR(d.str_dt, 'HH24:MI') < '$endTime' ) AS $aliasNg,\n";
             }
@@ -394,6 +394,7 @@ class Reporting
         $selectCasesNG
         SUM(CASE WHEN TO_CHAR(a.prd_dt, 'YYYYMM') = '$date_from' THEN a.menge ELSE 0 END) AS total_qty 
         FROM body.t_prd_ib_sum a
+        left join body.t_prd_ib b on b.line_id = a.line_id and b.matnr = a.matnr and b.prd_dt = a.prd_dt
         WHERE 1=1 AND TO_CHAR(a.prd_dt, 'YYYYMM') = '$date_from' ";
         if ($line_id !== "") {
             $sql .= " AND a.line_id = '$line_id'";
