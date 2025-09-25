@@ -369,7 +369,7 @@ class Reporting
                 $alias = "qty_{$start}_{$end}_{$dayFormatted}";
                 $aliasNg = "ng_{$start}_{$end}_{$dayFormatted}";
 
-                $selectCases2 .= "SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '$startTime' AND TO_CHAR(a.str_dt, 'HH24:MI') < '$endTime' AND TO_CHAR(b.crt_dt, 'YYYYMMDD') = '$fullDate' THEN a.menge ELSE 0 END) AS $alias,\n";
+                $selectCases2 .= "SUM(CASE WHEN TO_CHAR(b.crt_dt, 'HH24:MI') >= '$startTime' AND TO_CHAR(b.crt_dt, 'HH24:MI') < '$endTime' AND TO_CHAR(b.crt_dt, 'YYYYMMDD') = '$fullDate' THEN b.menge ELSE 0 END) AS $alias,\n";
     
                 $selectCasesNG .= "( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(d.str_dt, 'HH24:MI') >= '$startTime' AND TO_CHAR(d.str_dt, 'HH24:MI') < '$endTime' ) AS $aliasNg,\n";
             }
@@ -389,7 +389,7 @@ class Reporting
         $sql = "
             SELECT 
         a.line_id,
-        TO_CHAR(a.prd_dt, 'YYYYMMDD') AS prd_dt,
+        TO_CHAR(a.prd_dt, 'YYYYMM') AS prd_dt,
         $selectCases2
         $selectCasesNG
         SUM(CASE WHEN TO_CHAR(a.prd_dt, 'YYYYMM') = '$date_from' THEN a.menge ELSE 0 END) AS total_qty 
@@ -405,7 +405,7 @@ class Reporting
         // if ($date_from !== "" && $day !== "") {
         //     $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') = '" . $date_from . "" . $day . "'";
         // }
-        $sql .= " GROUP BY a.line_id, a.matnr, TO_CHAR(a.prd_dt, 'YYYYMMDD') ORDER BY a.line_id, prd_dt";
+        $sql .= " GROUP BY a.line_id, a.matnr, TO_CHAR(a.prd_dt, 'YYYYMM') ORDER BY a.line_id, prd_dt";
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
