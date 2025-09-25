@@ -79,6 +79,7 @@ and open the template in the editor.
                         <tr>
                           <th class="">Plant ID</th>
                           <th class="">Description</th>
+                          <th class="">Suffix</th>
                           <th class="">Status</th>
                           <th class="">Image</th>
                           <th class="">Action</th>
@@ -96,6 +97,7 @@ and open the template in the editor.
                             echo "<tr>"
                               . "<td class=''>" . $list["plant_id"] . "</td>"
                               . "<td class=''>" . $list["desc1"] . "</td>"
+                              . "<td class=''>" . $list["suffix1"] . "</td>"
                               . "<td class=''>" . $status . "</td>"
                               . "<td class=''><a class='view-image btn btn-sm btn-primary' href='data:image/jpg;base64," . $list["img"] . "'>View Image</a></td>"
                               . "<td class='text-center'>"

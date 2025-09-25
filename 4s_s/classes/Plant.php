@@ -70,7 +70,7 @@ class Plants
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "insert into tag.m_plant (plant_id,desc1,img,stats) values ('" . $param["plant_id"] . "', '" . $param["desc"] . "', '" . $param["image"] . "', '" . $param["stats"] . "')";
+    $sql = "insert into tag.m_plant (plant_id,desc1,img,stats,suffix1) values ('" . $param["plant_id"] . "', '" . $param["desc"] . "', '" . $param["image"] . "', '" . $param["stats"] . "', '" . $param["suffix"] . "')";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       $return["status"] = true;
@@ -86,7 +86,7 @@ class Plants
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "update tag.m_plant set plant_id = '" . $param["plant_id"] . "', desc1 = '" . $param["desc"] . "', img = '" . $param["image"] . "', stats = '" . $param["stats"] . "' where plant_id = '$id'";
+    $sql = "update tag.m_plant set plant_id = '" . $param["plant_id"] . "', desc1 = '" . $param["desc"] . "', img = '" . $param["image"] . "', stats = '" . $param["stats"] . "', suffix1 = '" . $param["suffix"] . "' where plant_id = '$id'";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       $return["status"] = true;
