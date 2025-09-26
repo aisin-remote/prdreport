@@ -41,7 +41,7 @@ if ($action == "r_transaksi_scanner_detail") {
   $template["menu"] = "Report Transaction Scanner";
   $class = new Report();
 
-  $lddat_from = date('Ymd', strtotime(date('Y-m-d') . '-30 day'));
+  $lddat_from = date('Ymd');
   if (!empty($_GET["date_from"])) {
     $lddat_from = $_GET["date_from"];
   }
