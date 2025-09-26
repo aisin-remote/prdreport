@@ -114,7 +114,7 @@
           ?>
           <img class='qrcode' src='qrcode.php?data=<?php echo urlencode($qrcode_url); ?>'>
           <h3>NOMOR TAG</h3>
-          <h2 class="font-weight-bold"><?= $row["no_tag"] . " " . $row["suffix1"] ?></h2>
+          <h2 class="font-weight-bold"><?= $row["no_tag"] ?></h2>
         </div>
       </div>
     </div>

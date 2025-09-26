@@ -1,12 +1,12 @@
 <?php
 class Tag
 {
-  public function generateDocNo()
+  public function generateDocNo($plant)
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "select COALESCE(MAX (docno::bigint), cast(to_char(current_timestamp, 'YYMMDD')||'0000' as bigint)) + 1 as lastid
-        from tag.t_abnormal where docno like to_char(current_timestamp, 'YYMMDD')||'%'";
+    $sql = "select COALESCE(MAX (LEFT(docno,10)::bigint), cast(to_char(current_timestamp, 'YYMMDD')||'0000' as bigint)) + 1 as lastid
+        from tag.t_abnormal where docno like to_char(current_timestamp, 'YYMMDD')||'%' and plant = '$plant'";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

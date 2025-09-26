@@ -39,7 +39,8 @@ if ($action == "t_tag") {
     } else {
       if (isset($_POST["btn_save"])) {
         $param = $_POST;
-        $param["docno"] = $tag->generateDocNo();
+        $data["plant"] = $plant->getById($param["plant"]);
+        $param["docno"] = $tag->generateDocNo($param["plant"]) . $data["plant"]["suffix1"];
         if ($param["color"] == "biru") {
           $param["status"] = "R";
           $param["status2"] = "Received";
