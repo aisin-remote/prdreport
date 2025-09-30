@@ -5,6 +5,7 @@ if ($action == "stop_reason_action") {
   $template["submenu"] = "New";
   $data["list"];
   $class = new Stop();
+  $cLine = new Line();
   if (isset($_GET["upload"])) {
     require_once 'vendor/autoload.php';
     $spreadsheet = new PhpOffice\PhpSpreadsheet\Spreadsheet();
@@ -34,9 +35,9 @@ if ($action == "stop_reason_action") {
           $param["srna_id"] = $row["A"];
           $param["type1"] = $row["B"];
           $param["type2"] = $row["C"];
-          $param["name1"] = $row["D"];
-          $param["app_id"] = $row["E"];
-          $param["type3"] = $row["F"];
+          $param["type3"] = $row["D"];
+          $param["type4"] = $row["E"];
+          $param["name1"] = $row["F"];
           $save = $class->insertMass($param);
 
           if ($save["status"] == true) {
@@ -79,7 +80,7 @@ if ($action == "stop_reason_action") {
       // $device_types = $class->getDeviceType();
       $type_list = $class->getListType();
       $type2_list = $class->getListType2();
-
+      $line = $cLine->getListLine();
       require(TEMPLATE_PATH . "/t_stop_reason_edit.php");
     }
   } else {

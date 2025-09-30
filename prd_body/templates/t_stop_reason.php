@@ -80,10 +80,10 @@ and open the template in the editor.
                           <th class="align-middle">Konten ID</th>
                           <th class="align-middle">Type</th>
                           <th class="align-middle">Planned/Unplanned</th>
-                          <th class="align-middle">Group</th>
-                          <th class="align-middle">Sub Group</th>
+                          <th class="align-middle">Line</th>
+                          <th class="align-middle">Kategori</th>
                           <th class="align-middle">Description</th>
-                          <th class="align-middle">Shift</th>
+                          <!-- <th class="align-middle">Shift</th> -->
                           <th class="text-center align-middle">Action</th>
                         </tr>
                       </thead>
@@ -98,7 +98,7 @@ and open the template in the editor.
                               . "<td class='align-middle'>" . $list["type3"] . "</td>"
                               . "<td class='align-middle'>" . $list["type4"] . "</td>"
                               . "<td class='align-middle'>" . $list["name1"] . "</td>"
-                              . "<td class='align-middle'>" . $list["shift"] . "</td>"
+                              // . "<td class='align-middle'>" . $list["shift"] . "</td>"
                               . "<td class='text-center'>"
                               . "<a href='?action=$action&id=" . $list["srna_id"] . "' class='btn btn-outline-dark btn-xs text-center mb-1'><i class='material-icons'>edit</i> edit</a>"
                               . "</td>"
@@ -130,7 +130,7 @@ and open the template in the editor.
                   </button>
                 </div>
                 <div class="modal-body">
-                  <a href="media/template/template-user.xlsx">Download Template</a>
+                  <a href="media/template/template-stop.xlsx">Download Template</a>
                   <div class="input-group mb-3">
                     <div class="custom-file">
                       <input type="file" class="custom-file-input" id="excel" name="excel" accept=".xls, .xlsx">

@@ -88,18 +88,23 @@ and open the template in the editor.
                     </div>
 
                     <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Group</label>
+                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Line</label>
                       <div class="col-lg-2 col-md-5 col-sm-12">
                         <select name="type3" class="form-control select2">
-                          <option value="" selected>No Group</option>
-                          <option value="MESIN" <?php if($data["data"]["type3"] == "MESIN"){echo "selected";} ?>>MESIN</option>
-                          <option value="DIES" <?php if($data["data"]["type3"] == "DIES"){echo "selected";} ?>>DIES</option>
+                          <option value="" selected>Pilih line</option>
+                          <?php
+                            foreach ($line as $ln) {
+                              echo '<option value="'.$ln["line_id"].'" '.($ln["line_id"] == $data["data"]["type3"] ? "selected" : "").'>'.$ln["line_id"].'</option>';
+                            }
+                          ?>
+                          <!-- <option value="MESIN" <?php if($data["data"]["type3"] == "MESIN"){echo "selected";} ?>>MESIN</option>
+                          <option value="DIES" <?php if($data["data"]["type3"] == "DIES"){echo "selected";} ?>>DIES</option> -->
                         </select>
                       </div>
                     </div>
 
                     <div class="form-group row">
-                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Sub Group</label>
+                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Kategori</label>
                       <div class="col-lg-3 col-md-5 col-sm-12">
                         <input type="text" name="type4" class="form-control" maxlength="100"
                           value="<?=$data["data"]["type4"]?>">

@@ -90,8 +90,9 @@ if ($action == "api_stop_inbound") {
 }
 if ($action == "api_list_stop") {
   $class = new Stop();
+  $param = $_REQUEST;
 
-  $save = $class->getList();
+  $save = $class->getByLine($param["line"],$param["category"]);
   $data["status"] = true;
   $data["data"] = $save;
   echo json_encode($data);

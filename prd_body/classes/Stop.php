@@ -19,6 +19,23 @@ class Stop
     $conn = null;
     return $return;
   }
+  public function getByLine($line,$cat)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT * FROM body.m_prd_stop_reason_action WHERE type3 = :line AND type4 = :cat ";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(":line", $line, PDO::PARAM_STR);
+    $stmt->bindValue(":cat", $cat, PDO::PARAM_STR);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
 
   public function getList($type = null, $type2 = null)
   {
@@ -229,8 +246,9 @@ class Stop
     // die();
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "INSERT into body.m_prd_stop_reason_action (srna_id, type1, type2, name1, app_id, type3)
-    values ('" . $param["srna_id"] . "', '" . $param["type1"] . "', '" . $param["type2"] . "', '" . $param["name1"] . "', '" . $param["app_id"] . "', '" . $param["type3"] . "')";
+    $sql = "INSERT into body.m_prd_stop_reason_action (srna_id, type1, type2, type3, type4, name1, app_id) "
+      . " values ('" . $param["srna_id"] . "', '" . $param["type1"] . "', '" . $param["type2"] . "', '" . $param["type3"] . "', '" . $param["type4"] . "', '" . $param["name1"] . "', '" . APP . "')
+      ON CONFLICT do nothing ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
       $return["status"] = true;
