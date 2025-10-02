@@ -473,7 +473,7 @@ class Reporting
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "select a.ib_id,b.name1 as linename,to_char(a.str_dt, 'DD-MM-YYYY HH24:MI') as str_dt,a.matnr,c.name1 as maktx,
+        $sql = "select a.ib_id,b.name1 as linename,to_char(a.str_dt, 'DD-MM-YYYY HH24:MI') as str_dt,a.matnr,c.backno,c.name1 as maktx,
         to_char(a.crt_dt, 'DD-MM-YYYY HH24:MI') as crtdt, d.name1,a.menge,to_char(a.prd_dt, 'YYYY-MM-DD') as prd_dt
         from body.t_prd_ib a 
         left join body.m_prd_line b on b.line_id = a.line_id
@@ -518,8 +518,8 @@ class Reporting
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
         $sql = "select a.id,b.name1 as linename,to_char(a.prd_dt, 'DD-MM-YYYY') as prd_dt,to_char(a.str_dt, 'DD-MM-YYYY HH24:MI') as str_dt
-        ,to_char(a.end_dt, 'DD-MM-YYYY HH24:MI') as end_dt,a.matnr,c.name1 as maktx,to_char(a.crt_dt, 'DD-MM-YYYY HH24:MI') as crtdt, 
-        d.name1,e.name1 as stopname,to_char(a.prd_dt, 'YYYY-MM-DD') as prd_dt
+        ,to_char(a.end_dt, 'DD-MM-YYYY HH24:MI') as end_dt,a.matnr,c.backno,c.name1 as maktx,to_char(a.crt_dt, 'DD-MM-YYYY HH24:MI') as crtdt, 
+        d.name1,e.name1 as stopname,to_char(a.prd_dt, 'YYYY-MM-DD') as prd_dt,a.desc1
         from body.t_prd_stop a 
         left join body.m_prd_line b on b.line_id = a.line_id
         left join body.m_mara c on c.matnr = a.matnr
@@ -543,7 +543,7 @@ class Reporting
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "select a.id,b.name1 as linename,to_char(a.str_dt, 'DD-MM-YYYY HH24:MI') as str_dt,a.matnr,c.name1 as maktx,
+        $sql = "select a.id,b.name1 as linename,to_char(a.str_dt, 'DD-MM-YYYY HH24:MI') as str_dt,a.matnr,c.backno,c.name1 as maktx,
         to_char(a.crt_dt, 'DD-MM-YYYY HH24:MI') as crtdt, d.name1,a.menge,e.pval2 as ng,to_char(a.prd_dt, 'YYYY-MM-DD') as prd_dt
         from body.t_prd_ng a 
         left join body.m_prd_line b on b.line_id = a.line_id
@@ -993,6 +993,25 @@ class Reporting
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 $return[] = $row;
             }
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
+    public function updateStopDesc($param)
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "UPDATE body.t_prd_stop set desc1 = '" . $param["desc1"] . "' WHERE id = '" . $param["edit_id"] . "' ";
+
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+        $return["status"] = true;
+        } else {
+        $error = $stmt->errorInfo();
+        $return["status"] = false;
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+        error_log($error[2]);
         }
         $stmt = null;
         $conn = null;

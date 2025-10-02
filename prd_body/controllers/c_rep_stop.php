@@ -13,6 +13,16 @@ if ($action == "rep_inb_stop") {
     if (!empty($_GET["date_to"])) {
       $date_to = $_GET["date_to"];
     }
+
+    if (isset($_GET["edit"])) {
+      $param = $_POST;
+      $save = $report->updateStopDesc($param);
+      if ($save["status"] == true) {
+        header("Location: ?action=" . $action . "&date_from=$date_from&date_to=$date_to&success=Data berhasil disimpan");
+      } else {
+        header("Location: ?action=" . $action . "&date_from=$date_from&date_to=$date_to&error=" . $save["message"]);
+      }
+    }
     
     $data["list"] = $report->getListInbStop($date_from, $date_to);
     // print_r($report_detail);

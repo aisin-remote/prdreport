@@ -67,6 +67,7 @@ and open the template in the editor.
                           <th class="text-nowrap">Stop Type</th>
                           <th class="text-nowrap">Scan Date</th>
                           <th class="text-nowrap">Scan By</th>
+                          <th class="text-nowrap"></th>
                         </tr>
                       </thead>
                       <tbody>
@@ -76,13 +77,16 @@ and open the template in the editor.
                               . "<td class='text-nowrap'>" . $list["id"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["linename"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["prd_dt"] . "</td>"
-                              . "<td class='text-nowrap'>" . $list["matnr"] . "</td>"
-                              . "<td class='text-nowrap'>" . $list["maktx"] . "</td>"
+                              . "<td class='text-nowrap'>" . $list["backno"] . "</td>"
+                              . "<td class='text-nowrap'>" . $list["desc1"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["str_dt"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["end_dt"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["stopname"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["crtdt"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["name1"] . "</td>"
+                              . "<td class='text-center'>"
+                              . "<button type='button' onclick='openEdit(\"".$list["id"]."\")' class='btn btn-outline-dark btn-xs text-center mb-1'><i class='material-icons'>edit</i> Edit</button>"
+                              . "</td>"
                               . "</tr>";
                           }
                         }
@@ -143,6 +147,32 @@ and open the template in the editor.
       </form>
     </div>
   </div>
+  <div class="modal fade" id="modal_edit" data-backdrop="static" data-keyboard="false" tabindex="-1"
+    aria-labelledby="modal_edit_label" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <form method="post" action="?action=<?= $action ?>&edit=save">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal_edit_label">Edit Deskripsi</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" name="edit_id" id="edit_id" value="">
+            <div class="row my-2">
+              <div class="col-2"><label class="col-form-label">Deskripsi</label></div>
+              <div class="col"><input type="text" name="desc1" class="form-control" value=""></div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-pale-green" name="filter" value="filter">Simpan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
   <?php include 'common/t_js.php'; ?>
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script>
@@ -187,6 +217,11 @@ and open the template in the editor.
     $("#group_id").change(function () {
       getDiesModel($("#group_id").val());
     });
+
+    function openEdit(id) {
+      $("#edit_id").val(id);
+      $("#modal_edit").modal("show");
+    }
 
     function getDiesModel(group_id) {
       $("#model_id").empty();

@@ -76,7 +76,7 @@ and open the template in the editor.
                               . "<td class='text-nowrap'>" . $list["id"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["linename"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["prd_dt"] . "</td>"
-                              . "<td class='text-nowrap'>" . $list["matnr"] . "</td>"
+                              . "<td class='text-nowrap'>" . $list["backno"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["maktx"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["menge"] . "</td>"
                               . "<td class='text-nowrap'>" . $list["ng"] . "</td>"

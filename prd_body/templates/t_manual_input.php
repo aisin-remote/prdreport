@@ -159,6 +159,12 @@ and open the template in the editor.
                               </select>
                             </div>
                           </div>
+                          <div class="form-group row">
+                            <label class="col-form-label col-lg-3 col-md-3 col-sm-12">Deskripsi</label>
+                            <div class="col-lg-8 col-md-5 col-sm-12">
+                              <input type="text" name="desc1" id="desc1" class="form-control">
+                            </div>
+                          </div>
                         </div>
 
                         <div class="form-group row">
@@ -293,6 +299,7 @@ and open the template in the editor.
                 "prd_dt": "<?= date("Y-m-d") ?>",
                 "str_dt": $("input[name='str_dt']").val(),
                 "end_dt": $("input[name='end_dt']").val(),
+                "desc1": $("#desc1").val(),
                 "matnr": $("select[name='matnr']").val(),
                 "srna_id": $("select[name='srna_id']").val(),
                 "crtby": "<?= $_SESSION[LOGIN_SESSION] ?>"

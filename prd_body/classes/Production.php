@@ -340,14 +340,14 @@ class Production
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "INSERT INTO body.t_prd_stop (line_id,prd_dt,str_dt,end_dt,matnr,srna_id,crt_dt,crt_by) "
+      $sql = "INSERT INTO body.t_prd_stop (line_id,prd_dt,str_dt,end_dt,matnr,srna_id,crt_dt,crt_by,desc1) "
         . "values ";
 
       $insertQuery = array();
       $insertData = array();
 
       foreach ($param["data"] as $row) {
-        $insertQuery[] = "(?, TO_DATE(?,'YYYY-MM-DD'), ?, ?, ?, ?, CURRENT_TIMESTAMP, ?)";
+        $insertQuery[] = "(?, TO_DATE(?,'YYYY-MM-DD'), ?, ?, ?, ?, CURRENT_TIMESTAMP, ?, ?)";
         $insertData[] = $row["line_id"];
         $insertData[] = $row["prd_dt"];
         $insertData[] = $row["str_dt"];
@@ -355,6 +355,7 @@ class Production
         $insertData[] = $row["matnr"];
         $insertData[] = $row["srna_id"];
         $insertData[] = $row["crtby"];
+        $insertData[] = $row["desc1"];
       }
 
       if (!empty($insertQuery)) {
