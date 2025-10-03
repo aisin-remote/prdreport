@@ -73,9 +73,6 @@ class Whatsapp {
             'api_key' => $this->token_ruang_wa,
             'phone' => $number,
             'message' => $message,
-        ),
-        CURLOPT_HTTPHEADER => array(
-            'Content-Type' => "application/x-www-form-urlencoded"
         )
     ));
 
