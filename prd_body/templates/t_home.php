@@ -54,9 +54,9 @@ and open the template in the editor.
                   if (!empty($data["line"])) {
                     $i = 0;
                     foreach ($data["line"] as $row) {
-                      echo "<div class='col-lg-3 col-md-6 col-sm-12 text-center border rounded pt-2' id='title_line_$i'>"
-                        . "<h5 id='line_name_$i' class='mb-0'>" . $row["line_id"] . "</h5><small class='" . $row["dies_color"] . "' id='dies_name_$i'>" . $row["name1"] . "</small>"
-                        . "<div id='line_$i'></div>"
+                      echo "<div class='col-lg-3 col-md-6 col-sm-12 text-center border rounded pt-2' id='title_line_".$row["line_id"]."'>"
+                        . "<h5 id='line_name_".$row["line_id"]."' class='mb-0'>" . $row["line_id"] . "</h5><small class='" . $row["dies_color"] . "' id='dies_name_".$row["line_id"]."'>" . $row["name1"] . "</small>"
+                        . "<div id='line_".$row["line_id"]."'></div>"
                         . "</div>";
                       $i++;
                     }
@@ -139,8 +139,8 @@ and open the template in the editor.
       foreach ($data["line"] as $row) {
         echo "";
 
-        echo "var chart_line_" . $i . " = new ApexCharts(document.querySelector('#line_" . $i . "'), options_radial);
-              chart_line_" . $i . ".render();";
+        echo "var chart_line_" . $row["line_id"] . " = new ApexCharts(document.querySelector('#line_" . $row["line_id"] . "'), options_radial);
+              chart_line_" . $row["line_id"] . ".render();";
         $i++;
       }
     }
@@ -159,12 +159,12 @@ and open the template in the editor.
           if (data.length > 0) {
             var i = 0;
             $.each(data, function (row, value) {
-              if ($("#line_name_" + i).length > 0) {
-                $("#line_name_" + i).html(value.line_id);
+              if ($("#line_name_" + value.line_id).length > 0) {
+                $("#line_name_" + value.line_id).html(value.line_id);
               }
-              if ($("#dies_name_" + i).length > 0) {
-                $("#dies_name_" + i).html(value.line_id);
-                $("#dies_name_" + i).removeClass("text-danger");
+              if ($("#dies_name_" + value.line_id).length > 0) {
+                $("#dies_name_" + value.line_id).html(value.line_id);
+                $("#dies_name_" + value.line_id).removeClass("text-danger");
                 // $("#dies_name_" + i).addClass(value.dies_color);
               }
               i++;
@@ -176,8 +176,8 @@ and open the template in the editor.
               foreach ($data["line"] as $row) {
                 echo "";
 
-                echo "if (typeof chart_line_" . $i . " !== 'undefined' && data[" . $i . "].eff !== 'undefined') {
-                  chart_line_" . $i . ".updateSeries([data[" . $i . "].eff ?? 0]);} ";
+                echo "if (typeof chart_line_" . $row["line_id"] . " !== 'undefined' && data[" . $i . "].eff !== 'undefined') {
+                  chart_line_" . $row["line_id"] . ".updateSeries([data[" . $i . "].eff ?? 0]);} ";
                 $i++;
               }
             }
