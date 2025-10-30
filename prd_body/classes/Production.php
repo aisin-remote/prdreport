@@ -837,7 +837,9 @@ class Production
 
       if ($stmt->execute()) {
         $return["status"] = true;
-        $this->insertStopExe($param["line_id"], $param["prd_dt"], $param["shift"], $param["prd_seq"], $param["exe_empid"]);
+        if (!empty($param["exe_empid"])) {
+          $this->insertStopExe($param["line_id"], $param["prd_dt"], $param["shift"], $param["prd_seq"], $param["exe_empid"]);
+        }
       } else {
         $error = $stmt->errorInfo();
         $return["status"] = false;
