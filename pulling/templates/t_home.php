@@ -137,240 +137,240 @@ and open the template in the editor.
     <?php include 'common/t_js.php'; ?>
     <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
     <script>
-                                          var options = {
-                                            series: [],
-                                            chart: {
-                                              height: 450,
-                                              type: 'rangeBar'
-                                            },
-                                            plotOptions: {
-                                              bar: {
-                                                horizontal: true,
-                                                barHeight: '70%',
-                                                rangeBarGroupRows: true
-                                              }
-                                            },
-                                            dataLabels: {
-                                              enabled: true,
-                                              formatter: function (value, { seriesIndex, dataPointIndex, w }) {
-                                                return w.config.series[seriesIndex].name
-                                              }
-                                            },
-                                            xaxis: {
-                                              type: 'datetime',
-                                              labels: {
-                                                datetimeUTC: false
-                                              }
-                                            },
-                                            yaxis: {
-                                              labels: {
-                                                rotate: 0
-                                              }
-                                            },
-                                            stroke: {
-                                              width: 1
-                                            },
-                                            fill: {
-                                              type: 'solid',
-                                              opacity: 0.6
-                                            },
-                                            grid: {
-                                              xaxis: {
-                                                lines: {
-                                                  show: true
-                                                }
-                                              },
-                                              yaxis: {
-                                                lines: {
-                                                  show: true
-                                                }
-                                              }
-                                            },
-                                            stroke: {
-                                              show: true,
-                                              colors: ["#cfcfcf"],
-                                            },
-                                            legend: {
-                                              show: false
-                                            },
-                                            tooltip: {
-                                              enabled: true,
-                                              x: {
-                                                show: true,
-                                                format: 'HH:mm'
-                                              },
-                                            }
-                                          };
+      var options = {
+        series: [],
+        chart: {
+          height: 450,
+          type: 'rangeBar'
+        },
+        plotOptions: {
+          bar: {
+            horizontal: true,
+            barHeight: '70%',
+            rangeBarGroupRows: true
+          }
+        },
+        dataLabels: {
+          enabled: true,
+          formatter: function (value, { seriesIndex, dataPointIndex, w }) {
+            return w.config.series[seriesIndex].name
+          }
+        },
+        xaxis: {
+          type: 'datetime',
+          labels: {
+            datetimeUTC: false
+          }
+        },
+        yaxis: {
+          labels: {
+            rotate: 0
+          }
+        },
+        stroke: {
+          width: 1
+        },
+        fill: {
+          type: 'solid',
+          opacity: 0.6
+        },
+        grid: {
+          xaxis: {
+            lines: {
+              show: true
+            }
+          },
+          yaxis: {
+            lines: {
+              show: true
+            }
+          }
+        },
+        stroke: {
+          show: true,
+          colors: ["#cfcfcf"],
+        },
+        legend: {
+          show: false
+        },
+        tooltip: {
+          enabled: true,
+          x: {
+            show: true,
+            format: 'HH:mm'
+          },
+        }
+      };
 
-                                          var chart = new ApexCharts(document.querySelector("#chart"), options);
-                                          chart.render();
+      var chart = new ApexCharts(document.querySelector("#chart"), options);
+      chart.render();
 
-                                          var abn_tbl = $("#tbl_abnormal").DataTable();
+      var abn_tbl = $("#tbl_abnormal").DataTable();
 
-                                          $(document).ready(function () {
+      $(document).ready(function () {
 
-                                            if (window.localStorage.getItem("show_abn") == "1") {
-                                              $("#show_abn").prop("checked", true);
-                                              $("#tbl_abn_container").removeClass("d-none");
-                                            } else {
-                                              $("#show_abn").prop("checked", false);
-                                              $("#tbl_abn_container").addClass("d-none");
-                                            }
-                                            updateDashboard();
-                                            updateAnnotation();
-                                          });
+        if (window.localStorage.getItem("show_abn") == "1") {
+          $("#show_abn").prop("checked", true);
+          $("#tbl_abn_container").removeClass("d-none");
+        } else {
+          $("#show_abn").prop("checked", false);
+          $("#tbl_abn_container").addClass("d-none");
+        }
+        updateDashboard();
+        updateAnnotation();
+      });
 
-                                          setInterval(function () {
-                                            updateDashboard();
-                                            updateAnnotation();
-                                          }, 10000);
+      setInterval(function () {
+        updateDashboard();
+        updateAnnotation();
+      }, 10000);
 
-                                          function updateAnnotation() {
-                                            var lead_time = parseFloat($("#lead_time").val());
-                                            var current_time = new Date().getTime();
-                                            var lead_date_time = new Date().getTime() + (lead_time * 60 * 1000);
-                                            console.log(current_time + " - " + lead_date_time);
-                                            chart.clearAnnotations();
-                                            chart.addXaxisAnnotation(
-                                                    {
-                                                      x: current_time,
-                                                      borderColor: '#f05d5d',
-                                                      label: {
-                                                        style: {
-                                                          color: '#f05d5d',
-                                                        },
-                                                        text: 'Current Time'
-                                                      }
-                                                    }
-                                            );
-                                            chart.addXaxisAnnotation(
-                                                    {
-                                                      x: lead_date_time,
-                                                      borderColor: '#000000',
-                                                      label: {
-                                                        style: {
-                                                          color: '#000000',
-                                                        },
-                                                        text: 'Lead Time'
-                                                      }
-                                                    }
-                                            );
-                                          }
+      function updateAnnotation() {
+        var lead_time = parseFloat($("#lead_time").val());
+        var current_time = new Date().getTime();
+        var lead_date_time = new Date().getTime() + (lead_time * 60 * 1000);
+        console.log(current_time + " - " + lead_date_time);
+        chart.clearAnnotations();
+        chart.addXaxisAnnotation(
+                {
+                  x: current_time,
+                  borderColor: '#f05d5d',
+                  label: {
+                    style: {
+                      color: '#f05d5d',
+                    },
+                    text: 'Current Time'
+                  }
+                }
+        );
+        chart.addXaxisAnnotation(
+                {
+                  x: lead_date_time,
+                  borderColor: '#000000',
+                  label: {
+                    style: {
+                      color: '#000000',
+                    },
+                    text: 'Lead Time'
+                  }
+                }
+        );
+      }
 
-                                          function updateDashboard() {
-                                            $.getJSON(
-                                                    "?action=api_dashboard_pooling",
-                                                    {device_id: '<?= $_SERVER["REMOTE_ADDR"] ?>', tanggal: $("#tanggal").val(), shift: $("#shift").val()},
-                                                    function (data) {
-                                                      //var data_per_jam = data.data_per_jam;
-                                                      $("#lead_time").val(data.lead_time);
-                                                      /*chart.updateSeries([{
-                                                       name : "pulling",
-                                                       data: data.data_chart
-                                                       }]);*/
+      function updateDashboard() {
+        $.getJSON(
+                "?action=api_dashboard_pooling",
+                {device_id: '<?= $_SERVER["REMOTE_ADDR"] ?>', tanggal: $("#tanggal").val(), shift: $("#shift").val()},
+                function (data) {
+                  //var data_per_jam = data.data_per_jam;
+                  $("#lead_time").val(data.lead_time);
+                  /*chart.updateSeries([{
+                    name : "pulling",
+                    data: data.data_chart
+                    }]);*/
 
-                                                      chart.updateOptions({
-                                                        series: data.data_chart
-                                                      });
+                  chart.updateOptions({
+                    series: data.data_chart
+                  });
 
-                                                      var data_abnormal = data.data_abnormal;
-                                                      //var append_data = "";
-                                                      abn_tbl.clear();
-                                                      $.each(data_abnormal, function (index, value) {
-                                                        if (value.sts == "0") {
-                                                        } else {
-                                                          //append_data += "<tr><td>"+value.ldnum+"</td><td>"+value.status+"</td></tr>";
-                                                          abn_tbl.row.add([value.customer, value.recv_area, value.ldnum, value.cycle, value.dtime, value.status]);
-                                                        }
-                                                      });
+                  var data_abnormal = data.data_abnormal;
+                  //var append_data = "";
+                  abn_tbl.clear();
+                  $.each(data_abnormal, function (index, value) {
+                    if (value.sts == "0") {
+                    } else {
+                      //append_data += "<tr><td>"+value.ldnum+"</td><td>"+value.status+"</td></tr>";
+                      abn_tbl.row.add([value.customer, value.recv_area, value.ldnum, value.cycle, value.dtime, value.status]);
+                    }
+                  });
 
-                                                      //$("#dt_abnormal").html(append_data);
-                                                      abn_tbl.draw();
+                  //$("#dt_abnormal").html(append_data);
+                  abn_tbl.draw();
 
-                                                      var is_abnormal = data.is_abnormal;
-                                                      if (is_abnormal == 1) {
-                                                        openAbnormalityModal(data.abnormal_popup.ldnum, data.abnormal_popup.cycle, data.abnormal_popup.customer, data.abnormal_popup.status);
-                                                      } else {
-                                                        closeAbnormalityModal();
-                                                      }
+                  var is_abnormal = data.is_abnormal;
+                  if (is_abnormal == 1) {
+                    openAbnormalityModal(data.abnormal_popup.ldnum, data.abnormal_popup.cycle, data.abnormal_popup.customer, data.abnormal_popup.status);
+                  } else {
+                    closeAbnormalityModal();
+                  }
 
-                                                      $("#tgl_jam").html(data.server_date);
-                                                    });
-                                          }
+                  $("#tgl_jam").html(data.server_date);
+                });
+      }
 
-                                          var elem = document.getElementById("fs");
+      var elem = document.getElementById("fs");
 
-                                          function fullscreen() {
-                                            //document.body.style.zoom = '75%';
-                                            $("#btn-exit-fullscreen").removeClass("d-none");
-                                            $("#tab-button").hide();
-                                            if (elem.requestFullscreen) {
-                                              elem.requestFullscreen();
-                                            } else if (elem.mozRequestFullScreen) {
-                                              /* Firefox */
-                                              elem.mozRequestFullScreen();
-                                            } else if (elem.webkitRequestFullscreen) {
-                                              /* Chrome, Safari and Opera */
-                                              elem.webkitRequestFullscreen();
-                                            } else if (elem.msRequestFullscreen) {
-                                              /* IE/Edge */
-                                              elem.msRequestFullscreen();
-                                            }
-                                          }
+      function fullscreen() {
+        //document.body.style.zoom = '75%';
+        $("#btn-exit-fullscreen").removeClass("d-none");
+        $("#tab-button").hide();
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen();
+        } else if (elem.mozRequestFullScreen) {
+          /* Firefox */
+          elem.mozRequestFullScreen();
+        } else if (elem.webkitRequestFullscreen) {
+          /* Chrome, Safari and Opera */
+          elem.webkitRequestFullscreen();
+        } else if (elem.msRequestFullscreen) {
+          /* IE/Edge */
+          elem.msRequestFullscreen();
+        }
+      }
 
-                                          /* Close fullscreen */
-                                          function closeFullscreen() {
-                                            $("#btn-exit-fullscreen").addClass("d-none");
-                                            $("#tab-button").show();
-                                            if (document.exitFullscreen) {
-                                              document.exitFullscreen();
-                                            } else if (document.webkitExitFullscreen) {
-                                              /* Safari */
-                                              document.webkitExitFullscreen();
-                                            } else if (document.msExitFullscreen) {
-                                              /* IE11 */
-                                              document.msExitFullscreen();
-                                            }
-                                          }
+      /* Close fullscreen */
+      function closeFullscreen() {
+        $("#btn-exit-fullscreen").addClass("d-none");
+        $("#tab-button").show();
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          /* Safari */
+          document.webkitExitFullscreen();
+        } else if (document.msExitFullscreen) {
+          /* IE11 */
+          document.msExitFullscreen();
+        }
+      }
 
-                                          $("#fs-btn").click(fullscreen);
+      $("#fs-btn").click(fullscreen);
 
-                                          $(document).bind('webkitfullscreenchange mozfullscreenchange fullscreenchange', function (e) {
-                                            var state = document.fullScreen || document.mozFullScreen || document.webkitIsFullScreen;
-                                            var event = state ? 'FullscreenOn' : 'FullscreenOff';
+      $(document).bind('webkitfullscreenchange mozfullscreenchange fullscreenchange', function (e) {
+        var state = document.fullScreen || document.mozFullScreen || document.webkitIsFullScreen;
+        var event = state ? 'FullscreenOn' : 'FullscreenOff';
 
-                                            // Now do something interesting
-                                            if (event == "FullscreenOff") {
-                                              closeFullscreen();
-                                            }
+        // Now do something interesting
+        if (event == "FullscreenOff") {
+          closeFullscreen();
+        }
 
-                                          });
+      });
 
-                                          $("#show_abn").change(function () {
-                                            if ($(this).is(":checked")) {
-                                              $("#tbl_abn_container").removeClass("d-none");
-                                              window.localStorage.setItem("show_abn", "1");
-                                            } else {
-                                              $("#tbl_abn_container").addClass("d-none");
-                                              window.localStorage.setItem("show_abn", "0");
-                                            }
-                                          });
+      $("#show_abn").change(function () {
+        if ($(this).is(":checked")) {
+          $("#tbl_abn_container").removeClass("d-none");
+          window.localStorage.setItem("show_abn", "1");
+        } else {
+          $("#tbl_abn_container").addClass("d-none");
+          window.localStorage.setItem("show_abn", "0");
+        }
+      });
 
-                                          function openAbnormalityModal(ldnum, cycle, customer, status) {
-                                            $("#ldnum_pop").html(ldnum);
-                                            $("#cycle_pop").html(cycle);
-                                            $("#customer_pop").html(customer);
-                                            $("#status_pop").html(status);
-                                            $('#abnormalModal').modal('show');
-                                          }
+      function openAbnormalityModal(ldnum, cycle, customer, status) {
+        $("#ldnum_pop").html(ldnum);
+        $("#cycle_pop").html(cycle);
+        $("#customer_pop").html(customer);
+        $("#status_pop").html(status);
+        $('#abnormalModal').modal('show');
+      }
 
-                                          function closeAbnormalityModal() {
-                                            $("#ldnum_pop").html("");
-                                            $("#cycle_pop").html("");
-                                            $("#customer_pop").html("");
-                                            $("#status_pop").html("");
-                                            $('#abnormalModal').modal('hide');
-                                          }
+      function closeAbnormalityModal() {
+        $("#ldnum_pop").html("");
+        $("#cycle_pop").html("");
+        $("#customer_pop").html("");
+        $("#status_pop").html("");
+        $('#abnormalModal').modal('hide');
+      }
     </script>
   </body>
 

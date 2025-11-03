@@ -112,7 +112,7 @@ if ($action == "api_dashboard_pooling") {
             $data_abnormal[$i]["dtime"] = date("Y-m-d H:i", strtotime($str_dat));
             $data_abnormal[$i]["customer"] = $row["customer_name"];
             $data_abnormal[$i]["recv_area"] = $row["recv_area"];
-            $data_abnormal[$i]["status"] = "Delay Delivery";
+            $data_abnormal[$i]["status"] = "Delay Pickup";
           }
         }
 
@@ -139,7 +139,7 @@ if ($action == "api_dashboard_pooling") {
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i", strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
           $data_abnormal[$i]["recv_area"] = $row["recv_area"];
-          $data_abnormal[$i]["status"] = "Delay Pulling";
+          $data_abnormal[$i]["status"] = "Delay Pickup";
         }
 
         //jika jam diantara jam sekarang dan lead time dan status loading list masih N maka kuning
@@ -169,37 +169,37 @@ if ($action == "api_dashboard_pooling") {
       } else {
         //jika belum di scan
         //jika jam sekarang lebih besar dari jam loading list maka merah
-        if ($jam_now > $js_time2) {
-          $color = "#FF4560";
-          $data_abnormal[$i]["ldnum"] = $row["ldnum"];
-          $data_abnormal[$i]["cycle"] = $row["cycle"];
-          $data_abnormal[$i]["sts"] = "2";
-          $data_abnormal[$i]["dtime"] = date("Y-m-d H:i", strtotime($str_dat));
-          $data_abnormal[$i]["customer"] = $row["customer_name"];
-          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
-          $data_abnormal[$i]["status"] = "Delay Pulling";
-          $is_abnormal = 1;
-          $abnormal_data["ldnum"] = $row["ldnum"];
-          $abnormal_data["cycle"] = $row["cycle"];
-          $abnormal_data["customer"] = $row["customer_name"];
-          $abnormal_data["status"] = "Delay Pulling";
-        }
+        // if ($jam_now > $js_time2) {
+          $color = "#C300FF";
+        //   $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+        //   $data_abnormal[$i]["cycle"] = $row["cycle"];
+        //   $data_abnormal[$i]["sts"] = "2";
+        //   $data_abnormal[$i]["dtime"] = date("Y-m-d H:i", strtotime($str_dat));
+        //   $data_abnormal[$i]["customer"] = $row["customer_name"];
+        //   $data_abnormal[$i]["recv_area"] = $row["recv_area"];
+        //   $data_abnormal[$i]["status"] = "Delay Pulling";
+        //   $is_abnormal = 1;
+        //   $abnormal_data["ldnum"] = $row["ldnum"];
+        //   $abnormal_data["cycle"] = $row["cycle"];
+        //   $abnormal_data["customer"] = $row["customer_name"];
+        //   $abnormal_data["status"] = "Delay Pulling";
+        // }
 
         //jika jam diantara jam sekarang dan lead time maka kuning
-        if ($js_time2 > $jam_now && $js_time1 < $jam_3p) {
-          $color = "#FEB019";
-          $data_abnormal[$i]["ldnum"] = $row["ldnum"];
-          $data_abnormal[$i]["cycle"] = $row["cycle"];
-          $data_abnormal[$i]["sts"] = "2";
-          $data_abnormal[$i]["dtime"] = date("Y-m-d H:i", strtotime($str_dat));
-          $data_abnormal[$i]["customer"] = $row["customer_name"];
-          $data_abnormal[$i]["recv_area"] = $row["recv_area"];
-          $data_abnormal[$i]["status"] = "Delay Pulling";
-        }
+        // if ($js_time2 > $jam_now && $js_time1 < $jam_3p) {
+        //   $color = "#FEB019";
+        //   $data_abnormal[$i]["ldnum"] = $row["ldnum"];
+        //   $data_abnormal[$i]["cycle"] = $row["cycle"];
+        //   $data_abnormal[$i]["sts"] = "2";
+        //   $data_abnormal[$i]["dtime"] = date("Y-m-d H:i", strtotime($str_dat));
+        //   $data_abnormal[$i]["customer"] = $row["customer_name"];
+        //   $data_abnormal[$i]["recv_area"] = $row["recv_area"];
+        //   $data_abnormal[$i]["status"] = "Delay Pulling";
+        // }
 
         //jika jam ldlist > jam sekarang dan > lead time maka abu2
-        if ($js_time2 > $jam_now && $js_time2 > $jam_3p) {
-          $color = "#b5b5b5";
+        // if ($js_time2 > $jam_now && $js_time2 > $jam_3p) {
+        //   $color = "#b5b5b5";
           /* $data_abnormal[$i]["ldnum"] = $row["ldnum"];
             $data_abnormal[$i]["cycle"] = $row["cycle"];
             $data_abnormal[$i]["sts"] = "2";
@@ -209,7 +209,7 @@ if ($action == "api_dashboard_pooling") {
             $data_abnormal[$i]["status"] = "Delay Pulling";
            *
            */
-        }
+        // }
       }
       $formatted_cust_name = str_replace(".", "", $row["customer_name"]);
       $formatted_cust_name = str_replace("PT", "", $formatted_cust_name);

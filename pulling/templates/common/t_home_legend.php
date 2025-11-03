@@ -14,24 +14,24 @@
       <td>Finish Pulling</td>
     </tr>
     <tr>
+      <td style="background-color: #C300FF;">
+        <div style="width: 20px;"></div>
+      </td>
+      <td>Delay Delivery</td>
       <td style="background-color: #FEB019;">
         <div style="width: 20px;"></div>
       </td>
       <td>Delay Pulling</td>
+    </tr>
+    <tr>
       <td style="background-color: #FF4560;">
         <div style="width: 20px;"></div>
       </td>
       <td>Delay Pickup</td>
-    </tr>
-    <tr>
       <td style="background-color: #03adfc;">
         <div style="width: 20px;"></div>
       </td>
       <td>Finish Delivery</td>
-      <td style="background-color: #FFF;">
-        <div style="width: 20px;"></div>
-      </td>
-      <td></td>
     </tr>
   </table>
 </div>
