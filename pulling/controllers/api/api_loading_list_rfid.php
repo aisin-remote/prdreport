@@ -121,7 +121,7 @@ if ($action == "api_save_ldlist_rfid") {
     $bellaApi["back_no"] = substr($rf, 11, 4);
     $bellaApi["direct_pulling_qty"] = 1;
     $bellaApi["stock_chute_qty"] = 0;
-    $bella = $cAvic->insertBella($bellaApi);
+    // $bella = $cAvic->insertBella($bellaApi);
     // $arr_bella = json_decode($bella, 1);
     // if (json_last_error() === JSON_ERROR_NONE) {
     //   // JSON is valid

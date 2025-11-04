@@ -361,7 +361,7 @@ if ($action == "api_save_ldlist_s") {
       die();
     }
 
-    $bella = $cAvic->insertBella($bellaApi);
+    // $bella = $cAvic->insertBella($bellaApi);
     // $arr_bella = json_decode($bella, 1);
     // if (json_last_error() === JSON_ERROR_NONE) {
     //   // JSON is valid
