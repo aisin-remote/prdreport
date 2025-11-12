@@ -178,6 +178,9 @@ and open the template in the editor.
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script>
     $(document).ready(function () {
+      $('#line_id').select2({
+        dropdownParent: $('#line_id').parent() // <-- TAMBAHKAN BARIS INI
+    });
       $("#data-table-x").DataTable({
         stateSave: true,
         order: [

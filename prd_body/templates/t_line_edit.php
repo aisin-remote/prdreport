@@ -9,6 +9,12 @@ and open the template in the editor.
 <head>
   <?php include "common/t_css.php"; ?>
   <link href="vendors/ega/css/styles.css" rel="stylesheet" type="text/css" />
+  <style>
+    .select2-selection--multiple {
+        height: 200px;   /* <-- Ganti 150px sesuai kebutuhan Anda */
+        overflow-y: auto !important; /* Menampilkan scrollbar jika penuh */
+    }
+  </style>
 </head>
 
 <body>
@@ -68,7 +74,7 @@ and open the template in the editor.
                       </div>
                       <div class="col-6">
                         <div class="form-group row">
-                          <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Material</label>
+                          <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Finish Goods</label>
                           <div class="col-lg-8 col-md-5 col-sm-12">
                             <select name="matnr[]" class="form-control select2" multiple="">
                               <?php
@@ -81,7 +87,7 @@ and open the template in the editor.
                                       break;
                                     }
                                   }
-                                } ?>><?= $row["matnr"] ?> - <?= $row["name1"] ?></option>
+                                } ?>><?= $row["backno"] ?> - <?= $row["name1"] ?></option>
                                 <?php
                               }
                               ?>
