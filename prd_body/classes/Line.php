@@ -98,8 +98,8 @@ class Line
           $return["message"] = "Data Empty";
         } else {
           $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
-          $sql = "UPDATE body.m_role SET name1 = :name1 "
-                  . "WHERE roleid = :lineid ";
+          $sql = "UPDATE body.m_prd_line SET name1 = :name1 "
+                  . "WHERE lineid = :lineid ";
           $stmt = $conn->prepare($sql);
           $stmt->bindValue(":lineid", strtoupper($param["lineid"]), PDO::PARAM_STR);
           $stmt->bindValue(":name1", $param["name1"], PDO::PARAM_STR);

@@ -70,6 +70,7 @@ and open the template in the editor.
                         <tr>
                           
                           <th class="text-nowrap">Material No.</th>
+                          <th class="text-nowrap">Model</th>
                           <!-- <th class="text-nowrap">External Material No.</th> -->
                           <th class="text-nowrap">Material Description</th>
                           <th class="text-nowrap">Back No.</th>
@@ -85,6 +86,7 @@ and open the template in the editor.
                           foreach($data["list"] as $list) {
                             echo "<tr class=''>"
                             . "<td>".$list["matnr"]."</td>"
+                            . "<td>".$list["mtart"]."</td>"
                             // . "<td>".$list["ematn"]."</td>"
                             . "<td>".$list["name1"]."</td>"                                 
                             . "<td>".$list["backno"]."</td>"                                 

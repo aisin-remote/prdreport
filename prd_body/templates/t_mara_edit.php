@@ -112,6 +112,23 @@ and open the template in the editor.
                     </div>
 
                     <div class="form-group row">
+                      <label class="col-form-label col-lg-2 col-md-3 col-sm-12">Model</label>
+                      <div class="col-lg-3 col-md-5 col-sm-12">
+                        <select name="mtart" class="form-control select2">
+                          <option value="">Pilih Model</option>
+                          <?php
+                          foreach ($data["mtart"] as $row) {
+                            ?>
+                              <option value="<?= $row["model_id"] ?>" <?= $row["model_id"] == $data["data"]["mtart"] ? "selected" : "" ?>>
+                                <?= $row["name1"] ?></option>
+                            <?php
+                          }
+                          ?>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="form-group row">
                       <label class="col-form-label col-lg-2 col-md-3 col-sm-12">External Material No.</label>
                       <div class="col-lg-3 col-md-5 col-sm-12">
                         <input type="text" name="ematn" class="form-control" maxlength="40"
