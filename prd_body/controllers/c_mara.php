@@ -88,8 +88,9 @@ if ($action == "mara") {
           }
           $param["crt_by"] = $_SESSION[LOGIN_SESSION];
           $param["chg_by"] = $_SESSION[LOGIN_SESSION];
-
-          if ($class->isExist($param["matnr"])) {
+          $exists = $class->isExist($param["matnr"], $param["backno"]);
+          // die($exists);
+          if ($exists > 0) {
             $save = $class->update($param);
           } else {
             $save = $class->insert($param);

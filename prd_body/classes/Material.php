@@ -145,9 +145,10 @@ class Material {
       $sql = "UPDATE body.m_mara SET name1 = :name1, mtart = :mtart, qty_persheet = :qty, eff = :eff, "
               . "meins = :meins, ematn = :ematn, chg_by = :chg_by, chg_dt = CURRENT_TIMESTAMP, "
               . "cctime = :cctime, backno = :backno "
-              . "WHERE matnr = :matnr";
+              . "WHERE matnr = :matnr and backno = :backno";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":matnr", strtoupper(trim($param["matnr"])), PDO::PARAM_STR);
+      $stmt->bindValue(":backno", strtoupper(trim($param["backno"])), PDO::PARAM_STR);
       $stmt->bindValue(":name1", trim($param["name1"]), PDO::PARAM_STR);
       $stmt->bindValue(":meins", strtoupper(trim($param["meins"])), PDO::PARAM_STR);
       $stmt->bindValue(":ematn", strtoupper(trim($param["ematn"])), PDO::PARAM_STR);
@@ -172,13 +173,14 @@ class Material {
     return $return;
   }
 
-  public function isExist($id) {
+  public function isExist($id,$backno) {
     $return = 0;
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT count(*) as cnt FROM body.m_mara a "
-            . "WHERE matnr = :id ";
+            . "WHERE matnr = :id and backno = :backno ";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":id", strtoupper($id), PDO::PARAM_STR);
+    $stmt->bindValue(":backno", $backno, PDO::PARAM_STR);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $return = floatval($row["cnt"]);
