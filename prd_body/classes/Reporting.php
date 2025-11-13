@@ -211,6 +211,38 @@ class Reporting
         AND line_id = '$line_id'  -- Filter line_id NG di sini
     GROUP BY
         line_id, matnr, TO_CHAR(str_dt, 'HH24')
+),
+ib_with_interval AS (
+    SELECT
+        a.matnr,
+        a.line_id,
+        a.menge,
+        TO_CHAR(a.str_dt, 'HH24') AS jam,
+        
+        /* * Ini adalah logika baru yang Anda minta:
+         * Ambil str_dt baris ini, lalu kurangi dengan:
+         * COALESCE(
+         * LAG(...) -> str_dt dari baris sebelumnya,
+         * a.crt_dt -> JIKA LAG() null (ini baris pertama), pakai crt_dt
+         * )
+         */
+        EXTRACT(EPOCH FROM (
+            a.str_dt - COALESCE(
+                LAG(a.str_dt) OVER (
+                    PARTITION BY a.line_id, a.matnr 
+                    ORDER BY a.crt_dt asc
+                ), 
+                a.crt_dt
+            )
+        )) / 60 AS calculated_interval
+FROM 
+        body.t_prd_ib a
+    WHERE 
+        -- Filter utama untuk t_prd_ib dipindahkan ke sini
+        -- Ini penting untuk performa window function
+        TO_CHAR(a.prd_dt, 'YYYYMMDD') = '$prd_dt' 
+        AND a.line_id = '$line_id'
+	order by a.crt_dt asc
 )
 
 /* STEP 2: Query utama yang menggabungkan data IB (t_prd_ib) dengan data NG (dari CTE).
@@ -222,56 +254,56 @@ SELECT
     c.line_id,
     
     -- Kuantitas (QTY) dari t_prd_ib
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '06' THEN a.menge ELSE 0 END) AS qty_06_07,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '07' THEN a.menge ELSE 0 END) AS qty_07_08,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '08' THEN a.menge ELSE 0 END) AS qty_08_09,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '09' THEN a.menge ELSE 0 END) AS qty_09_10,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '10' THEN a.menge ELSE 0 END) AS qty_10_11,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '11' THEN a.menge ELSE 0 END) AS qty_11_12,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '12' THEN a.menge ELSE 0 END) AS qty_12_13,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '13' THEN a.menge ELSE 0 END) AS qty_13_14,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '14' THEN a.menge ELSE 0 END) AS qty_14_15,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '15' THEN a.menge ELSE 0 END) AS qty_15_16,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '16' THEN a.menge ELSE 0 END) AS qty_16_17,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '17' THEN a.menge ELSE 0 END) AS qty_17_18,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '18' THEN a.menge ELSE 0 END) AS qty_18_19,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '19' THEN a.menge ELSE 0 END) AS qty_19_20,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '20' THEN a.menge ELSE 0 END) AS qty_20_21,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '21' THEN a.menge ELSE 0 END) AS qty_21_22,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '22' THEN a.menge ELSE 0 END) AS qty_22_23,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '23' THEN a.menge ELSE 0 END) AS qty_23_00,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '00' THEN a.menge ELSE 0 END) AS qty_00_01,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '01' THEN a.menge ELSE 0 END) AS qty_01_02,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '02' THEN a.menge ELSE 0 END) AS qty_02_03,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '03' THEN a.menge ELSE 0 END) AS qty_03_04,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '04' THEN a.menge ELSE 0 END) AS qty_04_05,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '05' THEN a.menge ELSE 0 END) AS qty_05_06,
+    SUM(CASE WHEN a.jam = '06' THEN a.menge ELSE 0 END) AS qty_06_07,
+    SUM(CASE WHEN a.jam = '07' THEN a.menge ELSE 0 END) AS qty_07_08,
+    SUM(CASE WHEN a.jam = '08' THEN a.menge ELSE 0 END) AS qty_08_09,
+    SUM(CASE WHEN a.jam = '09' THEN a.menge ELSE 0 END) AS qty_09_10,
+    SUM(CASE WHEN a.jam = '10' THEN a.menge ELSE 0 END) AS qty_10_11,
+    SUM(CASE WHEN a.jam = '11' THEN a.menge ELSE 0 END) AS qty_11_12,
+    SUM(CASE WHEN a.jam = '12' THEN a.menge ELSE 0 END) AS qty_12_13,
+    SUM(CASE WHEN a.jam = '13' THEN a.menge ELSE 0 END) AS qty_13_14,
+    SUM(CASE WHEN a.jam = '14' THEN a.menge ELSE 0 END) AS qty_14_15,
+    SUM(CASE WHEN a.jam = '15' THEN a.menge ELSE 0 END) AS qty_15_16,
+    SUM(CASE WHEN a.jam = '16' THEN a.menge ELSE 0 END) AS qty_16_17,
+    SUM(CASE WHEN a.jam = '17' THEN a.menge ELSE 0 END) AS qty_17_18,
+    SUM(CASE WHEN a.jam = '18' THEN a.menge ELSE 0 END) AS qty_18_19,
+    SUM(CASE WHEN a.jam = '19' THEN a.menge ELSE 0 END) AS qty_19_20,
+    SUM(CASE WHEN a.jam = '20' THEN a.menge ELSE 0 END) AS qty_20_21,
+    SUM(CASE WHEN a.jam = '21' THEN a.menge ELSE 0 END) AS qty_21_22,
+    SUM(CASE WHEN a.jam = '22' THEN a.menge ELSE 0 END) AS qty_22_23,
+    SUM(CASE WHEN a.jam = '23' THEN a.menge ELSE 0 END) AS qty_23_00,
+    SUM(CASE WHEN a.jam = '00' THEN a.menge ELSE 0 END) AS qty_00_01,
+    SUM(CASE WHEN a.jam = '01' THEN a.menge ELSE 0 END) AS qty_01_02,
+    SUM(CASE WHEN a.jam = '02' THEN a.menge ELSE 0 END) AS qty_02_03,
+    SUM(CASE WHEN a.jam = '03' THEN a.menge ELSE 0 END) AS qty_03_04,
+    SUM(CASE WHEN a.jam = '04' THEN a.menge ELSE 0 END) AS qty_04_05,
+    SUM(CASE WHEN a.jam = '05' THEN a.menge ELSE 0 END) AS qty_05_06,
 
     -- Interval (INTV) dari t_prd_ib
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '06' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_06_07,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '07' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_07_08,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '08' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_08_09,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '09' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_09_10,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '10' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_10_11,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '11' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_11_12,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '12' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_12_13,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '13' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_13_14,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '14' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_14_15,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '15' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_15_16,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '16' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_16_17,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '17' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_17_18,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '18' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_18_19,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '19' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_19_20,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '20' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_20_21,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '21' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_21_22,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '22' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_22_23,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '23' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_23_00,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '00' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_00_01,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '01' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_01_02,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '02' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_02_03,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '03' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_03_04,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '04' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_04_05,
-    SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24') = '05' THEN EXTRACT(EPOCH FROM (a.str_dt - a.crt_dt)) / 60 ELSE 0 END) AS intv_05_06,
+    SUM(CASE WHEN a.jam = '06' THEN a.calculated_interval ELSE 0 END) AS intv_06_07,
+    SUM(CASE WHEN a.jam = '07' THEN a.calculated_interval ELSE 0 END) AS intv_07_08,
+    SUM(CASE WHEN a.jam = '08' THEN a.calculated_interval ELSE 0 END) AS intv_08_09,
+    SUM(CASE WHEN a.jam = '09' THEN a.calculated_interval ELSE 0 END) AS intv_09_10,
+    SUM(CASE WHEN a.jam = '10' THEN a.calculated_interval ELSE 0 END) AS intv_10_11,
+    SUM(CASE WHEN a.jam = '11' THEN a.calculated_interval ELSE 0 END) AS intv_11_12,
+    SUM(CASE WHEN a.jam = '12' THEN a.calculated_interval ELSE 0 END) AS intv_12_13,
+    SUM(CASE WHEN a.jam = '13' THEN a.calculated_interval ELSE 0 END) AS intv_13_14,
+    SUM(CASE WHEN a.jam = '14' THEN a.calculated_interval ELSE 0 END) AS intv_14_15,
+    SUM(CASE WHEN a.jam = '15' THEN a.calculated_interval ELSE 0 END) AS intv_15_16,
+    SUM(CASE WHEN a.jam = '16' THEN a.calculated_interval ELSE 0 END) AS intv_16_17,
+    SUM(CASE WHEN a.jam = '17' THEN a.calculated_interval ELSE 0 END) AS intv_17_18,
+    SUM(CASE WHEN a.jam = '18' THEN a.calculated_interval ELSE 0 END) AS intv_18_19,
+    SUM(CASE WHEN a.jam = '19' THEN a.calculated_interval ELSE 0 END) AS intv_19_20,
+    SUM(CASE WHEN a.jam = '20' THEN a.calculated_interval ELSE 0 END) AS intv_20_21,
+    SUM(CASE WHEN a.jam = '21' THEN a.calculated_interval ELSE 0 END) AS intv_21_22,
+    SUM(CASE WHEN a.jam = '22' THEN a.calculated_interval ELSE 0 END) AS intv_22_23,
+    SUM(CASE WHEN a.jam = '23' THEN a.calculated_interval ELSE 0 END) AS intv_23_00,
+    SUM(CASE WHEN a.jam = '00' THEN a.calculated_interval ELSE 0 END) AS intv_00_01,
+    SUM(CASE WHEN a.jam = '01' THEN a.calculated_interval ELSE 0 END) AS intv_01_02,
+    SUM(CASE WHEN a.jam = '02' THEN a.calculated_interval ELSE 0 END) AS intv_02_03,
+    SUM(CASE WHEN a.jam = '03' THEN a.calculated_interval ELSE 0 END) AS intv_03_04,
+    SUM(CASE WHEN a.jam = '04' THEN a.calculated_interval ELSE 0 END) AS intv_04_05,
+    SUM(CASE WHEN a.jam = '05' THEN a.calculated_interval ELSE 0 END) AS intv_05_06,
 
     -- Kuantitas (NG) dari CTE ng_hourly
     -- Kita gunakan MAX() karena datanya sudah di-GROUP BY di CTE
@@ -301,7 +333,7 @@ SELECT
     MAX(CASE WHEN ng.jam = '05' THEN ng.total_ng ELSE 0 END) AS ng_05_06
 
 FROM 
-    body.t_prd_ib a
+    ib_with_interval a
 LEFT JOIN 
     body.m_mara b ON b.matnr = a.matnr
 LEFT JOIN 
@@ -321,9 +353,9 @@ WHERE 1=1
         if ($backno !== "" ) {
             $sql .= " AND b.backno in ('".implode("','",explode(",",$backno))."')";
         }
-        if ($prd_dt !== "" ) {
-            $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') = '$prd_dt'";
-        }
+        // if ($prd_dt !== "" ) {
+        //     $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') = '$prd_dt'";
+        // }
         $sql .= " GROUP BY 
     a.line_id, a.matnr, b.backno, c.line_id, b.cctime;";
         // print_r($sql);

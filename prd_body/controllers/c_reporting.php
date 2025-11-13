@@ -619,40 +619,40 @@ if ($action == "daily_production") {
           );
 
           $intv1 = (
-              ($row['intv_06_07'] ?? 0) + ($row['intv_14_15'] ?? 0) + ($row['intv_18_19'] ?? 0)
+              abs($row['intv_06_07'] ?? 0) + abs($row['intv_14_15'] ?? 0) + abs($row['intv_18_19'] ?? 0)
           );
           $intv2 = (
-              ($row['intv_07_08'] ?? 0) + ($row['intv_15_16'] ?? 0) + ($row['intv_19_20'] ?? 0)
+              abs($row['intv_07_08'] ?? 0) + abs($row['intv_15_16'] ?? 0) + abs($row['intv_19_20'] ?? 0)
           );
           $intv3 = (
-              ($row['intv_08_09'] ?? 0) + ($row['intv_16_17'] ?? 0) + ($row['intv_20_21'] ?? 0)
+              abs($row['intv_08_09'] ?? 0) + abs($row['intv_16_17'] ?? 0) + abs($row['intv_20_21'] ?? 0)
           );
           $intv4 = (
-              ($row['intv_09_10'] ?? 0) + ($row['intv_17_18'] ?? 0) + ($row['intv_21_22'] ?? 0)
+              abs($row['intv_09_10'] ?? 0) + abs($row['intv_17_18'] ?? 0) + abs($row['intv_21_22'] ?? 0)
           );
           $intv5 = (
-              ($row['intv_10_11'] ?? 0) + ($row['intv_18_19'] ?? 0) + ($row['intv_22_23'] ?? 0)
+              abs($row['intv_10_11'] ?? 0) + abs($row['intv_18_19'] ?? 0) + abs($row['intv_22_23'] ?? 0)
           );
           $intv6 = (
-              ($row['intv_11_12'] ?? 0) + ($row['intv_19_20'] ?? 0) + ($row['intv_23_00'] ?? 0)
+              abs($row['intv_11_12'] ?? 0) + abs($row['intv_19_20'] ?? 0) + abs($row['intv_23_00'] ?? 0)
           );
           $intv7 = (
-              ($row['intv_12_13'] ?? 0) + ($row['intv_20_21'] ?? 0) + ($row['intv_00_01'] ?? 0)
+              abs($row['intv_12_13'] ?? 0) + abs($row['intv_20_21'] ?? 0) + abs($row['intv_00_01'] ?? 0)
           );
           $intv8 = (
-              ($row['intv_13_14'] ?? 0) + ($row['intv_21_22'] ?? 0) + ($row['intv_01_02'] ?? 0)
+              abs($row['intv_13_14'] ?? 0) + abs($row['intv_21_22'] ?? 0) + abs($row['intv_01_02'] ?? 0)
           );
           $intv9 = (
-              ($row['intv_14_15'] ?? 0) + ($row['intv_22_23'] ?? 0) + ($row['intv_02_03'] ?? 0)
+              abs($row['intv_14_15'] ?? 0) + abs($row['intv_22_23'] ?? 0) + abs($row['intv_02_03'] ?? 0)
           );
           $intv10 = (
-              ($row['intv_15_16'] ?? 0) + ($row['intv_23_00'] ?? 0) + ($row['intv_03_04'] ?? 0)
+              abs($row['intv_15_16'] ?? 0) + abs($row['intv_23_00'] ?? 0) + abs($row['intv_03_04'] ?? 0)
           );
           $intv11 = (
-              ($row['intv_16_17'] ?? 0) + ($row['intv_00_01'] ?? 0) + ($row['intv_04_05'] ?? 0)
+              abs($row['intv_16_17'] ?? 0) + abs($row['intv_00_01'] ?? 0) + abs($row['intv_04_05'] ?? 0)
           );
           $intv12 = (
-              ($row['intv_17_18'] ?? 0) + ($row['intv_01_02'] ?? 0) + ($row['intv_05_06'] ?? 0)
+              abs($row['intv_17_18'] ?? 0) + abs($row['intv_01_02'] ?? 0) + abs($row['intv_05_06'] ?? 0)
           );
 
           $ng1 = (
