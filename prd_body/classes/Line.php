@@ -121,6 +121,24 @@ class Line
         return $return;
       }
       
+      public function insertLineMaraSingle($param) {
+        $return = array();
+        $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
+        $sql = "INSERT INTO body.m_line_mara (line_id, matnr) VALUES (:lineid, :matnr)";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindValue(":lineid", strtoupper($param["lineid"]), PDO::PARAM_STR);
+        $stmt->bindValue(":matnr", $param["matnr"], PDO::PARAM_STR);
+        if($stmt->execute()) {
+          $return["status"] = true;
+        } else {
+          $return["status"] = false;
+          $error = $stmt->errorInfo();
+          $return["message"] = trim(str_replace("\n", " ", $error[2]));
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+      }
       public function insertLineMara($lineid, $matnr = array()) {
         $return = array();
         if(empty($lineid) || empty($matnr)) {

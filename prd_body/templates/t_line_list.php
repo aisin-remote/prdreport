@@ -107,6 +107,33 @@ and open the template in the editor.
       <?php include 'common/t_footer.php'; ?>
     </div>
   </div>
+  <div class="modal fade" id="modal_upload" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="modal_upload_label" aria-hidden="true">
+    <div class="modal-dialog">
+      <form method="POST" action="?action=<?php echo $action; ?>&upload=excel" enctype="multipart/form-data">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modal_upload_label"><span class="material-icons">upload_file</span> Upload Data User</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <a href="media/template/template_fg.xlsx?date=<?= date("YmdHis") ?>">Download Template</a>
+            <div class="input-group mb-3">
+              <div class="custom-file">
+                <input type="file" class="custom-file-input" id="excel" name="excel" accept=".xls, .xlsx">
+                <label class="custom-file-label" for="inputGroupFile01">Choose file</label>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-outline-primary">Upload</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
   <?php include 'common/t_js.php'; ?>
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script>
@@ -127,8 +154,19 @@ and open the template in the editor.
           exportOptions: {
             columns: [0, 1, 2, 3]
           }
-        }, ]
+        },{
+            className: 'btn btn-outline-success btn-sm',
+            text: '<i class="material-icons">upload_file</i> Upload Finish Goods',
+            action: function() {
+              $('#modal_upload').modal("show");
+
+            }
+          } ]
       });
+    });
+    $('input[type="file"]').change(function(e) {
+      var fileName = e.target.files[0].name;
+      $('.custom-file-label').html(fileName);
     });
   </script>
 </body>
