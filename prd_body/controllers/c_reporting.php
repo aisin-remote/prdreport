@@ -729,6 +729,216 @@ if ($action == "daily_production") {
               ($row['qty_17_18'] ?? 0) + ($row['qty_01_02'] ?? 0) + ($row['qty_05_06'] ?? 0)
           );
 
+          // Kategori: BRIEFING
+          $stop_BRIEFING_1 = (abs($row['stop_BRIEFING_06_07'] ?? 0) + abs($row['stop_BRIEFING_14_15'] ?? 0) + abs($row['stop_BRIEFING_18_19'] ?? 0));
+          $stop_BRIEFING_2 = (abs($row['stop_BRIEFING_07_08'] ?? 0) + abs($row['stop_BRIEFING_15_16'] ?? 0) + abs($row['stop_BRIEFING_19_20'] ?? 0));
+          $stop_BRIEFING_3 = (abs($row['stop_BRIEFING_08_09'] ?? 0) + abs($row['stop_BRIEFING_16_17'] ?? 0) + abs($row['stop_BRIEFING_20_21'] ?? 0));
+          $stop_BRIEFING_4 = (abs($row['stop_BRIEFING_09_10'] ?? 0) + abs($row['stop_BRIEFING_17_18'] ?? 0) + abs($row['stop_BRIEFING_21_22'] ?? 0));
+          $stop_BRIEFING_5 = (abs($row['stop_BRIEFING_10_11'] ?? 0) + abs($row['stop_BRIEFING_18_19'] ?? 0) + abs($row['stop_BRIEFING_22_23'] ?? 0));
+          $stop_BRIEFING_6 = (abs($row['stop_BRIEFING_11_12'] ?? 0) + abs($row['stop_BRIEFING_19_20'] ?? 0) + abs($row['stop_BRIEFING_23_00'] ?? 0));
+          $stop_BRIEFING_7 = (abs($row['stop_BRIEFING_12_13'] ?? 0) + abs($row['stop_BRIEFING_20_21'] ?? 0) + abs($row['stop_BRIEFING_00_01'] ?? 0));
+          $stop_BRIEFING_8 = (abs($row['stop_BRIEFING_13_14'] ?? 0) + abs($row['stop_BRIEFING_21_22'] ?? 0) + abs($row['stop_BRIEFING_01_02'] ?? 0));
+          $stop_BRIEFING_9 = (abs($row['stop_BRIEFING_14_15'] ?? 0) + abs($row['stop_BRIEFING_22_23'] ?? 0) + abs($row['stop_BRIEFING_02_03'] ?? 0));
+          $stop_BRIEFING_10 = (abs($row['stop_BRIEFING_15_16'] ?? 0) + abs($row['stop_BRIEFING_23_00'] ?? 0) + abs($row['stop_BRIEFING_03_04'] ?? 0));
+          $stop_BRIEFING_11 = (abs($row['stop_BRIEFING_16_17'] ?? 0) + abs($row['stop_BRIEFING_00_01'] ?? 0) + abs($row['stop_BRIEFING_04_05'] ?? 0));
+          $stop_BRIEFING_12 = (abs($row['stop_BRIEFING_17_18'] ?? 0) + abs($row['stop_BRIEFING_01_02'] ?? 0) + abs($row['stop_BRIEFING_05_06'] ?? 0));
+
+          // Kategori: CEK MESIN (alias: stop_CEK_MESIN)
+          $stop_CEK_MESIN_1 = (abs($row['stop_CEK_MESIN_06_07'] ?? 0) + abs($row['stop_CEK_MESIN_14_15'] ?? 0) + abs($row['stop_CEK_MESIN_18_19'] ?? 0));
+          $stop_CEK_MESIN_2 = (abs($row['stop_CEK_MESIN_07_08'] ?? 0) + abs($row['stop_CEK_MESIN_15_16'] ?? 0) + abs($row['stop_CEK_MESIN_19_20'] ?? 0));
+          $stop_CEK_MESIN_3 = (abs($row['stop_CEK_MESIN_08_09'] ?? 0) + abs($row['stop_CEK_MESIN_16_17'] ?? 0) + abs($row['stop_CEK_MESIN_20_21'] ?? 0));
+          $stop_CEK_MESIN_4 = (abs($row['stop_CEK_MESIN_09_10'] ?? 0) + abs($row['stop_CEK_MESIN_17_18'] ?? 0) + abs($row['stop_CEK_MESIN_21_22'] ?? 0));
+          $stop_CEK_MESIN_5 = (abs($row['stop_CEK_MESIN_10_11'] ?? 0) + abs($row['stop_CEK_MESIN_18_19'] ?? 0) + abs($row['stop_CEK_MESIN_22_23'] ?? 0));
+          $stop_CEK_MESIN_6 = (abs($row['stop_CEK_MESIN_11_12'] ?? 0) + abs($row['stop_CEK_MESIN_19_20'] ?? 0) + abs($row['stop_CEK_MESIN_23_00'] ?? 0));
+          $stop_CEK_MESIN_7 = (abs($row['stop_CEK_MESIN_12_13'] ?? 0) + abs($row['stop_CEK_MESIN_20_21'] ?? 0) + abs($row['stop_CEK_MESIN_00_01'] ?? 0));
+          $stop_CEK_MESIN_8 = (abs($row['stop_CEK_MESIN_13_14'] ?? 0) + abs($row['stop_CEK_MESIN_21_22'] ?? 0) + abs($row['stop_CEK_MESIN_01_02'] ?? 0));
+          $stop_CEK_MESIN_9 = (abs($row['stop_CEK_MESIN_14_15'] ?? 0) + abs($row['stop_CEK_MESIN_22_23'] ?? 0) + abs($row['stop_CEK_MESIN_02_03'] ?? 0));
+          $stop_CEK_MESIN_10 = (abs($row['stop_CEK_MESIN_15_16'] ?? 0) + abs($row['stop_CEK_MESIN_23_00'] ?? 0) + abs($row['stop_CEK_MESIN_03_04'] ?? 0));
+          $stop_CEK_MESIN_11 = (abs($row['stop_CEK_MESIN_16_17'] ?? 0) + abs($row['stop_CEK_MESIN_00_01'] ?? 0) + abs($row['stop_CEK_MESIN_04_05'] ?? 0));
+          $stop_CEK_MESIN_12 = (abs($row['stop_CEK_MESIN_17_18'] ?? 0) + abs($row['stop_CEK_MESIN_01_02'] ?? 0) + abs($row['stop_CEK_MESIN_05_06'] ?? 0));
+
+          // Kategori: 5S (alias: stop_5S)
+          $stop_5S_1 = (abs($row['stop_5S_06_07'] ?? 0) + abs($row['stop_5S_14_15'] ?? 0) + abs($row['stop_5S_18_19'] ?? 0));
+          $stop_5S_2 = (abs($row['stop_5S_07_08'] ?? 0) + abs($row['stop_5S_15_16'] ?? 0) + abs($row['stop_5S_19_20'] ?? 0));
+          $stop_5S_3 = (abs($row['stop_5S_08_09'] ?? 0) + abs($row['stop_5S_16_17'] ?? 0) + abs($row['stop_5S_20_21'] ?? 0));
+          $stop_5S_4 = (abs($row['stop_5S_09_10'] ?? 0) + abs($row['stop_5S_17_18'] ?? 0) + abs($row['stop_5S_21_22'] ?? 0));
+          $stop_5S_5 = (abs($row['stop_5S_10_11'] ?? 0) + abs($row['stop_5S_18_19'] ?? 0) + abs($row['stop_5S_22_23'] ?? 0));
+          $stop_5S_6 = (abs($row['stop_5S_11_12'] ?? 0) + abs($row['stop_5S_19_20'] ?? 0) + abs($row['stop_5S_23_00'] ?? 0));
+          $stop_5S_7 = (abs($row['stop_5S_12_13'] ?? 0) + abs($row['stop_5S_20_21'] ?? 0) + abs($row['stop_5S_00_01'] ?? 0));
+          $stop_5S_8 = (abs($row['stop_5S_13_14'] ?? 0) + abs($row['stop_5S_21_22'] ?? 0) + abs($row['stop_5S_01_02'] ?? 0));
+          $stop_5S_9 = (abs($row['stop_5S_14_15'] ?? 0) + abs($row['stop_5S_22_23'] ?? 0) + abs($row['stop_5S_02_03'] ?? 0));
+          $stop_5S_10 = (abs($row['stop_5S_15_16'] ?? 0) + abs($row['stop_5S_23_00'] ?? 0) + abs($row['stop_5S_03_04'] ?? 0));
+          $stop_5S_11 = (abs($row['stop_5S_16_17'] ?? 0) + abs($row['stop_5S_00_01'] ?? 0) + abs($row['stop_5S_04_05'] ?? 0));
+          $stop_5S_12 = (abs($row['stop_5S_17_18'] ?? 0) + abs($row['stop_5S_01_02'] ?? 0) + abs($row['stop_5S_05_06'] ?? 0));
+
+          // Kategori: DANDORY (alias: stop_DANDORY)
+          $stop_DANDORY_1 = (abs($row['stop_DANDORY_06_07'] ?? 0) + abs($row['stop_DANDORY_14_15'] ?? 0) + abs($row['stop_DANDORY_18_19'] ?? 0));
+          $stop_DANDORY_2 = (abs($row['stop_DANDORY_07_08'] ?? 0) + abs($row['stop_DANDORY_15_16'] ?? 0) + abs($row['stop_DANDORY_19_20'] ?? 0));
+          $stop_DANDORY_3 = (abs($row['stop_DANDORY_08_09'] ?? 0) + abs($row['stop_DANDORY_16_17'] ?? 0) + abs($row['stop_DANDORY_20_21'] ?? 0));
+          $stop_DANDORY_4 = (abs($row['stop_DANDORY_09_10'] ?? 0) + abs($row['stop_DANDORY_17_18'] ?? 0) + abs($row['stop_DANDORY_21_22'] ?? 0));
+          $stop_DANDORY_5 = (abs($row['stop_DANDORY_10_11'] ?? 0) + abs($row['stop_DANDORY_18_19'] ?? 0) + abs($row['stop_DANDORY_22_23'] ?? 0));
+          $stop_DANDORY_6 = (abs($row['stop_DANDORY_11_12'] ?? 0) + abs($row['stop_DANDORY_19_20'] ?? 0) + abs($row['stop_DANDORY_23_00'] ?? 0));
+          $stop_DANDORY_7 = (abs($row['stop_DANDORY_12_13'] ?? 0) + abs($row['stop_DANDORY_20_21'] ?? 0) + abs($row['stop_DANDORY_00_01'] ?? 0));
+          $stop_DANDORY_8 = (abs($row['stop_DANDORY_13_14'] ?? 0) + abs($row['stop_DANDORY_21_22'] ?? 0) + abs($row['stop_DANDORY_01_02'] ?? 0));
+          $stop_DANDORY_9 = (abs($row['stop_DANDORY_14_15'] ?? 0) + abs($row['stop_DANDORY_22_23'] ?? 0) + abs($row['stop_DANDORY_02_03'] ?? 0));
+          $stop_DANDORY_10 = (abs($row['stop_DANDORY_15_16'] ?? 0) + abs($row['stop_DANDORY_23_00'] ?? 0) + abs($row['stop_DANDORY_03_04'] ?? 0));
+          $stop_DANDORY_11 = (abs($row['stop_DANDORY_16_17'] ?? 0) + abs($row['stop_DANDORY_00_01'] ?? 0) + abs($row['stop_DANDORY_04_05'] ?? 0));
+          $stop_DANDORY_12 = (abs($row['stop_DANDORY_17_18'] ?? 0) + abs($row['stop_DANDORY_01_02'] ?? 0) + abs($row['stop_DANDORY_05_06'] ?? 0));
+
+          // Kategori: CEK QA (alias: stop_CEK_QA)
+          $stop_CEK_QA_1 = (abs($row['stop_CEK_QA_06_07'] ?? 0) + abs($row['stop_CEK_QA_14_15'] ?? 0) + abs($row['stop_CEK_QA_18_19'] ?? 0));
+          $stop_CEK_QA_2 = (abs($row['stop_CEK_QA_07_08'] ?? 0) + abs($row['stop_CEK_QA_15_16'] ?? 0) + abs($row['stop_CEK_QA_19_20'] ?? 0));
+          $stop_CEK_QA_3 = (abs($row['stop_CEK_QA_08_09'] ?? 0) + abs($row['stop_CEK_QA_16_17'] ?? 0) + abs($row['stop_CEK_QA_20_21'] ?? 0));
+          $stop_CEK_QA_4 = (abs($row['stop_CEK_QA_09_10'] ?? 0) + abs($row['stop_CEK_QA_17_18'] ?? 0) + abs($row['stop_CEK_QA_21_22'] ?? 0));
+          $stop_CEK_QA_5 = (abs($row['stop_CEK_QA_10_11'] ?? 0) + abs($row['stop_CEK_QA_18_19'] ?? 0) + abs($row['stop_CEK_QA_22_23'] ?? 0));
+          $stop_CEK_QA_6 = (abs($row['stop_CEK_QA_11_12'] ?? 0) + abs($row['stop_CEK_QA_19_20'] ?? 0) + abs($row['stop_CEK_QA_23_00'] ?? 0));
+          $stop_CEK_QA_7 = (abs($row['stop_CEK_QA_12_13'] ?? 0) + abs($row['stop_CEK_QA_20_21'] ?? 0) + abs($row['stop_CEK_QA_00_01'] ?? 0));
+          $stop_CEK_QA_8 = (abs($row['stop_CEK_QA_13_14'] ?? 0) + abs($row['stop_CEK_QA_21_22'] ?? 0) + abs($row['stop_CEK_QA_01_02'] ?? 0));
+          $stop_CEK_QA_9 = (abs($row['stop_CEK_QA_14_15'] ?? 0) + abs($row['stop_CEK_QA_22_23'] ?? 0) + abs($row['stop_CEK_QA_02_03'] ?? 0));
+          $stop_CEK_QA_10 = (abs($row['stop_CEK_QA_15_16'] ?? 0) + abs($row['stop_CEK_QA_23_00'] ?? 0) + abs($row['stop_CEK_QA_03_04'] ?? 0));
+          $stop_CEK_QA_11 = (abs($row['stop_CEK_QA_16_17'] ?? 0) + abs($row['stop_CEK_QA_00_01'] ?? 0) + abs($row['stop_CEK_QA_04_05'] ?? 0));
+          $stop_CEK_QA_12 = (abs($row['stop_CEK_QA_17_18'] ?? 0) + abs($row['stop_CEK_QA_01_02'] ?? 0) + abs($row['stop_CEK_QA_05_06'] ?? 0));
+
+          // Kategori: NO MATERIAL (alias: stop_NO_MATERIAL)
+          $stop_NO_MATERIAL_1 = (abs($row['stop_NO_MATERIAL_06_07'] ?? 0) + abs($row['stop_NO_MATERIAL_14_15'] ?? 0) + abs($row['stop_NO_MATERIAL_18_19'] ?? 0));
+          $stop_NO_MATERIAL_2 = (abs($row['stop_NO_MATERIAL_07_08'] ?? 0) + abs($row['stop_NO_MATERIAL_15_16'] ?? 0) + abs($row['stop_NO_MATERIAL_19_20'] ?? 0));
+          $stop_NO_MATERIAL_3 = (abs($row['stop_NO_MATERIAL_08_09'] ?? 0) + abs($row['stop_NO_MATERIAL_16_17'] ?? 0) + abs($row['stop_NO_MATERIAL_20_21'] ?? 0));
+          $stop_NO_MATERIAL_4 = (abs($row['stop_NO_MATERIAL_09_10'] ?? 0) + abs($row['stop_NO_MATERIAL_17_18'] ?? 0) + abs($row['stop_NO_MATERIAL_21_22'] ?? 0));
+          $stop_NO_MATERIAL_5 = (abs($row['stop_NO_MATERIAL_10_11'] ?? 0) + abs($row['stop_NO_MATERIAL_18_19'] ?? 0) + abs($row['stop_NO_MATERIAL_22_23'] ?? 0));
+          $stop_NO_MATERIAL_6 = (abs($row['stop_NO_MATERIAL_11_12'] ?? 0) + abs($row['stop_NO_MATERIAL_19_20'] ?? 0) + abs($row['stop_NO_MATERIAL_23_00'] ?? 0));
+          $stop_NO_MATERIAL_7 = (abs($row['stop_NO_MATERIAL_12_13'] ?? 0) + abs($row['stop_NO_MATERIAL_20_21'] ?? 0) + abs($row['stop_NO_MATERIAL_00_01'] ?? 0));
+          $stop_NO_MATERIAL_8 = (abs($row['stop_NO_MATERIAL_13_14'] ?? 0) + abs($row['stop_NO_MATERIAL_21_22'] ?? 0) + abs($row['stop_NO_MATERIAL_01_02'] ?? 0));
+          $stop_NO_MATERIAL_9 = (abs($row['stop_NO_MATERIAL_14_15'] ?? 0) + abs($row['stop_NO_MATERIAL_22_23'] ?? 0) + abs($row['stop_NO_MATERIAL_02_03'] ?? 0));
+          $stop_NO_MATERIAL_10 = (abs($row['stop_NO_MATERIAL_15_16'] ?? 0) + abs($row['stop_NO_MATERIAL_23_00'] ?? 0) + abs($row['stop_NO_MATERIAL_03_04'] ?? 0));
+          $stop_NO_MATERIAL_11 = (abs($row['stop_NO_MATERIAL_16_17'] ?? 0) + abs($row['stop_NO_MATERIAL_00_01'] ?? 0) + abs($row['stop_NO_MATERIAL_04_05'] ?? 0));
+          $stop_NO_MATERIAL_12 = (abs($row['stop_NO_MATERIAL_17_18'] ?? 0) + abs($row['stop_NO_MATERIAL_01_02'] ?? 0) + abs($row['stop_NO_MATERIAL_05_06'] ?? 0));
+
+          // Kategori: NO KANBAN (alias: stop_NO_KANBAN)
+          $stop_NO_KANBAN_1 = (abs($row['stop_NO_KANBAN_06_07'] ?? 0) + abs($row['stop_NO_KANBAN_14_15'] ?? 0) + abs($row['stop_NO_KANBAN_18_19'] ?? 0));
+          $stop_NO_KANBAN_2 = (abs($row['stop_NO_KANBAN_07_08'] ?? 0) + abs($row['stop_NO_KANBAN_15_16'] ?? 0) + abs($row['stop_NO_KANBAN_19_20'] ?? 0));
+          $stop_NO_KANBAN_3 = (abs($row['stop_NO_KANBAN_08_09'] ?? 0) + abs($row['stop_NO_KANBAN_16_17'] ?? 0) + abs($row['stop_NO_KANBAN_20_21'] ?? 0));
+          $stop_NO_KANBAN_4 = (abs($row['stop_NO_KANBAN_09_10'] ?? 0) + abs($row['stop_NO_KANBAN_17_18'] ?? 0) + abs($row['stop_NO_KANBAN_21_22'] ?? 0));
+          $stop_NO_KANBAN_5 = (abs($row['stop_NO_KANBAN_10_11'] ?? 0) + abs($row['stop_NO_KANBAN_18_19'] ?? 0) + abs($row['stop_NO_KANBAN_22_23'] ?? 0));
+          $stop_NO_KANBAN_6 = (abs($row['stop_NO_KANBAN_11_12'] ?? 0) + abs($row['stop_NO_KANBAN_19_20'] ?? 0) + abs($row['stop_NO_KANBAN_23_00'] ?? 0));
+          $stop_NO_KANBAN_7 = (abs($row['stop_NO_KANBAN_12_13'] ?? 0) + abs($row['stop_NO_KANBAN_20_21'] ?? 0) + abs($row['stop_NO_KANBAN_00_01'] ?? 0));
+          $stop_NO_KANBAN_8 = (abs($row['stop_NO_KANBAN_13_14'] ?? 0) + abs($row['stop_NO_KANBAN_21_22'] ?? 0) + abs($row['stop_NO_KANBAN_01_02'] ?? 0));
+          $stop_NO_KANBAN_9 = (abs($row['stop_NO_KANBAN_14_15'] ?? 0) + abs($row['stop_NO_KANBAN_22_23'] ?? 0) + abs($row['stop_NO_KANBAN_02_03'] ?? 0));
+          $stop_NO_KANBAN_10 = (abs($row['stop_NO_KANBAN_15_16'] ?? 0) + abs($row['stop_NO_KANBAN_23_00'] ?? 0) + abs($row['stop_NO_KANBAN_03_04'] ?? 0));
+          $stop_NO_KANBAN_11 = (abs($row['stop_NO_KANBAN_16_17'] ?? 0) + abs($row['stop_NO_KANBAN_00_01'] ?? 0) + abs($row['stop_NO_KANBAN_04_05'] ?? 0));
+          $stop_NO_KANBAN_12 = (abs($row['stop_NO_KANBAN_17_18'] ?? 0) + abs($row['stop_NO_KANBAN_01_02'] ?? 0) + abs($row['stop_NO_KANBAN_05_06'] ?? 0));
+
+          // Kategori: TROUBLE MESIN (alias: stop_TROUBLE_MESIN)
+          $stop_TROUBLE_MESIN_1 = (abs($row['stop_TROUBLE_MESIN_06_07'] ?? 0) + abs($row['stop_TROUBLE_MESIN_14_15'] ?? 0) + abs($row['stop_TROUBLE_MESIN_18_19'] ?? 0));
+          $stop_TROUBLE_MESIN_2 = (abs($row['stop_TROUBLE_MESIN_07_08'] ?? 0) + abs($row['stop_TROUBLE_MESIN_15_16'] ?? 0) + abs($row['stop_TROUBLE_MESIN_19_20'] ?? 0));
+          $stop_TROUBLE_MESIN_3 = (abs($row['stop_TROUBLE_MESIN_08_09'] ?? 0) + abs($row['stop_TROUBLE_MESIN_16_17'] ?? 0) + abs($row['stop_TROUBLE_MESIN_20_21'] ?? 0));
+          $stop_TROUBLE_MESIN_4 = (abs($row['stop_TROUBLE_MESIN_09_10'] ?? 0) + abs($row['stop_TROUBLE_MESIN_17_18'] ?? 0) + abs($row['stop_TROUBLE_MESIN_21_22'] ?? 0));
+          $stop_TROUBLE_MESIN_5 = (abs($row['stop_TROUBLE_MESIN_10_11'] ?? 0) + abs($row['stop_TROUBLE_MESIN_18_19'] ?? 0) + abs($row['stop_TROUBLE_MESIN_22_23'] ?? 0));
+          $stop_TROUBLE_MESIN_6 = (abs($row['stop_TROUBLE_MESIN_11_12'] ?? 0) + abs($row['stop_TROUBLE_MESIN_19_20'] ?? 0) + abs($row['stop_TROUBLE_MESIN_23_00'] ?? 0));
+          $stop_TROUBLE_MESIN_7 = (abs($row['stop_TROUBLE_MESIN_12_13'] ?? 0) + abs($row['stop_TROUBLE_MESIN_20_21'] ?? 0) + abs($row['stop_TROUBLE_MESIN_00_01'] ?? 0));
+          $stop_TROUBLE_MESIN_8 = (abs($row['stop_TROUBLE_MESIN_13_14'] ?? 0) + abs($row['stop_TROUBLE_MESIN_21_22'] ?? 0) + abs($row['stop_TROUBLE_MESIN_01_02'] ?? 0));
+          $stop_TROUBLE_MESIN_9 = (abs($row['stop_TROUBLE_MESIN_14_15'] ?? 0) + abs($row['stop_TROUBLE_MESIN_22_23'] ?? 0) + abs($row['stop_TROUBLE_MESIN_02_03'] ?? 0));
+          $stop_TROUBLE_MESIN_10 = (abs($row['stop_TROUBLE_MESIN_15_16'] ?? 0) + abs($row['stop_TROUBLE_MESIN_23_00'] ?? 0) + abs($row['stop_TROUBLE_MESIN_03_04'] ?? 0));
+          $stop_TROUBLE_MESIN_11 = (abs($row['stop_TROUBLE_MESIN_16_17'] ?? 0) + abs($row['stop_TROUBLE_MESIN_00_01'] ?? 0) + abs($row['stop_TROUBLE_MESIN_04_05'] ?? 0));
+          $stop_TROUBLE_MESIN_12 = (abs($row['stop_TROUBLE_MESIN_17_18'] ?? 0) + abs($row['stop_TROUBLE_MESIN_01_02'] ?? 0) + abs($row['stop_TROUBLE_MESIN_05_06'] ?? 0));
+
+          // Kategori: TROUBLE JIG (alias: stop_TROUBLE_JIG)
+          $stop_TROUBLE_JIG_1 = (abs($row['stop_TROUBLE_JIG_06_07'] ?? 0) + abs($row['stop_TROUBLE_JIG_14_15'] ?? 0) + abs($row['stop_TROUBLE_JIG_18_19'] ?? 0));
+          $stop_TROUBLE_JIG_2 = (abs($row['stop_TROUBLE_JIG_07_08'] ?? 0) + abs($row['stop_TROUBLE_JIG_15_16'] ?? 0) + abs($row['stop_TROUBLE_JIG_19_20'] ?? 0));
+          $stop_TROUBLE_JIG_3 = (abs($row['stop_TROUBLE_JIG_08_09'] ?? 0) + abs($row['stop_TROUBLE_JIG_16_17'] ?? 0) + abs($row['stop_TROUBLE_JIG_20_21'] ?? 0));
+          $stop_TROUBLE_JIG_4 = (abs($row['stop_TROUBLE_JIG_09_10'] ?? 0) + abs($row['stop_TROUBLE_JIG_17_18'] ?? 0) + abs($row['stop_TROUBLE_JIG_21_22'] ?? 0));
+          $stop_TROUBLE_JIG_5 = (abs($row['stop_TROUBLE_JIG_10_11'] ?? 0) + abs($row['stop_TROUBLE_JIG_18_19'] ?? 0) + abs($row['stop_TROUBLE_JIG_22_23'] ?? 0));
+          $stop_TROUBLE_JIG_6 = (abs($row['stop_TROUBLE_JIG_11_12'] ?? 0) + abs($row['stop_TROUBLE_JIG_19_20'] ?? 0) + abs($row['stop_TROUBLE_JIG_23_00'] ?? 0));
+          $stop_TROUBLE_JIG_7 = (abs($row['stop_TROUBLE_JIG_12_13'] ?? 0) + abs($row['stop_TROUBLE_JIG_20_21'] ?? 0) + abs($row['stop_TROUBLE_JIG_00_01'] ?? 0));
+          $stop_TROUBLE_JIG_8 = (abs($row['stop_TROUBLE_JIG_13_14'] ?? 0) + abs($row['stop_TROUBLE_JIG_21_22'] ?? 0) + abs($row['stop_TROUBLE_JIG_01_02'] ?? 0));
+          $stop_TROUBLE_JIG_9 = (abs($row['stop_TROUBLE_JIG_14_15'] ?? 0) + abs($row['stop_TROUBLE_JIG_22_23'] ?? 0) + abs($row['stop_TROUBLE_JIG_02_03'] ?? 0));
+          $stop_TROUBLE_JIG_10 = (abs($row['stop_TROUBLE_JIG_15_16'] ?? 0) + abs($row['stop_TROUBLE_JIG_23_00'] ?? 0) + abs($row['stop_TROUBLE_JIG_03_04'] ?? 0));
+          $stop_TROUBLE_JIG_11 = (abs($row['stop_TROUBLE_JIG_16_17'] ?? 0) + abs($row['stop_TROUBLE_JIG_00_01'] ?? 0) + abs($row['stop_TROUBLE_JIG_04_05'] ?? 0));
+          $stop_TROUBLE_JIG_12 = (abs($row['stop_TROUBLE_JIG_17_18'] ?? 0) + abs($row['stop_TROUBLE_JIG_01_02'] ?? 0) + abs($row['stop_TROUBLE_JIG_05_06'] ?? 0));
+
+          // Kategori: QUALITY PROBLEM (alias: stop_QUALITY_PROBLEM)
+          $stop_QUALITY_PROBLEM_1 = (abs($row['stop_QUALITY_PROBLEM_06_07'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_14_15'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_18_19'] ?? 0));
+          $stop_QUALITY_PROBLEM_2 = (abs($row['stop_QUALITY_PROBLEM_07_08'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_15_16'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_19_20'] ?? 0));
+          $stop_QUALITY_PROBLEM_3 = (abs($row['stop_QUALITY_PROBLEM_08_09'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_16_17'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_20_21'] ?? 0));
+          $stop_QUALITY_PROBLEM_4 = (abs($row['stop_QUALITY_PROBLEM_09_10'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_17_18'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_21_22'] ?? 0));
+          $stop_QUALITY_PROBLEM_5 = (abs($row['stop_QUALITY_PROBLEM_10_11'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_18_19'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_22_23'] ?? 0));
+          $stop_QUALITY_PROBLEM_6 = (abs($row['stop_QUALITY_PROBLEM_11_12'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_19_20'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_23_00'] ?? 0));
+          $stop_QUALITY_PROBLEM_7 = (abs($row['stop_QUALITY_PROBLEM_12_13'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_20_21'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_00_01'] ?? 0));
+          $stop_QUALITY_PROBLEM_8 = (abs($row['stop_QUALITY_PROBLEM_13_14'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_21_22'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_01_02'] ?? 0));
+          $stop_QUALITY_PROBLEM_9 = (abs($row['stop_QUALITY_PROBLEM_14_15'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_22_23'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_02_03'] ?? 0));
+          $stop_QUALITY_PROBLEM_10 = (abs($row['stop_QUALITY_PROBLEM_15_16'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_23_00'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_03_04'] ?? 0));
+          $stop_QUALITY_PROBLEM_11 = (abs($row['stop_QUALITY_PROBLEM_16_17'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_00_01'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_04_05'] ?? 0));
+          $stop_QUALITY_PROBLEM_12 = (abs($row['stop_QUALITY_PROBLEM_17_18'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_01_02'] ?? 0) + abs($row['stop_QUALITY_PROBLEM_05_06'] ?? 0));
+
+          // Kategori: TRIAL ENG (alias: stop_TRIAL_ENG)
+          $stop_TRIAL_ENG_1 = (abs($row['stop_TRIAL_ENG_06_07'] ?? 0) + abs($row['stop_TRIAL_ENG_14_15'] ?? 0) + abs($row['stop_TRIAL_ENG_18_19'] ?? 0));
+          $stop_TRIAL_ENG_2 = (abs($row['stop_TRIAL_ENG_07_08'] ?? 0) + abs($row['stop_TRIAL_ENG_15_16'] ?? 0) + abs($row['stop_TRIAL_ENG_19_20'] ?? 0));
+          $stop_TRIAL_ENG_3 = (abs($row['stop_TRIAL_ENG_08_09'] ?? 0) + abs($row['stop_TRIAL_ENG_16_17'] ?? 0) + abs($row['stop_TRIAL_ENG_20_21'] ?? 0));
+          $stop_TRIAL_ENG_4 = (abs($row['stop_TRIAL_ENG_09_10'] ?? 0) + abs($row['stop_TRIAL_ENG_17_18'] ?? 0) + abs($row['stop_TRIAL_ENG_21_22'] ?? 0));
+          $stop_TRIAL_ENG_5 = (abs($row['stop_TRIAL_ENG_10_11'] ?? 0) + abs($row['stop_TRIAL_ENG_18_19'] ?? 0) + abs($row['stop_TRIAL_ENG_22_23'] ?? 0));
+          $stop_TRIAL_ENG_6 = (abs($row['stop_TRIAL_ENG_11_12'] ?? 0) + abs($row['stop_TRIAL_ENG_19_20'] ?? 0) + abs($row['stop_TRIAL_ENG_23_00'] ?? 0));
+          $stop_TRIAL_ENG_7 = (abs($row['stop_TRIAL_ENG_12_13'] ?? 0) + abs($row['stop_TRIAL_ENG_20_21'] ?? 0) + abs($row['stop_TRIAL_ENG_00_01'] ?? 0));
+          $stop_TRIAL_ENG_8 = (abs($row['stop_TRIAL_ENG_13_14'] ?? 0) + abs($row['stop_TRIAL_ENG_21_22'] ?? 0) + abs($row['stop_TRIAL_ENG_01_02'] ?? 0));
+          $stop_TRIAL_ENG_9 = (abs($row['stop_TRIAL_ENG_14_15'] ?? 0) + abs($row['stop_TRIAL_ENG_22_23'] ?? 0) + abs($row['stop_TRIAL_ENG_02_03'] ?? 0));
+          $stop_TRIAL_ENG_10 = (abs($row['stop_TRIAL_ENG_15_16'] ?? 0) + abs($row['stop_TRIAL_ENG_23_00'] ?? 0) + abs($row['stop_TRIAL_ENG_03_04'] ?? 0));
+          $stop_TRIAL_ENG_11 = (abs($row['stop_TRIAL_ENG_16_17'] ?? 0) + abs($row['stop_TRIAL_ENG_00_01'] ?? 0) + abs($row['stop_TRIAL_ENG_04_05'] ?? 0));
+          $stop_TRIAL_ENG_12 = (abs($row['stop_TRIAL_ENG_17_18'] ?? 0) + abs($row['stop_TRIAL_ENG_01_02'] ?? 0) + abs($row['stop_TRIAL_ENG_05_06'] ?? 0));
+
+          // Kategori: IMPROVE (alias: stop_IMPROVE)
+          $stop_IMPROVE_1 = (abs($row['stop_IMPROVE_06_07'] ?? 0) + abs($row['stop_IMPROVE_14_15'] ?? 0) + abs($row['stop_IMPROVE_18_19'] ?? 0));
+          $stop_IMPROVE_2 = (abs($row['stop_IMPROVE_07_08'] ?? 0) + abs($row['stop_IMPROVE_15_16'] ?? 0) + abs($row['stop_IMPROVE_19_20'] ?? 0));
+          $stop_IMPROVE_3 = (abs($row['stop_IMPROVE_08_09'] ?? 0) + abs($row['stop_IMPROVE_16_17'] ?? 0) + abs($row['stop_IMPROVE_20_21'] ?? 0));
+          $stop_IMPROVE_4 = (abs($row['stop_IMPROVE_09_10'] ?? 0) + abs($row['stop_IMPROVE_17_18'] ?? 0) + abs($row['stop_IMPROVE_21_22'] ?? 0));
+          $stop_IMPROVE_5 = (abs($row['stop_IMPROVE_10_11'] ?? 0) + abs($row['stop_IMPROVE_18_19'] ?? 0) + abs($row['stop_IMPROVE_22_23'] ?? 0));
+          $stop_IMPROVE_6 = (abs($row['stop_IMPROVE_11_12'] ?? 0) + abs($row['stop_IMPROVE_19_20'] ?? 0) + abs($row['stop_IMPROVE_23_00'] ?? 0));
+          $stop_IMPROVE_7 = (abs($row['stop_IMPROVE_12_13'] ?? 0) + abs($row['stop_IMPROVE_20_21'] ?? 0) + abs($row['stop_IMPROVE_00_01'] ?? 0));
+          $stop_IMPROVE_8 = (abs($row['stop_IMPROVE_13_14'] ?? 0) + abs($row['stop_IMPROVE_21_22'] ?? 0) + abs($row['stop_IMPROVE_01_02'] ?? 0));
+          $stop_IMPROVE_9 = (abs($row['stop_IMPROVE_14_15'] ?? 0) + abs($row['stop_IMPROVE_22_23'] ?? 0) + abs($row['stop_IMPROVE_02_03'] ?? 0));
+          $stop_IMPROVE_10 = (abs($row['stop_IMPROVE_15_16'] ?? 0) + abs($row['stop_IMPROVE_23_00'] ?? 0) + abs($row['stop_IMPROVE_03_04'] ?? 0));
+          $stop_IMPROVE_11 = (abs($row['stop_IMPROVE_16_17'] ?? 0) + abs($row['stop_IMPROVE_00_01'] ?? 0) + abs($row['stop_IMPROVE_04_05'] ?? 0));
+          $stop_IMPROVE_12 = (abs($row['stop_IMPROVE_17_18'] ?? 0) + abs($row['stop_IMPROVE_01_02'] ?? 0) + abs($row['stop_IMPROVE_05_06'] ?? 0));
+
+          // Kategori: STOP TERENCANA (alias: stop_STOP_TERENCANA)
+          $stop_STOP_TERENCANA_1 = (abs($row['stop_STOP_TERENCANA_06_07'] ?? 0) + abs($row['stop_STOP_TERENCANA_14_15'] ?? 0) + abs($row['stop_STOP_TERENCANA_18_19'] ?? 0));
+          $stop_STOP_TERENCANA_2 = (abs($row['stop_STOP_TERENCANA_07_08'] ?? 0) + abs($row['stop_STOP_TERENCANA_15_16'] ?? 0) + abs($row['stop_STOP_TERENCANA_19_20'] ?? 0));
+          $stop_STOP_TERENCANA_3 = (abs($row['stop_STOP_TERENCANA_08_09'] ?? 0) + abs($row['stop_STOP_TERENCANA_16_17'] ?? 0) + abs($row['stop_STOP_TERENCANA_20_21'] ?? 0));
+          $stop_STOP_TERENCANA_4 = (abs($row['stop_STOP_TERENCANA_09_10'] ?? 0) + abs($row['stop_STOP_TERENCANA_17_18'] ?? 0) + abs($row['stop_STOP_TERENCANA_21_22'] ?? 0));
+          $stop_STOP_TERENCANA_5 = (abs($row['stop_STOP_TERENCANA_10_11'] ?? 0) + abs($row['stop_STOP_TERENCANA_18_19'] ?? 0) + abs($row['stop_STOP_TERENCANA_22_23'] ?? 0));
+          $stop_STOP_TERENCANA_6 = (abs($row['stop_STOP_TERENCANA_11_12'] ?? 0) + abs($row['stop_STOP_TERENCANA_19_20'] ?? 0) + abs($row['stop_STOP_TERENCANA_23_00'] ?? 0));
+          $stop_STOP_TERENCANA_7 = (abs($row['stop_STOP_TERENCANA_12_13'] ?? 0) + abs($row['stop_STOP_TERENCANA_20_21'] ?? 0) + abs($row['stop_STOP_TERENCANA_00_01'] ?? 0));
+          $stop_STOP_TERENCANA_8 = (abs($row['stop_STOP_TERENCANA_13_14'] ?? 0) + abs($row['stop_STOP_TERENCANA_21_22'] ?? 0) + abs($row['stop_STOP_TERENCANA_01_02'] ?? 0));
+          $stop_STOP_TERENCANA_9 = (abs($row['stop_STOP_TERENCANA_14_15'] ?? 0) + abs($row['stop_STOP_TERENCANA_22_23'] ?? 0) + abs($row['stop_STOP_TERENCANA_02_03'] ?? 0));
+          $stop_STOP_TERENCANA_10 = (abs($row['stop_STOP_TERENCANA_15_16'] ?? 0) + abs($row['stop_STOP_TERENCANA_23_00'] ?? 0) + abs($row['stop_STOP_TERENCANA_03_04'] ?? 0));
+          $stop_STOP_TERENCANA_11 = (abs($row['stop_STOP_TERENCANA_16_17'] ?? 0) + abs($row['stop_STOP_TERENCANA_00_01'] ?? 0) + abs($row['stop_STOP_TERENCANA_04_05'] ?? 0));
+          $stop_STOP_TERENCANA_12 = (abs($row['stop_STOP_TERENCANA_17_18'] ?? 0) + abs($row['stop_STOP_TERENCANA_01_02'] ?? 0) + abs($row['stop_STOP_TERENCANA_05_06'] ?? 0));
+
+          // TOTAL STOP
+          $total_stop_1 = $stop_BRIEFING_1 + $stop_CEK_MESIN_1 + $stop_5S_1 + $stop_DANDORY_1 + $stop_CEK_QA_1 + $stop_NO_MATERIAL_1 + $stop_NO_KANBAN_1 + $stop_TROUBLE_MESIN_1 + $stop_TROUBLE_JIG_1 + $stop_QUALITY_PROBLEM_1 + $stop_TRIAL_ENG_1 + $stop_IMPROVE_1 + $stop_OTHER_1 + $stop_STOP_TERENCANA_1;
+          $total_stop_2 = $stop_BRIEFING_2 + $stop_CEK_MESIN_2 + $stop_5S_2 + $stop_DANDORY_2 + $stop_CEK_QA_2 + $stop_NO_MATERIAL_2 + $stop_NO_KANBAN_2 + $stop_TROUBLE_MESIN_2 + $stop_TROUBLE_JIG_2 + $stop_QUALITY_PROBLEM_2 + $stop_TRIAL_ENG_2 + $stop_IMPROVE_2 + $stop_OTHER_2 + $stop_STOP_TERENCANA_2;
+          $total_stop_3 = $stop_BRIEFING_3 + $stop_CEK_MESIN_3 + $stop_5S_3 + $stop_DANDORY_3 + $stop_CEK_QA_3 + $stop_NO_MATERIAL_3 + $stop_NO_KANBAN_3 + $stop_TROUBLE_MESIN_3 + $stop_TROUBLE_JIG_3 + $stop_QUALITY_PROBLEM_3 + $stop_TRIAL_ENG_3 + $stop_IMPROVE_3 + $stop_OTHER_3 + $stop_STOP_TERENCANA_3;
+          $total_stop_4 = $stop_BRIEFING_4 + $stop_CEK_MESIN_4 + $stop_5S_4 + $stop_DANDORY_4 + $stop_CEK_QA_4 + $stop_NO_MATERIAL_4 + $stop_NO_KANBAN_4 + $stop_TROUBLE_MESIN_4 + $stop_TROUBLE_JIG_4 + $stop_QUALITY_PROBLEM_4 + $stop_TRIAL_ENG_4 + $stop_IMPROVE_4 + $stop_OTHER_4 + $stop_STOP_TERENCANA_4;
+          $total_stop_5 = $stop_BRIEFING_5 + $stop_CEK_MESIN_5 + $stop_5S_5 + $stop_DANDORY_5 + $stop_CEK_QA_5 + $stop_NO_MATERIAL_5 + $stop_NO_KANBAN_5 + $stop_TROUBLE_MESIN_5 + $stop_TROUBLE_JIG_5 + $stop_QUALITY_PROBLEM_5 + $stop_TRIAL_ENG_5 + $stop_IMPROVE_5 + $stop_OTHER_5 + $stop_STOP_TERENCANA_5;
+          $total_stop_6 = $stop_BRIEFING_6 + $stop_CEK_MESIN_6 + $stop_5S_6 + $stop_DANDORY_6 + $stop_CEK_QA_6 + $stop_NO_MATERIAL_6 + $stop_NO_KANBAN_6 + $stop_TROUBLE_MESIN_6 + $stop_TROUBLE_JIG_6 + $stop_QUALITY_PROBLEM_6 + $stop_TRIAL_ENG_6 + $stop_IMPROVE_6 + $stop_OTHER_6 + $stop_STOP_TERENCANA_6;
+          $total_stop_7 = $stop_BRIEFING_7 + $stop_CEK_MESIN_7 + $stop_5S_7 + $stop_DANDORY_7 + $stop_CEK_QA_7 + $stop_NO_MATERIAL_7 + $stop_NO_KANBAN_7 + $stop_TROUBLE_MESIN_7 + $stop_TROUBLE_JIG_7 + $stop_QUALITY_PROBLEM_7 + $stop_TRIAL_ENG_7 + $stop_IMPROVE_7 + $stop_OTHER_7 + $stop_STOP_TERENCANA_7;
+          $total_stop_8 = $stop_BRIEFING_8 + $stop_CEK_MESIN_8 + $stop_5S_8 + $stop_DANDORY_8 + $stop_CEK_QA_8 + $stop_NO_MATERIAL_8 + $stop_NO_KANBAN_8 + $stop_TROUBLE_MESIN_8 + $stop_TROUBLE_JIG_8 + $stop_QUALITY_PROBLEM_8 + $stop_TRIAL_ENG_8 + $stop_IMPROVE_8 + $stop_OTHER_8 + $stop_STOP_TERENCANA_8;
+          $total_stop_9 = $stop_BRIEFING_9 + $stop_CEK_MESIN_9 + $stop_5S_9 + $stop_DANDORY_9 + $stop_CEK_QA_9 + $stop_NO_MATERIAL_9 + $stop_NO_KANBAN_9 + $stop_TROUBLE_MESIN_9 + $stop_TROUBLE_JIG_9 + $stop_QUALITY_PROBLEM_9 + $stop_TRIAL_ENG_9 + $stop_IMPROVE_9 + $stop_OTHER_9 + $stop_STOP_TERENCANA_9;
+          $total_stop_10 = $stop_BRIEFING_10 + $stop_CEK_MESIN_10 + $stop_5S_10 + $stop_DANDORY_10 + $stop_CEK_QA_10 + $stop_NO_MATERIAL_10 + $stop_NO_KANBAN_10 + $stop_TROUBLE_MESIN_10 + $stop_TROUBLE_JIG_10 + $stop_QUALITY_PROBLEM_10 + $stop_TRIAL_ENG_10 + $stop_IMPROVE_10 + $stop_OTHER_10 + $stop_STOP_TERENCANA_10;
+          $total_stop_11 = $stop_BRIEFING_11 + $stop_CEK_MESIN_11 + $stop_5S_11 + $stop_DANDORY_11 + $stop_CEK_QA_11 + $stop_NO_MATERIAL_11 + $stop_NO_KANBAN_11 + $stop_TROUBLE_MESIN_11 + $stop_TROUBLE_JIG_11 + $stop_QUALITY_PROBLEM_11 + $stop_TRIAL_ENG_11 + $stop_IMPROVE_11 + $stop_OTHER_11 + $stop_STOP_TERENCANA_11;
+          $total_stop_12 = $stop_BRIEFING_12 + $stop_CEK_MESIN_12 + $stop_5S_12 + $stop_DANDORY_12 + $stop_CEK_QA_12 + $stop_NO_MATERIAL_12 + $stop_NO_KANBAN_12 + $stop_TROUBLE_MESIN_12 + $stop_TROUBLE_JIG_12 + $stop_QUALITY_PROBLEM_12 + $stop_TRIAL_ENG_12 + $stop_IMPROVE_12 + $stop_OTHER_12 + $stop_STOP_TERENCANA_12;
+
+          // Kategori: OTHER (alias: stop_OTHER)
+          $stop_OTHER_1 = (abs($row['stop_OTHER_06_07'] ?? 0) + abs($row['stop_OTHER_14_15'] ?? 0) + abs($row['stop_OTHER_18_19'] ?? 0));
+          $stop_OTHER_2 = (abs($row['stop_OTHER_07_08'] ?? 0) + abs($row['stop_OTHER_15_16'] ?? 0) + abs($row['stop_OTHER_19_20'] ?? 0));
+          $stop_OTHER_3 = (abs($row['stop_OTHER_08_09'] ?? 0) + abs($row['stop_OTHER_16_17'] ?? 0) + abs($row['stop_OTHER_20_21'] ?? 0));
+          $stop_OTHER_4 = (abs($row['stop_OTHER_09_10'] ?? 0) + abs($row['stop_OTHER_17_18'] ?? 0) + abs($row['stop_OTHER_21_22'] ?? 0));
+          $stop_OTHER_5 = (abs($row['stop_OTHER_10_11'] ?? 0) + abs($row['stop_OTHER_18_19'] ?? 0) + abs($row['stop_OTHER_22_23'] ?? 0));
+          $stop_OTHER_6 = (abs($row['stop_OTHER_11_12'] ?? 0) + abs($row['stop_OTHER_19_20'] ?? 0) + abs($row['stop_OTHER_23_00'] ?? 0));
+          $stop_OTHER_7 = (abs($row['stop_OTHER_12_13'] ?? 0) + abs($row['stop_OTHER_20_21'] ?? 0) + abs($row['stop_OTHER_00_01'] ?? 0));
+          $stop_OTHER_8 = (abs($row['stop_OTHER_13_14'] ?? 0) + abs($row['stop_OTHER_21_22'] ?? 0) + abs($row['stop_OTHER_01_02'] ?? 0));
+          $stop_OTHER_9 = (abs($row['stop_OTHER_14_15'] ?? 0) + abs($row['stop_OTHER_22_23'] ?? 0) + abs($row['stop_OTHER_02_03'] ?? 0));
+          $stop_OTHER_10 = (abs($row['stop_OTHER_15_16'] ?? 0) + abs($row['stop_OTHER_23_00'] ?? 0) + abs($row['stop_OTHER_03_04'] ?? 0));
+          $stop_OTHER_11 = (abs($row['stop_OTHER_16_17'] ?? 0) + abs($row['stop_OTHER_00_01'] ?? 0) + abs($row['stop_OTHER_04_05'] ?? 0));
+          $stop_OTHER_12 = (abs($row['stop_OTHER_17_18'] ?? 0) + abs($row['stop_OTHER_01_02'] ?? 0) + abs($row['stop_OTHER_05_06'] ?? 0));
+
           // Tulis total per shift di baris 6 (Shift 1), 7 (Shift 2), 8 (Shift 3)
           $sheet->setCellValueByColumnAndRow($col, 6, $qty1); // Total per shift per matnr
           $sheet->setCellValueByColumnAndRow($col, 7, floor($intv1)); // Total per shift per matnr
@@ -850,6 +1060,414 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col+1, 24, $total_NG10); // Total per shift per matnr
         $sheet->setCellValueByColumnAndRow($col+1, 26, $total_NG11); // Total per shift per matnr
         $sheet->setCellValueByColumnAndRow($col+1, 28, $total_NG12); // Total per shift per matnr
+
+        // Kategori: BRIEFING - Menggabungkan sel per 2 baris
+        $sheet->mergeCells(($col + 2).'6:'.($col + 2).'7');
+        $sheet->mergeCells(($col + 2).'8:'.($col + 2).'9');
+        $sheet->mergeCells(($col + 2).'10:'.($col + 2).'11');
+        $sheet->mergeCells(($col + 2).'12:'.($col + 2).'13');
+        $sheet->mergeCells(($col + 2).'14:'.($col + 2).'15'); 
+        $sheet->mergeCells(($col + 2).'16:'.($col + 2).'17');
+        $sheet->mergeCells(($col + 2).'18:'.($col + 2).'19');
+        $sheet->mergeCells(($col + 2).'20:'.($col + 2).'21');
+        $sheet->mergeCells(($col + 2).'22:'.($col + 2).'23');
+        $sheet->mergeCells(($col + 2).'24:'.($col + 2).'25');
+        $sheet->mergeCells(($col + 2).'26:'.($col + 2).'27');
+        $sheet->mergeCells(($col + 2).'28:'.($col + 2).'29');
+
+        // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
+        $sheet->setCellValueByColumnAndRow($col + 2, 6, $stop_BRIEFING_1); // Baris 6
+        $sheet->setCellValueByColumnAndRow($col + 2, 8, $stop_BRIEFING_2); // Baris 8
+        $sheet->setCellValueByColumnAndRow($col + 2, 10, $stop_BRIEFING_3); // Baris 10
+        $sheet->setCellValueByColumnAndRow($col + 2, 12, $stop_BRIEFING_4); // Baris 12
+        $sheet->setCellValueByColumnAndRow($col + 2, 14, $stop_BRIEFING_5); // Baris 14
+        $sheet->setCellValueByColumnAndRow($col + 2, 16, $stop_BRIEFING_6); // Baris 16
+        $sheet->setCellValueByColumnAndRow($col + 2, 18, $stop_BRIEFING_7); // Baris 18
+        $sheet->setCellValueByColumnAndRow($col + 2, 20, $stop_BRIEFING_8); // Baris 20
+        $sheet->setCellValueByColumnAndRow($col + 2, 22, $stop_BRIEFING_9); // Baris 22
+        $sheet->setCellValueByColumnAndRow($col + 2, 24, $stop_BRIEFING_10); // Baris 24
+        $sheet->setCellValueByColumnAndRow($col + 2, 26, $stop_BRIEFING_11); // Baris 26
+        $sheet->setCellValueByColumnAndRow($col + 2, 28, $stop_BRIEFING_12); // Baris 28
+        
+        // Kategori: CEK MESIN - Menggabungkan sel per 2 baris
+        $sheet->mergeCells(($col + 3).'6:'.($col + 3).'7');
+        $sheet->mergeCells(($col + 3).'8:'.($col + 3).'9');
+        $sheet->mergeCells(($col + 3).'10:'.($col + 3).'11');
+        $sheet->mergeCells(($col + 3).'12:'.($col + 3).'13');
+        $sheet->mergeCells(($col + 3).'14:'.($col + 3).'15');
+        $sheet->mergeCells(($col + 3).'16:'.($col + 3).'17');
+        $sheet->mergeCells(($col + 3).'18:'.($col + 3).'19');
+        $sheet->mergeCells(($col + 3).'20:'.($col + 3).'21');
+        $sheet->mergeCells(($col + 3).'22:'.($col + 3).'23');
+        $sheet->mergeCells(($col + 3).'24:'.($col + 3).'25');
+        $sheet->mergeCells(($col + 3).'26:'.($col + 3).'27');
+        $sheet->mergeCells(($col + 3).'28:'.($col + 3).'29');
+
+        // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
+        $sheet->setCellValueByColumnAndRow($col + 3, 6, $stop_CEK_MESIN_1); // Baris 6
+        $sheet->setCellValueByColumnAndRow($col + 3, 8, $stop_CEK_MESIN_2); // Baris 8
+        $sheet->setCellValueByColumnAndRow($col + 3, 10, $stop_CEK_MESIN_3); // Baris 10
+        $sheet->setCellValueByColumnAndRow($col + 3, 12, $stop_CEK_MESIN_4); // Baris 12
+        $sheet->setCellValueByColumnAndRow($col + 3, 14, $stop_CEK_MESIN_5); // Baris 14
+        $sheet->setCellValueByColumnAndRow($col + 3, 16, $stop_CEK_MESIN_6); // Baris 16
+        $sheet->setCellValueByColumnAndRow($col + 3, 18, $stop_CEK_MESIN_7); // Baris 18
+        $sheet->setCellValueByColumnAndRow($col + 3, 20, $stop_CEK_MESIN_8); // Baris 20
+        $sheet->setCellValueByColumnAndRow($col + 3, 22, $stop_CEK_MESIN_9); // Baris 22
+        $sheet->setCellValueByColumnAndRow($col + 3, 24, $stop_CEK_MESIN_10); // Baris 24
+        $sheet->setCellValueByColumnAndRow($col + 3, 26, $stop_CEK_MESIN_11); // Baris 26
+        $sheet->setCellValueByColumnAndRow($col + 3, 28, $stop_CEK_MESIN_12); // Baris 28
+        
+        // Kategori: 5S - Menggabungkan sel per 2 baris
+        $sheet->mergeCells(($col + 4).'6:'.($col + 4).'7');
+        $sheet->mergeCells(($col + 4).'8:'.($col + 4).'9');
+        $sheet->mergeCells(($col + 4).'10:'.($col + 4).'11');
+        $sheet->mergeCells(($col + 4).'12:'.($col + 4).'13');
+        $sheet->mergeCells(($col + 4).'14:'.($col + 4).'15');
+        $sheet->mergeCells(($col + 4).'16:'.($col + 4).'17');
+        $sheet->mergeCells(($col + 4).'18:'.($col + 4).'19');
+        $sheet->mergeCells(($col + 4).'20:'.($col + 4).'21');
+        $sheet->mergeCells(($col + 4).'22:'.($col + 4).'23');
+        $sheet->mergeCells(($col + 4).'24:'.($col + 4).'25');
+        $sheet->mergeCells(($col + 4).'26:'.($col + 4).'27');
+        $sheet->mergeCells(($col + 4).'28:'.($col + 4).'29');
+
+        // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
+        $sheet->setCellValueByColumnAndRow($col + 4, 6, $stop_5S_1); // Baris 6
+        $sheet->setCellValueByColumnAndRow($col + 4, 8, $stop_5S_2); // Baris 8
+        $sheet->setCellValueByColumnAndRow($col + 4, 10, $stop_5S_3); // Baris 10
+        $sheet->setCellValueByColumnAndRow($col + 4, 12, $stop_5S_4); // Baris 12
+        $sheet->setCellValueByColumnAndRow($col + 4, 14, $stop_5S_5); // Baris 14
+        $sheet->setCellValueByColumnAndRow($col + 4, 16, $stop_5S_6); // Baris 16
+        $sheet->setCellValueByColumnAndRow($col + 4, 18, $stop_5S_7); // Baris 18
+        $sheet->setCellValueByColumnAndRow($col + 4, 20, $stop_5S_8); // Baris 20
+        $sheet->setCellValueByColumnAndRow($col + 4, 22, $stop_5S_9); // Baris 22
+        $sheet->setCellValueByColumnAndRow($col + 4, 24, $stop_5S_10); // Baris 24
+        $sheet->setCellValueByColumnAndRow($col + 4, 26, $stop_5S_11); // Baris 26
+        $sheet->setCellValueByColumnAndRow($col + 4, 28, $stop_5S_12); // Baris 28
+        
+        // Kategori: DANDORY - Menggabungkan sel per 2 baris
+        $sheet->mergeCells(($col + 5).'6:'.($col + 5).'7');
+        $sheet->mergeCells(($col + 5).'8:'.($col + 5).'9');
+        $sheet->mergeCells(($col + 5).'10:'.($col + 5).'11');
+        $sheet->mergeCells(($col + 5).'12:'.($col + 5).'13');
+        $sheet->mergeCells(($col + 5).'14:'.($col + 5).'15');
+        $sheet->mergeCells(($col + 5).'16:'.($col + 5).'17');
+        $sheet->mergeCells(($col + 5).'18:'.($col + 5).'19');
+        $sheet->mergeCells(($col + 5).'20:'.($col + 5).'21');
+        $sheet->mergeCells(($col + 5).'22:'.($col + 5).'23');
+        $sheet->mergeCells(($col + 5).'24:'.($col + 5).'25');
+        $sheet->mergeCells(($col + 5).'26:'.($col + 5).'27');
+        $sheet->mergeCells(($col + 5).'28:'.($col + 5).'29');
+        // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
+        $sheet->setCellValueByColumnAndRow($col + 5, 6, $stop_DANDORY_1); // Baris 6
+        $sheet->setCellValueByColumnAndRow($col + 5, 8, $stop_DANDORY_2); // Baris 8
+        $sheet->setCellValueByColumnAndRow($col + 5, 10, $stop_DANDORY_3); // Baris 10
+        $sheet->setCellValueByColumnAndRow($col + 5, 12, $stop_DANDORY_4); // Baris 12
+        $sheet->setCellValueByColumnAndRow($col + 5, 14, $stop_DANDORY_5); // Baris 14
+        $sheet->setCellValueByColumnAndRow($col + 5, 16, $stop_DANDORY_6); // Baris 16
+        $sheet->setCellValueByColumnAndRow($col + 5, 18, $stop_DANDORY_7); // Baris 18
+        $sheet->setCellValueByColumnAndRow($col + 5, 20, $stop_DANDORY_8); // Baris 20
+        $sheet->setCellValueByColumnAndRow($col + 5, 22, $stop_DANDORY_9); // Baris 22
+        $sheet->setCellValueByColumnAndRow($col + 5, 24, $stop_DANDORY_10); // Baris 24
+        $sheet->setCellValueByColumnAndRow($col + 5, 26, $stop_DANDORY_11); // Baris 26
+        $sheet->setCellValueByColumnAndRow($col + 5, 28, $stop_DANDORY_12); // Baris 28
+        
+        // Kategori: CEK QA - Menggabungkan sel per 2 baris
+        $sheet->mergeCells(($col + 6).'6:'.($col + 6).'7');
+        $sheet->mergeCells(($col + 6).'8:'.($col + 6).'9');
+        $sheet->mergeCells(($col + 6).'10:'.($col + 6).'11');
+        $sheet->mergeCells(($col + 6).'12:'.($col + 6).'13');
+        $sheet->mergeCells(($col + 6).'14:'.($col + 6).'15');
+        $sheet->mergeCells(($col + 6).'16:'.($col + 6).'17');
+        $sheet->mergeCells(($col + 6).'18:'.($col + 6).'19');
+        $sheet->mergeCells(($col + 6).'20:'.($col + 6).'21');
+        $sheet->mergeCells(($col + 6).'22:'.($col + 6).'23');
+        $sheet->mergeCells(($col + 6).'24:'.($col + 6).'25');
+        $sheet->mergeCells(($col + 6).'26:'.($col + 6).'27');
+        $sheet->mergeCells(($col + 6).'28:'.($col + 6).'29');
+        // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
+        $sheet->setCellValueByColumnAndRow($col + 6, 6, $stop_CEK_QA_1); // Baris 6
+        $sheet->setCellValueByColumnAndRow($col + 6, 8, $stop_CEK_QA_2); // Baris 8
+        $sheet->setCellValueByColumnAndRow($col + 6, 10, $stop_CEK_QA_3); // Baris 10
+        $sheet->setCellValueByColumnAndRow($col + 6, 12, $stop_CEK_QA_4); // Baris 12
+        $sheet->setCellValueByColumnAndRow($col + 6, 14, $stop_CEK_QA_5); // Baris 14
+        $sheet->setCellValueByColumnAndRow($col + 6, 16, $stop_CEK_QA_6); // Baris 16
+        $sheet->setCellValueByColumnAndRow($col + 6, 18, $stop_CEK_QA_7); // Baris 18
+        $sheet->setCellValueByColumnAndRow($col + 6, 20, $stop_CEK_QA_8); // Baris 20
+        $sheet->setCellValueByColumnAndRow($col + 6, 22, $stop_CEK_QA_9); // Baris 22
+        $sheet->setCellValueByColumnAndRow($col + 6, 24, $stop_CEK_QA_10); // Baris 24
+        $sheet->setCellValueByColumnAndRow($col + 6, 26, $stop_CEK_QA_11); // Baris 26
+        $sheet->setCellValueByColumnAndRow($col + 6, 28, $stop_CEK_QA_12); // Baris 28
+        
+        // Kategori: NO MATERIAL - Menggabungkan sel per 2 baris
+        $sheet->mergeCells(($col + 7).'6:'.($col + 7).'7');
+        $sheet->mergeCells(($col + 7).'8:'.($col + 7).'9');
+        $sheet->mergeCells(($col + 7).'10:'.($col + 7).'11');
+        $sheet->mergeCells(($col + 7).'12:'.($col + 7).'13');
+        $sheet->mergeCells(($col + 7).'14:'.($col + 7).'15');
+        $sheet->mergeCells(($col + 7).'16:'.($col + 7).'17');
+        $sheet->mergeCells(($col + 7).'18:'.($col + 7).'19');
+        $sheet->mergeCells(($col + 7).'20:'.($col + 7).'21');
+        $sheet->mergeCells(($col + 7).'22:'.($col + 7).'23');
+        $sheet->mergeCells(($col + 7).'24:'.($col + 7).'25');
+        $sheet->mergeCells(($col + 7).'26:'.($col + 7).'27');
+        $sheet->mergeCells(($col + 7).'28:'.($col + 7).'29');
+        // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
+        $sheet->setCellValueByColumnAndRow($col + 7, 6, $stop_NO_MATERIAL_1); // Baris 6
+        $sheet->setCellValueByColumnAndRow($col + 7, 8, $stop_NO_MATERIAL_2); // Baris 8
+        $sheet->setCellValueByColumnAndRow($col + 7, 10, $stop_NO_MATERIAL_3); // Baris 10
+        $sheet->setCellValueByColumnAndRow($col + 7, 12, $stop_NO_MATERIAL_4); // Baris 12
+        $sheet->setCellValueByColumnAndRow($col + 7, 14, $stop_NO_MATERIAL_5); // Baris 14
+        $sheet->setCellValueByColumnAndRow($col + 7, 16, $stop_NO_MATERIAL_6); // Baris 16
+        $sheet->setCellValueByColumnAndRow($col + 7, 18, $stop_NO_MATERIAL_7); // Baris 18
+        $sheet->setCellValueByColumnAndRow($col + 7, 20, $stop_NO_MATERIAL_8); // Baris 20
+        $sheet->setCellValueByColumnAndRow($col + 7, 22, $stop_NO_MATERIAL_9); // Baris 22
+        $sheet->setCellValueByColumnAndRow($col + 7, 24, $stop_NO_MATERIAL_10); // Baris 24
+        $sheet->setCellValueByColumnAndRow($col + 7, 26, $stop_NO_MATERIAL_11); // Baris 26
+        $sheet->setCellValueByColumnAndRow($col + 7, 28, $stop_NO_MATERIAL_12); // Baris 28
+        
+        // Kategori: NO KANBAN - Menggabungkan sel per 2 baris
+        $sheet->mergeCells(($col + 8).'6:'.($col + 8).'7');
+        $sheet->mergeCells(($col + 8).'8:'.($col + 8).'9');
+        $sheet->mergeCells(($col + 8).'10:'.($col + 8).'11');
+        $sheet->mergeCells(($col + 8).'12:'.($col + 8).'13');
+        $sheet->mergeCells(($col + 8).'14:'.($col + 8).'15');
+        $sheet->mergeCells(($col + 8).'16:'.($col + 8).'17');
+        $sheet->mergeCells(($col + 8).'18:'.($col + 8).'19');
+        $sheet->mergeCells(($col + 8).'20:'.($col + 8).'21');
+        $sheet->mergeCells(($col + 8).'22:'.($col + 8).'23');
+        $sheet->mergeCells(($col + 8).'24:'.($col + 8).'25');
+        $sheet->mergeCells(($col + 8).'26:'.($col + 8).'27');
+        $sheet->mergeCells(($col + 8).'28:'.($col + 8).'29');
+        // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
+        $sheet->setCellValueByColumnAndRow($col + 8, 6, $stop_NO_KANBAN_1); // Baris 6
+        $sheet->setCellValueByColumnAndRow($col + 8, 8, $stop_NO_KANBAN_2); // Baris 8
+        $sheet->setCellValueByColumnAndRow($col + 8, 10, $stop_NO_KANBAN_3); // Baris 10
+        $sheet->setCellValueByColumnAndRow($col + 8, 12, $stop_NO_KANBAN_4); // Baris 12
+        $sheet->setCellValueByColumnAndRow($col + 8, 14, $stop_NO_KANBAN_5); // Baris 14
+        $sheet->setCellValueByColumnAndRow($col + 8, 16, $stop_NO_KANBAN_6); // Baris 16
+        $sheet->setCellValueByColumnAndRow($col + 8, 18, $stop_NO_KANBAN_7); // Baris 18
+        $sheet->setCellValueByColumnAndRow($col + 8, 20, $stop_NO_KANBAN_8); // Baris 20
+        $sheet->setCellValueByColumnAndRow($col + 8, 22, $stop_NO_KANBAN_9); // Baris 22
+        $sheet->setCellValueByColumnAndRow($col + 8, 24, $stop_NO_KANBAN_10); // Baris 24
+        $sheet->setCellValueByColumnAndRow($col + 8, 26, $stop_NO_KANBAN_11); // Baris 26
+        $sheet->setCellValueByColumnAndRow($col + 8, 28, $stop_NO_KANBAN_12); // Baris 28
+        
+        // Kategori: TROUBLE MESIN - Menggabungkan sel per 2 baris
+        $sheet->mergeCells(($col + 9).'6:'.($col + 9).'7');
+        $sheet->mergeCells(($col + 9).'8:'.($col + 9).'9');
+        $sheet->mergeCells(($col + 9).'10:'.($col + 9).'11');
+        $sheet->mergeCells(($col + 9).'12:'.($col + 9).'13');
+        $sheet->mergeCells(($col + 9).'14:'.($col + 9).'15');
+        $sheet->mergeCells(($col + 9).'16:'.($col + 9).'17');
+        $sheet->mergeCells(($col + 9).'18:'.($col + 9).'19');
+        $sheet->mergeCells(($col + 9).'20:'.($col + 9).'21');
+        $sheet->mergeCells(($col + 9).'22:'.($col + 9).'23');
+        $sheet->mergeCells(($col + 9).'24:'.($col + 9).'25');
+        $sheet->mergeCells(($col + 9).'26:'.($col + 9).'27');
+        $sheet->mergeCells(($col + 9).'28:'.($col + 9).'29');
+        // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
+        $sheet->setCellValueByColumnAndRow($col + 9, 6, $stop_TROUBLE_MESIN_1); // Baris 6
+        $sheet->setCellValueByColumnAndRow($col + 9, 8, $stop_TROUBLE_MESIN_2); // Baris 8
+        $sheet->setCellValueByColumnAndRow($col + 9, 10, $stop_TROUBLE_MESIN_3); // Baris 10
+        $sheet->setCellValueByColumnAndRow($col + 9, 12, $stop_TROUBLE_MESIN_4); // Baris 12
+        $sheet->setCellValueByColumnAndRow($col + 9, 14, $stop_TROUBLE_MESIN_5); // Baris 14
+        $sheet->setCellValueByColumnAndRow($col + 9, 16, $stop_TROUBLE_MESIN_6); // Baris 16
+        $sheet->setCellValueByColumnAndRow($col + 9, 18, $stop_TROUBLE_MESIN_7); // Baris 18
+        $sheet->setCellValueByColumnAndRow($col + 9, 20, $stop_TROUBLE_MESIN_8); // Baris 20
+        $sheet->setCellValueByColumnAndRow($col + 9, 22, $stop_TROUBLE_MESIN_9); // Baris 22
+        $sheet->setCellValueByColumnAndRow($col + 9, 24, $stop_TROUBLE_MESIN_10); // Baris 24
+        $sheet->setCellValueByColumnAndRow($col + 9, 26, $stop_TROUBLE_MESIN_11); // Baris 26
+        $sheet->setCellValueByColumnAndRow($col + 9, 28, $stop_TROUBLE_MESIN_12); // Baris 28
+        
+        // Kategori: TROUBLE JIG - Menggabungkan sel per 2 baris
+        $sheet->mergeCells(($col + 10).'6:'.($col + 10).'7');
+        $sheet->mergeCells(($col + 10).'8:'.($col + 10).'9');
+        $sheet->mergeCells(($col + 10).'10:'.($col + 10).'11');
+        $sheet->mergeCells(($col + 10).'12:'.($col + 10).'13');
+        $sheet->mergeCells(($col + 10).'14:'.($col + 10).'15');
+        $sheet->mergeCells(($col + 10).'16:'.($col + 10).'17');
+        $sheet->mergeCells(($col + 10).'18:'.($col + 10).'19');
+        $sheet->mergeCells(($col + 10).'20:'.($col + 10).'21');
+        $sheet->mergeCells(($col + 10).'22:'.($col + 10).'23');
+        $sheet->mergeCells(($col + 10).'24:'.($col + 10).'25');
+        $sheet->mergeCells(($col + 10).'26:'.($col + 10).'27');
+        $sheet->mergeCells(($col + 10).'28:'.($col + 10).'29');
+        // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
+        $sheet->setCellValueByColumnAndRow($col + 10, 6, $stop_TROUBLE_JIG_1); // Baris 6
+        $sheet->setCellValueByColumnAndRow($col + 10, 8, $stop_TROUBLE_JIG_2); // Baris 8
+        $sheet->setCellValueByColumnAndRow($col + 10, 10, $stop_TROUBLE_JIG_3); // Baris 10
+        $sheet->setCellValueByColumnAndRow($col + 10, 12, $stop_TROUBLE_JIG_4); // Baris 12
+        $sheet->setCellValueByColumnAndRow($col + 10, 14, $stop_TROUBLE_JIG_5); // Baris 14
+        $sheet->setCellValueByColumnAndRow($col + 10, 16, $stop_TROUBLE_JIG_6); // Baris 16
+        $sheet->setCellValueByColumnAndRow($col + 10, 18, $stop_TROUBLE_JIG_7); // Baris 18
+        $sheet->setCellValueByColumnAndRow($col + 10, 20, $stop_TROUBLE_JIG_8); // Baris 20
+        $sheet->setCellValueByColumnAndRow($col + 10, 22, $stop_TROUBLE_JIG_9); // Baris 22
+        $sheet->setCellValueByColumnAndRow($col + 10, 24, $stop_TROUBLE_JIG_10); // Baris 24
+        $sheet->setCellValueByColumnAndRow($col + 10, 26, $stop_TROUBLE_JIG_11); // Baris 26
+        $sheet->setCellValueByColumnAndRow($col + 10, 28, $stop_TROUBLE_JIG_12); // Baris 28
+        
+        // Kategori: QUALITY PROBLEM - Menggabungkan sel per 2 baris
+        $sheet->mergeCells(($col + 11).'6:'.($col + 11).'7');
+        $sheet->mergeCells(($col + 11).'8:'.($col + 11).'9');
+        $sheet->mergeCells(($col + 11).'10:'.($col + 11).'11');
+        $sheet->mergeCells(($col + 11).'12:'.($col + 11).'13');
+        $sheet->mergeCells(($col + 11).'14:'.($col + 11).'15');
+        $sheet->mergeCells(($col + 11).'16:'.($col + 11).'17');
+        $sheet->mergeCells(($col + 11).'18:'.($col + 11).'19');
+        $sheet->mergeCells(($col + 11).'20:'.($col + 11).'21');
+        $sheet->mergeCells(($col + 11).'22:'.($col + 11).'23');
+        $sheet->mergeCells(($col + 11).'24:'.($col + 11).'25');
+        $sheet->mergeCells(($col + 11).'26:'.($col + 11).'27');
+        $sheet->mergeCells(($col + 11).'28:'.($col + 11).'29');
+        // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
+        $sheet->setCellValueByColumnAndRow($col + 11, 6, $stop_QUALITY_PROBLEM_1); // Baris 6
+        $sheet->setCellValueByColumnAndRow($col + 11, 8, $stop_QUALITY_PROBLEM_2); // Baris 8
+        $sheet->setCellValueByColumnAndRow($col + 11, 10, $stop_QUALITY_PROBLEM_3); // Baris 10
+        $sheet->setCellValueByColumnAndRow($col + 11, 12, $stop_QUALITY_PROBLEM_4); // Baris 12
+        $sheet->setCellValueByColumnAndRow($col + 11, 14, $stop_QUALITY_PROBLEM_5); // Baris 14
+        $sheet->setCellValueByColumnAndRow($col + 11, 16, $stop_QUALITY_PROBLEM_6); // Baris 16
+        $sheet->setCellValueByColumnAndRow($col + 11, 18, $stop_QUALITY_PROBLEM_7); // Baris 18
+        $sheet->setCellValueByColumnAndRow($col + 11, 20, $stop_QUALITY_PROBLEM_8); // Baris 20
+        $sheet->setCellValueByColumnAndRow($col + 11, 22, $stop_QUALITY_PROBLEM_9); // Baris 22
+        $sheet->setCellValueByColumnAndRow($col + 11, 24, $stop_QUALITY_PROBLEM_10); // Baris 24
+        $sheet->setCellValueByColumnAndRow($col + 11, 26, $stop_QUALITY_PROBLEM_11); // Baris 26
+        $sheet->setCellValueByColumnAndRow($col + 11, 28, $stop_QUALITY_PROBLEM_12); // Baris 28
+        
+        // Kategori: TRIAL ENG - Menggabungkan sel per 2 baris
+        $sheet->mergeCells(($col + 12).'6:'.($col + 12).'7');
+        $sheet->mergeCells(($col + 12).'8:'.($col + 12).'9');
+        $sheet->mergeCells(($col + 12).'10:'.($col + 12).'11');
+        $sheet->mergeCells(($col + 12).'12:'.($col + 12).'13');
+        $sheet->mergeCells(($col + 12).'14:'.($col + 12).'15');
+        $sheet->mergeCells(($col + 12).'16:'.($col + 12).'17');
+        $sheet->mergeCells(($col + 12).'18:'.($col + 12).'19');
+        $sheet->mergeCells(($col + 12).'20:'.($col + 12).'21');
+        $sheet->mergeCells(($col + 12).'22:'.($col + 12).'23');
+        $sheet->mergeCells(($col + 12).'24:'.($col + 12).'25');
+        $sheet->mergeCells(($col + 12).'26:'.($col + 12).'27');
+        $sheet->mergeCells(($col + 12).'28:'.($col + 12).'29');
+        // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
+        $sheet->setCellValueByColumnAndRow($col + 12, 6, $stop_TRIAL_ENG_1); // Baris 6
+        $sheet->setCellValueByColumnAndRow($col + 12, 8, $stop_TRIAL_ENG_2); // Baris 8
+        $sheet->setCellValueByColumnAndRow($col + 12, 10, $stop_TRIAL_ENG_3); // Baris 10
+        $sheet->setCellValueByColumnAndRow($col + 12, 12, $stop_TRIAL_ENG_4); // Baris 12
+        $sheet->setCellValueByColumnAndRow($col + 12, 14, $stop_TRIAL_ENG_5); // Baris 14
+        $sheet->setCellValueByColumnAndRow($col + 12, 16, $stop_TRIAL_ENG_6); // Baris 16
+        $sheet->setCellValueByColumnAndRow($col + 12, 18, $stop_TRIAL_ENG_7); // Baris 18
+        $sheet->setCellValueByColumnAndRow($col + 12, 20, $stop_TRIAL_ENG_8); // Baris 20
+        $sheet->setCellValueByColumnAndRow($col + 12, 22, $stop_TRIAL_ENG_9); // Baris 22
+        $sheet->setCellValueByColumnAndRow($col + 12, 24, $stop_TRIAL_ENG_10); // Baris 24
+        $sheet->setCellValueByColumnAndRow($col + 12, 26, $stop_TRIAL_ENG_11); // Baris 26
+        $sheet->setCellValueByColumnAndRow($col + 12, 28, $stop_TRIAL_ENG_12); // Baris 28
+        
+        // Kategori: IMPROVE - Menggabungkan sel per 2 baris
+        $sheet->mergeCells(($col + 13).'6:'.($col + 13).'7');
+        $sheet->mergeCells(($col + 13).'8:'.($col + 13).'9');
+        $sheet->mergeCells(($col + 13).'10:'.($col + 13).'11');
+        $sheet->mergeCells(($col + 13).'12:'.($col + 13).'13');
+        $sheet->mergeCells(($col + 13).'14:'.($col + 13).'15');
+        $sheet->mergeCells(($col + 13).'16:'.($col + 13).'17');
+        $sheet->mergeCells(($col + 13).'18:'.($col + 13).'19');
+        $sheet->mergeCells(($col + 13).'20:'.($col + 13).'21');
+        $sheet->mergeCells(($col + 13).'22:'.($col + 13).'23');
+        $sheet->mergeCells(($col + 13).'24:'.($col + 13).'25');
+        $sheet->mergeCells(($col + 13).'26:'.($col + 13).'27');
+        $sheet->mergeCells(($col + 13).'28:'.($col + 13).'29');
+        // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
+        $sheet->setCellValueByColumnAndRow($col + 13, 6, $stop_IMPROVE_1); // Baris 6
+        $sheet->setCellValueByColumnAndRow($col + 13, 8, $stop_IMPROVE_2); // Baris 8
+        $sheet->setCellValueByColumnAndRow($col + 13, 10, $stop_IMPROVE_3); // Baris 10
+        $sheet->setCellValueByColumnAndRow($col + 13, 12, $stop_IMPROVE_4); // Baris 12
+        $sheet->setCellValueByColumnAndRow($col + 13, 14, $stop_IMPROVE_5); // Baris 14
+        $sheet->setCellValueByColumnAndRow($col + 13, 16, $stop_IMPROVE_6); // Baris 16
+        $sheet->setCellValueByColumnAndRow($col + 13, 18, $stop_IMPROVE_7); // Baris 18
+        $sheet->setCellValueByColumnAndRow($col + 13, 20, $stop_IMPROVE_8); // Baris 20
+        $sheet->setCellValueByColumnAndRow($col + 13, 22, $stop_IMPROVE_9); // Baris 22
+        $sheet->setCellValueByColumnAndRow($col + 13, 24, $stop_IMPROVE_10); // Baris 24
+        $sheet->setCellValueByColumnAndRow($col + 13, 26, $stop_IMPROVE_11); // Baris 26
+        $sheet->setCellValueByColumnAndRow($col + 13, 28, $stop_IMPROVE_12); // Baris 28
+        
+        // Kategori: OTHER - Menggabungkan sel per 2 baris
+        $sheet->mergeCells(($col + 14).'6:'.($col + 14).'7');
+        $sheet->mergeCells(($col + 14).'8:'.($col + 14).'9');
+        $sheet->mergeCells(($col + 14).'10:'.($col + 14).'11');
+        $sheet->mergeCells(($col + 14).'12:'.($col + 14).'13');
+        $sheet->mergeCells(($col + 14).'14:'.($col + 14).'15');
+        $sheet->mergeCells(($col + 14).'16:'.($col + 14).'17');
+        $sheet->mergeCells(($col + 14).'18:'.($col + 14).'19');
+        $sheet->mergeCells(($col + 14).'20:'.($col + 14).'21');
+        $sheet->mergeCells(($col + 14).'22:'.($col + 14).'23');
+        $sheet->mergeCells(($col + 14).'24:'.($col + 14).'25');
+        $sheet->mergeCells(($col + 14).'26:'.($col + 14).'27');
+        $sheet->mergeCells(($col + 14).'28:'.($col + 14).'29');
+        // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
+        $sheet->setCellValueByColumnAndRow($col + 14, 6, $stop_OTHER_1); // Baris 6
+        $sheet->setCellValueByColumnAndRow($col + 14, 8, $stop_OTHER_2); // Baris 8
+        $sheet->setCellValueByColumnAndRow($col + 14, 10, $stop_OTHER_3); // Baris 10
+        $sheet->setCellValueByColumnAndRow($col + 14, 12, $stop_OTHER_4); // Baris 12
+        $sheet->setCellValueByColumnAndRow($col + 14, 14, $stop_OTHER_5); // Baris 14
+        $sheet->setCellValueByColumnAndRow($col + 14, 16, $stop_OTHER_6); // Baris 16
+        $sheet->setCellValueByColumnAndRow($col + 14, 18, $stop_OTHER_7); // Baris 18
+        $sheet->setCellValueByColumnAndRow($col + 14, 20, $stop_OTHER_8); // Baris 20
+        $sheet->setCellValueByColumnAndRow($col + 14, 22, $stop_OTHER_9); // Baris 22
+        $sheet->setCellValueByColumnAndRow($col + 14, 24, $stop_OTHER_10); // Baris 24
+        $sheet->setCellValueByColumnAndRow($col + 14, 26, $stop_OTHER_11); // Baris 26
+        $sheet->setCellValueByColumnAndRow($col + 14, 28, $stop_OTHER_12); // Baris 28
+        
+        // Kategori: STOP TERENCANA - Menggabungkan sel per 2 baris
+        $sheet->mergeCells(($col + 15).'6:'.($col + 15).'7');
+        $sheet->mergeCells(($col + 15).'8:'.($col + 15).'9');
+        $sheet->mergeCells(($col + 15).'10:'.($col + 15).'11');
+        $sheet->mergeCells(($col + 15).'12:'.($col + 15).'13');
+        $sheet->mergeCells(($col + 15).'14:'.($col + 15).'15');
+        $sheet->mergeCells(($col + 15).'16:'.($col + 15).'17');
+        $sheet->mergeCells(($col + 15).'18:'.($col + 15).'19');
+        $sheet->mergeCells(($col + 15).'20:'.($col + 15).'21');
+        $sheet->mergeCells(($col + 15).'22:'.($col + 15).'23');
+        $sheet->mergeCells(($col + 15).'24:'.($col + 15).'25');
+        $sheet->mergeCells(($col + 15).'26:'.($col + 15).'27');
+        $sheet->mergeCells(($col + 15).'28:'.($col + 15).'29');
+        // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
+        $sheet->setCellValueByColumnAndRow($col + 15, 6, $stop_STOP_TERENCANA_1); // Baris 6
+        $sheet->setCellValueByColumnAndRow($col + 15, 8, $stop_STOP_TERENCANA_2); // Baris 8
+        $sheet->setCellValueByColumnAndRow($col + 15, 10, $stop_STOP_TERENCANA_3); // Baris 10
+        $sheet->setCellValueByColumnAndRow($col + 15, 12, $stop_STOP_TERENCANA_4); // Baris 12
+        $sheet->setCellValueByColumnAndRow($col + 15, 14, $stop_STOP_TERENCANA_5); // Baris 14
+        $sheet->setCellValueByColumnAndRow($col + 15, 16, $stop_STOP_TERENCANA_6); // Baris 16
+        $sheet->setCellValueByColumnAndRow($col + 15, 18, $stop_STOP_TERENCANA_7); // Baris 18
+        $sheet->setCellValueByColumnAndRow($col + 15, 20, $stop_STOP_TERENCANA_8); // Baris 20
+        $sheet->setCellValueByColumnAndRow($col + 15, 22, $stop_STOP_TERENCANA_9); // Baris 22
+        $sheet->setCellValueByColumnAndRow($col + 15, 24, $stop_STOP_TERENCANA_10); // Baris 24
+        $sheet->setCellValueByColumnAndRow($col + 15, 26, $stop_STOP_TERENCANA_11); // Baris 26
+        $sheet->setCellValueByColumnAndRow($col + 15, 28, $stop_STOP_TERENCANA_12); // Baris 28
+
+        // Kategori: TOTAL - Menggabungkan sel per 2 baris
+        $sheet->mergeCells(($col + 16).'6:'.($col + 16).'7');
+        $sheet->mergeCells(($col + 16).'8:'.($col + 16).'9');
+        $sheet->mergeCells(($col + 16).'10:'.($col + 16).'11');
+        $sheet->mergeCells(($col + 16).'12:'.($col + 16).'13');
+        $sheet->mergeCells(($col + 16).'14:'.($col + 16).'15');
+        $sheet->mergeCells(($col + 16).'16:'.($col + 16).'17');
+        $sheet->mergeCells(($col + 16).'18:'.($col + 16).'19');
+        $sheet->mergeCells(($col + 16).'20:'.($col + 16).'21');
+        $sheet->mergeCells(($col + 16).'22:'.($col + 16).'23');
+        $sheet->mergeCells(($col + 16).'24:'.($col + 16).'25');
+        $sheet->mergeCells(($col + 16).'26:'.($col + 16).'27');
+        $sheet->mergeCells(($col + 16).'28:'.($col + 16).'29');
+        // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
+        $sheet->setCellValueByColumnAndRow($col + 16, 6, $total_stop_1); // Baris 6
+        $sheet->setCellValueByColumnAndRow($col + 16, 8, $total_stop_2); // Baris 8
+        $sheet->setCellValueByColumnAndRow($col + 16, 10, $total_stop_3); // Baris 10
+        $sheet->setCellValueByColumnAndRow($col + 16, 12, $total_stop_4); // Baris 12
+        $sheet->setCellValueByColumnAndRow($col + 16, 14, $total_stop_5); // Baris 14
+        $sheet->setCellValueByColumnAndRow($col + 16, 16, $total_stop_6); // Baris 16
+        $sheet->setCellValueByColumnAndRow($col + 16, 18, $total_stop_7); // Baris 18
+        $sheet->setCellValueByColumnAndRow($col + 16, 20, $total_stop_8); // Baris 20
+        $sheet->setCellValueByColumnAndRow($col + 16, 22, $total_stop_9); // Baris 22
+        $sheet->setCellValueByColumnAndRow($col + 16, 24, $total_stop_10); // Baris 24
+        $sheet->setCellValueByColumnAndRow($col + 16, 26, $total_stop_11); // Baris 26
+        $sheet->setCellValueByColumnAndRow($col + 16, 28, $total_stop_12); // Baris 28
 
         $col = $col+2;
         foreach ($lossArr as $loss) {
