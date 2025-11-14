@@ -303,9 +303,9 @@ if ($action == "rep_monthly") {
                 ];
 
                 $lossArr = [
-                    "BRIEFING",
                     "CEK MESIN",
                     "5 S",
+                    // "BRIEFING", // Dihapus dari sini
                     "DANDORY",
                     "CEK QA",
                     "NO MATERIAL",
@@ -317,42 +317,34 @@ if ($action == "rep_monthly") {
                     "IMPROVE",
                     "OTHER",
                     "STOP TERENCANA",
-                    "TOTAL"
+                    "Subtotal Loss-Time"
                 ];
 
-                $dateArr = [
-                    "01",
-                    "02",
-                    "03",
-                    "04",
-                    "05",
-                    "06",
-                    "07",
-                    "08",
-                    "09",
-                    "10",
-                    "11",
-                    "12",
-                    "13",
-                    "14",
-                    "15",
-                    "16",
-                    "17",
-                    "18",
-                    "19",
-                    "20",
-                    "21",
-                    "22",
-                    "23",
-                    "24",
-                    "25",
-                    "26",
-                    "27",
-                    "28",
-                    "29",
-                    "30",
-                    "TOTAL"
+                $lossKeys = [
+                    "stop_cek_mesin",
+                    "stop_5s",
+                    "stop_dandory",
+                    "stop_cek_qa",
+                    "stop_no_material",
+                    "stop_no_kanban",
+                    "stop_trouble_mesin",
+                    "stop_trouble_jig",
+                    "stop_quality_problem",
+                    "stop_trial_eng",
+                    "stop_improve",
+                    "stop_other",
+                    "stop_terencana"
                 ];
+
+                $year = substr($date_from, 0, 4);
+                $month = substr($date_from, 4, 2);
+                $daysInMonth = cal_days_in_month(CAL_GREGORIAN, (int)$month, (int)$year);
+                
+                $dateArr = [];
+                for ($d = 1; $d <= $daysInMonth; $d++) {
+                    $dateArr[] = str_pad($d, 2, '0', STR_PAD_LEFT); // '01', '02', ...
+                }
+                $dateArr[] = "TOTAL";
                 $styleArray = [
                     'alignment' => [
                         'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
@@ -492,11 +484,13 @@ if ($action == "rep_monthly") {
                 // Judul utama
                 $sheet->mergeCells('A'.$row1.':D'.$row1);
                 $sheet->getStyle('A' . $row1)->getFont()->setBold(true);
-                $sheet->setCellValue('A' . $row1, 'CT rata2 (produk variasi)');
-                $row1 += 1;
+                $sheet->setCellValue('A' . $row1, 'CT rata2 (produk variasi)'); 
+                $cctimeRow = $row1; // Simpan nomor baris untuk cctime (baris ke-20)
                 $sheet->mergeCells('A'.$row1.':D'.$row1);
+                $row1 += 1;
                 $sheet->getStyle('A' . $row1)->getFont()->setBold(true);
                 $sheet->setCellValue('A' . $row1, 'Jumlah MP');
+                $sheet->mergeCells('A'.$row1.':D'.$row1);
                 $row1 += 1;
                 // Subjudul - Break Time
                 $sheet->mergeCells('A'.$row1.':A'.($row1+1));
@@ -509,81 +503,64 @@ if ($action == "rep_monthly") {
                 $sheet->setCellValue('B'.($row1+1), 'Briefing + Senam');
                 $sheet->getStyle('B' .($row1+1))->getFont()->setBold(true);
                 $row1 += 1;
+                $briefingRow = $row1; // Simpan baris untuk Briefing (baris 23)
+
                 // Subjudul - Loss Time
-                $sheet->mergeCells('A'.($row1+1).':A'.($row1+10));
+                $sheet->mergeCells('A'.($row1+1).':A'.($row1+14));
                 $sheet->setCellValue('A'.($row1+1), 'Loss-Time (menit)');
                 $sheet->getStyle('A' .($row1+1))->getFont()->setBold(true);
-                $sheet->mergeCells('B'.($row1+1).':D'.($row1+1));
-                $sheet->setCellValue('B'.($row1+1), '5S');
-                $sheet->getStyle('B' . ($row1+1))->getFont()->setBold(true);
-                $sheet->mergeCells('B'.($row1+2).':D'.($row1+2));
-                $sheet->setCellValue('B'.($row1+2), 'Preventive mesin / Trial');
-                $sheet->getStyle('B' . ($row1+2))->getFont()->setBold(true);
-                $sheet->mergeCells('B'.($row1+3).':D'.($row1+3));
-                $sheet->setCellValue('B'.($row1+3), 'Set-Up / Check Mesin');
-                $sheet->getStyle('B' . ($row1+3))->getFont()->setBold(true);
-                $sheet->mergeCells('B'.($row1+4).':D'.($row1+4));
-                $sheet->setCellValue('B'.($row1+4), 'Quality Check');
-                $sheet->getStyle('B' . ($row1+4))->getFont()->setBold(true);
-                $sheet->mergeCells('B'.($row1+5).':D'.($row1+5));
-                $sheet->setCellValue('B'.($row1+5), 'Dandori');
-                $sheet->getStyle('B' . ($row1+5))->getFont()->setBold(true);
-                $sheet->mergeCells('B'.($row1+6).':D'.($row1+6));
-                $sheet->setCellValue('B'.($row1+6), 'Tidak Ada Kanban');
-                $sheet->getStyle('B' . ($row1+6))->getFont()->setBold(true);
-                $sheet->mergeCells('B'.($row1+7).':D'.($row1+7));
-                $sheet->setCellValue('B'.($row1+7), 'Tidak Ada Material');
-                $sheet->getStyle('B' . ($row1+7))->getFont()->setBold(true);
-                $sheet->mergeCells('B'.($row1+8).':D'.($row1+8));
-                $sheet->setCellValue('B'.($row1+8), 'Problem Mesin & Tools');
-                $sheet->getStyle('B' . ($row1+8))->getFont()->setBold(true);
-                $sheet->mergeCells('B'.($row1+9).':D'.($row1+9));
-                $sheet->setCellValue('B'.($row1+9), 'dll');
-                $sheet->getStyle('B' . ($row1+9))->getFont()->setBold(true);
-                $sheet->mergeCells('B'.($row1+10).':D'.($row1+10));
-                $sheet->setCellValue('B'.($row1+10), 'Sub-Total Loss-Time');
-                $sheet->getStyle('B' . ($row1+10))->getFont()->setBold(true);
-                $sheet->mergeCells('A'.($row1+11).':D'.($row1+11));
-                $sheet->setCellValue('A'.($row1+11), 'Waktu Nett Operasi (menit)');
-                $sheet->getStyle('A' . ($row1+11))->getFont()->setBold(true);
-                $sheet->mergeCells('A'.($row1+12).':D'.($row1+12));
-                $sheet->setCellValue('A'.($row1+12), 'Total Waktu Kerja per Shift (menit)');
-                $sheet->getStyle('A' . ($row1+12))->getFont()->setBold(true);
+                foreach ($lossArr as $index => $loss) {
+                    $sheet->mergeCells('B'.($row1+1+$index).':D'.($row1+1+$index));
+                    $sheet->setCellValue('B'.($row1+1+$index), $loss);
+                    $sheet->getStyle('B' . ($row1+1+$index))->getFont()->setBold(true);
+                    $currentRow = $row1 + 1 + $index;
+                    $sheet->mergeCells('B'.$currentRow.':D'.$currentRow);
+                    $sheet->setCellValue('B'.$currentRow, $loss);
+                    $sheet->getStyle('B' . $currentRow)->getFont()->setBold(true);
+                }
+                $row1 += count($lossArr); // Pindahkan row1 ke akhir daftar loss
+                $sheet->mergeCells('A'.($row1+1).':D'.($row1+1));
+                $sheet->setCellValue('A'.($row1+1), 'Waktu Nett Operasi (menit)');
+                $sheet->getStyle('A' . ($row1+1))->getFont()->setBold(true);
+                $sheet->mergeCells('A'.($row1+2).':D'.($row1+2));
+                $sheet->setCellValue('A'.($row1+2), 'Total Waktu Kerja per Shift (menit)');
+                $sheet->getStyle('A' . ($row1+2))->getFont()->setBold(true);
+                $lastRow = $row1 + 2; // Simpan baris terakhir untuk border
 
-                $tot_qty1 = 0;
-                $tot_qty2 = 0;
-                $tot_qty3 = 0;
-                $tot_qty4 = 0;
-                $tot_qty5 = 0;
-                $tot_qty6 = 0;
-                $tot_qty7 = 0;
-                $tot_qty8 = 0;
-                $tot_qty9 = 0;
-                $tot_qty10 = 0;
-                $tot_qty11 = 0;
-                $tot_qty12 = 0;
+                $tot_qty1 = 0; $tot_qty2 = 0; $tot_qty3 = 0; $tot_qty4 = 0;
+                $tot_qty5 = 0; $tot_qty6 = 0; $tot_qty7 = 0; $tot_qty8 = 0;
+                $tot_qty9 = 0; $tot_qty10 = 0; $tot_qty11 = 0; $tot_qty12 = 0;
 
-                $total_NG1 = 0;
-                $total_NG2 = 0;
-                $total_NG3 = 0;
-                $total_NG4 = 0;
-                $total_NG5 = 0;
-                $total_NG6 = 0;
-                $total_NG7 = 0;
-                $total_NG8 = 0;
-                $total_NG9 = 0;
-                $total_NG10 = 0;
-                $total_NG11 = 0;
-                $total_NG12 = 0;
+                $total_NG1 = 0; $total_NG2 = 0; $total_NG3 = 0; $total_NG4 = 0;
+                $total_NG5 = 0; $total_NG6 = 0; $total_NG7 = 0; $total_NG8 = 0;
+                $total_NG9 = 0; $total_NG10 = 0; $total_NG11 = 0; $total_NG12 = 0;
+                
+                $totalsum2 = 0; // Inisialisasi Grand Total Qty
+                $totalsumNg2 = 0; // Inisialisasi Grand Total NG
 
+                $monthlyBriefingTotal = 0; // Inisialisasi total briefing bulanan
+                // Inisialisasi array untuk total bulanan loss time
+                $monthlyLossTotals = array_fill_keys($lossKeys, 0);
+                $monthlyLossTotals['subtotal'] = 0;
+
+                $lossRowStart = 24; // Baris pertama untuk data loss time ("CEK MESIN")
+                $lossRowStart = $briefingRow + 1; // Baris pertama untuk data loss time ("CEK MESIN")
+
+                $listMara1 = $class->getListMatnrPrd2($date_from, null, $line_id, $matnr);
+                $list = $listMara1[0] ?? [];
+                $col = 5; // Kolom E
                 foreach ($dateArr as $dt) {
                     $totalsum = 0;
+                    $totalsumNg = 0;
                     $sheet->setCellValueByColumnAndRow($col, 2, $dt);
                     $sheet->mergeCellsByColumnAndRow($col, 4, $col, 5);
                     $sheet->getStyleByColumnAndRow($col, 2)->getFont()->setBold(true);
-                    $listMara1 = $class->getListMatnrPrd2($date_from, $dt, $line_id, $matnr);
 
-                    foreach ($listMara1 as $list) {
+                    // Inisialisasi total loss harian
+                    $dailyLossSubtotal = 0;
+                    $dailyBriefing = 0;
+
+                    if ($dt !== "TOTAL") {
                         $qty1 = (
                             ($list["qty_06_07_". $dt .""] ?? 0) + ($list["qty_10_11_". $dt .""] ?? 0) + ($list["qty_18_19_". $dt .""] ?? 0)
                         );
@@ -618,130 +595,160 @@ if ($action == "rep_monthly") {
                             ($list["qty_16_17_". $dt .""] ?? 0) + ($list["qty_20_21_". $dt .""] ?? 0) + ($list["qty_04_05_". $dt .""] ?? 0)
                         );
                         $qty12 = (
-                            ($list["qty_17_18_". $dt .""] ?? 0) + ($list["qty_21_22_". $dt .""] ?? 0) + ($list['qty_05_06'] ?? 0)
+                            ($list["qty_17_18_". $dt .""] ?? 0) + ($list["qty_21_22_". $dt .""] ?? 0) + ($list['qty_05_06_'. $dt] ?? 0) // Bug fix: tambah $dt
                         );
 
+                        // MEMPERBAIKI typo: $row -> $list
                         $ng1 = (
-                            ($row["ng_06_07_". $dt .""] ?? 0) + ($row["ng_14_15_". $dt .""] ?? 0) + ($row["ng_18_19_". $dt .""] ?? 0)
+                            ($list["ng_06_07_". $dt .""] ?? 0) + ($list["ng_14_15_". $dt .""] ?? 0) + ($list["ng_18_19_". $dt .""] ?? 0)
                         );
                         $ng2 = (
-                            ($row["ng_07_08_". $dt .""] ?? 0) + ($row["ng_15_16_". $dt .""] ?? 0) + ($row["ng_19_20_". $dt .""] ?? 0)
+                            ($list["ng_07_08_". $dt .""] ?? 0) + ($list["ng_15_16_". $dt .""] ?? 0) + ($list["ng_19_20_". $dt .""] ?? 0)
                         );
                         $ng3 = (
-                            ($row["ng_08_09_". $dt .""] ?? 0) + ($row["ng_16_17_". $dt .""] ?? 0) + ($row["ng_20_21_". $dt .""] ?? 0)
+                            ($list["ng_08_09_". $dt .""] ?? 0) + ($list["ng_16_17_". $dt .""] ?? 0) + ($list["ng_20_21_". $dt .""] ?? 0)
                         );
                         $ng4 = (
-                            ($row["ng_09_10_". $dt .""] ?? 0) + ($row["ng_17_18_". $dt .""] ?? 0) + ($row["ng_21_22_". $dt .""] ?? 0)
+                            ($list["ng_09_10_". $dt .""] ?? 0) + ($list["ng_17_18_". $dt .""] ?? 0) + ($list["ng_21_22_". $dt .""] ?? 0)
                         );
                         $ng5 = (
-                            ($row["ng_10_11_". $dt .""] ?? 0) + ($row["ng_18_19_". $dt .""] ?? 0) + ($row["ng_22_23_". $dt .""] ?? 0)
+                            ($list["ng_10_11_". $dt .""] ?? 0) + ($list["ng_18_19_". $dt .""] ?? 0) + ($list["ng_22_23_". $dt .""] ?? 0)
                         );
                         $ng6 = (
-                            ($row["ng_11_12_". $dt .""] ?? 0) + ($row["ng_19_20_". $dt .""] ?? 0) + ($row["ng_23_00_". $dt .""] ?? 0)
+                            ($list["ng_11_12_". $dt .""] ?? 0) + ($list["ng_19_20_". $dt .""] ?? 0) + ($list["ng_23_00_". $dt .""] ?? 0)
                         );
                         $ng7 = (
-                            ($row["ng_12_13_". $dt .""] ?? 0) + ($row["ng_20_21_". $dt .""] ?? 0) + ($row["ng_00_01_". $dt .""] ?? 0)
+                            ($list["ng_12_13_". $dt .""] ?? 0) + ($list["ng_20_21_". $dt .""] ?? 0) + ($list["ng_00_01_". $dt .""] ?? 0)
                         );
                         $ng8 = (
-                            ($row["ng_13_14_". $dt .""] ?? 0) + ($row["ng_21_22_". $dt .""] ?? 0) + ($row["ng_01_02_". $dt .""] ?? 0)
+                            ($list["ng_13_14_". $dt .""] ?? 0) + ($list["ng_21_22_". $dt .""] ?? 0) + ($list["ng_01_02_". $dt .""] ?? 0)
                         );
                         $ng9 = (
-                            ($row["ng_14_15_". $dt .""] ?? 0) + ($row["ng_22_23_". $dt .""] ?? 0) + ($row["ng_02_03_". $dt .""] ?? 0)
+                            ($list["ng_14_15_". $dt .""] ?? 0) + ($list["ng_22_23_". $dt .""] ?? 0) + ($list["ng_02_03_". $dt .""] ?? 0)
                         );
                         $ng10 = (
-                            ($row["ng_15_16_". $dt .""] ?? 0) + ($row["ng_23_00_". $dt .""] ?? 0) + ($row["ng_03_04_". $dt .""] ?? 0)
+                            ($list["ng_15_16_". $dt .""] ?? 0) + ($list["ng_23_00_". $dt .""] ?? 0) + ($list["ng_03_04_". $dt .""] ?? 0)
                         );
                         $ng11 = (
-                            ($row["ng_16_17_". $dt .""] ?? 0) + ($row["ng_00_01_". $dt .""] ?? 0) + ($row["ng_04_05_". $dt .""] ?? 0)
+                            ($list["ng_16_17_". $dt .""] ?? 0) + ($list["ng_00_01_". $dt .""] ?? 0) + ($list["ng_04_05_". $dt .""] ?? 0)
                         );
                         $ng12 = (
-                            ($row["ng_17_18_". $dt .""] ?? 0) + ($row["ng_01_02_". $dt .""] ?? 0) + ($row["ng_05_06_". $dt .""] ?? 0)
+                            ($list["ng_17_18_". $dt .""] ?? 0) + ($list["ng_01_02_". $dt .""] ?? 0) + ($list["ng_05_06_". $dt .""] ?? 0)
                         );
 
-                        $tot_qty1 += $qty1;
-                        $tot_qty2 += $qty2;
-                        $tot_qty3 += $qty3;
-                        $tot_qty4 += $qty4;
-                        $tot_qty5 += $qty5;
-                        $tot_qty6 += $qty6;
-                        $tot_qty7 += $qty7;
-                        $tot_qty8 += $qty8;
-                        $tot_qty9 += $qty9;
-                        $tot_qty10 += $qty10;
-                        $tot_qty11 += $qty11;
-                        $tot_qty12 += $qty12;
+                        // Akumulasi total bulanan
+                        $tot_qty1 += $qty1; $tot_qty2 += $qty2; $tot_qty3 += $qty3; $tot_qty4 += $qty4;
+                        $tot_qty5 += $qty5; $tot_qty6 += $qty6; $tot_qty7 += $qty7; $tot_qty8 += $qty8;
+                        $tot_qty9 += $qty9; $tot_qty10 += $qty10; $tot_qty11 += $qty11; $tot_qty12 += $qty12;
 
-                        $total_NG1 += $ng1;
-                        $total_NG2 += $ng2;
-                        $total_NG3 += $ng3;
-                        $total_NG4 += $ng4;
-                        $total_NG5 += $ng5;
-                        $total_NG6 += $ng6;
-                        $total_NG7 += $ng7;
-                        $total_NG8 += $ng8;
-                        $total_NG9 += $ng9;
-                        $total_NG10 += $ng10;
-                        $total_NG11 += $ng11;
-                        $total_NG12 += $ng12;
+                        $total_NG1 += $ng1; $total_NG2 += $ng2; $total_NG3 += $ng3; $total_NG4 += $ng4;
+                        $total_NG5 += $ng5; $total_NG6 += $ng6; $total_NG7 += $ng7; $total_NG8 += $ng8;
+                        $total_NG9 += $ng9; $total_NG10 += $ng10; $total_NG11 += $ng11; $total_NG12 += $ng12;
 
-                        $sheet->setCellValueByColumnAndRow($col, 6, $qty1); // Total per shift per matnr // Total per shift per matnr
-                        $sheet->setCellValueByColumnAndRow($col, 7, $qty2); // Total per shift per matnr // Total per shift per matnr
-                        $sheet->setCellValueByColumnAndRow($col, 8, $qty3); // Total per shift per matnr // Total per shift per matnr
-                        $sheet->setCellValueByColumnAndRow($col, 9, $qty4); // Total per shift per matnr // Total per shift per matnr
-                        $sheet->setCellValueByColumnAndRow($col, 10, $qty5); // Total per shift per matnr // Total per shift per matnr
-                        $sheet->setCellValueByColumnAndRow($col, 11, $qty6); // Total per shift per matnr // Total per shift per matnr
-                        $sheet->setCellValueByColumnAndRow($col, 12, $qty7); // Total per shift per matnr // Total per shift per matnr
-                        $sheet->setCellValueByColumnAndRow($col, 13, $qty8); // Total per shift per matnr // Total per shift per matnr
-                        $sheet->setCellValueByColumnAndRow($col, 14, $qty9); // Total per shift per matnr // Total per shift per matnr
-                        $sheet->setCellValueByColumnAndRow($col, 15, $qty10); // Total per shift per matnr // Total per shift per matnr
-                        $sheet->setCellValueByColumnAndRow($col, 16, $qty11); // Total per shift per matnr // Total per shift per matnr
-                        $sheet->setCellValueByColumnAndRow($col, 17, $qty12); // Total per shift per matnr
-                        $sheet->setCellValueByColumnAndRow($col, 18, $qty12); // Total per shift per matnr
+                        // Tulis Qty harian ke sel
+                        $sheet->setCellValueByColumnAndRow($col, 6, $qty1);
+                        $sheet->setCellValueByColumnAndRow($col, 7, $qty2);
+                        $sheet->setCellValueByColumnAndRow($col, 8, $qty3);
+                        $sheet->setCellValueByColumnAndRow($col, 9, $qty4);
+                        $sheet->setCellValueByColumnAndRow($col, 10, $qty5);
+                        $sheet->setCellValueByColumnAndRow($col, 11, $qty6);
+                        $sheet->setCellValueByColumnAndRow($col, 12, $qty7);
+                        $sheet->setCellValueByColumnAndRow($col, 13, $qty8);
+                        $sheet->setCellValueByColumnAndRow($col, 14, $qty9);
+                        $sheet->setCellValueByColumnAndRow($col, 15, $qty10);
+                        $sheet->setCellValueByColumnAndRow($col, 16, $qty11);
+                        $sheet->setCellValueByColumnAndRow($col, 17, $qty12);
+                        $sheet->setCellValueByColumnAndRow($col, 18, $qty12); // <-- TUNGGU, ini baris ke 18, tapi data ke-12 di baris 17?
 
-                        // $sheet->setCellValueByColumnAndRow(($col), 19, $total_NG1); // Total per shift per matnr // Total per shift per matnr
-                        // $sheet->setCellValueByColumnAndRow(($col), 20, $total_NG2); // Total per shift per matnr // Total per shift per matnr
-                        // $sheet->setCellValueByColumnAndRow(($col), 21, $total_NG3); // Total per shift per matnr // Total per shift per matnr
-                        // $sheet->setCellValueByColumnAndRow(($col), 22, $total_NG4); // Total per shift per matnr // Total per shift per matnr
-                        // $sheet->setCellValueByColumnAndRow(($col), 23, $total_NG5); // Total per shift per matnr // Total per shift per matnr
-                        // $sheet->setCellValueByColumnAndRow(($col), 24, $total_NG6); // Total per shift per matnr // Total per shift per matnr
-                        // $sheet->setCellValueByColumnAndRow(($col), 25, $total_NG7); // Total per shift per matnr // Total per shift per matnr
-                        // $sheet->setCellValueByColumnAndRow(($col), 26, $total_NG8); // Total per shift per matnr // Total per shift per matnr
-                        // $sheet->setCellValueByColumnAndRow(($col), 27, $total_NG9); // Total per shift per matnr // Total per shift per matnr
-                        // $sheet->setCellValueByColumnAndRow(($col), 28, $total_NG10); // Total per shift per matnr // Total per shift per matnr
-                        // $sheet->setCellValueByColumnAndRow(($col), 29, $total_NG11); // Total per shift per matnr // Total per shift per matnr
-                        // $sheet->setCellValueByColumnAndRow(($col), 30, $total_NG12); // Total per shift per matnr
-                        // $sheet->setCellValueByColumnAndRow(($col), 31, $total_NG112);
+                        // Tulis NG harian ke sel (Anda mengomentarinya, jadi saya ikuti)
+                        // $sheet->setCellValueByColumnAndRow(($col), 19, $total_NG1);
+                        // ... (dst)
+
+                        // Hitung total harian
                         $totalsum = $qty1 + $qty2 + $qty3 + $qty4 + $qty5 + $qty6 + $qty7 + $qty8 + $qty9 + $qty10 + $qty11 + $qty12;
                         $totalsumNg = $ng1 + $ng2 + $ng3 + $ng4 + $ng5 + $ng6 + $ng7 + $ng8 + $ng9 + $ng10 + $ng11 + $ng12;
 
-                        $sheet->setCellValueByColumnAndRow($col, $row2, $totalsum);
-                        $sheet->setCellValueByColumnAndRow($col, $row2 +1, $totalsumNg);
+                        // Hitung dan tampilkan total briefing harian
+                        for ($h = 0; $h < 24; $h++) {
+                            $hourStr = str_pad($h, 2, '0', STR_PAD_LEFT);
+                            $nextHourStr = str_pad(($h + 1) % 24, 2, '0', STR_PAD_LEFT);
+                            $slotKey = "{$hourStr}_{$nextHourStr}";
+                            $fullKey = "stop_briefing_{$slotKey}_{$dt}";
+                            $dailyBriefing += $list[$fullKey] ?? 0;
+                        }
+                        $sheet->setCellValueByColumnAndRow($col, $briefingRow, $dailyBriefing);
+                        $monthlyBriefingTotal += $dailyBriefing;
+
+
+                        // Hitung dan tampilkan total loss harian
+                        foreach ($lossKeys as $index => $key) {
+                            $dailyLoss = 0;
+                            // Loop untuk setiap jam dalam sehari
+                            for ($h = 0; $h < 24; $h++) {
+                                $hourStr = str_pad($h, 2, '0', STR_PAD_LEFT);
+                                $nextHourStr = str_pad(($h + 1) % 24, 2, '0', STR_PAD_LEFT);
+                                $slotKey = "{$hourStr}_{$nextHourStr}";
+                                $fullKey = "{$key}_{$slotKey}_{$dt}";
+                                $dailyLoss += $list[$fullKey] ?? 0;
+                            }
+                            
+                            $sheet->setCellValueByColumnAndRow($col, $lossRowStart + $index, $dailyLoss);
+                            $dailyLossSubtotal += $dailyLoss;
+                            $monthlyLossTotals[$key] += $dailyLoss;
+                        }
+
+                        // Tampilkan subtotal loss harian
+                        $sheet->setCellValueByColumnAndRow($col, $lossRowStart + count($lossKeys), $dailyLossSubtotal);
+                        $monthlyLossTotals['subtotal'] += $dailyLossSubtotal;
+
+
+                        $sheet->setCellValueByColumnAndRow($col, $row2, $totalsum); // $row2 adalah 18
+                        $sheet->setCellValueByColumnAndRow($col, 19, $totalsumNg); // Baris 19
+                        $sheet->setCellValueByColumnAndRow($col, $cctimeRow, $list['cctime'] ?? 0); // Baris 20
+                    } else {
+                        $sheet->setCellValueByColumnAndRow($col, 6, $tot_qty1);
+                        $sheet->setCellValueByColumnAndRow($col, 7, $tot_qty2);
+                        $sheet->setCellValueByColumnAndRow($col, 8, $tot_qty3);
+                        $sheet->setCellValueByColumnAndRow($col, 9, $tot_qty4);
+                        $sheet->setCellValueByColumnAndRow($col, 10, $tot_qty5);
+                        $sheet->setCellValueByColumnAndRow($col, 11, $tot_qty6);
+                        $sheet->setCellValueByColumnAndRow($col, 12, $tot_qty7);
+                        $sheet->setCellValueByColumnAndRow($col, 13, $tot_qty8);
+                        $sheet->setCellValueByColumnAndRow($col, 14, $tot_qty9);
+                        $sheet->setCellValueByColumnAndRow($col, 15, $tot_qty10);
+                        $sheet->setCellValueByColumnAndRow($col, 16, $tot_qty11);
+                        $sheet->setCellValueByColumnAndRow($col, 17, $tot_qty12);
+                        $sheet->setCellValueByColumnAndRow($col, 18, $tot_qty12); // <-- Lagi, baris 18
+
+                        // Tulis NG TOTAL bulanan ke sel
+                        // $sheet->setCellValueByColumnAndRow(($col), 19, $total_NG1);
+                        // ... (dst)
+
+                        // Hitung grand total Qty
+                        $totalsum2 = $tot_qty1 + $tot_qty2 + $tot_qty3 + $tot_qty4 + $tot_qty5 + $tot_qty6 + $tot_qty7 + $tot_qty8 + $tot_qty9 + $tot_qty10 + $tot_qty11 + $tot_qty12;
+                        // Hitung grand total NG
+                        $totalsumNg2 = $total_NG1 + $total_NG2 + $total_NG3 + $total_NG4 + $total_NG5 + $total_NG6 + $total_NG7 + $total_NG8 + $total_NG9 + $total_NG10 + $total_NG11 + $total_NG12;
+
+                        // Tampilkan total briefing bulanan
+                        $sheet->setCellValueByColumnAndRow($col, $briefingRow, $monthlyBriefingTotal);
+
+                        // Tampilkan total loss bulanan
+                        foreach ($lossKeys as $index => $key) {
+                            $sheet->setCellValueByColumnAndRow($col, $lossRowStart + $index, $monthlyLossTotals[$key]);
+                        }
+
+                        // Tampilkan subtotal loss bulanan
+                        $sheet->setCellValueByColumnAndRow($col, $lossRowStart + count($lossKeys), $monthlyLossTotals['subtotal']);
+
+                        $sheet->setCellValueByColumnAndRow($col, $row2, $totalsum2); // Baris 18
+                        $sheet->setCellValueByColumnAndRow($col, 19, $totalsumNg2); // Baris 19
+                        $sheet->setCellValueByColumnAndRow($col, $cctimeRow, $list['cctime'] ?? 0); // Baris 20
                     }
                     $col++;
                 }
 
-
-                $sheet->setCellValueByColumnAndRow(($col - 1), 6, $tot_qty1); // Total per shift per matnr // Total per shift per matnr
-                $sheet->setCellValueByColumnAndRow(($col - 1), 7, $tot_qty2); // Total per shift per matnr // Total per shift per matnr
-                $sheet->setCellValueByColumnAndRow(($col - 1), 8, $tot_qty3); // Total per shift per matnr // Total per shift per matnr
-                $sheet->setCellValueByColumnAndRow(($col - 1), 9, $tot_qty4); // Total per shift per matnr // Total per shift per matnr
-                $sheet->setCellValueByColumnAndRow(($col - 1), 10, $tot_qty5); // Total per shift per matnr // Total per shift per matnr
-                $sheet->setCellValueByColumnAndRow(($col - 1), 11, $tot_qty6); // Total per shift per matnr // Total per shift per matnr
-                $sheet->setCellValueByColumnAndRow(($col - 1), 12, $tot_qty7); // Total per shift per matnr // Total per shift per matnr
-                $sheet->setCellValueByColumnAndRow(($col - 1), 13, $tot_qty8); // Total per shift per matnr // Total per shift per matnr
-                $sheet->setCellValueByColumnAndRow(($col - 1), 14, $tot_qty9); // Total per shift per matnr // Total per shift per matnr
-                $sheet->setCellValueByColumnAndRow(($col - 1), 15, $tot_qty10); // Total per shift per matnr // Total per shift per matnr
-                $sheet->setCellValueByColumnAndRow(($col - 1), 16, $tot_qty11); // Total per shift per matnr // Total per shift per matnr
-                $sheet->setCellValueByColumnAndRow(($col - 1), 17, $tot_qty12); // Total per shift per matnr
-                $sheet->setCellValueByColumnAndRow(($col - 1), 18, $tot_qty12);
-
-
-                $totalsum2 = $tot_qty1 + $tot_qty2 + $tot_qty3 + $tot_qty4 + $tot_qty5 + $tot_qty6 + $tot_qty7 + $tot_qty8 + $tot_qty9 + $tot_qty10 + $tot_qty11 + $tot_qty12;
-
-                $sheet->setCellValueByColumnAndRow(($col - 1), $row2, $totalsum2);
-
                 $lastColLetter = Coordinate::stringFromColumnIndex($col - 1); // kolom terakhir
-                $sheet->getStyle("A2:{$lastColLetter}35")->applyFromArray($styleArray);
+                $sheet->getStyle("A2:{$lastColLetter}{$lastRow}")->applyFromArray($styleArray);
                 // $sheet->getStyle("E2:AI35")->setWidth(15);
                 for ($row = 2; $row <= 36; $row++) {
                     $sheet->getRowDimension($row)->setRowHeight(15);

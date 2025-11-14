@@ -788,154 +788,289 @@ WHERE 1=1
 
     public function getListMatnrPrd2($date_from, $days, $line_id, $matnr)
     {
-        $return = array();
-        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $queryDaily = "SELECT EXTRACT(DAY FROM DATE_TRUNC('MONTH', CURRENT_DATE) + INTERVAL '1 MONTH - 1 day') AS days_in_month";
-        $stmtDaily = $conn->query($queryDaily);
-        $row = $stmtDaily->fetch(PDO::FETCH_ASSOC);
-        $daysInMonth = (int)$row['days_in_month'];
-        // $selectCases = '';
-        $selectCases2 = '';
-        $selectCasesNG = '';
-        // $hours = range(0, 23); // 00 to 23
+        // --- 1. Inisialisasi ---
+        
+        // Dapatkan jumlah hari yang benar berdasarkan $date_from
+        $year = substr($date_from, 0, 4);
+        $month = substr($date_from, 4, 2);
+        $daysInMonth = cal_days_in_month(CAL_GREGORIAN, (int)$month, (int)$year);
 
-        // for ($day = 1; $day <= $daysInMonth; $day++) {
-        //     $dayFormatted = str_pad($day, 2, '0', STR_PAD_LEFT); // '01', '02', ...
-        //     $fullDate = $date_from . $dayFormatted; // contoh: '20250701'
-
-        //     foreach ($hours as $hour) {
-        //         $startHour = str_pad($hour, 2, '0', STR_PAD_LEFT) . ':00';
-        //         $endHour = str_pad(($hour + 1) % 24, 2, '0', STR_PAD_LEFT) . ':00';
-
-        //         $labelStart = str_pad($hour, 2, '0', STR_PAD_LEFT);
-        //         $labelEnd = str_pad(($hour + 1) % 24, 2, '0', STR_PAD_LEFT);
-
-        //         $alias = "qty_{$labelStart}_{$labelEnd}_{$dayFormatted}";
-
-        //         $selectCases2 .= "SUM(CASE WHEN TO_CHAR(a.str_dt, 'HH24:MI') >= '$startHour' AND TO_CHAR(a.str_dt, 'HH24:MI') < '$endHour' AND TO_CHAR(a.prd_dt, 'YYYYMMDD') = '$fullDate' THEN a.menge ELSE 0 END) AS $alias,\n";
-        //     }
-        // }
-
+        // Buat slot jam (06-07, 07-08, ..., 05-06)
+        // $timeSlots adalah [key_jam => 'label_slot'] cth: ['06' => '06_07']
         $timeSlots = [];
-
         for ($i = 6; $i < 30; $i++) {
-            $startHour = $i % 24;
-            $endHour = ($i + 1) % 24;
-
-            $labelStart = str_pad($startHour, 2, '0', STR_PAD_LEFT);
-            $labelEnd = str_pad($endHour, 2, '0', STR_PAD_LEFT);
-
-            $timeSlots[] = [$labelStart, $labelEnd];
+            $startHour = str_pad($i % 24, 2, '0', STR_PAD_LEFT);
+            $endHour = str_pad(($i + 1) % 24, 2, '0', STR_PAD_LEFT);
+            $timeSlots[$startHour] = "{$startHour}_{$endHour}";
         }
 
-        for ($day = 1; $day <= $daysInMonth; $day++) {
-            $dayFormatted = str_pad($day, 2, '0', STR_PAD_LEFT); // ex: '01'
-            $fullDate = $date_from . $dayFormatted; // ex: '20250701'
-
-            foreach ($timeSlots as [$start, $end]) {
-                $startTime = $start . ':00';
-                $endTime = $end . ':00';
-                $alias = "qty_{$start}_{$end}_{$dayFormatted}";
-                $aliasNg = "ng_{$start}_{$end}_{$dayFormatted}";
-
-                $selectCases2 .= "SUM(CASE WHEN TO_CHAR(b.crt_dt, 'HH24:MI') >= '$startTime' AND TO_CHAR(b.crt_dt, 'HH24:MI') < '$endTime' AND TO_CHAR(b.crt_dt, 'YYYYMMDD') = '$fullDate' THEN b.menge ELSE 0 END) AS $alias,\n";
-    
-                $selectCasesNG .= "( SELECT COALESCE(SUM(d.menge),0) FROM body.t_prd_ng d WHERE d.line_id = a.line_id AND d.matnr = a.matnr AND TO_CHAR(d.str_dt, 'HH24:MI') >= '$startTime' AND TO_CHAR(d.str_dt, 'HH24:MI') < '$endTime' ) AS $aliasNg,\n";
-            }
-        }
-        
-        // foreach ($timeSlots as [$start, $end]) {
-        //     $startTime = $start . ':00';
-        //     $endTime = $end . ':00';
-        //     $aliasNg = "ng_{$start}_{$end}";
-        // }
-        // echo '<pre>';
-        // print_r($selectCases2);
-        // print_r($selectCasesNG);
-        // echo '</pre>';
-        // die();
-        
-        $sql = "
-            SELECT 
-        a.line_id,
-        TO_CHAR(a.prd_dt, 'YYYYMM') AS prd_dt,
-        $selectCases2
-        $selectCasesNG
-        SUM(CASE WHEN TO_CHAR(a.prd_dt, 'YYYYMM') = '$date_from' THEN a.menge ELSE 0 END) AS total_qty 
-        FROM body.t_prd_ib_sum a
-        left join body.t_prd_ib b on b.line_id = a.line_id and b.matnr = a.matnr and b.prd_dt = a.prd_dt
-        WHERE 1=1 AND TO_CHAR(a.prd_dt, 'YYYYMM') = '$date_from' ";
-        if ($line_id !== "") {
-            $sql .= " AND a.line_id = '$line_id'";
-        }
-        if ($matnr !== "") {
-            $sql .= " AND a.matnr = '$matnr'";
-        }
-        // if ($date_from !== "" && $day !== "") {
-        //     $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') = '" . $date_from . "" . $day . "'";
-        // }
-        $sql .= " GROUP BY a.line_id, a.matnr, TO_CHAR(a.prd_dt, 'YYYYMM') ORDER BY a.line_id, prd_dt";
-        $stmt = $conn->prepare($sql);
-        if ($stmt->execute()) {
-            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                $return[] = $row;
-            }
-        }
-        // echo '<pre>';
-        // print_r($sql);
-        // echo '</pre>';
-        // die();
-        // echo '<pre>';
-        // print_r($return);
-        // echo '</pre>';
-        // die();
-        $stmt = null;
+        // --- 2. Persiapan Query (Aman & Efisien) ---
         $conn = null;
-        return $return;
-    }
+        $finalReturn = [];
+        
+        try {
+            $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+            $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    public function getListMatnrPrdTotal($date_from, $date_to, $line_id, $prd_dt, $backno)
-    {
-        $return = array();
-        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "SELECT 
-            a.matnr, 
-            b.backno, 
-            b.cctime,
-            c.line_id, 
-            COALESCE(SUM(a.menge),0) AS qty, 
-            -- COALESCE(SUM(EXTRACT(EPOCH FROM (d.end_dt - d.str_dt)) / 60),0) AS intv
-            COALESCE(SUM(EXTRACT(EPOCH FROM (a.end_dt - a.str_dt)) / 60)) AS intv
-            FROM body.t_prd_ib a
-            LEFT JOIN body.m_mara b ON b.matnr = a.matnr
-            LEFT JOIN body.m_line_mara c ON c.matnr = a.matnr
-            LEFT JOIN body.t_prd_ib_sum d ON d.matnr =  a.matnr AND d.line_id = a.line_id
-            WHERE 1=1 
+            // Siapkan filter WHERE dan parameter PDO untuk keamanan
+            $sqlWhereQty = "";
+            $sqlWhereNg = "";
+            $sqlParams = [':date_from' => $date_from];
+
+            if (!empty($line_id)) {
+                $sqlWhereQty .= " AND line_id = :line_id";
+                $sqlWhereNg .= " AND line_id = :line_id";
+                $sqlParams[':line_id'] = $line_id;
+            }
+            if (!empty($matnr)) {
+                $sqlWhereQty .= " AND matnr = :matnr";
+                $sqlWhereNg .= " AND matnr = :matnr";
+                $sqlParams[':matnr'] = $matnr;
+            }
+
+            // --- QUERY 1: Ambil semua data QTY dan NG per jam dalam satu kali jalan ---
+            // Kita gabungkan data dari t_prd_ib (qty) dan t_prd_ng (ng)
+            $sqlData = "
+                SELECT 
+                    line_id, 
+                    matnr, 
+                    data_day, 
+                    data_hour, 
+                    SUM(total_qty) as total_qty, 
+                    SUM(total_ng) as total_ng
+                FROM (
+                    -- Ambil data QTY dari t_prd_ib
+                    SELECT
+                        line_id, matnr,
+                        TO_CHAR(crt_dt, 'DD') AS data_day,
+                        TO_CHAR(crt_dt, 'HH24') AS data_hour,
+                        SUM(menge) AS total_qty,
+                        0 AS total_ng
+                    FROM body.t_prd_ib
+                    WHERE TO_CHAR(crt_dt, 'YYYYMM') = :date_from $sqlWhereQty
+                    GROUP BY line_id, matnr, TO_CHAR(crt_dt, 'DD'), TO_CHAR(crt_dt, 'HH24')
+                    
+                    UNION ALL
+                    
+                    -- Ambil data NG dari t_prd_ng
+                    SELECT
+                        line_id, matnr,
+                        TO_CHAR(str_dt, 'DD') AS data_day,
+                        TO_CHAR(str_dt, 'HH24') AS data_hour,
+                        0 AS total_qty,
+                        SUM(menge) AS total_ng
+                    FROM body.t_prd_ng
+                    WHERE TO_CHAR(str_dt, 'YYYYMM') = :date_from $sqlWhereNg
+                    GROUP BY line_id, matnr, TO_CHAR(str_dt, 'DD'), TO_CHAR(str_dt, 'HH24')
+                ) AS combined_data
+                GROUP BY line_id, matnr, data_day, data_hour
             ";
-        if ($line_id !== "") {
-            $sql .= " AND c.line_id = '$line_id'";
-        }
-        // if ($date_from !== "" && $date_to !== "") {
-        //     $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') BETWEEN '$date_from' AND '$date_to'";
-        // }
-        if ($backno !== "" ) {
-            $sql .= " AND b.backno in ('".implode("','",explode(",",$backno))."')";
-        }
-        if ($prd_dt !== "" ) {
-            $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') = '$prd_dt'";
-        }
-        $sql .= " GROUP BY a.matnr, b.backno, c.line_id, b.cctime";
-        // print_r($sql);
-        // die();
-        $stmt = $conn->prepare($sql);
-        if ($stmt->execute()) {
-            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                $return[] = $row;
+            
+            $stmtData = $conn->prepare($sqlData);
+            $stmtData->execute($sqlParams);
+
+            // Proses data mentah ke dalam struktur yang mudah diakses
+            // Format: $resultStructure[line_id][matnr][day][slot_label] = ['qty' => X, 'ng' => Y]
+            $resultStructure = [];
+            $linesAndMats = []; // Untuk melacak kombinasi unik line/matnr
+            
+            while ($row = $stmtData->fetch(PDO::FETCH_ASSOC)) {
+                $line = $row['line_id'];
+                $mat = $row['matnr'];
+                $day = $row['data_day'];  // '01', '02'
+                $hour = $row['data_hour']; // '06', '07'
+
+                // Catat kombinasi unik
+                $linesAndMats[$line][$mat] = true; 
+
+                // Hanya proses jam yang kita pedulikan (06:00 - 05:59)
+                if (isset($timeSlots[$hour])) {
+                    $slotKey = $timeSlots[$hour]; // '06_07'
+                    $resultStructure[$line][$mat][$day][$slotKey] = [
+                        'qty' => (float)$row['total_qty'],
+                        'ng' => (float)$row['total_ng']
+                    ];
+                }
             }
+            $stmtData = null;
+
+
+            // --- QUERY TAMBAHAN: Ambil jumlah stop berdasarkan kategori ---
+            $sqlStop = "
+                SELECT
+                    line_id,
+                    matnr,
+                    TO_CHAR(str_dt, 'DD') AS data_day,
+                    TO_CHAR(str_dt, 'HH24') AS data_hour,
+                    SUM(CASE WHEN UPPER(b.name1) LIKE '%BRIEFING%' THEN EXTRACT(EPOCH FROM (end_dt - str_dt)) / 60 ELSE 0 END) AS stop_briefing,
+                    SUM(CASE WHEN UPPER(b.name1) LIKE '%CEK MESIN%' THEN EXTRACT(EPOCH FROM (end_dt - str_dt)) / 60 ELSE 0 END) AS stop_cek_mesin,
+                    SUM(CASE WHEN UPPER(b.name1) LIKE '%5 S%' THEN EXTRACT(EPOCH FROM (end_dt - str_dt)) / 60 ELSE 0 END) AS stop_5s,
+                    SUM(CASE WHEN UPPER(b.name1) LIKE '%DANDORY%' THEN EXTRACT(EPOCH FROM (end_dt - str_dt)) / 60 ELSE 0 END) AS stop_dandory,
+                    SUM(CASE WHEN UPPER(b.name1) LIKE '%CEK QA%' THEN EXTRACT(EPOCH FROM (end_dt - str_dt)) / 60 ELSE 0 END) AS stop_cek_qa,
+                    SUM(CASE WHEN UPPER(b.name1) LIKE '%NO MATERIAL%' THEN EXTRACT(EPOCH FROM (end_dt - str_dt)) / 60 ELSE 0 END) AS stop_no_material,
+                    SUM(CASE WHEN UPPER(b.name1) LIKE '%NO KANBAN%' THEN EXTRACT(EPOCH FROM (end_dt - str_dt)) / 60 ELSE 0 END) AS stop_no_kanban,
+                    SUM(CASE WHEN UPPER(b.name1) LIKE '%TROUBLE MESIN%' THEN EXTRACT(EPOCH FROM (end_dt - str_dt)) / 60 ELSE 0 END) AS stop_trouble_mesin,
+                    SUM(CASE WHEN UPPER(b.name1) LIKE '%TROUBLE JIG%' THEN EXTRACT(EPOCH FROM (end_dt - str_dt)) / 60 ELSE 0 END) AS stop_trouble_jig,
+                    SUM(CASE WHEN UPPER(b.name1) LIKE '%QUALITY PROBLEM%' THEN EXTRACT(EPOCH FROM (end_dt - str_dt)) / 60 ELSE 0 END) AS stop_quality_problem,
+                    SUM(CASE WHEN UPPER(b.name1) LIKE '%TRIAL ENG%' THEN EXTRACT(EPOCH FROM (end_dt - str_dt)) / 60 ELSE 0 END) AS stop_trial_eng,
+                    SUM(CASE WHEN UPPER(b.name1) LIKE '%IMPROVE%' THEN EXTRACT(EPOCH FROM (end_dt - str_dt)) / 60 ELSE 0 END) AS stop_improve,
+                    SUM(CASE WHEN
+                    NOT (
+                        UPPER(b.name1) LIKE '%BRIEFING%' OR
+                        UPPER(b.name1) LIKE '%CEK MESIN%' OR
+                        UPPER(b.name1) LIKE '%5 S%' OR
+                        UPPER(b.name1) LIKE '%DANDORY%' OR
+                        UPPER(b.name1) LIKE '%CEK QA%' OR
+                        UPPER(b.name1) LIKE '%NO MATERIAL%' OR
+                        UPPER(b.name1) LIKE '%NO KANBAN%' OR
+                        UPPER(b.name1) LIKE '%TROUBLE MESIN%' OR
+                        UPPER(b.name1) LIKE '%TROUBLE JIG%' OR
+                        UPPER(b.name1) LIKE '%QUALITY PROBLEM%' OR
+                        UPPER(b.name1) LIKE '%TRIAL ENG%' OR
+                        UPPER(b.name1) LIKE '%IMPROVE%' OR
+                        b.type2 = 'P'
+                    )
+                THEN EXTRACT(EPOCH FROM (end_dt - str_dt)) / 60 ELSE 0 END) AS stop_other,
+                    SUM(CASE WHEN b.type2 = 'P' THEN EXTRACT(EPOCH FROM (end_dt - str_dt)) / 60 ELSE 0 END) AS stop_terencana
+                FROM body.t_prd_stop a
+                LEFT JOIN body.m_prd_stop_reason_action b ON b.srna_id = a.srna_id
+                WHERE TO_CHAR(a.prd_dt, 'YYYYMM') = :date_from $sqlWhereQty
+                GROUP BY line_id, matnr, TO_CHAR(str_dt, 'DD'), TO_CHAR(str_dt, 'HH24')
+            ";
+            $stmtStop = $conn->prepare($sqlStop);
+            $stmtStop->execute($sqlParams);
+
+            $stopData = [];
+            while ($row = $stmtStop->fetch(PDO::FETCH_ASSOC)) {
+                $line = $row['line_id'];
+                $mat = $row['matnr'];
+                $day = $row['data_day'];
+                $hour = $row['data_hour'];
+
+                if (isset($timeSlots[$hour])) {
+                    $slotKey = $timeSlots[$hour];
+                    // Hapus kolom yang tidak perlu sebelum disimpan
+                    unset($row['line_id'], $row['matnr'], $row['data_day'], $row['data_hour']);
+                    $stopData[$line][$mat][$day][$slotKey] = $row;
+                }
+            }
+            $stmtStop = null;
+
+
+            // --- QUERY TAMBAHAN: Ambil cctime dari m_mara ---
+            $allMatnrs = [];
+            foreach ($linesAndMats as $line => $mats) {
+                $allMatnrs = array_merge($allMatnrs, array_keys($mats));
+            }
+            $allMatnrs = array_unique($allMatnrs);
+
+            $cctimes = [];
+            if (!empty($allMatnrs)) {
+                $matnrPlaceholders = implode(',', array_fill(0, count($allMatnrs), '?'));
+                $sqlCctime = "SELECT matnr, cctime FROM body.m_mara WHERE matnr IN ($matnrPlaceholders)";
+                $stmtCctime = $conn->prepare($sqlCctime);
+                $stmtCctime->execute(array_values($allMatnrs));
+                while ($row = $stmtCctime->fetch(PDO::FETCH_ASSOC)) {
+                    $cctimes[$row['matnr']] = (float)$row['cctime'];
+                }
+                $stmtCctime = null;
+            }
+
+            // --- QUERY 2: Ambil total qty bulanan dari tabel summary (sesuai query asli) ---
+            $sqlTotal = "
+                SELECT line_id, matnr, SUM(menge) AS total_qty_month
+                FROM body.t_prd_ib_sum
+                WHERE TO_CHAR(prd_dt, 'YYYYMM') = :date_from $sqlWhereQty
+                GROUP BY line_id, matnr
+            ";
+            
+            $stmtTotal = $conn->prepare($sqlTotal);
+            $stmtTotal->execute($sqlParams);
+
+            $totals = [];
+            while ($row = $stmtTotal->fetch(PDO::FETCH_ASSOC)) {
+                $totals[$row['line_id']][$row['matnr']] = (float)$row['total_qty_month'];
+            }
+            $stmtTotal = null;
+
+
+            // --- 3. Proses Pivot di PHP (Finalisasi) ---
+            // Ubah $resultStructure menjadi array 'flat' yang diinginkan
+            
+            foreach ($linesAndMats as $line => $mats) {
+                foreach ($mats as $mat => $true) {
+                    
+                    // Siapkan baris dasar
+                    $flatRow = [
+                        'line_id' => $line,
+                        'matnr' => $mat,
+                        'cctime' => $cctimes[$mat] ?? 0,
+                        'prd_dt' => $date_from,
+                        'total_qty' => $totals[$line][$mat] ?? 0
+                    ];
+
+                    // Loop untuk membuat semua 1400+ kolom (qty & ng)
+                    for ($d = 1; $d <= $daysInMonth; $d++) {
+                        $dayStr = str_pad($d, 2, '0', STR_PAD_LEFT); // '01', '02', ...
+                        
+                        foreach ($timeSlots as $hourKey => $slotKey) { // '06' => '06_07'
+                            $aliasQty = "qty_{$slotKey}_{$dayStr}";
+                            $aliasNg = "ng_{$slotKey}_{$dayStr}";
+
+                            // Ambil data dari struktur, default ke 0 jika tidak ada
+                            $qty = $resultStructure[$line][$mat][$dayStr][$slotKey]['qty'] ?? 0;
+                            $ng = $resultStructure[$line][$mat][$dayStr][$slotKey]['ng'] ?? 0;
+
+                            $flatRow[$aliasQty] = $qty;
+                            $flatRow[$aliasNg] = $ng;
+
+                            // Tambahkan data stop ke baris, default ke 0 jika tidak ada
+                            $stop_briefing = $stopData[$line][$mat][$dayStr][$slotKey]['stop_briefing'] ?? 0;
+                            $stop_cek_mesin = $stopData[$line][$mat][$dayStr][$slotKey]['stop_cek_mesin'] ?? 0;
+                            $stop_5s = $stopData[$line][$mat][$dayStr][$slotKey]['stop_5s'] ?? 0;
+                            $stop_dandory = $stopData[$line][$mat][$dayStr][$slotKey]['stop_dandory'] ?? 0;
+                            $stop_cek_qa = $stopData[$line][$mat][$dayStr][$slotKey]['stop_cek_qa'] ?? 0;
+                            $stop_no_material = $stopData[$line][$mat][$dayStr][$slotKey]['stop_no_material'] ?? 0;
+                            $stop_no_kanban = $stopData[$line][$mat][$dayStr][$slotKey]['stop_no_kanban'] ?? 0;
+                            $stop_trouble_mesin = $stopData[$line][$mat][$dayStr][$slotKey]['stop_trouble_mesin'] ?? 0;
+                            $stop_trouble_jig = $stopData[$line][$mat][$dayStr][$slotKey]['stop_trouble_jig'] ?? 0;
+                            $stop_quality_problem = $stopData[$line][$mat][$dayStr][$slotKey]['stop_quality_problem'] ?? 0;
+                            $stop_trial_eng = $stopData[$line][$mat][$dayStr][$slotKey]['stop_trial_eng'] ?? 0;
+                            $stop_improve = $stopData[$line][$mat][$dayStr][$slotKey]['stop_improve'] ?? 0;
+                            $stop_other = $stopData[$line][$mat][$dayStr][$slotKey]['stop_other'] ?? 0;
+                            $stop_terencana = $stopData[$line][$mat][$dayStr][$slotKey]['stop_terencana'] ?? 0;
+
+                            // Buat alias untuk setiap kategori stop
+                            $flatRow["stop_briefing_{$slotKey}_{$dayStr}"] = $stop_briefing;
+                            $flatRow["stop_cek_mesin_{$slotKey}_{$dayStr}"] = $stop_cek_mesin;
+                            $flatRow["stop_5s_{$slotKey}_{$dayStr}"] = $stop_5s;
+                            $flatRow["stop_dandory_{$slotKey}_{$dayStr}"] = $stop_dandory;
+                            $flatRow["stop_cek_qa_{$slotKey}_{$dayStr}"] = $stop_cek_qa;
+                            $flatRow["stop_no_material_{$slotKey}_{$dayStr}"] = $stop_no_material;
+                            $flatRow["stop_no_kanban_{$slotKey}_{$dayStr}"] = $stop_no_kanban;
+                            $flatRow["stop_trouble_mesin_{$slotKey}_{$dayStr}"] = $stop_trouble_mesin;
+                            $flatRow["stop_trouble_jig_{$slotKey}_{$dayStr}"] = $stop_trouble_jig;
+                            $flatRow["stop_quality_problem_{$slotKey}_{$dayStr}"] = $stop_quality_problem;
+                            $flatRow["stop_trial_eng_{$slotKey}_{$dayStr}"] = $stop_trial_eng;
+                            $flatRow["stop_improve_{$slotKey}_{$dayStr}"] = $stop_improve;
+                            $flatRow["stop_other_{$slotKey}_{$dayStr}"] = $stop_other;
+                            $flatRow["stop_terencana_{$slotKey}_{$dayStr}"] = $stop_terencana;
+                        }
+                    }
+                    
+                    $finalReturn[] = $flatRow;
+                }
+            }
+
+        } catch (PDOException $e) {
+            // Sebaiknya catat error ini ke log
+            error_log("Database Error in getListMatnrPrd2: " . $e->getMessage());
+            return []; // Kembalikan array kosong jika terjadi error
+        } finally {
+            $conn = null;
         }
-        $stmt = null;
-        $conn = null;
-        return $return;
+
+        return $finalReturn;
     }
 
     public function getListInbOK($date_from = "*", $date_to = "*")
@@ -1508,6 +1643,50 @@ WHERE 1=1
         $return["status"] = false;
         $return["message"] = trim(str_replace("\n", " ", $error[2]));
         error_log($error[2]);
+        }
+        $stmt = null;
+        $conn = null;
+        return $return;
+    }
+
+    public function getListMatnrPrdTotal($date_from, $date_to, $line_id, $prd_dt, $backno)
+    {
+        $return = array();
+        $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+        $sql = "SELECT 
+            a.matnr, 
+            b.backno, 
+            b.cctime,
+            c.line_id, 
+            COALESCE(SUM(a.menge),0) AS qty, 
+            -- COALESCE(SUM(EXTRACT(EPOCH FROM (d.end_dt - d.str_dt)) / 60),0) AS intv
+            COALESCE(SUM(EXTRACT(EPOCH FROM (a.end_dt - a.str_dt)) / 60)) AS intv
+            FROM body.t_prd_ib a
+            LEFT JOIN body.m_mara b ON b.matnr = a.matnr
+            LEFT JOIN body.m_line_mara c ON c.matnr = a.matnr
+            LEFT JOIN body.t_prd_ib_sum d ON d.matnr =  a.matnr AND d.line_id = a.line_id
+            WHERE 1=1 
+            ";
+        if ($line_id !== "") {
+            $sql .= " AND c.line_id = '$line_id'";
+        }
+        // if ($date_from !== "" && $date_to !== "") {
+        //     $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') BETWEEN '$date_from' AND '$date_to'";
+        // }
+        if ($backno !== "" ) {
+            $sql .= " AND b.backno in ('".implode("','",explode(",",$backno))."')";
+        }
+        if ($prd_dt !== "" ) {
+            $sql .= " AND TO_CHAR(a.prd_dt, 'YYYYMMDD') = '$prd_dt'";
+        }
+        $sql .= " GROUP BY a.matnr, b.backno, c.line_id, b.cctime";
+        // print_r($sql);
+        // die();
+        $stmt = $conn->prepare($sql);
+        if ($stmt->execute()) {
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $return[] = $row;
+            }
         }
         $stmt = null;
         $conn = null;
