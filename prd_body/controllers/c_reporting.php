@@ -469,7 +469,8 @@ if ($action == "daily_production") {
           "IMPROVE",
           "OTHER",
           "STOP TERENCANA",
-          "TOTAL"
+          "TOTAL",
+          "EFF"
         ];
 
         $highestRow = $sheet->getHighestDataRow();
@@ -965,6 +966,11 @@ if ($action == "daily_production") {
           $sheet->setCellValueByColumnAndRow($col, 28, $qty12); // Total per shift per matnr
           $sheet->setCellValueByColumnAndRow($col, 29, floor($intv12)); // Total per shift per matnr
 
+          $total_per_backno = $qty1 + $qty2 + $qty3 + $qty4 + $qty5 + $qty6 + $qty7 + $qty8 + $qty9 + $qty10 + $qty11 + $qty12;
+          $total_per_intv = $intv1 + $intv2 + $intv3 + $intv4 + $intv5 + $intv6 + $intv7 + $intv8 + $intv9 + $intv10 + $intv11 + $intv12;
+          $sheet->setCellValueByColumnAndRow($col, 30, $total_per_backno);
+          $sheet->setCellValueByColumnAndRow($col, 31, floor($total_per_intv));
+
           $total_OK1 += $ok1;
           $total_OK2 += $ok2;
           $total_OK3 += $ok3;
@@ -977,6 +983,19 @@ if ($action == "daily_production") {
           $total_OK10 += $ok10;
           $total_OK11 += $ok11;
           $total_OK12 += $ok12;
+
+          $total_intv1 += $intv1;
+          $total_intv2 += $intv2;
+          $total_intv3 += $intv3;
+          $total_intv4 += $intv4;
+          $total_intv5 += $intv5;
+          $total_intv6 += $intv6;
+          $total_intv7 += $intv7;
+          $total_intv8 += $intv8;
+          $total_intv9 += $intv9;
+          $total_intv10 += $intv10;
+          $total_intv11 += $intv11;
+          $total_intv12 += $intv12;
 
           $total_NG1 += $ng1;
           $total_NG2 += $ng2;
@@ -1033,21 +1052,39 @@ if ($action == "daily_production") {
                 'size' => 14,
             ],
         ]);
-
-        
+        $total_allOK = $total_OK1 + $total_OK2 + $total_OK3 + $total_OK4 + $total_OK5 + $total_OK6 + $total_OK7 + $total_OK8 + $total_OK9 + $total_OK10 + $total_OK11 + $total_OK12;
+        $total_allIntv = $total_intv1 + $total_intv2 + $total_intv3 + $total_intv4 + $total_intv5 + $total_intv6 + $total_intv7 + $total_intv8 + $total_intv9 + $total_intv10 + $total_intv11 + $total_intv12;
+        $total_allNg = $total_NG1 + $total_NG2 + $total_NG3 + $total_NG4 + $total_NG5 + $total_NG6 + $total_NG7 + $total_NG8 + $total_NG9 + $total_NG10 + $total_NG11 + $total_NG12;
         $sheet->setCellValueByColumnAndRow($col, 6, $total_OK1); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 7, floor($total_intv1)); // Total per shift per matnr
         $sheet->setCellValueByColumnAndRow($col, 8, $total_OK2); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 9, floor($total_intv2)); // Total per shift per matnr
         $sheet->setCellValueByColumnAndRow($col, 10, $total_OK3); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 11, floor($total_intv3)); // Total per shift per matnr
         $sheet->setCellValueByColumnAndRow($col, 12, $total_OK4); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 13, floor($total_intv4)); // Total per shift per matnr
         $sheet->setCellValueByColumnAndRow($col, 14, $total_OK5); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 15, floor($total_intv5)); // Total per shift per matnr
         $sheet->setCellValueByColumnAndRow($col, 16, $total_OK6); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 17, floor($total_intv6)); // Total per shift per matnr
         $sheet->setCellValueByColumnAndRow($col, 18, $total_OK7); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 19, floor($total_intv7)); // Total per shift per matnr
         $sheet->setCellValueByColumnAndRow($col, 20, $total_OK8); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 21, floor($total_intv8)); // Total per shift per matnr
         $sheet->setCellValueByColumnAndRow($col, 22, $total_OK9); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 23, floor($total_intv9)); // Total per shift per matnr
         $sheet->setCellValueByColumnAndRow($col, 24, $total_OK10); // Total per shift per matnr
-        $sheet->setCellValueByColumnAndRow($col, 26, $total_OK11); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 25, floor($total_intv10));
+        $sheet->setCellValueByColumnAndRow($col, 26, $total_OK11); 
+        $sheet->setCellValueByColumnAndRow($col, 27, floor($total_intv11)); 
         $sheet->setCellValueByColumnAndRow($col, 28, $total_OK12); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 29, floor($total_intv12));
+        $sheet->setCellValueByColumnAndRow($col, 30, $total_allOK); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col, 31, floor($total_allIntv));
         
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 1, $row, $col + 1, $row + 1);
+        }
         $sheet->setCellValueByColumnAndRow($col+1, 6, $total_NG1); // Total per shift per matnr
         $sheet->setCellValueByColumnAndRow($col+1, 8, $total_NG2); // Total per shift per matnr
         $sheet->setCellValueByColumnAndRow($col+1, 10, $total_NG3); // Total per shift per matnr
@@ -1060,20 +1097,13 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col+1, 24, $total_NG10); // Total per shift per matnr
         $sheet->setCellValueByColumnAndRow($col+1, 26, $total_NG11); // Total per shift per matnr
         $sheet->setCellValueByColumnAndRow($col+1, 28, $total_NG12); // Total per shift per matnr
+        $sheet->setCellValueByColumnAndRow($col+1, 30, $total_allNg); // Total per shift per matnr
+        $sheet->mergeCellsByColumnAndRow($col + 1, 30, $col + 1, 31);
 
         // Kategori: BRIEFING - Menggabungkan sel per 2 baris
-        $sheet->mergeCells(($col + 2).'6:'.($col + 2).'7');
-        $sheet->mergeCells(($col + 2).'8:'.($col + 2).'9');
-        $sheet->mergeCells(($col + 2).'10:'.($col + 2).'11');
-        $sheet->mergeCells(($col + 2).'12:'.($col + 2).'13');
-        $sheet->mergeCells(($col + 2).'14:'.($col + 2).'15'); 
-        $sheet->mergeCells(($col + 2).'16:'.($col + 2).'17');
-        $sheet->mergeCells(($col + 2).'18:'.($col + 2).'19');
-        $sheet->mergeCells(($col + 2).'20:'.($col + 2).'21');
-        $sheet->mergeCells(($col + 2).'22:'.($col + 2).'23');
-        $sheet->mergeCells(($col + 2).'24:'.($col + 2).'25');
-        $sheet->mergeCells(($col + 2).'26:'.($col + 2).'27');
-        $sheet->mergeCells(($col + 2).'28:'.($col + 2).'29');
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 2, $row, $col + 2, $row + 1);
+        }
 
         // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
         $sheet->setCellValueByColumnAndRow($col + 2, 6, $stop_BRIEFING_1); // Baris 6
@@ -1088,20 +1118,14 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col + 2, 24, $stop_BRIEFING_10); // Baris 24
         $sheet->setCellValueByColumnAndRow($col + 2, 26, $stop_BRIEFING_11); // Baris 26
         $sheet->setCellValueByColumnAndRow($col + 2, 28, $stop_BRIEFING_12); // Baris 28
+        $total_briefing = $stop_BRIEFING_1 + $stop_BRIEFING_2 + $stop_BRIEFING_3 + $stop_BRIEFING_4 + $stop_BRIEFING_5 + $stop_BRIEFING_6 + $stop_BRIEFING_7 + $stop_BRIEFING_8 + $stop_BRIEFING_9 + $stop_BRIEFING_10 + $stop_BRIEFING_11 + $stop_BRIEFING_12;
+        $sheet->setCellValueByColumnAndRow($col + 2, 30, $total_briefing);
+        $sheet->mergeCellsByColumnAndRow($col + 2, 30, $col + 2, 31);
         
         // Kategori: CEK MESIN - Menggabungkan sel per 2 baris
-        $sheet->mergeCells(($col + 3).'6:'.($col + 3).'7');
-        $sheet->mergeCells(($col + 3).'8:'.($col + 3).'9');
-        $sheet->mergeCells(($col + 3).'10:'.($col + 3).'11');
-        $sheet->mergeCells(($col + 3).'12:'.($col + 3).'13');
-        $sheet->mergeCells(($col + 3).'14:'.($col + 3).'15');
-        $sheet->mergeCells(($col + 3).'16:'.($col + 3).'17');
-        $sheet->mergeCells(($col + 3).'18:'.($col + 3).'19');
-        $sheet->mergeCells(($col + 3).'20:'.($col + 3).'21');
-        $sheet->mergeCells(($col + 3).'22:'.($col + 3).'23');
-        $sheet->mergeCells(($col + 3).'24:'.($col + 3).'25');
-        $sheet->mergeCells(($col + 3).'26:'.($col + 3).'27');
-        $sheet->mergeCells(($col + 3).'28:'.($col + 3).'29');
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 3, $row, $col + 3, $row + 1);
+        }
 
         // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
         $sheet->setCellValueByColumnAndRow($col + 3, 6, $stop_CEK_MESIN_1); // Baris 6
@@ -1116,20 +1140,14 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col + 3, 24, $stop_CEK_MESIN_10); // Baris 24
         $sheet->setCellValueByColumnAndRow($col + 3, 26, $stop_CEK_MESIN_11); // Baris 26
         $sheet->setCellValueByColumnAndRow($col + 3, 28, $stop_CEK_MESIN_12); // Baris 28
+        $total_cek_mesin = $stop_CEK_MESIN_1 + $stop_CEK_MESIN_2 + $stop_CEK_MESIN_3 + $stop_CEK_MESIN_4 + $stop_CEK_MESIN_5 + $stop_CEK_MESIN_6 + $stop_CEK_MESIN_7 + $stop_CEK_MESIN_8 + $stop_CEK_MESIN_9 + $stop_CEK_MESIN_10 + $stop_CEK_MESIN_11 + $stop_CEK_MESIN_12;
+        $sheet->setCellValueByColumnAndRow($col + 3, 30, $total_cek_mesin);
+        $sheet->mergeCellsByColumnAndRow($col + 3, 30, $col + 3, 31);
         
         // Kategori: 5S - Menggabungkan sel per 2 baris
-        $sheet->mergeCells(($col + 4).'6:'.($col + 4).'7');
-        $sheet->mergeCells(($col + 4).'8:'.($col + 4).'9');
-        $sheet->mergeCells(($col + 4).'10:'.($col + 4).'11');
-        $sheet->mergeCells(($col + 4).'12:'.($col + 4).'13');
-        $sheet->mergeCells(($col + 4).'14:'.($col + 4).'15');
-        $sheet->mergeCells(($col + 4).'16:'.($col + 4).'17');
-        $sheet->mergeCells(($col + 4).'18:'.($col + 4).'19');
-        $sheet->mergeCells(($col + 4).'20:'.($col + 4).'21');
-        $sheet->mergeCells(($col + 4).'22:'.($col + 4).'23');
-        $sheet->mergeCells(($col + 4).'24:'.($col + 4).'25');
-        $sheet->mergeCells(($col + 4).'26:'.($col + 4).'27');
-        $sheet->mergeCells(($col + 4).'28:'.($col + 4).'29');
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 4, $row, $col + 4, $row + 1);
+        }
 
         // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
         $sheet->setCellValueByColumnAndRow($col + 4, 6, $stop_5S_1); // Baris 6
@@ -1144,20 +1162,14 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col + 4, 24, $stop_5S_10); // Baris 24
         $sheet->setCellValueByColumnAndRow($col + 4, 26, $stop_5S_11); // Baris 26
         $sheet->setCellValueByColumnAndRow($col + 4, 28, $stop_5S_12); // Baris 28
+        $total_5s = $stop_5S_1 + $stop_5S_2 + $stop_5S_3 + $stop_5S_4 + $stop_5S_5 + $stop_5S_6 + $stop_5S_7 + $stop_5S_8 + $stop_5S_9 + $stop_5S_10 + $stop_5S_11 + $stop_5S_12;
+        $sheet->setCellValueByColumnAndRow($col + 4, 30, $total_5s);
+        $sheet->mergeCellsByColumnAndRow($col + 4, 30, $col + 4, 31);
         
         // Kategori: DANDORY - Menggabungkan sel per 2 baris
-        $sheet->mergeCells(($col + 5).'6:'.($col + 5).'7');
-        $sheet->mergeCells(($col + 5).'8:'.($col + 5).'9');
-        $sheet->mergeCells(($col + 5).'10:'.($col + 5).'11');
-        $sheet->mergeCells(($col + 5).'12:'.($col + 5).'13');
-        $sheet->mergeCells(($col + 5).'14:'.($col + 5).'15');
-        $sheet->mergeCells(($col + 5).'16:'.($col + 5).'17');
-        $sheet->mergeCells(($col + 5).'18:'.($col + 5).'19');
-        $sheet->mergeCells(($col + 5).'20:'.($col + 5).'21');
-        $sheet->mergeCells(($col + 5).'22:'.($col + 5).'23');
-        $sheet->mergeCells(($col + 5).'24:'.($col + 5).'25');
-        $sheet->mergeCells(($col + 5).'26:'.($col + 5).'27');
-        $sheet->mergeCells(($col + 5).'28:'.($col + 5).'29');
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 5, $row, $col + 5, $row + 1);
+        }
         // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
         $sheet->setCellValueByColumnAndRow($col + 5, 6, $stop_DANDORY_1); // Baris 6
         $sheet->setCellValueByColumnAndRow($col + 5, 8, $stop_DANDORY_2); // Baris 8
@@ -1171,20 +1183,14 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col + 5, 24, $stop_DANDORY_10); // Baris 24
         $sheet->setCellValueByColumnAndRow($col + 5, 26, $stop_DANDORY_11); // Baris 26
         $sheet->setCellValueByColumnAndRow($col + 5, 28, $stop_DANDORY_12); // Baris 28
+        $total_dandory = $stop_DANDORY_1 + $stop_DANDORY_2 + $stop_DANDORY_3 + $stop_DANDORY_4 + $stop_DANDORY_5 + $stop_DANDORY_6 + $stop_DANDORY_7 + $stop_DANDORY_8 + $stop_DANDORY_9 + $stop_DANDORY_10 + $stop_DANDORY_11 + $stop_DANDORY_12;
+        $sheet->setCellValueByColumnAndRow($col + 5, 30, $total_dandory);
+        $sheet->mergeCellsByColumnAndRow($col + 5, 30, $col + 5, 31);
         
         // Kategori: CEK QA - Menggabungkan sel per 2 baris
-        $sheet->mergeCells(($col + 6).'6:'.($col + 6).'7');
-        $sheet->mergeCells(($col + 6).'8:'.($col + 6).'9');
-        $sheet->mergeCells(($col + 6).'10:'.($col + 6).'11');
-        $sheet->mergeCells(($col + 6).'12:'.($col + 6).'13');
-        $sheet->mergeCells(($col + 6).'14:'.($col + 6).'15');
-        $sheet->mergeCells(($col + 6).'16:'.($col + 6).'17');
-        $sheet->mergeCells(($col + 6).'18:'.($col + 6).'19');
-        $sheet->mergeCells(($col + 6).'20:'.($col + 6).'21');
-        $sheet->mergeCells(($col + 6).'22:'.($col + 6).'23');
-        $sheet->mergeCells(($col + 6).'24:'.($col + 6).'25');
-        $sheet->mergeCells(($col + 6).'26:'.($col + 6).'27');
-        $sheet->mergeCells(($col + 6).'28:'.($col + 6).'29');
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 6, $row, $col + 6, $row + 1);
+        }
         // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
         $sheet->setCellValueByColumnAndRow($col + 6, 6, $stop_CEK_QA_1); // Baris 6
         $sheet->setCellValueByColumnAndRow($col + 6, 8, $stop_CEK_QA_2); // Baris 8
@@ -1198,20 +1204,14 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col + 6, 24, $stop_CEK_QA_10); // Baris 24
         $sheet->setCellValueByColumnAndRow($col + 6, 26, $stop_CEK_QA_11); // Baris 26
         $sheet->setCellValueByColumnAndRow($col + 6, 28, $stop_CEK_QA_12); // Baris 28
+        $total_cek_qa = $stop_CEK_QA_1 + $stop_CEK_QA_2 + $stop_CEK_QA_3 + $stop_CEK_QA_4 + $stop_CEK_QA_5 + $stop_CEK_QA_6 + $stop_CEK_QA_7 + $stop_CEK_QA_8 + $stop_CEK_QA_9 + $stop_CEK_QA_10 + $stop_CEK_QA_11 + $stop_CEK_QA_12;
+        $sheet->setCellValueByColumnAndRow($col + 6, 30, $total_cek_qa);
+        $sheet->mergeCellsByColumnAndRow($col + 6, 30, $col + 6, 31);
         
         // Kategori: NO MATERIAL - Menggabungkan sel per 2 baris
-        $sheet->mergeCells(($col + 7).'6:'.($col + 7).'7');
-        $sheet->mergeCells(($col + 7).'8:'.($col + 7).'9');
-        $sheet->mergeCells(($col + 7).'10:'.($col + 7).'11');
-        $sheet->mergeCells(($col + 7).'12:'.($col + 7).'13');
-        $sheet->mergeCells(($col + 7).'14:'.($col + 7).'15');
-        $sheet->mergeCells(($col + 7).'16:'.($col + 7).'17');
-        $sheet->mergeCells(($col + 7).'18:'.($col + 7).'19');
-        $sheet->mergeCells(($col + 7).'20:'.($col + 7).'21');
-        $sheet->mergeCells(($col + 7).'22:'.($col + 7).'23');
-        $sheet->mergeCells(($col + 7).'24:'.($col + 7).'25');
-        $sheet->mergeCells(($col + 7).'26:'.($col + 7).'27');
-        $sheet->mergeCells(($col + 7).'28:'.($col + 7).'29');
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 7, $row, $col + 7, $row + 1);
+        }
         // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
         $sheet->setCellValueByColumnAndRow($col + 7, 6, $stop_NO_MATERIAL_1); // Baris 6
         $sheet->setCellValueByColumnAndRow($col + 7, 8, $stop_NO_MATERIAL_2); // Baris 8
@@ -1225,20 +1225,14 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col + 7, 24, $stop_NO_MATERIAL_10); // Baris 24
         $sheet->setCellValueByColumnAndRow($col + 7, 26, $stop_NO_MATERIAL_11); // Baris 26
         $sheet->setCellValueByColumnAndRow($col + 7, 28, $stop_NO_MATERIAL_12); // Baris 28
+        $total_no_material = $stop_NO_MATERIAL_1 + $stop_NO_MATERIAL_2 + $stop_NO_MATERIAL_3 + $stop_NO_MATERIAL_4 + $stop_NO_MATERIAL_5 + $stop_NO_MATERIAL_6 + $stop_NO_MATERIAL_7 + $stop_NO_MATERIAL_8 + $stop_NO_MATERIAL_9 + $stop_NO_MATERIAL_10 + $stop_NO_MATERIAL_11 + $stop_NO_MATERIAL_12;
+        $sheet->setCellValueByColumnAndRow($col + 7, 30, $total_no_material);
+        $sheet->mergeCellsByColumnAndRow($col + 7, 30, $col + 7, 31);
         
         // Kategori: NO KANBAN - Menggabungkan sel per 2 baris
-        $sheet->mergeCells(($col + 8).'6:'.($col + 8).'7');
-        $sheet->mergeCells(($col + 8).'8:'.($col + 8).'9');
-        $sheet->mergeCells(($col + 8).'10:'.($col + 8).'11');
-        $sheet->mergeCells(($col + 8).'12:'.($col + 8).'13');
-        $sheet->mergeCells(($col + 8).'14:'.($col + 8).'15');
-        $sheet->mergeCells(($col + 8).'16:'.($col + 8).'17');
-        $sheet->mergeCells(($col + 8).'18:'.($col + 8).'19');
-        $sheet->mergeCells(($col + 8).'20:'.($col + 8).'21');
-        $sheet->mergeCells(($col + 8).'22:'.($col + 8).'23');
-        $sheet->mergeCells(($col + 8).'24:'.($col + 8).'25');
-        $sheet->mergeCells(($col + 8).'26:'.($col + 8).'27');
-        $sheet->mergeCells(($col + 8).'28:'.($col + 8).'29');
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 8, $row, $col + 8, $row + 1);
+        }
         // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
         $sheet->setCellValueByColumnAndRow($col + 8, 6, $stop_NO_KANBAN_1); // Baris 6
         $sheet->setCellValueByColumnAndRow($col + 8, 8, $stop_NO_KANBAN_2); // Baris 8
@@ -1252,20 +1246,14 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col + 8, 24, $stop_NO_KANBAN_10); // Baris 24
         $sheet->setCellValueByColumnAndRow($col + 8, 26, $stop_NO_KANBAN_11); // Baris 26
         $sheet->setCellValueByColumnAndRow($col + 8, 28, $stop_NO_KANBAN_12); // Baris 28
+        $total_no_kanban = $stop_NO_KANBAN_1 + $stop_NO_KANBAN_2 + $stop_NO_KANBAN_3 + $stop_NO_KANBAN_4 + $stop_NO_KANBAN_5 + $stop_NO_KANBAN_6 + $stop_NO_KANBAN_7 + $stop_NO_KANBAN_8 + $stop_NO_KANBAN_9 + $stop_NO_KANBAN_10 + $stop_NO_KANBAN_11 + $stop_NO_KANBAN_12;
+        $sheet->setCellValueByColumnAndRow($col + 8, 30, $total_no_kanban);
+        $sheet->mergeCellsByColumnAndRow($col + 8, 30, $col + 8, 31);
         
         // Kategori: TROUBLE MESIN - Menggabungkan sel per 2 baris
-        $sheet->mergeCells(($col + 9).'6:'.($col + 9).'7');
-        $sheet->mergeCells(($col + 9).'8:'.($col + 9).'9');
-        $sheet->mergeCells(($col + 9).'10:'.($col + 9).'11');
-        $sheet->mergeCells(($col + 9).'12:'.($col + 9).'13');
-        $sheet->mergeCells(($col + 9).'14:'.($col + 9).'15');
-        $sheet->mergeCells(($col + 9).'16:'.($col + 9).'17');
-        $sheet->mergeCells(($col + 9).'18:'.($col + 9).'19');
-        $sheet->mergeCells(($col + 9).'20:'.($col + 9).'21');
-        $sheet->mergeCells(($col + 9).'22:'.($col + 9).'23');
-        $sheet->mergeCells(($col + 9).'24:'.($col + 9).'25');
-        $sheet->mergeCells(($col + 9).'26:'.($col + 9).'27');
-        $sheet->mergeCells(($col + 9).'28:'.($col + 9).'29');
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 9, $row, $col + 9, $row + 1);
+        }
         // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
         $sheet->setCellValueByColumnAndRow($col + 9, 6, $stop_TROUBLE_MESIN_1); // Baris 6
         $sheet->setCellValueByColumnAndRow($col + 9, 8, $stop_TROUBLE_MESIN_2); // Baris 8
@@ -1279,20 +1267,15 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col + 9, 24, $stop_TROUBLE_MESIN_10); // Baris 24
         $sheet->setCellValueByColumnAndRow($col + 9, 26, $stop_TROUBLE_MESIN_11); // Baris 26
         $sheet->setCellValueByColumnAndRow($col + 9, 28, $stop_TROUBLE_MESIN_12); // Baris 28
+        $total_trouble_mesin = $stop_TROUBLE_MESIN_1 + $stop_TROUBLE_MESIN_2 + $stop_TROUBLE_MESIN_3 + $stop_TROUBLE_MESIN_4 + $stop_TROUBLE_MESIN_5 + $stop_TROUBLE_MESIN_6 + $stop_TROUBLE_MESIN_7 + $stop_TROUBLE_MESIN_8 + $stop_TROUBLE_MESIN_9 + $stop_TROUBLE_MESIN_10 + $stop_TROUBLE_MESIN_11 + $stop_TROUBLE_MESIN_12;
+        $sheet->setCellValueByColumnAndRow($col + 9, 30, $total_trouble_mesin);
+        $sheet->mergeCellsByColumnAndRow($col + 9, 30, $col + 9, 31);
+        
         
         // Kategori: TROUBLE JIG - Menggabungkan sel per 2 baris
-        $sheet->mergeCells(($col + 10).'6:'.($col + 10).'7');
-        $sheet->mergeCells(($col + 10).'8:'.($col + 10).'9');
-        $sheet->mergeCells(($col + 10).'10:'.($col + 10).'11');
-        $sheet->mergeCells(($col + 10).'12:'.($col + 10).'13');
-        $sheet->mergeCells(($col + 10).'14:'.($col + 10).'15');
-        $sheet->mergeCells(($col + 10).'16:'.($col + 10).'17');
-        $sheet->mergeCells(($col + 10).'18:'.($col + 10).'19');
-        $sheet->mergeCells(($col + 10).'20:'.($col + 10).'21');
-        $sheet->mergeCells(($col + 10).'22:'.($col + 10).'23');
-        $sheet->mergeCells(($col + 10).'24:'.($col + 10).'25');
-        $sheet->mergeCells(($col + 10).'26:'.($col + 10).'27');
-        $sheet->mergeCells(($col + 10).'28:'.($col + 10).'29');
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 10, $row, $col + 10, $row + 1);
+        }
         // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
         $sheet->setCellValueByColumnAndRow($col + 10, 6, $stop_TROUBLE_JIG_1); // Baris 6
         $sheet->setCellValueByColumnAndRow($col + 10, 8, $stop_TROUBLE_JIG_2); // Baris 8
@@ -1306,20 +1289,14 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col + 10, 24, $stop_TROUBLE_JIG_10); // Baris 24
         $sheet->setCellValueByColumnAndRow($col + 10, 26, $stop_TROUBLE_JIG_11); // Baris 26
         $sheet->setCellValueByColumnAndRow($col + 10, 28, $stop_TROUBLE_JIG_12); // Baris 28
+        $total_trouble_jig = $stop_TROUBLE_JIG_1 + $stop_TROUBLE_JIG_2 + $stop_TROUBLE_JIG_3 + $stop_TROUBLE_JIG_4 + $stop_TROUBLE_JIG_5 + $stop_TROUBLE_JIG_6 + $stop_TROUBLE_JIG_7 + $stop_TROUBLE_JIG_8 + $stop_TROUBLE_JIG_9 + $stop_TROUBLE_JIG_10 + $stop_TROUBLE_JIG_11 + $stop_TROUBLE_JIG_12;
+        $sheet->setCellValueByColumnAndRow($col + 10, 30, $total_trouble_jig);
+        $sheet->mergeCellsByColumnAndRow($col + 10, 30, $col + 10, 31);
         
         // Kategori: QUALITY PROBLEM - Menggabungkan sel per 2 baris
-        $sheet->mergeCells(($col + 11).'6:'.($col + 11).'7');
-        $sheet->mergeCells(($col + 11).'8:'.($col + 11).'9');
-        $sheet->mergeCells(($col + 11).'10:'.($col + 11).'11');
-        $sheet->mergeCells(($col + 11).'12:'.($col + 11).'13');
-        $sheet->mergeCells(($col + 11).'14:'.($col + 11).'15');
-        $sheet->mergeCells(($col + 11).'16:'.($col + 11).'17');
-        $sheet->mergeCells(($col + 11).'18:'.($col + 11).'19');
-        $sheet->mergeCells(($col + 11).'20:'.($col + 11).'21');
-        $sheet->mergeCells(($col + 11).'22:'.($col + 11).'23');
-        $sheet->mergeCells(($col + 11).'24:'.($col + 11).'25');
-        $sheet->mergeCells(($col + 11).'26:'.($col + 11).'27');
-        $sheet->mergeCells(($col + 11).'28:'.($col + 11).'29');
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 11, $row, $col + 11, $row + 1);
+        }
         // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
         $sheet->setCellValueByColumnAndRow($col + 11, 6, $stop_QUALITY_PROBLEM_1); // Baris 6
         $sheet->setCellValueByColumnAndRow($col + 11, 8, $stop_QUALITY_PROBLEM_2); // Baris 8
@@ -1333,20 +1310,14 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col + 11, 24, $stop_QUALITY_PROBLEM_10); // Baris 24
         $sheet->setCellValueByColumnAndRow($col + 11, 26, $stop_QUALITY_PROBLEM_11); // Baris 26
         $sheet->setCellValueByColumnAndRow($col + 11, 28, $stop_QUALITY_PROBLEM_12); // Baris 28
+        $total_quality_problem = $stop_QUALITY_PROBLEM_1 + $stop_QUALITY_PROBLEM_2 + $stop_QUALITY_PROBLEM_3 + $stop_QUALITY_PROBLEM_4 + $stop_QUALITY_PROBLEM_5 + $stop_QUALITY_PROBLEM_6 + $stop_QUALITY_PROBLEM_7 + $stop_QUALITY_PROBLEM_8 + $stop_QUALITY_PROBLEM_9 + $stop_QUALITY_PROBLEM_10 + $stop_QUALITY_PROBLEM_11 + $stop_QUALITY_PROBLEM_12;
+        $sheet->setCellValueByColumnAndRow($col + 11, 30, $total_quality_problem);
+        $sheet->mergeCellsByColumnAndRow($col + 11, 30, $col + 11, 31);
         
         // Kategori: TRIAL ENG - Menggabungkan sel per 2 baris
-        $sheet->mergeCells(($col + 12).'6:'.($col + 12).'7');
-        $sheet->mergeCells(($col + 12).'8:'.($col + 12).'9');
-        $sheet->mergeCells(($col + 12).'10:'.($col + 12).'11');
-        $sheet->mergeCells(($col + 12).'12:'.($col + 12).'13');
-        $sheet->mergeCells(($col + 12).'14:'.($col + 12).'15');
-        $sheet->mergeCells(($col + 12).'16:'.($col + 12).'17');
-        $sheet->mergeCells(($col + 12).'18:'.($col + 12).'19');
-        $sheet->mergeCells(($col + 12).'20:'.($col + 12).'21');
-        $sheet->mergeCells(($col + 12).'22:'.($col + 12).'23');
-        $sheet->mergeCells(($col + 12).'24:'.($col + 12).'25');
-        $sheet->mergeCells(($col + 12).'26:'.($col + 12).'27');
-        $sheet->mergeCells(($col + 12).'28:'.($col + 12).'29');
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 12, $row, $col + 12, $row + 1);
+        }
         // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
         $sheet->setCellValueByColumnAndRow($col + 12, 6, $stop_TRIAL_ENG_1); // Baris 6
         $sheet->setCellValueByColumnAndRow($col + 12, 8, $stop_TRIAL_ENG_2); // Baris 8
@@ -1360,20 +1331,14 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col + 12, 24, $stop_TRIAL_ENG_10); // Baris 24
         $sheet->setCellValueByColumnAndRow($col + 12, 26, $stop_TRIAL_ENG_11); // Baris 26
         $sheet->setCellValueByColumnAndRow($col + 12, 28, $stop_TRIAL_ENG_12); // Baris 28
+        $total_trial_eng = $stop_TRIAL_ENG_1 + $stop_TRIAL_ENG_2 + $stop_TRIAL_ENG_3 + $stop_TRIAL_ENG_4 + $stop_TRIAL_ENG_5 + $stop_TRIAL_ENG_6 + $stop_TRIAL_ENG_7 + $stop_TRIAL_ENG_8 + $stop_TRIAL_ENG_9 + $stop_TRIAL_ENG_10 + $stop_TRIAL_ENG_11 + $stop_TRIAL_ENG_12;
+        $sheet->setCellValueByColumnAndRow($col + 12, 30, $total_trial_eng);
+        $sheet->mergeCellsByColumnAndRow($col + 12, 30, $col + 12, 31);
         
         // Kategori: IMPROVE - Menggabungkan sel per 2 baris
-        $sheet->mergeCells(($col + 13).'6:'.($col + 13).'7');
-        $sheet->mergeCells(($col + 13).'8:'.($col + 13).'9');
-        $sheet->mergeCells(($col + 13).'10:'.($col + 13).'11');
-        $sheet->mergeCells(($col + 13).'12:'.($col + 13).'13');
-        $sheet->mergeCells(($col + 13).'14:'.($col + 13).'15');
-        $sheet->mergeCells(($col + 13).'16:'.($col + 13).'17');
-        $sheet->mergeCells(($col + 13).'18:'.($col + 13).'19');
-        $sheet->mergeCells(($col + 13).'20:'.($col + 13).'21');
-        $sheet->mergeCells(($col + 13).'22:'.($col + 13).'23');
-        $sheet->mergeCells(($col + 13).'24:'.($col + 13).'25');
-        $sheet->mergeCells(($col + 13).'26:'.($col + 13).'27');
-        $sheet->mergeCells(($col + 13).'28:'.($col + 13).'29');
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 13, $row, $col + 13, $row + 1);
+        }
         // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
         $sheet->setCellValueByColumnAndRow($col + 13, 6, $stop_IMPROVE_1); // Baris 6
         $sheet->setCellValueByColumnAndRow($col + 13, 8, $stop_IMPROVE_2); // Baris 8
@@ -1387,20 +1352,14 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col + 13, 24, $stop_IMPROVE_10); // Baris 24
         $sheet->setCellValueByColumnAndRow($col + 13, 26, $stop_IMPROVE_11); // Baris 26
         $sheet->setCellValueByColumnAndRow($col + 13, 28, $stop_IMPROVE_12); // Baris 28
+        $total_improve = $stop_IMPROVE_1 + $stop_IMPROVE_2 + $stop_IMPROVE_3 + $stop_IMPROVE_4 + $stop_IMPROVE_5 + $stop_IMPROVE_6 + $stop_IMPROVE_7 + $stop_IMPROVE_8 + $stop_IMPROVE_9 + $stop_IMPROVE_10 + $stop_IMPROVE_11 + $stop_IMPROVE_12;
+        $sheet->setCellValueByColumnAndRow($col + 13, 30, $total_improve);
+        $sheet->mergeCellsByColumnAndRow($col + 13, 30, $col + 13, 31);
         
         // Kategori: OTHER - Menggabungkan sel per 2 baris
-        $sheet->mergeCells(($col + 14).'6:'.($col + 14).'7');
-        $sheet->mergeCells(($col + 14).'8:'.($col + 14).'9');
-        $sheet->mergeCells(($col + 14).'10:'.($col + 14).'11');
-        $sheet->mergeCells(($col + 14).'12:'.($col + 14).'13');
-        $sheet->mergeCells(($col + 14).'14:'.($col + 14).'15');
-        $sheet->mergeCells(($col + 14).'16:'.($col + 14).'17');
-        $sheet->mergeCells(($col + 14).'18:'.($col + 14).'19');
-        $sheet->mergeCells(($col + 14).'20:'.($col + 14).'21');
-        $sheet->mergeCells(($col + 14).'22:'.($col + 14).'23');
-        $sheet->mergeCells(($col + 14).'24:'.($col + 14).'25');
-        $sheet->mergeCells(($col + 14).'26:'.($col + 14).'27');
-        $sheet->mergeCells(($col + 14).'28:'.($col + 14).'29');
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 14, $row, $col + 14, $row + 1);
+        }
         // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
         $sheet->setCellValueByColumnAndRow($col + 14, 6, $stop_OTHER_1); // Baris 6
         $sheet->setCellValueByColumnAndRow($col + 14, 8, $stop_OTHER_2); // Baris 8
@@ -1414,20 +1373,14 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col + 14, 24, $stop_OTHER_10); // Baris 24
         $sheet->setCellValueByColumnAndRow($col + 14, 26, $stop_OTHER_11); // Baris 26
         $sheet->setCellValueByColumnAndRow($col + 14, 28, $stop_OTHER_12); // Baris 28
+        $total_other = $stop_OTHER_1 + $stop_OTHER_2 + $stop_OTHER_3 + $stop_OTHER_4 + $stop_OTHER_5 + $stop_OTHER_6 + $stop_OTHER_7 + $stop_OTHER_8 + $stop_OTHER_9 + $stop_OTHER_10 + $stop_OTHER_11 + $stop_OTHER_12;
+        $sheet->setCellValueByColumnAndRow($col + 14, 30, $total_other);
+        $sheet->mergeCellsByColumnAndRow($col + 14, 30, $col + 14, 31);
         
         // Kategori: STOP TERENCANA - Menggabungkan sel per 2 baris
-        $sheet->mergeCells(($col + 15).'6:'.($col + 15).'7');
-        $sheet->mergeCells(($col + 15).'8:'.($col + 15).'9');
-        $sheet->mergeCells(($col + 15).'10:'.($col + 15).'11');
-        $sheet->mergeCells(($col + 15).'12:'.($col + 15).'13');
-        $sheet->mergeCells(($col + 15).'14:'.($col + 15).'15');
-        $sheet->mergeCells(($col + 15).'16:'.($col + 15).'17');
-        $sheet->mergeCells(($col + 15).'18:'.($col + 15).'19');
-        $sheet->mergeCells(($col + 15).'20:'.($col + 15).'21');
-        $sheet->mergeCells(($col + 15).'22:'.($col + 15).'23');
-        $sheet->mergeCells(($col + 15).'24:'.($col + 15).'25');
-        $sheet->mergeCells(($col + 15).'26:'.($col + 15).'27');
-        $sheet->mergeCells(($col + 15).'28:'.($col + 15).'29');
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 15, $row, $col + 15, $row + 1);
+        }
         // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
         $sheet->setCellValueByColumnAndRow($col + 15, 6, $stop_STOP_TERENCANA_1); // Baris 6
         $sheet->setCellValueByColumnAndRow($col + 15, 8, $stop_STOP_TERENCANA_2); // Baris 8
@@ -1441,20 +1394,14 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col + 15, 24, $stop_STOP_TERENCANA_10); // Baris 24
         $sheet->setCellValueByColumnAndRow($col + 15, 26, $stop_STOP_TERENCANA_11); // Baris 26
         $sheet->setCellValueByColumnAndRow($col + 15, 28, $stop_STOP_TERENCANA_12); // Baris 28
+        $total_stop_terencana = $stop_STOP_TERENCANA_1 + $stop_STOP_TERENCANA_2 + $stop_STOP_TERENCANA_3 + $stop_STOP_TERENCANA_4 + $stop_STOP_TERENCANA_5 + $stop_STOP_TERENCANA_6 + $stop_STOP_TERENCANA_7 + $stop_STOP_TERENCANA_8 + $stop_STOP_TERENCANA_9 + $stop_STOP_TERENCANA_10 + $stop_STOP_TERENCANA_11 + $stop_STOP_TERENCANA_12;
+        $sheet->setCellValueByColumnAndRow($col + 15, 30, $total_stop_terencana);
+        $sheet->mergeCellsByColumnAndRow($col + 15, 30, $col + 15, 31);
 
         // Kategori: TOTAL - Menggabungkan sel per 2 baris
-        $sheet->mergeCells(($col + 16).'6:'.($col + 16).'7');
-        $sheet->mergeCells(($col + 16).'8:'.($col + 16).'9');
-        $sheet->mergeCells(($col + 16).'10:'.($col + 16).'11');
-        $sheet->mergeCells(($col + 16).'12:'.($col + 16).'13');
-        $sheet->mergeCells(($col + 16).'14:'.($col + 16).'15');
-        $sheet->mergeCells(($col + 16).'16:'.($col + 16).'17');
-        $sheet->mergeCells(($col + 16).'18:'.($col + 16).'19');
-        $sheet->mergeCells(($col + 16).'20:'.($col + 16).'21');
-        $sheet->mergeCells(($col + 16).'22:'.($col + 16).'23');
-        $sheet->mergeCells(($col + 16).'24:'.($col + 16).'25');
-        $sheet->mergeCells(($col + 16).'26:'.($col + 16).'27');
-        $sheet->mergeCells(($col + 16).'28:'.($col + 16).'29');
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 16, $row, $col + 16, $row + 1);
+        }
         // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
         $sheet->setCellValueByColumnAndRow($col + 16, 6, $total_stop_1); // Baris 6
         $sheet->setCellValueByColumnAndRow($col + 16, 8, $total_stop_2); // Baris 8
@@ -1468,6 +1415,78 @@ if ($action == "daily_production") {
         $sheet->setCellValueByColumnAndRow($col + 16, 24, $total_stop_10); // Baris 24
         $sheet->setCellValueByColumnAndRow($col + 16, 26, $total_stop_11); // Baris 26
         $sheet->setCellValueByColumnAndRow($col + 16, 28, $total_stop_12); // Baris 28
+        $total_all_stop = $total_stop_1 + $total_stop_2 + $total_stop_3 + $total_stop_4 + $total_stop_5 + $total_stop_6 + $total_stop_7 + $total_stop_8 + $total_stop_9 + $total_stop_10 + $total_stop_11 + $total_stop_12;
+        $sheet->setCellValueByColumnAndRow($col + 16, 30, $total_all_stop);
+        $sheet->mergeCellsByColumnAndRow($col + 16, 30, $col + 16, 31);
+
+        // Hitung avg cctime
+        $total_cctime_sum = 0;
+        $product_count = count($listMara1);
+        foreach ($listMara1 as $row) {
+          $total_cctime_sum += $row['cctime'] ?? 0;
+        }
+        $avg_cctime = $product_count > 0 ? $total_cctime_sum / $product_count : 0;
+
+        // Inisialisasi array untuk efisiensi
+        $eff = [];
+        $total_stops_per_interval = [];
+        $total_briefing_per_interval = [];
+        $total_5s_per_interval = [];
+
+        // Akumulasi total stop dari semua produk untuk setiap interval
+        for ($i = 1; $i <= 12; $i++) {
+            $total_stops_per_interval[$i] = 0;
+            $total_briefing_per_interval[$i] = 0;
+            $total_5s_per_interval[$i] = 0;
+        }
+
+        foreach ($listMara1 as $row) {
+            for ($i = 1; $i <= 12; $i++) {
+                $total_stops_per_interval[$i] += ${'total_stop_' . $i};
+                $total_briefing_per_interval[$i] += ${'stop_BRIEFING_' . $i};
+                $total_5s_per_interval[$i] += ${'stop_5S_' . $i};
+            }
+        }
+
+        for ($i = 1; $i <= 12; $i++) {
+            $total_ok_interval = ${'total_OK' . $i};
+            $total_intv_interval = ${'total_intv' . $i};
+            $total_stop_interval = $total_stops_per_interval[$i];
+            $stop_briefing_interval = $total_briefing_per_interval[$i];
+            $stop_5s_interval = $total_5s_per_interval[$i];
+
+            $numerator = (($total_ok_interval * $avg_cctime) / 60);
+            $denominator = ($total_intv_interval + ($total_stop_interval - $stop_briefing_interval - $stop_5s_interval));
+
+            if ($denominator != 0) {
+                $eff[$i] = ($numerator / $denominator) * 100;
+            } else {
+                $eff[$i] = 0;
+            }
+        }
+
+        // Kategori: EFF - Menggabungkan sel per 2 baris
+        for ($row = 6; $row <= 28; $row += 2) {
+            $sheet->mergeCellsByColumnAndRow($col + 17, $row, $col + 17, $row + 1);
+        }
+        // Menulis data hanya di sel awal dari area yang digabungkan (baris genap)
+        for ($i = 1; $i <= 12; $i++) {
+            $sheet->setCellValueByColumnAndRow($col + 17, 4 + ($i * 2), number_format($eff[$i], 1) . '%');
+        }
+        
+        // Hitung Total EFF
+        $total_eff_numerator = (($total_allOK * $avg_cctime) / 60);
+        $total_eff_denominator = ($total_allIntv + ($total_all_stop - $total_briefing - $total_5s));
+        
+        $total_eff = 0;
+        if ($total_eff_denominator != 0) {
+            $total_eff = ($total_eff_numerator / $total_eff_denominator) * 100;
+        }
+        
+        // Menulis Total EFF di baris 30
+        $sheet->setCellValueByColumnAndRow($col + 17, 30, number_format($total_eff, 1) . '%');
+        $sheet->mergeCellsByColumnAndRow($col + 17, 30, $col + 17, 31);
+
 
         $col = $col+2;
         foreach ($lossArr as $loss) {
@@ -1516,9 +1535,17 @@ if ($action == "daily_production") {
           $sheet->getStyle('C' . $row3)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
           $row3++;
         }
+        $sheet->mergeCells('A' . $row1 . ':C' . $row1 + 1);
+        $sheet->setCellValue('A' . $row1, 'TOTAL');
+        $sheet->getStyle('A' . $row1)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $row1)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('A' . $row1)->getAlignment()->setVertical(\PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER);
+        $sheet->getStyle('A' . $row1)->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+        $row1++;
+
         $row4 = 6;
         for ($i = 0; $i < count($shift3Arr); $i++) {
-          if ($row4 <= (count($shift3Arr) + 5)) {
+          if ($row4 <= (count($shift3Arr) + 6)) {
             $sheet->getRowDimension($row4)->setRowHeight(30);
             $sheet->setCellValue('D' . $row4, 'QTY');
             $sheet->getStyle('D' . $row4)->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
