@@ -14,12 +14,12 @@ if ($action == "daily_production") {
   $dies = new Dies();
   $stop = new Stop();
 
-  $date_from = date('Y-m-d');
+  $date_from = date('Ymd');
   if (!empty($_GET["date_from"])) {
     $date_from = date('Ymd', strtotime($_GET["date_from"]));
   }
 
-  $date_to = date('Y-m-d');
+  $date_to = date('Ymd');
   if (!empty($_GET["date_to"])) {
     $date_to = date('Ymd', strtotime($_GET["date_to"]));
   }
