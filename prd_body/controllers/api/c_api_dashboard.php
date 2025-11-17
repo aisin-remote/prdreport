@@ -406,8 +406,7 @@ LEFT JOIN body.t_prd_ib_sum c
   ON c.line_id = a.line_id
  AND c.str_dt  = a.str_dt
  AND c.matnr   = a.matnr_dash
-
-WHERE to_char(a.str_dt,'YYYY-MM-DD')
+ and to_char(c.str_dt,'YYYY-MM-DD')
       = '".date('Y-m-d')."'
 
 GROUP BY a.line_id";

@@ -93,7 +93,7 @@ and open the template in the editor.
           let list = data.list;
 
           line.map(function (row1) {
-            console.log(row1.line_st);
+            // console.log(row1.line_st);
             const lineIdClean = row1.line_id.replace(/\s+/g, '');
 
             if (row1.line_st == "2" || row1.line_st == "0") {
