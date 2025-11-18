@@ -521,6 +521,7 @@ if ($action == "rep_monthly_model") {
                     $sheet->getStyle('B' . $currentRow)->getFont()->setBold(true);
                 }
                 $row1 += count($lossArr); // Pindahkan row1 ke akhir daftar loss
+                $nettOperationRow = $row1 + 1;
                 $sheet->mergeCells('A'.($row1+1).':D'.($row1+1));
                 $sheet->setCellValue('A'.($row1+1), 'Waktu Nett Operasi (menit)');
                 $sheet->getStyle('A' . ($row1+1))->getFont()->setBold(true);
@@ -544,6 +545,7 @@ if ($action == "rep_monthly_model") {
                 // Inisialisasi array untuk total bulanan loss time
                 $monthlyLossTotals = array_fill_keys($lossKeys, 0);
                 $monthlyLossTotals['subtotal'] = 0;
+                $monthlyIntervalTotal = 0;
 
                 $lossRowStart = 24; // Baris pertama untuk data loss time ("CEK MESIN")
                 $lossRowStart = $briefingRow + 1; // Baris pertama untuk data loss time ("CEK MESIN")
@@ -565,6 +567,7 @@ if ($action == "rep_monthly_model") {
                     // Inisialisasi total loss harian
                     $dailyLossSubtotal = 0;
                     $dailyBriefing = 0;
+                    $dailyInterval = 0;
 
                     if ($dt !== "TOTAL") {
                         $qty1 = (
@@ -681,8 +684,11 @@ if ($action == "rep_monthly_model") {
                             $slotKey = "{$hourStr}_{$nextHourStr}";
                             $fullKey = "stop_briefing_{$slotKey}_{$dt}";
                             $dailyBriefing += $list[$fullKey] ?? 0;
+
+                            $fullKeyInterval = "interval_{$slotKey}_{$dt}";
+                            $dailyInterval += $list[$fullKeyInterval] ?? 0;
                         }
-                        $sheet->setCellValueByColumnAndRow($col, $briefingRow, $dailyBriefing);
+                        $sheet->setCellValueByColumnAndRow($col, $briefingRow, number_format($dailyBriefing,1));
                         $monthlyBriefingTotal += $dailyBriefing;
 
 
@@ -698,19 +704,22 @@ if ($action == "rep_monthly_model") {
                                 $dailyLoss += $list[$fullKey] ?? 0;
                             }
                             
-                            $sheet->setCellValueByColumnAndRow($col, $lossRowStart + $index, $dailyLoss);
+                            $sheet->setCellValueByColumnAndRow($col, $lossRowStart + $index, number_format($dailyLoss,1));
                             $dailyLossSubtotal += $dailyLoss;
                             $monthlyLossTotals[$key] += $dailyLoss;
                         }
 
                         // Tampilkan subtotal loss harian
-                        $sheet->setCellValueByColumnAndRow($col, $lossRowStart + count($lossKeys), $dailyLossSubtotal);
+                        $sheet->setCellValueByColumnAndRow($col, $lossRowStart + count($lossKeys), number_format($dailyLossSubtotal,1));
                         $monthlyLossTotals['subtotal'] += $dailyLossSubtotal;
 
+                        $sheet->setCellValueByColumnAndRow($col, $nettOperationRow, number_format(abs($dailyInterval),1));
+                        $monthlyIntervalTotal += $dailyInterval;
 
                         $sheet->setCellValueByColumnAndRow($col, $row2, $totalsum); // $row2 adalah 18
                         $sheet->setCellValueByColumnAndRow($col, 19, $totalsumNg); // Baris 19
-                        $sheet->setCellValueByColumnAndRow($col, $cctimeRow, $list['cctime'] ?? 0); // Baris 20
+                        $sheet->setCellValueByColumnAndRow($col, $cctimeRow, number_format($list['cctime'],1) ?? 0); // Baris 20
+                        $sheet->setCellValueByColumnAndRow($col, 3, $totalsum > 0 ? ceil($totalsum * $list['cctime'] / abs($dailyInterval) / 60) : 0);
                     } else {
                         $sheet->setCellValueByColumnAndRow($col, 6, $tot_qty1);
                         $sheet->setCellValueByColumnAndRow($col, 7, $tot_qty2);
@@ -736,19 +745,22 @@ if ($action == "rep_monthly_model") {
                         $totalsumNg2 = $total_NG1 + $total_NG2 + $total_NG3 + $total_NG4 + $total_NG5 + $total_NG6 + $total_NG7 + $total_NG8 + $total_NG9 + $total_NG10 + $total_NG11 + $total_NG12;
 
                         // Tampilkan total briefing bulanan
-                        $sheet->setCellValueByColumnAndRow($col, $briefingRow, $monthlyBriefingTotal);
+                        $sheet->setCellValueByColumnAndRow($col, $briefingRow, number_format($monthlyBriefingTotal,1));
 
                         // Tampilkan total loss bulanan
                         foreach ($lossKeys as $index => $key) {
-                            $sheet->setCellValueByColumnAndRow($col, $lossRowStart + $index, $monthlyLossTotals[$key]);
+                            $sheet->setCellValueByColumnAndRow($col, $lossRowStart + $index, number_format($monthlyLossTotals[$key],1));
                         }
 
                         // Tampilkan subtotal loss bulanan
-                        $sheet->setCellValueByColumnAndRow($col, $lossRowStart + count($lossKeys), $monthlyLossTotals['subtotal']);
+                        $sheet->setCellValueByColumnAndRow($col, $lossRowStart + count($lossKeys), number_format($monthlyLossTotals['subtotal'],1));
+
+                        $sheet->setCellValueByColumnAndRow($col, $nettOperationRow, number_format(abs($monthlyIntervalTotal),1));
 
                         $sheet->setCellValueByColumnAndRow($col, $row2, $totalsum2); // Baris 18
                         $sheet->setCellValueByColumnAndRow($col, 19, $totalsumNg2); // Baris 19
-                        $sheet->setCellValueByColumnAndRow($col, $cctimeRow, $list['cctime'] ?? 0); // Baris 20
+                        $sheet->setCellValueByColumnAndRow($col, $cctimeRow, number_format($list['cctime'],1) ?? 0); // Baris 20
+                        $sheet->setCellValueByColumnAndRow($col, 3, $totalsum2 > 0 ? ceil($totalsum2 * $list['cctime'] / abs($monthlyIntervalTotal) / 60) : 0);
                     }
                     $col++;
                 }
