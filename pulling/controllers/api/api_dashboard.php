@@ -135,7 +135,7 @@ if ($action == "api_dashboard_pooling") {
           $color = "#FF4560";
           $data_abnormal[$i]["ldnum"] = $row["ldnum"];
           $data_abnormal[$i]["cycle"] = $row["cycle"];
-          $data_abnormal[$i]["sts"] = "2";
+          $data_abnormal[$i]["sts"] = "1";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i", strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
           $data_abnormal[$i]["recv_area"] = $row["recv_area"];
@@ -173,7 +173,7 @@ if ($action == "api_dashboard_pooling") {
           $color = "#C300FF";
           $data_abnormal[$i]["ldnum"] = $row["ldnum"];
           $data_abnormal[$i]["cycle"] = $row["cycle"];
-          $data_abnormal[$i]["sts"] = "2";
+          $data_abnormal[$i]["sts"] = "1";
           $data_abnormal[$i]["dtime"] = date("Y-m-d H:i", strtotime($str_dat));
           $data_abnormal[$i]["customer"] = $row["customer_name"];
           $data_abnormal[$i]["recv_area"] = $row["recv_area"];
