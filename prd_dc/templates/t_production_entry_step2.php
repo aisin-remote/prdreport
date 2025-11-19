@@ -307,6 +307,7 @@ and open the template in the editor.
                               . "<td class='text-center py-0'>"
                               . "<a data-toggle='tooltip' data-placement='top' title='Edit' href='?action=$action&line=" . $list["line_id"] . "&date=" . $list["xdate"] . "&shift=" . $list["shift"] . "&prd_seq=" . $list["prd_seq"] . "' class='btn btn-secondary btn-sm'><i class='material-icons'>edit_square</i></a>"
                               . "<button data-toggle='tooltip' data-placement='top' title='Dandori' onclick='openModalDandori(\"" . $list["time_start"] . "\",\"" . $list["time_end"] . "\",\"" . $list["line_id"] . "\",\"" . $list["xdate"] . "\",\"" . $list["shift"] . "\",\"" . $list["prd_seq"] . "\")' class='ml-2 btn btn-warning btn-sm' $isDisable><i class='material-icons'>splitscreen</i></a>"
+                              . "<button data-toggle='tooltip' data-placement='top' title='Get Qty' onclick='getQty(\"".$data_header["prod_date"]."\",\"".$list["time_start"]."\",\"".$list["time_end"]."\",\"".$list["prd_seq"].")' class='ml-2 btn btn-warning btn-sm' $isDisable><i class='material-icons'>refresh</i></a>"
                               . "</td>";
                               if ($op_role == "LEADER") {
                                 echo "<td class='text-center py-0'>$btn_approve</td>";
@@ -454,6 +455,31 @@ and open the template in the editor.
                                   dataType: 'json'
                                 });
                               }
+
+                              function getQty(prd_dt,start_time,end_time, seq) {
+                                const parts = prd_dt.split('-');
+                                const newDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
+                                $.ajax({
+                                  type: 'GET',
+                                  url: 'https://avicenna.aiia.co.id/trace/api/getqty/<?= $data_header["line_name"] ?>/'+newDate+'T'+start_time+':00/'+newDate+'T'+end_time+':00',
+                                  async: false,
+                                  success: function (response) {
+                                    // handle the response here
+                                    console.log(response);
+                                    window.location.href = "?action=<?= $action . "&line=" . $data_header["line_id"] . "&date=" . $date . "&shift=" . $data_header["shift"] ?>&getqty=true&qty="+response.ok_qty+"&seq="+seq;
+                                  },
+                                  error: function (error) {
+                                    // handle the error here
+                                    alert(error);
+                                    location.reload();
+                                  },
+                                  beforeSend: function (event) {
+                                    $(".btn").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
+                                    $(".btn").attr("disabled", "disabled");
+                                  },
+                                  dataType: 'json'
+                                });
+                              };
 
                               /*function delStop(line_id, prd_dt, shift, prd_seq, stop_seq) {
                                // $(".btn").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');

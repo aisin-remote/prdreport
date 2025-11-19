@@ -219,6 +219,16 @@ if ($action == "daily_production_entry") {
             header("Location: ?action=" . $action . "&error=" . $error);
           }
         }
+        if (isset($_GET["getqty"])) {
+          $save = $class->updateScanDailyI($line, $date, $shift, $_GET["seq"], $_GET["qty"]);
+          if ($save["status"] == true) {
+            $success = "Data Saved";
+            header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&success=" . $success);
+          } else {
+            $error = $save["message"];
+            header("Location: ?action=" . $action . "&line=" . $line . "&date=" . $date . "&shift=" . $shift . "&error=" . $error);
+          }
+        }
         //end of cek apakah user ada role leader
         require(TEMPLATE_PATH . "/t_production_entry_step2.php");
       } else {

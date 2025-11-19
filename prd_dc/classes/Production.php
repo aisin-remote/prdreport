@@ -759,6 +759,25 @@ class Production
     $conn = null;
     return $return;
   }
+  public function updateScanDailyI($line, $date, $shift, $seq, $qty)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "UPDATE t_prd_daily_i SET prd_qty = " .intval($qty). ", scn_qty_ok = " .intval($qty). " WHERE line_id = '$line' AND prd_dt = '$date' AND shift = '$shift' AND prd_seq = '$seq'";
+
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      $return["status"] = true;
+    } else {
+      $error = $stmt->errorInfo();
+      $return["status"] = false;
+      $return["message"] = trim(str_replace("\n", " ", $error[2]));
+      error_log($error[2]);
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
 
   public function getStopExe($line, $prd_dt, $shift, $prd_seq)
   {
