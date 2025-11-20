@@ -388,9 +388,9 @@ and open the template in the editor.
                             if (empty($list["real_dt"])) {
                               $isDisable = "disabled";
                             }
-                            if ($list["pln_qty"] == 0) {
-                              $disableAll = "disabled";
-                            }
+                            // if ($list["pln_qty"] == 0) {
+                            //   $disableAll = "disabled";
+                            // }
                             if ($list["pln_qty"] > 0) {
                               $efficiency = round(($list["prd_qty"] * $list["cctime"] / 60) / $list["prd_time"] * 100, 2);
                             } else {
