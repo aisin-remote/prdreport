@@ -378,7 +378,7 @@ if ($action == "api_dashboard_realtime") {
             $data_abnormal[$i]["dtime"] = date("Y-m-d H:i", strtotime($str_dat));
             $data_abnormal[$i]["customer"] = $row["customer_name"];
             $data_abnormal[$i]["recv_area"] = $row["recv_area"];
-            $data_abnormal[$i]["status"] = "Delay Delivery";
+            $data_abnormal[$i]["status"] = "Delay Pickup";
           }
         }
 
