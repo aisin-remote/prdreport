@@ -87,42 +87,46 @@ and open the template in the editor.
                   <div class="row col-lg-12 col-md-8">
                     <div class="col-lg-12 col-md-12 col-sm-12">
                       <div class="row col-lg-12 col-md-8">
-                        <div class="card">
-                          <div class="card-body p-1">
-                            <table>
-                              <tbody>
-                                <tr>
-                                  <td>Total Tag Biru</td>
-                                  <td>&nbsp;</td>
-                                  <td>:</td>
-                                  <td id="tot_biru">0</td>
-                                </tr>
-                                <tr>
-                                  <td>Total Tag Merah</td>
-                                  <td>&nbsp;</td>
-                                  <td>:</td>
-                                  <td id="tot_merah">0</td>
-                                </tr>
-                                <tr>
-                                  <td>Total Tag Balance</td>
-                                  <td>&nbsp;</td>
-                                  <td>:</td>
-                                  <td id="tot_balance">0</td>
-                                </tr>
-                              </tbody>
-                            </table>
+                        <div class="col-lg-8">
+                          <div class="card">
+                            <div class="card-body p-1">
+                              <table>
+                                <tbody>
+                                  <tr>
+                                    <td>Total Tag Biru</td>
+                                    <td>&nbsp;</td>
+                                    <td>:</td>
+                                    <td id="tot_biru">0</td>
+                                  </tr>
+                                  <tr>
+                                    <td>Total Tag Merah</td>
+                                    <td>&nbsp;</td>
+                                    <td>:</td>
+                                    <td id="tot_merah">0</td>
+                                  </tr>
+                                  <tr>
+                                    <td>Total Tag Balance</td>
+                                    <td>&nbsp;</td>
+                                    <td>:</td>
+                                    <td id="tot_balance">0</td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
                           </div>
                         </div>
-                        <select name="year" id="year" class="form-control">
-                            <?php 
-                            $currentYear = (int)date("Y");
-                            foreach ($data["year_list"] as $year): 
-                            ?>
-                                <option value="<?= $year; ?>" <?= ($year == $currentYear) ? 'selected' : ''; ?>>
-                                    <?= $year; ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
+                        <div class="col-lg-4">
+                          <select name="year" id="year" class="form-control">
+                              <?php 
+                              $currentYear = (int)date("Y");
+                              foreach ($data["year_list"] as $year): 
+                              ?>
+                                  <option value="<?= $year; ?>" <?= ($year == $currentYear) ? 'selected' : ''; ?>>
+                                      <?= $year; ?>
+                                  </option>
+                              <?php endforeach; ?>
+                          </select>
+                        </div>
                       </div>
                       <div id="chart"></div>
                       <hr>
@@ -233,85 +237,72 @@ and open the template in the editor.
               });
             });
           }
+          console.log(data);
 
-          let arrBulan = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+          let arrBulan = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"];
+          let runningT = 0;
+          let runningF = 0;
 
-          arrBulan.map(function (row, idx) {
-            let sumT = 0;
-            let sumF = 0;
-            let hasData = false;
+          arrBulan.forEach(function (bln) {
+            // Cari data yang cocok dari JSON response.charts
+            let rowData = data.charts.find(c => c.date.split("-")[0] === bln);
 
-            for (let i = 0; i < data.charts.length; i++) {
-              let bulan = data.charts[i].date.split("-")[0];
+            if (rowData) {
+              runningT += parseInt(rowData.temuan);
+              runningF += parseInt(rowData.finish);
 
-              if (parseInt(row) === parseInt(bulan)) {
-                hasData = true;
-                sumT += parseInt(data.charts[i].temuan);
-                sumF += parseInt(data.charts[i].finish);
+              sumMerah.push(parseInt(rowData.tot_merah));
+              sumBiru.push(parseInt(rowData.tot_biru));
 
-                sumMerah.push(data.charts[i].tot_merah ? data.charts[i].tot_merah : 0);
-                sumBiru.push(data.charts[i].tot_biru ? data.charts[i].tot_biru : 0);
-                sumBalance.push(data.charts[i].tot_balance ? data.charts[i].tot_balance : 0);
-
-                dataChart.push({
-                  year: convertDateFormat(data.charts[i].date),
-                  temuan: parseInt(data.charts[i].temuan),
-                  finish: parseInt(data.charts[i].finish),
-                  balance: parseInt(data.charts[i].temuan) - parseInt(data.charts[i].finish),
-                  progress: parseInt(data.charts[i].progress),
-                  delay: parseInt(data.charts[i].delay),
-                  total_temuan: sumT,
-                  total_finish: sumF
-                });
-              }
-            }
-
-            if (!hasData) {
-              let date = new Date();
-              let my = row + "-" + date.getFullYear();
-
-              sumMerah.push(0);
-              sumBiru.push(0);
-              sumBalance.push(0);
               dataChart.push({
-                year: convertDateFormat(my),
+                year: convertDateFormat(rowData.date),
+                temuan: parseInt(rowData.temuan),
+                finish: parseInt(rowData.finish),
+                balance: parseInt(rowData.tot_balance),
+                progress: parseInt(rowData.progress),
+                delay: parseInt(rowData.delay),
+                total_temuan: runningT,
+                total_finish: runningF
+              });
+            } else {
+              // Jika bulan tersebut tidak ada di database, isi dengan nol
+              dataChart.push({
+                year: convertDateFormat(bln + "-" + year),
                 temuan: 0,
                 finish: 0,
                 balance: 0,
                 progress: 0,
                 delay: 0,
-                total_temuan: sumT,
-                total_finish: sumF
+                total_temuan: runningT,
+                total_finish: runningF
               });
+              sumMerah.push(0);
+              sumBiru.push(0);
             }
-
-            sumTemuan.push(sumT);
-            sumFinish.push(sumF);
           });
         }
       });
 
       imageSeries.data = dataArray;
+      // 1. Update data Axis (Label X)
       xAxis.data.setAll(dataChart);
 
+      // 2. KRUSIAL: Update setiap Series (Batang & Garis) agar muncul di layar
+      chart.series.each(function(series) {
+        series.data.setAll(dataChart);
+      });
+
+      // 3. Update Summary HTML
       let sumMerah1 = 0;
       let sumBiru1 = 0;
-      let sumBalance1 = 0;
-
-      // calculate sum using forEach() method
-      sumMerah.forEach(num => {
-        sumMerah1 += num;
-      });
-      sumBiru.forEach(num => {
-        sumBiru1 += num;
-      });
-
-      sumBalance1 = sumMerah1 + sumBiru1;
-
+      sumMerah.forEach(num => { sumMerah1 += num; });
+      sumBiru.forEach(num => { sumBiru1 += num; });
+      
       $("#tot_merah").html(sumMerah1);
       $("#tot_biru").html(sumBiru1);
-      $("#tot_balance").html(sumBalance1);
+      $("#tot_balance").html(sumMerah1 + sumBiru1);
 
+      // 4. Animasi ulang agar terlihat perubahannya
       legend.data.setAll(chart.series.values);
       chart.appear(1000, 100);
     }
