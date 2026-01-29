@@ -2,9 +2,13 @@
 if ($action == "api_dashboard_tag") {
     $return = array();
     $mach = $_GET["mach"];
+    $year = $_GET["year"];
+    if (!$year) {
+        $year = date("Y");
+    }
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "select * from tag.t_abnormal
-    where status in ('R', 'P', 'F') and plant = '$mach' and to_char(abnormal_dt, 'YYYY') = to_char(current_timestamp, 'YYYY') ";
+    where status in ('R', 'P', 'F') and plant = '$mach' and to_char(abnormal_dt, 'YYYY') = '$year' ";
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -22,7 +26,7 @@ count(case when x.tag = 'biru' and x.plant = '$mach' and x.status IN ('R','P','F
 count(case when x.tag IN ('biru','merah') and x.plant = '$mach' and x.status IN ('R','P','F') then x.docno end) as tot_balance,
     to_char(x.abnormal_dt, 'MM-YYYY') as date
     from tag.t_abnormal x
-    where x.plant = '$mach' and to_char(x.abnormal_dt, 'YYYY') = to_char(current_timestamp, 'YYYY')
+    where x.plant = '$mach' and to_char(x.abnormal_dt, 'YYYY') = '$year'
     group by to_char(x.abnormal_dt, 'MM-YYYY')
     order by date asc";
     $stmt1 = $conn->prepare($sql1);

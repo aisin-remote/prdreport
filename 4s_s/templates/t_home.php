@@ -86,31 +86,43 @@ and open the template in the editor.
                   </div>
                   <div class="row col-lg-12 col-md-8">
                     <div class="col-lg-12 col-md-12 col-sm-12">
-                      <div class="card">
-                        <div class="card-body p-1">
-                          <table>
-                            <tbody>
-                              <tr>
-                                <td>Total Tag Biru</td>
-                                <td>&nbsp;</td>
-                                <td>:</td>
-                                <td id="tot_biru">0</td>
-                              </tr>
-                              <tr>
-                                <td>Total Tag Merah</td>
-                                <td>&nbsp;</td>
-                                <td>:</td>
-                                <td id="tot_merah">0</td>
-                              </tr>
-                              <tr>
-                                <td>Total Tag Balance</td>
-                                <td>&nbsp;</td>
-                                <td>:</td>
-                                <td id="tot_balance">0</td>
-                              </tr>
-                            </tbody>
-                          </table>
+                      <div class="row col-lg-12 col-md-8">
+                        <div class="card">
+                          <div class="card-body p-1">
+                            <table>
+                              <tbody>
+                                <tr>
+                                  <td>Total Tag Biru</td>
+                                  <td>&nbsp;</td>
+                                  <td>:</td>
+                                  <td id="tot_biru">0</td>
+                                </tr>
+                                <tr>
+                                  <td>Total Tag Merah</td>
+                                  <td>&nbsp;</td>
+                                  <td>:</td>
+                                  <td id="tot_merah">0</td>
+                                </tr>
+                                <tr>
+                                  <td>Total Tag Balance</td>
+                                  <td>&nbsp;</td>
+                                  <td>:</td>
+                                  <td id="tot_balance">0</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
                         </div>
+                        <select name="year" id="year" class="form-control">
+                            <?php 
+                            $currentYear = (int)date("Y");
+                            foreach ($data["year_list"] as $year): 
+                            ?>
+                                <option value="<?= $year; ?>" <?= ($year == $currentYear) ? 'selected' : ''; ?>>
+                                    <?= $year; ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
                       </div>
                       <div id="chart"></div>
                       <hr>
@@ -147,6 +159,11 @@ and open the template in the editor.
     $(document).ready(function () {
       updateDashboard();
 
+      $("#year").on("change", function() {
+        let year = $(this).val();
+        updateDashboard(year);
+      });
+
       makeSeries("Temuan", "temuan", "red");
       makeSeries("Finish", "finish", "blue");
       makeSeries("Total Balance", "balance", "yellow");
@@ -175,7 +192,11 @@ and open the template in the editor.
       return result;
     }
 
-    function updateDashboard() {
+    function updateDashboard(year) {
+
+      if (!year) {
+        year = $("#year").val();
+      }
       dataArray = [];
       dataChart = [];
       sumTemuan = [];
@@ -193,7 +214,8 @@ and open the template in the editor.
             echo '"' . $_GET["id"] . '"';
           } else {
             echo '"' . $data["plant"][0]["plant_id"] . '"';
-          } ?>
+          } ?>,
+          "year": year
         },
         success: function (data) {
           if (data.maps) {
