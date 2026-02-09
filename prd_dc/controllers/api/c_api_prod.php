@@ -44,13 +44,14 @@ if ($action == "api_update_prod_qty") {
   $sql = "UPDATE t_prd_daily_i 
           SET scn_qty_ok = (COALESCE(scn_qty_ok,0)+:scn_ok), 
           scn_qty_ng = (COALESCE(scn_qty_ng,0)+:scn_ng), 
-          prd_qty= (COALESCE(prd_qty,0)+:scn_ok) 
+          prd_qty= (COALESCE(prd_qty,0)+:prd_qty) 
           WHERE line_id=:line_id 
           AND prd_dt=:prd_dt 
           AND shift=:shift 
           AND prd_seq=:prd_seq";
   $stmt = $conn->prepare($sql);
   $stmt->bindValue(":scn_ok", $scn_ok, PDO::PARAM_STR);
+  $stmt->bindValue(":prd_qty", $scn_ok, PDO::PARAM_STR);
   $stmt->bindValue(":scn_ng", $scn_ng, PDO::PARAM_STR);
   $stmt->bindValue(":line_id", $line_id, PDO::PARAM_STR);
   $stmt->bindValue(":prd_dt", $prd_dt, PDO::PARAM_STR);
