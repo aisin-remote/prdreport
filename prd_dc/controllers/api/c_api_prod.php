@@ -41,17 +41,24 @@ if ($action == "api_update_prod_qty") {
   $stmt = null;
 
 
+  // $sql = "UPDATE t_prd_daily_i 
+  //         SET scn_qty_ok = (COALESCE(scn_qty_ok,0)+:scn_ok), 
+  //         scn_qty_ng = (COALESCE(scn_qty_ng,0)+:scn_ng), 
+  //         prd_qty= (COALESCE(prd_qty,0)+:prd_qty) 
+  //         WHERE line_id=:line_id 
+  //         AND prd_dt=:prd_dt 
+  //         AND shift=:shift 
+  //         AND prd_seq=:prd_seq";
   $sql = "UPDATE t_prd_daily_i 
           SET scn_qty_ok = (COALESCE(scn_qty_ok,0)+:scn_ok), 
-          scn_qty_ng = (COALESCE(scn_qty_ng,0)+:scn_ng), 
-          prd_qty= (COALESCE(prd_qty,0)+:prd_qty) 
+          scn_qty_ng = (COALESCE(scn_qty_ng,0)+:scn_ng) 
           WHERE line_id=:line_id 
           AND prd_dt=:prd_dt 
           AND shift=:shift 
           AND prd_seq=:prd_seq";
   $stmt = $conn->prepare($sql);
   $stmt->bindValue(":scn_ok", $scn_ok, PDO::PARAM_STR);
-  $stmt->bindValue(":prd_qty", $scn_ok, PDO::PARAM_STR);
+  // $stmt->bindValue(":prd_qty", $scn_ok, PDO::PARAM_STR);
   $stmt->bindValue(":scn_ng", $scn_ng, PDO::PARAM_STR);
   $stmt->bindValue(":line_id", $line_id, PDO::PARAM_STR);
   $stmt->bindValue(":prd_dt", $prd_dt, PDO::PARAM_STR);
@@ -60,27 +67,27 @@ if ($action == "api_update_prod_qty") {
   if ($stmt->execute()) {
     $return["status"] = true;
     $return["message"] = "Production quantity updated successfully.";
-    $param_ng = [];
-    $prev_data = $cProd->getItemById($line_id, str_replace("-", "", $prd_dt), $shift, $prd_seq);
-    $prev_dies_id = $prev_data["dies_id"];
-    $cDies->updateStroke($prev_dies_id, $prev_dies_id, 0, $scn_ok);
+    // $param_ng = [];
+    // $prev_data = $cProd->getItemById($line_id, str_replace("-", "", $prd_dt), $shift, $prd_seq);
+    // $prev_dies_id = $prev_data["dies_id"];
+    //$cDies->updateStroke($prev_dies_id, $prev_dies_id, 0, $scn_ok);
 
-    if ($scn_ng > 0) {
-      $param_ng = [
-        "line_id" => $line_id,
-        "prd_dt" => $prd_dt,
-        "shift" => $shift,
-        "prd_seq" => $prd_seq,
-        "ng_qty" => $scn_ng,
-        "ng_type" => $ng_type,
-        "loc_x" => $ng_loc_x,
-        "loc_y" => $ng_loc_y
-      ];
-      $ins_ng = $cProd->insertNG($param_ng);
-      if ($ins_ng["status"]) {
-        $cDies->updateStroke($prev_dies_id, $prev_dies_id, 0, $scn_ng);
-      }
-    }
+    // if ($scn_ng > 0) {
+    //   $param_ng = [
+    //     "line_id" => $line_id,
+    //     "prd_dt" => $prd_dt,
+    //     "shift" => $shift,
+    //     "prd_seq" => $prd_seq,
+    //     "ng_qty" => $scn_ng,
+    //     "ng_type" => $ng_type,
+    //     "loc_x" => $ng_loc_x,
+    //     "loc_y" => $ng_loc_y
+    //   ];
+    //   $ins_ng = $cProd->insertNG($param_ng);
+    //   if ($ins_ng["status"]) {
+    //     $cDies->updateStroke($prev_dies_id, $prev_dies_id, 0, $scn_ng);
+    //   }
+    // }
   } else {
     $error = $stmt->errorInfo();
     $return["status"] = false;
