@@ -18,6 +18,7 @@ if ($action == "daily_production_entry") {
     if (isset($_GET["prd_seq"])) {
       $seq = $_GET["prd_seq"];
       //lanjut ke step 3
+      $input_prd_qty = $class->getInputProductionParameter($line);
 
       if (isset($_POST["save"])) {
         $param = $_POST;

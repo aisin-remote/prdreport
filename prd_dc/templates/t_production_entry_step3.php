@@ -526,10 +526,12 @@ and open the template in the editor.
     </div>
   </div>
   <input type="hidden" id="crt_by" value="<?php echo $_SESSION[LOGIN_SESSION]; ?>">
+  <input type="hidden" id="input_prd_qty" value="<?php echo $input_prd_qty; ?>">
   <?php include 'common/t_js.php'; ?>
   <script src="vendors/ega/js/scripts.js?time=<?php echo date("Ymdhis"); ?>" type="text/javascript"></script>
   <script>
     $(document).ready(function() {
+      setInputPrdQtyStatus();
       $(".jam_picker_start").flatpickr({
         enableTime: true,
         noCalendar: true,
@@ -559,6 +561,14 @@ and open the template in the editor.
 
       //getDataScan();
     });
+
+    function setInputPrdQtyStatus() {
+      if (parseInt($("#input_prd_qty").val()) == 0) {
+        $("#prd_qty").attr("readonly", true);
+      } else {
+        $("#prd_qty").removeAttr("readonly");
+      }
+    }
 
     $("#myForm").submit(function(event) {
       $(".btn").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');

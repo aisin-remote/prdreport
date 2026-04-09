@@ -3,9 +3,7 @@
 class Production
 {
 
-  public function getList()
-  {
-  }
+  public function getList() {}
 
   public function getListLine()
   {
@@ -198,15 +196,16 @@ class Production
     return $return;
   }
 
-  public function dandoriUntilLastItem($param = array()) {
+  public function dandoriUntilLastItem($param = array())
+  {
     $return = array();
     if (empty($param)) {
       $return["status"] = false;
       $return["message"] = "Data Empty";
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-      $sql = "UPDATE t_prd_daily_i SET dies_id = '".$param["dies_id"]."', cctime = '".$param["cctime"]."' ";
-      $sql .= "WHERE line_id = '".$param["line_id"]."' AND prd_dt = '".$param["prd_dt"]."' AND shift = '".$param["shift"]."' AND prd_seq BETWEEN '".$param["prd_seq"]."' and (select max(prd_seq) from t_prd_daily_i where line_id = '".$param["line_id"]."' AND prd_dt = '".$param["prd_dt"]."' AND shift = '".$param["shift"]."') ";
+      $sql = "UPDATE t_prd_daily_i SET dies_id = '" . $param["dies_id"] . "', cctime = '" . $param["cctime"] . "' ";
+      $sql .= "WHERE line_id = '" . $param["line_id"] . "' AND prd_dt = '" . $param["prd_dt"] . "' AND shift = '" . $param["shift"] . "' AND prd_seq BETWEEN '" . $param["prd_seq"] . "' and (select max(prd_seq) from t_prd_daily_i where line_id = '" . $param["line_id"] . "' AND prd_dt = '" . $param["prd_dt"] . "' AND shift = '" . $param["shift"] . "') ";
       $stmt = $conn->prepare($sql);
       if ($stmt->execute()) {
         $return["status"] = true;
@@ -763,7 +762,7 @@ class Production
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "UPDATE t_prd_daily_i SET prd_qty = " .intval($qty). ", scn_qty_ok = " .intval($qty). " WHERE line_id = '$line' AND prd_dt = '$date' AND shift = '$shift' AND prd_seq = '$seq'";
+    $sql = "UPDATE t_prd_daily_i SET prd_qty = " . intval($qty) . ", scn_qty_ok = " . intval($qty) . " WHERE line_id = '$line' AND prd_dt = '$date' AND shift = '$shift' AND prd_seq = '$seq'";
 
     $stmt = $conn->prepare($sql);
     if ($stmt->execute()) {
@@ -928,4 +927,19 @@ class Production
     return $data;
   }
 
+  public function getInputProductionParameter($line_id)
+  {
+    $return = '0';
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "SELECT * FROM m_param WHERE pid = 'INPUT_PRD_QTY' AND seq = '$line_id'";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return = $row["pval1"];
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
 }
