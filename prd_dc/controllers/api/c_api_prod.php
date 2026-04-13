@@ -40,8 +40,10 @@ if ($action == "api_update_prod_qty") {
   }
   $stmt = null;
 
+  $input_prod_qty_param = $cProd->getInputProductionParameter($line_id);
 
-  $sql = "UPDATE t_prd_daily_i 
+  if ($input_prod_qty_param == "0") {
+    $sql = "UPDATE t_prd_daily_i 
           SET scn_qty_ok = :scn_ok, 
           scn_qty_ng = :scn_ng,
           prd_qty = :prd_qty 
@@ -49,9 +51,21 @@ if ($action == "api_update_prod_qty") {
           AND prd_dt = :prd_dt 
           AND shift = :shift 
           AND prd_seq = :prd_seq";
+  } else {
+    $sql = "UPDATE t_prd_daily_i 
+          SET scn_qty_ok = :scn_ok, 
+          scn_qty_ng = :scn_ng 
+          WHERE line_id = :line_id 
+          AND prd_dt = :prd_dt 
+          AND shift = :shift 
+          AND prd_seq = :prd_seq";
+  }
+
   $stmt = $conn->prepare($sql);
   $stmt->bindValue(":scn_ok", $scn_ok, PDO::PARAM_STR);
-  $stmt->bindValue(":prd_qty", $scn_ok, PDO::PARAM_STR);
+  if ($input_prod_qty_param == "0") {
+    $stmt->bindValue(":prd_qty", $scn_ok, PDO::PARAM_STR);
+  }
   $stmt->bindValue(":scn_ng", $scn_ng, PDO::PARAM_STR);
   $stmt->bindValue(":line_id", $line_id, PDO::PARAM_STR);
   $stmt->bindValue(":prd_dt", $prd_dt, PDO::PARAM_STR);
@@ -60,13 +74,14 @@ if ($action == "api_update_prod_qty") {
   if ($stmt->execute()) {
     $return["status"] = true;
     $return["message"] = "Production quantity updated successfully.";
-    $param_ng = [];
     $prev_data = $cProd->getItemById($line_id, str_replace("-", "", $prd_dt), $shift, $prd_seq);
     $prev_dies_id = $prev_data["dies_id"];
     $prev_prd_qty = $prev_data["prd_qty"];
     $prev_ng_qty = $prev_data["scn_qty_ng"];
-    $cDies->updateStroke($prev_dies_id, $prev_dies_id, $prev_prd_qty, $scn_ok);
-
+    if ($input_prod_qty_param == "0") {
+      $cDies->updateStroke($prev_dies_id, $prev_dies_id, $prev_prd_qty, $scn_ok);
+    }
+    $param_ng = [];
     if ($scn_ng > 0 && !empty($ng_type)) {
       $param_ng = [
         "line_id" => $line_id,
