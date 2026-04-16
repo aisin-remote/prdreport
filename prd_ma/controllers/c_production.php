@@ -18,6 +18,7 @@ if ($action == "daily_production_entry") {
     if (isset($_GET["prd_seq"])) {
       $seq = $_GET["prd_seq"];
       //lanjut ke step 3
+      $input_prd_qty = $class->getInputProductionParameter($line);
 
       if (isset($_POST["save"])) {
         $param = $_POST;
@@ -286,7 +287,7 @@ if ($action == "daily_production_entry") {
       $ng_pos_list = $class->getNGPosByGroup($data_item_dtl["group_id"], $data_item_dtl["model_id"]);
       $list_cat = $class->getCatStop();
       $mach_list = $class->getListMach($line);
-      $line1 = substr($line,0,2);
+      $line1 = substr($line, 0, 2);
       $type4 = $stop->getKategoriStop($line1);
 
       require(TEMPLATE_PATH . "/t_production_entry_step3.php");
@@ -342,8 +343,8 @@ if ($action == "daily_production_entry") {
           }
         }
         if (isset($_GET["revert"])) {
-          $seq1 = $class->getItemSeq($line,$date,$shift,$_GET["seq"]);
-          $seq2 = $class->getItemSeqReal($line,$date,$shift,$seq1["time_start"]);
+          $seq1 = $class->getItemSeq($line, $date, $shift, $_GET["seq"]);
+          $seq2 = $class->getItemSeqReal($line, $date, $shift, $seq1["time_start"]);
           $param["line_id"] = $line;
           $param["prd_dt"] = $date;
           $param["shift"] = $shift;
@@ -384,9 +385,9 @@ if ($action == "daily_production_entry") {
             $get_item = $class->getItemTemplateByShift($shift);
             $jml_item = count($get_item);
             if ($_POST["line_id"] == "AS001" || $_POST["line_id"] == "AS002" || $_POST["line_id"] == "AS003" || $_POST["line_id"] == "AS004") {
-              $planned_stops = $stop->getPlannedStopByShift2($shift,$line);
+              $planned_stops = $stop->getPlannedStopByShift2($shift, $line);
             } else {
-              $planned_stops = $stop->getPlannedStopByShift($shift,$line);
+              $planned_stops = $stop->getPlannedStopByShift($shift, $line);
             }
             $cctime_per_jam = $cctime; // / $jml_item;
 
@@ -496,4 +497,3 @@ if ($action == "daily_production_entry") {
     require(TEMPLATE_PATH . "/t_production_entry.php");
   }
 }
-?>

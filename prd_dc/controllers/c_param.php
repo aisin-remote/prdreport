@@ -19,10 +19,6 @@ if ($action == "input_prod_qty_param") {
             $data[$i]["usrid"] = $_SESSION[LOGIN_SESSION];
             $i++;
         }
-        // echo "<pre>";
-        // print_r($data);
-        // echo "</pre>";
-        // die();
         $save = $class->saveInputProdQtyParam($data);
         if ($save["status"] == true) {
             header("Location: ?action=" . $action . "&success=Data%20Saved");
