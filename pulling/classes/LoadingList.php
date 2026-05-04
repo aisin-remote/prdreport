@@ -1,9 +1,11 @@
 <?php
 
-class LoadingList {
+class LoadingList
+{
 
   //put your code here
-  public function getHeaderList($date_from = null, $date_to = null) {
+  public function getHeaderList($date_from = null, $date_to = null)
+  {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM t_io_ldlist_h WHERE 1=1";
@@ -18,15 +20,16 @@ class LoadingList {
     return $return;
   }
 
-  public function getHeaderById($id) {
+  public function getHeaderById($id)
+  {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, b.name1 as cust_name, TO_CHAR(a.lddat,'DD-MM-YYYY') as shipping_date, TO_CHAR(a.lddat,'HH24:MI') as shipping_time,
             (select coalesce(sum(menge),0) as menge from t_io_ldlist_i where ldnum = a.ldnum),
             (select coalesce(sum(wmeng),0) as wmeng from t_io_ldlist_i where ldnum = a.ldnum)
             FROM t_io_ldlist_h a "
-            . "LEFT JOIN m_io_lfa1 b ON b.lifnr = a.lifnr "
-            . "WHERE a.ldnum = :id";
+      . "LEFT JOIN m_io_lfa1 b ON b.lifnr = a.lifnr "
+      . "WHERE a.ldnum = :id";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":id", trim($id), PDO::PARAM_STR);
     if ($stmt->execute()) {
@@ -39,15 +42,16 @@ class LoadingList {
     return $return;
   }
 
-  public function getHeaderByDN($id) {
+  public function getHeaderByDN($id)
+  {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.*, b.name1 as cust_name, TO_CHAR(a.lddat,'DD-MM-YYYY') as shipping_date, TO_CHAR(a.lddat,'HH24:MI') as shipping_time,
             (select coalesce(sum(menge),0) as menge from t_io_ldlist_i where ldnum = a.ldnum),
             (select coalesce(sum(wmeng),0) as wmeng from t_io_ldlist_i where ldnum = a.ldnum)
             FROM t_io_ldlist_h a "
-            . "LEFT JOIN m_io_lfa1 b ON b.lifnr = a.lifnr "
-            . "WHERE TRIM(a.pdsno) = :id";
+      . "LEFT JOIN m_io_lfa1 b ON b.lifnr = a.lifnr "
+      . "WHERE TRIM(a.pdsno) = :id";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":id", trim($id), PDO::PARAM_STR);
     if ($stmt->execute()) {
@@ -60,7 +64,8 @@ class LoadingList {
     return $return;
   }
 
-  public function insertHeader($param = array()) {
+  public function insertHeader($param = array())
+  {
     $return = array();
     if (empty($param)) {
       $return["status"] = false;
@@ -68,7 +73,7 @@ class LoadingList {
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
       $sql = "INSERT INTO t_io_ldlist_h (ldnum, lifnr, lddat, werks, rcvar, stats, crt_by, crt_dt, cycle1, pdsno, contract) "
-              . "values (:ldnum, :lifnr, TO_TIMESTAMP(:lddat,'YYYYMMDD HH24MISS'), :werks, :rcvar, 'N', :crt_by, CURRENT_TIMESTAMP, :cycle1, :pdsno, :contract) ";
+        . "values (:ldnum, :lifnr, TO_TIMESTAMP(:lddat,'YYYYMMDD HH24MISS'), :werks, :rcvar, 'N', :crt_by, CURRENT_TIMESTAMP, :cycle1, :pdsno, :contract) ";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":ldnum", $param["ldnum"], PDO::PARAM_STR);
       $stmt->bindValue(":lifnr", $param["lifnr"], PDO::PARAM_STR);
@@ -94,7 +99,8 @@ class LoadingList {
     return $return;
   }
 
-  public function insertItem($ldnum, $param = array()) {
+  public function insertItem($ldnum, $param = array())
+  {
     $return = array();
     if (empty($param)) {
       $return["status"] = false;
@@ -102,7 +108,7 @@ class LoadingList {
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
       $sql = "INSERT INTO t_io_ldlist_i (ldnum, ldseq, matnr, matn1, menge, wmeng, stats, perpack, totqty, back_no) "
-              . "values ";
+        . "values ";
       $i = 1;
       foreach ($param as $row) {
         $arr_insert[] = "('$ldnum','" . $i . "','" . $row["matnr"] . "','" . $row["matn1"] . "','" . $row["menge"] . "','0','N', '" . $row["perpack"] . "', '" . $row["totqty"] . "', '" . $row["back_no"] . "')";
@@ -123,12 +129,17 @@ class LoadingList {
     return $return;
   }
 
-  public function getItemById($id, $ldseq = null) {
+  public function getItemById($id, $ldseq = null)
+  {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT * FROM t_io_ldlist_i WHERE ldnum = :id ";
+    //$sql = "SELECT * FROM t_io_ldlist_i WHERE ldnum = :id ";
+    $sql = "SELECT a.ldnum, a.ldseq, a.matnr, a.menge, a.wmeng, a.stats, a.perpack, a.totqty, b.matn1, a.dstat, a.dstat_dats, a.back_no 
+            FROM t_io_ldlist_i a
+            left join m_io_mara b ON b.matnr = a.matnr 
+            WHERE ldnum = :id";
     if (!empty($ldseq)) {
-      $sql .= " AND ldseq = '$ldseq' ";
+      $sql .= " AND a.ldseq = '$ldseq' ";
     }
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":id", $id, PDO::PARAM_STR);
@@ -154,12 +165,17 @@ class LoadingList {
     return $return;
   }
 
-  public function getItemByMatnr($id, $matnr = null) {
+  public function getItemByMatnr($id, $matnr = null)
+  {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "SELECT * FROM t_io_ldlist_i WHERE ldnum = :id ";
+    // $sql = "SELECT * FROM t_io_ldlist_i WHERE ldnum = :id ";
+    $sql = "SELECT a.ldnum, a.ldseq, a.matnr, a.menge, a.wmeng, a.stats, a.perpack, a.totqty, b.matn1, a.dstat, a.dstat_dats, a.back_no 
+            FROM t_io_ldlist_i a
+            left join m_io_mara b ON b.matnr = a.matnr 
+            WHERE ldnum = :id";
     if (!empty($matnr)) {
-      $sql .= " AND matnr = '$matnr' ";
+      $sql .= " AND a.matnr = '$matnr' ";
     }
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":id", $id, PDO::PARAM_STR);
@@ -185,7 +201,8 @@ class LoadingList {
     return $return;
   }
 
-  public function insertDetail($ldnum, $ldseq, $param = array()) {
+  public function insertDetail($ldnum, $ldseq, $param = array())
+  {
     $return = array();
     if (empty($param)) {
       $return["status"] = false;
@@ -203,7 +220,7 @@ class LoadingList {
       }
 
       $sql = "INSERT INTO t_io_ldlist_dtl (ldnum, ldseq, trseq, kanban_i, kanban_e, matnr, matn1, crt_by, crt_dt, pallet_id, cycle1, kanban_i_srl, is_rfid) "
-              . "values ";
+        . "values ";
       $i = $last_seq + 1;
       foreach ($param as $row) {
         $arr_insert[] = "('$ldnum','" . $ldseq . "','" . $i . "','" . $row["kanban_i"] . "','" . $row["kanban_e"] . "','" . $row["matnr"] . "','" . $row["matn1"] . "','" . $row["crt_by"] . "',CURRENT_TIMESTAMP, '" . $row["pallet_id"] . "', '" . $row["cycle1"] . "', '" . $row["kanban_i_srl"] . "', '" . $row["is_rfid"] . "')";
@@ -224,7 +241,8 @@ class LoadingList {
     return $return;
   }
 
-  public function insertDetail2($ldnum, $param = array()) {
+  public function insertDetail2($ldnum, $param = array())
+  {
     $log = new ErrorLog();
     $return = array();
     if (empty($param)) {
@@ -248,7 +266,7 @@ class LoadingList {
       }
 
       $sql = "INSERT INTO t_io_ldlist_dtl (ldnum, ldseq, trseq, kanban_i, kanban_e, matnr, matn1, crt_by, crt_dt, pallet_id, cycle1, kanban_i_srl, is_rfid) "
-              . "values ";
+        . "values ";
       $i = $last_seq + 1;
       foreach ($param as $row) {
         $arr_insert[] = "('$ldnum','" . $row["ldseq"] . "','" . $i . "','" . $row["kanban_i"] . "','" . $row["kanban_e"] . "','" . $row["matnr"] . "','" . $row["matn1"] . "','" . $row["crt_by"] . "',CURRENT_TIMESTAMP, '" . $row["pallet_id"] . "', '" . $row["cycle1"] . "', '" . $row["kanban_i_srl"] . "', '" . $row["is_rfid"] . "')";
@@ -270,7 +288,8 @@ class LoadingList {
     return $return;
   }
 
-  public function getLoadingListFromERP($ldnum) {
+  public function getLoadingListFromERP($ldnum)
+  {
     $return = [];
     $conn = new PDO(SQLSRV_DSN, SQLSRV_USERNAME, SQLSRV_PASSWORD);
     $sql = "SELECT
@@ -308,7 +327,8 @@ class LoadingList {
     return $return;
   }
 
-  public function getLoadingListFromERPByDN($dnnum) {
+  public function getLoadingListFromERPByDN($dnnum)
+  {
     $return = [];
     $conn = new PDO(SQLSRV_DSN, SQLSRV_USERNAME, SQLSRV_PASSWORD);
     $sql = "SELECT
@@ -346,7 +366,8 @@ class LoadingList {
     return $return;
   }
 
-  public function isExist($id) {
+  public function isExist($id)
+  {
     $return = 0;
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT count(*) as cnt FROM t_io_ldlist_h WHERE ldnum = :id";
@@ -362,7 +383,8 @@ class LoadingList {
     return $return;
   }
 
-  public function isExistDN($id) {
+  public function isExistDN($id)
+  {
     $return = 0;
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT count(*) as cnt FROM t_io_ldlist_h WHERE TRIM(pdsno) = :id";
@@ -378,7 +400,8 @@ class LoadingList {
     return $return;
   }
 
-  public function updateWmeng($ldnum, $ldseq, $wmeng) {
+  public function updateWmeng($ldnum, $ldseq, $wmeng)
+  {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     //cek dulu sebelum update, apakah wmeng melebihi target
@@ -413,7 +436,8 @@ class LoadingList {
     return $return;
   }
 
-  public function updateStatus($ldnum, $stats) {
+  public function updateStatus($ldnum, $stats)
+  {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "UPDATE t_io_ldlist_h SET stats = '$stats' ";
@@ -433,7 +457,8 @@ class LoadingList {
     return $return;
   }
 
-  public function updateStatusItem($ldnum, $ldseq, $stats) {
+  public function updateStatusItem($ldnum, $ldseq, $stats)
+  {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "UPDATE t_io_ldlist_i SET stats = '$stats' ";
@@ -451,12 +476,13 @@ class LoadingList {
     return $return;
   }
 
-  public function isDetailExist($ldnum, $ldseq, $kanban_i) {
+  public function isDetailExist($ldnum, $ldseq, $kanban_i)
+  {
     $return = 0;
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT count(*) as cnt, crt_dt FROM t_io_ldlist_dtl WHERE ldnum = :ldnum AND ldseq = :ldseq AND kanban_i = :kanban_i "
-            . " group by crt_dt "
-            . " order by crt_dt asc ";
+      . " group by crt_dt "
+      . " order by crt_dt asc ";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":ldnum", $ldnum, PDO::PARAM_STR);
     $stmt->bindValue(":ldseq", $ldseq, PDO::PARAM_STR);
@@ -471,7 +497,8 @@ class LoadingList {
     return $return;
   }
 
-  public function isKanbanInternalScanned($ldnum, $kanban_i_srl) {
+  public function isKanbanInternalScanned($ldnum, $kanban_i_srl)
+  {
     $return = 0;
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT count(*) as cnt FROM t_io_ldlist_dtl WHERE ldnum = :ldnum AND kanban_i_srl = :kanban_i_srl";
@@ -488,7 +515,8 @@ class LoadingList {
     return $return;
   }
 
-  public function getDetailList($ldnum, $ldseq) {
+  public function getDetailList($ldnum, $ldseq)
+  {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM t_io_ldlist_dtl WHERE ldnum = :ldnum AND ldseq = :ldseq ORDER BY trseq ASC";
@@ -512,7 +540,8 @@ class LoadingList {
     return $return;
   }
 
-  public function isKanbanRFIDScanned($ldnum, $kanban_e) {
+  public function isKanbanRFIDScanned($ldnum, $kanban_e)
+  {
     $return = 0;
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT count(*) as cnt FROM t_io_ldlist_dtl WHERE ldnum = :ldnum AND kanban_e = :kanban_e";
@@ -529,7 +558,8 @@ class LoadingList {
     return $return;
   }
 
-  public function deleteHeader($ldnum) {
+  public function deleteHeader($ldnum)
+  {
     $return = [];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -550,5 +580,3 @@ class LoadingList {
     return $return;
   }
 }
-
-?>
