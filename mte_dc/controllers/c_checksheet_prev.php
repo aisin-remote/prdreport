@@ -7,6 +7,8 @@ if ($action == "checksheet_preventive") {
   $class = new Checksheet();
   $zona = new Zona();
   $dstk = new DiesStrokeHistory();
+  // $msr = new Measure();
+  // $vsl = new Visual();
 
   if (isset($_GET["id"])) {
     $id = $_GET["id"];
@@ -56,6 +58,7 @@ if ($action == "checksheet_preventive") {
             $dies->updateDiesGStat($param["dies_id"], "P");
             $save = $class->insert($param);
             if ($save["status"] == true) {
+              // $msr->insertTrans($param["dies_id"],"POWER",$param["pmtype"],$param["pmtid"]);
               $param_hist = [];
               $param_hist["sthty"] = "P";
               $param_hist["dies_id"] = $param["dies_id"];
@@ -421,13 +424,13 @@ if ($action == "checksheet_preventive") {
           die();
         }
         $save = array();
-
+        $zona_id = $_POST["zona_id"];
         $param["pmstat"] = "N";
         if ($param["group_id"] == "CSH") {
           if ($param["pmtype"] == "2K" && $param["jml_total"] >= 32) {
             $param["pmstat"] = "C";
             //jika close update kembali gstat menjadi N
-            $dies->updateDiesGStat($param["dies_id"], "N");
+            $dies->updateDiesGStat($param["dies_id"], "N",$zona_id);
 
             //complete-kan dies stroke history
             $dstk->setComplete($param["dies_id"]);
@@ -435,7 +438,7 @@ if ($action == "checksheet_preventive") {
           if ($param["jml_total"] >= 36) {
             $param["pmstat"] = "C";
             //jika close update kembali gstat menjadi N
-            $dies->updateDiesGStat($param["dies_id"], "N");
+            $dies->updateDiesGStat($param["dies_id"], "N",$zona_id);
 
             //complete-kan dies stroke history
             $dstk->setComplete($param["dies_id"]);
@@ -444,7 +447,7 @@ if ($action == "checksheet_preventive") {
           if ($param["pmtype"] == "2K" && $param["jml_total"] >= 44) {
             $param["pmstat"] = "C";
             //jika close update kembali gstat menjadi N
-            $dies->updateDiesGStat($param["dies_id"], "N");
+            $dies->updateDiesGStat($param["dies_id"], "N",$zona_id);
 
             //complete-kan dies stroke history
             $dstk->setComplete($param["dies_id"]);
@@ -452,7 +455,7 @@ if ($action == "checksheet_preventive") {
           if ($param["jml_total"] >= 48) {
             $param["pmstat"] = "C";
             //jika close update kembali gstat menjadi N
-            $dies->updateDiesGStat($param["dies_id"], "N");
+            $dies->updateDiesGStat($param["dies_id"], "N",$zona_id);
 
             //complete-kan dies stroke history
             $dstk->setComplete($param["dies_id"]);
@@ -461,7 +464,7 @@ if ($action == "checksheet_preventive") {
           if ($param["pmtype"] == "2K" && $param["jml_total"] >= 45) {
             $param["pmstat"] = "C";
             //jika close update kembali gstat menjadi N
-            $dies->updateDiesGStat($param["dies_id"], "N");
+            $dies->updateDiesGStat($param["dies_id"], "N",$zona_id);
 
             //complete-kan dies stroke history
             $dstk->setComplete($param["dies_id"]);
@@ -469,13 +472,13 @@ if ($action == "checksheet_preventive") {
           if ($param["jml_total"] >= 49) {
             $param["pmstat"] = "C";
             //jika close update kembali gstat menjadi N
-            $dies->updateDiesGStat($param["dies_id"], "N");
+            $dies->updateDiesGStat($param["dies_id"], "N",$zona_id);
 
             //complete-kan dies stroke history
             $dstk->setComplete($param["dies_id"]);
           }
         }
-        $zona_id = $_POST["zona_id"];
+        
         // echo $zona_id;
         // die();
         $save = $class->updateChecksheet($param, $zona_id);
@@ -493,9 +496,61 @@ if ($action == "checksheet_preventive") {
       }
     }
   } else {
-
-    $data["list"] = $class->getList("N");
-
-    require(TEMPLATE_PATH . "/t_checksheet_list.php");
+    if (isset($_GET["grp"])) {
+      $id = $_GET["measure"];
+      $grp = $_GET["grp"];
+      $mdl = $_GET["mdl"];
+      $dies = $_GET["dies"];
+      $date = $_GET["date"];
+      $type = $_GET["type"];
+      $template["submenu"] = "Measurement - " . $id;
+      if (isset($_GET["save"])) {
+        $param = $_POST;
+        $arrayVal = array_merge($param["value"],$param["value1"]);
+        $arrayName = array_merge($param["name1"], $param["name11"]);
+        $arrayRes = array_merge($param["result1"],$param["result2"]);
+        $param = array();
+        foreach ($arrayVal as $index=>$val) {
+          $param[] = [
+            "dies" => $dies,
+            "dats" => $date,
+            "type" => $type,
+            "val" => $val,
+            "res" => $arrayRes[$index],
+            "name1" => $arrayName[$index]
+          ];
+          // $param["val"] = $val;
+          // $param["res"] = $arrayRes[$index];
+          // $param["dies"] = $dies;
+          // $param["dats"] = $date;
+          // $param["type"] = $type;
+        }
+        // echo "<pre>";
+        // print_r($param);
+        // echo "</pre>";
+        // die();
+        // foreach ($param as $row) {
+        //   $save = $msr->updateVal($row);
+        // }
+        if ($save["status"] == true) {
+          $param1["dies"] = $dies;
+          $param1["dats"] = $date;
+          $param1["type"] = $type;
+          // $msr->updateStats($param1);
+          header("Location: ?action=" . $action . "&grp=$grp&mdl=$mdl&dies=$dies&date=$date&type=$type&measure=$id&success=Data%20Saved");
+        } else {
+          header("Location: ?action=" . $action . "&grp=$grp&mdl=$mdl&dies=$dies&date=$date&type=$type&measure=$id&error=" . $save["message"]);
+        }
+      }
+      $data["data"] = $class->getChecksheetById($id);
+      $list_zona = $zona->getList2();
+      // $data["check"] = $msr->getByIdD2($dies,$type, $date);
+      // $data["gambar"] = $vsl->getById($dies,$type);
+      require(TEMPLATE_PATH . "/t_measurement.php");
+    } else {
+      $data["list"] = $class->getList("N");
+  
+      require(TEMPLATE_PATH . "/t_checksheet_list.php");
+    }
   }
 }

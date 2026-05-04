@@ -82,16 +82,20 @@ and open the template in the editor.
               <div class="col-12">
                 <div class="card mt-2">
                   <div class="card-body py-1 px-2">
+                    <input type="hidden" name="zona1" value="<?= $data["data"]["zona1"] ?>">
                     <table class="table table-sm table-borderless my-1">
                       <thead style="background-color: #E4E4E4;">
                         <tr>
-                          <th class="align-middle px-3 table-header col-2" scope="col">Header Info.</th>
-                          <th class="align-middle px-3 table-header col-3" scope="col"></th>
+                          <th class="align-middle px-3 table-header" scope="col">Header Info.</th>
+                          <th class="align-middle px-3 table-header" scope="col"></th>
                           <th class="align-middle px-3 table-header" scope="col">
                             <?= $data["data"]["group_id"] ?>
                             <?= $data["data"]["model_id"] ?>
                             <?= $data["data"]["dies_no"] ?>
                           </th>
+                          <th class="align-middle px-3 table-header" scope="col"></th>
+                          <th class="align-middle px-3 table-header" scope="col"></th>
+                          <th class="align-middle px-3 table-header" scope="col"></th>
                         </tr>
                       </thead>
                       <input type="hidden" id="group" value="<?= $data["data"]["group_id"] ?>" />
@@ -103,6 +107,12 @@ and open the template in the editor.
                               value="<?php echo $data["data"]["pmtid"]; ?>" readonly>
                           </td>
                           <td class="align-middle px-3 table-item"></td>
+                          <td class="align-middle px-3 table-item">Checked By</td>
+                          <td class="align-middle px-3 table-item">
+                            <input class="form-control form-control-sm" name="pmtby_name" type="text" style="width: 100%"
+                              value="<?php echo $data["data"]["pmtby_name"]; ?>" readonly>
+                          </td>
+                          <td class="align-middle px-3 table-item"></td>
                         </tr>
                         <tr>
                           <td class="align-middle px-3 table-item">Maintenance Date</td>
@@ -111,37 +121,9 @@ and open the template in the editor.
                               value="<?php echo $data["data"]["pmt_date"]; ?>" readonly>
                           </td>
                           <td class="align-middle px-3 table-item"></td>
-                        </tr>
-                        <tr>
-                          <td class="align-middle px-3 table-item">Stroke</td>
-                          <td class="align-middle px-3 table-item">
-                            <input class="form-control form-control-sm" name="pmtstk" type="text"
-                              value="<?php echo $data["data"]["pmtstk"]; ?>" readonly>
-                          </td>
-                          <td class="align-middle px-3 table-item"></td>
-                        </tr>
-                        <tr>
-                          <td class="align-middle px-3 table-item">Preventive Type</td>
-                          <td class="align-middle px-3 table-item">
-                            <input type="hidden" name="pmtype" value="<?php echo $data["data"]["pmtype"]; ?>">
-                            <input type="hidden" name="dies_id" value="<?php echo $data["data"]["dies_id"]; ?>">
-                            <input class="form-control form-control-sm" id="pmtype" name="pm_type" type="text"
-                              value="<?php echo $data["data"]["pm_type"]; ?>" readonly>
-                          </td>
-                          <td class="align-middle px-3 table-item"></td>
-                        </tr>
-                        <tr>
-                          <td class="align-middle px-3 table-item">Checked By</td>
-                          <td class="align-middle px-3 table-item">
-                            <input class="form-control form-control-sm" name="pmtby_name" type="text"
-                              value="<?php echo $data["data"]["pmtby_name"]; ?>" readonly>
-                          </td>
-                          <td class="align-middle px-3 table-item"></td>
-                        </tr>
-                        <tr>
                           <td class="align-middle px-3 table-item">Zona Maintenance</td>
                           <td class="align-middle px-3 table-item">
-                            <select name="zona1" id="zona1" class="form-control select2" disabled>
+                            <select name="zona1" id="zona1" class="form-control select2" style="width: 100%" disabled>
                               <?php
                               foreach ($list_zona as $zona) {                                
                                 if ($zona["zona_type"] == "M") {
@@ -160,21 +142,46 @@ and open the template in the editor.
                           <td class="align-middle px-3 table-item"></td>
                         </tr>
                         <tr>
+                          <td class="align-middle px-3 table-item">Stroke</td>
+                          <td class="align-middle px-3 table-item">
+                            <input class="form-control form-control-sm" name="pmtstk" type="text"
+                              value="<?php echo $data["data"]["pmtstk"]; ?>" readonly>
+                          </td>
+                          <td class="align-middle px-3 table-item"></td>
                           <td class="align-middle px-3 table-item">Zona Parkir</td>
                           <td class="align-middle px-3 table-item">
-                            <select name="zona_id" id="zona_id" class="form-control select2" disabled>
+                            <input type="hidden" name="zona_id" id="zona_id2" value="">
+                            <select id="zona_id" class="form-control select2" style="width: 100%" required>
                               <option value="">Pilih Zona Parkir</option>
                               <?php
                               foreach ($list_zona as $zona) {                                
                                 if ($zona["zona_type"] == "P") {
+                                  if ($zona["zona_id"] == $data["data"]["zona2"]) {
+                                    $select = "selected";
+                                  } else {
+                                    $select = "";
+                                  }
                                   ?>
-                                  <option value="<?php echo $zona["zona_id"]; ?>"><?php echo $zona["desc"]; ?></option>
+                                  <option value="<?php echo $zona["zona_id"]; ?>" <?= $select ?>><?php echo $zona["desc"]; ?></option>
                                   <?php
                                 }
                               }
                               ?>
                             </select>
                           </td>
+                          <td class="align-middle px-3 table-item"></td>
+                        </tr>
+                        <tr>
+                          <td class="align-middle px-3 table-item">Preventive Type</td>
+                          <td class="align-middle px-3 table-item">
+                            <input type="hidden" name="pmtype" value="<?php echo $data["data"]["pmtype"]; ?>">
+                            <input type="hidden" name="dies_id" value="<?php echo $data["data"]["dies_id"]; ?>">
+                            <input class="form-control form-control-sm" id="pmtype" name="pm_type" type="text"
+                              value="<?php echo $data["data"]["pm_type"]; ?>" readonly>
+                          </td>
+                          <td class="align-middle px-3 table-item"></td>
+                          <td class="align-middle px-3 table-item"></td>
+                          <td class="align-middle px-3 table-item"></td>
                           <td class="align-middle px-3 table-item"></td>
                         </tr>
                       </tbody>
@@ -1216,6 +1223,8 @@ and open the template in the editor.
       
       $("#btn-hist").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
       $("#btn-hist").attr("disabled", "disabled");
+
+      $("#zona_id2").val($("#zona_id").val());
     });
 
     function cek_cb() {
