@@ -349,8 +349,12 @@ and open the template in the editor.
                     <?php
                     if (!empty($data_ng)) {
                       foreach ($data_ng as $row) {
-                        $button_del = "";
+                        // Tombol Edit
+                        $button_edit = "<button type='button' class='btn btn-xs btn-outline-primary mr-1' onclick='openModalEditNg(\"" . $row["line_id"] . "\",\"" . $row["prd_dt"] . "\",\"" . $row["shift"] . "\",\"" . $row["prd_seq"] . "\",\"" . $row["ng_seq"] . "\")'><i class='material-icons'>edit</i></button>";
+                        
+                        // Tombol Delete
                         $button_del = "<button type='button' class='btn btn-xs btn-outline-dark' onclick='delNG(\"" . $row["line_id"] . "\",\"" . $row["prd_dt"] . "\",\"" . $row["shift"] . "\",\"" . $row["prd_seq"] . "\",\"" . $row["ng_seq"] . "\")'><i class='material-icons'>delete</i></button>";
+                        
                         echo "<tr>"
                           . "<td>" . $row["ng_seq"] . "</td>"
                           . "<td>" . $row["ng_type"] . "</td>"
@@ -358,7 +362,7 @@ and open the template in the editor.
                           . "<td class='text-center'>" . $row["ng_qty"] . "</td>"
                           . "<td>" . $row["remarks"] . "</td>"
                           . "<td>" . $row["crt_by_name"] . "</td>"
-                          . "<td class='text-center'>$button_del</td>"
+                          . "<td class='text-center'>$button_edit $button_del</td>"
                           . "</tr>";
                       }
                     }
@@ -589,6 +593,81 @@ and open the template in the editor.
           </div>
         </div>
       </div>
+      <div class="modal fade" id="mymodal03" data-backdrop="static" data-keyboard="false" tabindex="-1"
+        aria-labelledby="mymodal03Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="mymodal03Label">Not Good Visualization</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div class="form-group row">
+                <label for="ng_type1" class="col-sm-3 col-form-label">NG Type</label>
+                <div class="col-sm-9">
+                  <select id="ng_type1" class="form-control modalSelect03" data-live-search="true">
+                    <option value="">Select NG Type</option>
+                    <?php
+                    if (!empty($list_ng_type)) {
+                      foreach ($list_ng_type as $row) {
+                    ?>
+                        <option value="<?php echo $row["ng_type_id"]; ?>">
+                          <?php echo $row["ng_type_grp"] . " - " . $row["name1"]; ?>
+                        </option>
+                    <?php
+                      }
+                    }
+                    ?>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="loc_x1" class="col-sm-3 col-form-label">NG Position</label>
+                <div class="col-sm-7">
+                  <select id="loc_x1" class="form-control modalSelect03" data-live-search="true">
+                    <option value="">Select NG Position</option>
+                    <?php
+                    if (!empty($ng_pos_list)) {
+                      foreach ($ng_pos_list as $row) {
+                    ?>
+                        <option value="<?php echo $row["ng_pos_id"]; ?>">
+                          <?= $row["ng_pos_no"] ?>.
+                          <?php echo $row["desc1"]; ?>
+                        </option>
+                    <?php
+                      }
+                    }
+                    ?>
+                  </select>
+                </div>
+                <div class="col-sm-2">
+                  <button type="button" class="btn btn-primary btn-block" onclick="showImage()"><i
+                      class="material-icons">image</i></button>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="ng_qty1" class="col-sm-3 col-form-label">Quantity</label>
+                <div class="col-sm-4">
+                  <input type="number" class="form-control" id="ng_qty1">
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="remark1" class="col-sm-3 col-form-label">Remarks</label>
+                <div class="col-sm-4">
+                  <input type="text" class="form-control" id="remark1">
+                </div>
+              </div>
+              <input type="hidden" id="ng_seq" value="">
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-primary" onclick="editDataNG()">Submit</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div class="modal fade" id="visual" data-backdrop="static" data-keyboard="false" tabindex="-1"
         aria-labelledby="visualLabel" aria-hidden="true">
@@ -678,6 +757,11 @@ and open the template in the editor.
       theme: 'bootstrap4',
       width: '100%'
     });
+    $('.modalSelect03').select2({
+      dropdownParent: $('#mymodal03'),
+      theme: 'bootstrap4',
+      width: '100%'
+    });
 
     function openModal01() {
       $('#mymodal01').modal({
@@ -688,6 +772,41 @@ and open the template in the editor.
     function openModal02() {
       $('#mymodal02').modal({
         keyboard: false
+      });
+    }
+    function openModalEditNg(line_id, prd_dt, shift, prd_seq, ng_seq) {
+      $.ajax({
+        type: 'GET',
+        url: '?action=api_get_daily_ng',
+        data: {
+          line_id: line_id,
+          prd_dt: prd_dt,
+          shift: shift,
+          prd_seq: prd_seq,
+          ng_seq: ng_seq
+        },
+        success: function(response) {
+          // handle the response here
+          $("#ng_seq").val(ng_seq);
+          $("#remark1").val(response.remarks);
+          $("#ng_qty1").val(response.ng_qty);
+          // 1. Set value untuk Select
+          // (Pastikan 'ng_type_id' dan 'ng_pos_id' sesuai dengan key dari JSON backend Anda)
+          $("#ng_type1").val(response.ng_type);
+          $("#loc_x1").val(response.loc_x);
+
+          // 2. Refresh UI Select2
+          $("#ng_type1").trigger('change');
+          $("#loc_x1").trigger('change');
+          $('#mymodal03').modal({
+            keyboard: false
+          });
+        },
+        error: function(error) {
+          // handle the error here
+          alert(error);
+        },
+        dataType: 'json'
       });
     }
 
@@ -850,6 +969,55 @@ and open the template in the editor.
           remark: $("#remark").val(),
           loc_x: $("#loc_x").val(),
           loc_y: $("#loc_y").val(),
+          crt_by: $("#crt_by").val(),
+        },
+        success: function(response) {
+          // handle the response here
+          if (response.status == true) {
+            location.reload();
+          } else {
+            alert(response.message);
+          }
+        },
+        error: function(error) {
+          // handle the error here
+          alert(error);
+        },
+        dataType: 'json'
+      });
+      //   },
+      //   error: function (error) {
+      //     alert(error);
+      //   }
+      // });
+    }
+    function editDataNG() {
+      $(".btn").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
+      $(".btn").attr("disabled", "disabled");
+      let group = $("#dies1").val().split(" ")[0];
+      let model = $("#dies1").val().split(" ")[1];
+      // console.log("https://rts.aiia.co.id/api/ng-part/"+$("#line_id").val()+"/"+group+" "+model+"/"+$("#ng_qty").val());
+      // $.ajax({
+      //   type: "GET",
+      //   url: "https://rts.aiia.co.id/api/ng-part/"+$("#line_id").val()+"/"+group+" "+model+"/"+$("#ng_qty").val(),
+      //   crossDomain: true,
+      //   dataType: "json",
+      //   success: function (res) {
+      $.ajax({
+        type: 'POST',
+        url: '?action=api_update_daily_ng',
+        data: {
+          line_id: $("#line_id").val(),
+          prd_dt: $("#prd_dt").val(),
+          shift: $("#shift").val(),
+          prd_seq: $("#prd_seq").val(),
+          ng_seq: $("#ng_seq").val(),
+
+          ng_type: $("#ng_type1").val(),
+          ng_qty: $("#ng_qty1").val(),
+          remark: $("#remark1").val(),
+          loc_x: $("#loc_x1").val(),
+          loc_y: $("#loc_y1").val(),
           crt_by: $("#crt_by").val(),
         },
         success: function(response) {
