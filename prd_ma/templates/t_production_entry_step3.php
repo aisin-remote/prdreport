@@ -293,6 +293,7 @@ and open the template in the editor.
                       foreach ($data_stop as $row) {
                         $button_del = "";
                         //if ($row["stop_type"] == "U") {
+                        $button_edit = "<button type='button' class='btn btn-xs btn-outline-primary mr-1' onclick='openModalEditStop(\"" . $row["line_id"] . "\",\"" . $row["prd_dt"] . "\",\"" . $row["shift"] . "\",\"" . $row["prd_seq"] . "\",\"" . $row["stop_seq"] . "\")'><i class='material-icons'>edit</i></button>";
                         $button_del = "<button type='button' class='btn btn-xs btn-outline-dark' onclick='delStop(\"" . $row["line_id"] . "\",\"" . $row["prd_dt"] . "\",\"" . $row["shift"] . "\",\"" . $row["prd_seq"] . "\",\"" . $row["stop_seq"] . "\")'><i class='material-icons'>delete</i></button>";
                         //}
                         echo "<tr>"
@@ -318,7 +319,7 @@ and open the template in the editor.
                           }
                         }
                         echo "</td>"
-                          . "<td class='text-center'>$button_del</td>"
+                          . "<td class='text-center'>$button_edit $button_del</td>"
                           . "</tr>";
                       }
                     }
@@ -514,6 +515,148 @@ and open the template in the editor.
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
               <button type="button" class="btn btn-primary" onclick="saveDataStop()">Submit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal fade" id="mymodal04" data-backdrop="static" data-keyboard="false" tabindex="-1"
+        aria-labelledby="mymodal04Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="mymodal04Label">Edit Content</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div class="form-group row">
+                <label for="stop_id" class="col-sm-3 col-form-label">Konten Stop</label>
+                <div class="col-sm-9">
+                  <select id="stop_id_edit" class="form-control modalSelect04" data-live-search="true"
+                    onChange="getStopTime()">
+                    <option value="">Select Stop</option>
+                    <?php
+                    if (!empty($list_stop)) {
+                      foreach ($list_stop as $row) {
+                    ?>
+                        <option value="<?php echo $row["srna_id"]; ?>">
+                          <?php echo $row["type2_text"] . " - " . $row["type4"] . " - " . $row["name1"]; ?>
+                        </option>
+                    <?php
+                      }
+                    }
+                    ?>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="cat_stop" class="col-sm-3 col-form-label">Kategori Stop</label>
+                <div class="col-sm-9">
+                  <input type="text" id="cat_stop_edit" value="" class="form-control" readonly>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="mesin_id" class="col-sm-3 col-form-label">Mesin</label>
+                <div class="col-sm-9">
+                  <select id="mesin_id_edit" name="mesin_id[]" class="form-control modalSelect04" multiple=""
+                    data-live-search="true">
+                    <option value="">Select Mesin</option>
+                    <?php
+                    if (!empty($mach_list)) {
+                      foreach ($mach_list as $row) {
+                    ?>
+                        <option value="<?php echo $row["mach_id"]; ?>">
+                          <?php echo $row["name1"]; ?>
+                        </option>
+                    <?php
+                      }
+                    }
+                    ?>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="remarks_m" class="col-sm-3 col-form-label">Remarks Mesin</label>
+                <div class="col-sm-9">
+                  <input type="text" class="form-control" id="remarks_m_edit">
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="action_id" class="col-sm-3 col-form-label">Action</label>
+                <div class="col-sm-9">
+                  <select id="action_id_edit" class="form-control modalSelect04" data-live-search="true">
+                    <option value="">Select Action</option>
+                    <?php
+                    if (!empty($list_action)) {
+                      foreach ($list_action as $row) {
+                    ?>
+                        <option value="<?php echo $row["srna_id"]; ?>">
+                          <?php echo $row["name1"]; ?>
+                        </option>
+                    <?php
+                      }
+                    }
+                    ?>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="remarks" class="col-sm-3 col-form-label">Remarks</label>
+                <div class="col-sm-9">
+                  <input type="text" class="form-control" id="remarks_edit">
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="action_id" class="col-sm-3 col-form-label">Eksekutor</label>
+                <div class="col-sm-9">
+                  <select id="exe_empid_edit" name="exe_empid[]" class="form-control modalSelect04" multiple=""
+                    data-live-search="true">
+                    <option value="">Select Eksekutor</option>
+                    <?php
+                    if (!empty($list_person)) {
+                      foreach ($list_person as $row) {
+                    ?>
+                        <option value="<?php echo $row["empid"]; ?>">
+                          <?php echo $row["name1"]; ?>
+                        </option>
+                    <?php
+                      }
+                    }
+                    ?>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="start_time" class="col-sm-3 col-form-label">Time From</label>
+                <div class="col-sm-3">
+                  <input type="text" class="form-control jam_picker_start" id="start_time_edit">
+                </div>
+                <label for="end_time" class="col-sm-3 col-form-label">Time To</label>
+                <div class="col-sm-3">
+                  <input type="text" class="form-control" id="end_time_edit" readonly>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="stop_time_edit" class="col-sm-3 col-form-label">Stop Time(m)</label>
+                <div class="col-sm-3">
+                  <input type="number" step="any" class="form-control" id="stop_time_edit">
+                </div>
+                <div class="col-sm-6">
+                  <button type="button" class="btn btn-primary" id="calculate_end_time_edit">Calculate Time</button>
+                </div>
+              </div>
+              <!-- <div class="form-group row">
+                    <label for="qty_stc" class="col-sm-3 col-form-label">Qty Steuchi</label>
+                    <div class="col-sm-3">
+                      <input type="number" class="form-control" id="qty_stc">
+                    </div>
+                  </div> -->
+              <input type="hidden" id="stop_seq" value="">
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-primary" onclick="editDataStop()">Submit</button>
             </div>
           </div>
         </div>
@@ -762,6 +905,11 @@ and open the template in the editor.
       theme: 'bootstrap4',
       width: '100%'
     });
+    $('.modalSelect04').select2({
+      dropdownParent: $('#mymodal04'),
+      theme: 'bootstrap4',
+      width: '100%'
+    });
 
     function openModal01() {
       $('#mymodal01').modal({
@@ -799,6 +947,43 @@ and open the template in the editor.
           $("#ng_type1").trigger('change');
           $("#loc_x1").trigger('change');
           $('#mymodal03').modal({
+            keyboard: false
+          });
+        },
+        error: function(error) {
+          // handle the error here
+          alert(error);
+        },
+        dataType: 'json'
+      });
+    }
+    function openModalEditStop(line_id, prd_dt, shift, prd_seq, stop_seq) {
+      $.ajax({
+        type: 'GET',
+        url: '?action=api_get_daily_stop',
+        data: {
+          line_id: line_id,
+          prd_dt: prd_dt,
+          shift: shift,
+          prd_seq: prd_seq,
+          stop_seq: stop_seq
+        },
+        success: function(response) {
+          // handle the response here
+          $("#stop_seq").val(stop_seq);
+          $("#start_time_edit").val(response.start_time);
+          $("#end_time_edit").val(response.end_time);
+          $("#stop_time_edit").val(response.stop_time);
+          $("#stop_id_edit").val(response.stop_id);
+          $("#remarks_edit").val(response.remarks);
+          $("#remarks_m_edit").val(response.remarks_m);
+          $("#action_id_edit").val(response.action_id);
+          $("#cat_stop_edit").val(response.cat_stop_id);
+
+          // 2. Refresh UI Select2
+          $("#stop_id_edit").trigger('change');
+          $("#action_id_edit").trigger('change');
+          $('#mymodal04').modal({
             keyboard: false
           });
         },
@@ -860,6 +1045,43 @@ and open the template in the editor.
 
       // Display the end time
       $("#end_time").val(endTime);
+    });
+    $("#calculate_end_time_edit").click(function() {
+      // Get the start time and duration
+      var dateStartInput = $("#start_time_edit").val(); // Example: "07:00:00"
+      var durationInput = $("#stop_time_edit").val(); // Example: "5.30" (5 minutes, 30 seconds)
+      console.log(dateStartInput)
+      console.log(durationInput)
+      if (!dateStartInput || !durationInput) {
+        alert("Please enter both the start time and duration.");
+        return;
+      }
+
+      // Parse the start time (H:i:S format)
+      var [startHour, startMinute, startSecond] = dateStartInput.split(":").map(Number);
+
+      // Create a Date object using today's date with the start time
+      var today = new Date();
+      today.setHours(startHour, startMinute, startSecond);
+
+      // Parse the duration (minute.second)
+      var [durMinutes, durSeconds] = durationInput.split(".").map(Number);
+      durMinutes = durMinutes || 0; // Handle missing parts
+      durSeconds = durSeconds || 0;
+
+      // Convert duration to total seconds and add to the start time
+      //      var totalSeconds = durMinutes * 60 + durSeconds;
+      var totalSeconds = durationInput * 60;
+      today.setSeconds(today.getSeconds() + totalSeconds);
+
+      // Format the end time (H:i:S)
+      var endHours = today.getHours().toString().padStart(2, "0");
+      var endMinutes = today.getMinutes().toString().padStart(2, "0");
+      var endSeconds = today.getSeconds().toString().padStart(2, "0");
+      var endTime = `${endHours}:${endMinutes}:${endSeconds}`;
+
+      // Display the end time
+      $("#end_time_edit").val(endTime);
     });
     // function calculateDate() {
     //   if ($("#start_time").val().length > 0 && $("#end_time").val().length > 0) {
@@ -1053,6 +1275,45 @@ and open the template in the editor.
           shift: shift,
           prd_seq: prd_seq,
           stop_seq: stop_seq
+        },
+        success: function(response) {
+          // handle the response here
+          if (response.status == true) {
+            location.reload();
+          } else {
+            alert(response.message);
+          }
+        },
+        error: function(error) {
+          // handle the error here
+          alert(error);
+        },
+        dataType: 'json'
+      });
+    }
+    function editDataStop() {
+      $(".btn").html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Please Wait...');
+      $(".btn").attr("disabled", "disabled");
+      $.ajax({
+        type: 'POST',
+        url: '?action=api_update_daily_stop',
+        data: {
+          line_id: $("#line_id").val(),
+          prd_dt: $("#prd_dt").val(),
+          shift: $("#shift").val(),
+          prd_seq: $("#prd_seq").val(),
+          stop_seq: $("#stop_seq").val(),
+
+          start_time: $("#start_time_edit").val(),
+          end_time: $("#end_time_edit").val(),
+          stop_time: $("#stop_time_edit").val(),
+          stop_id: $("#stop_id_edit").val(),
+          remarks: $("#remarks_edit").val(),
+          remarks_m: $("#remarks_m_edit").val(),
+          action_id: $("#action_id_edit").val(),
+          exe_empid: $("#exe_empid_edit").val(),
+          cat_stop: $("#cat_stop_edit").val(),
+          mach_id: $("#mesin_id_edit").val(),
         },
         success: function(response) {
           // handle the response here

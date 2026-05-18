@@ -16,7 +16,7 @@ if ($action == "api_dt_rep_blue") {
     $dept = " and a.dept_id IN ('" . $param["dept"] . "')";
   }
   if (!in_array("ADMIN", $user_roles)) {
-    $plant = " and a.plant IN ('" . implode("','", $param["plant2"]) . "') OR a.plant IN ('" . implode("','", $param["plant"]) . "')";
+    $plant = " and (a.plant IN ('" . implode("','", $param["plant2"]) . "') OR a.plant IN ('" . implode("','", $param["plant"]) . "'))";
   } else {
     $plant = "";
   }
@@ -98,14 +98,11 @@ if ($action == "api_dt_rep_blue") {
           . "a.plant, "
           . "a.plan_dt "
           . "FROM tag.t_abnormal a "
-          . "left join mach.m_user b on b.usrid = a.signa_by " 
-          . "left join mach.m_user c on c.usrid = a.signb_by "
-          . "left join mach.m_user d on d.usrid = a.signc_by "
           . "left join tag.m_plant e on e.plant_id = a.plant "
           . "left join tag.t_comment f on f.docno = a.docno and f.role = 'S' "
           . "left join tag.t_comment g on g.docno = a.docno and g.role = 'L' "
           . "WHERE a.tag = 'biru' $dept $plant $manual_filter $search_string "
-					. "group by 1,2,3,4,5,6,7,8,9,10,e.desc1 "
+					. "GROUP BY a.docno, a.abnormal, a.abnormal_dt, a.finder, e.desc1, a.loc_code, a.improve, a.pic, a.close_dt, a.status, a.signa, a.signb, a.signc, a.signa_by, a.signb_by, a.signc_by, a.plant, a.plan_dt "
           . "ORDER BY $order_by $order_clause $limit_offset_string ";
 
   $stmt = $conn->prepare($sql);
@@ -157,9 +154,9 @@ if ($action == "api_dt_rep_blue") {
       $row["6"] = "<span class='text-nowrap'>".$row["6"]."</span";
       $row["7"] = "<span class='text-nowrap'>".$row["7"]."</span";
       $row["8"] = "<span class='text-nowrap'>".$row["8"]."</span";
-      $row["9"] = "<span class='text-nowrap'>".$ttda."</span";
-      $row["10"] = "<span class='text-nowrap'>".$ttdb."</span";
-      $row["11"] = "<span class='text-nowrap'>".$ttdc."</span";
+      $row["9"] = "<span class='text-nowrap'>".$ttda."<br/>".$row["signa_by"]."</span";
+      $row["10"] = "<span class='text-nowrap'>".$ttdb."<br/>".$row["signb_by"]."</span";
+      $row["11"] = "<span class='text-nowrap'>".$ttdc."<br/>".$row["signc_by"]."</span";
       $row["12"] = "<span class='text-nowrap'>".$row["12"]."</span";
       $row["13"] = "<span class='text-nowrap'>".$status."</span";
       $row["14"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openLdr(\"" . $row["ldr_com"] . "\")'>View Comment</button></span";

@@ -99,7 +99,11 @@ if ($action == "api_dt_new_finding") {
       } else {
         $row["2"] = "<span class='text-danger'>".ucfirst($row["2"])."</span>";
       }
-      $row["10"] = "<a href='?action=t_new&plant=" . $row["plant"] . "&acc=" . $row["0"] . "' class='btn btn-sm btn-primary'>Proses</a>";
+      $row["10"] = "<div class='d-flex'><a href='?action=t_new&plant=" . $row["plant"] . "&acc=" . $row["0"] . "' class='btn btn-sm btn-primary mr-2'>Proses</a>";
+      if (in_array("ADMIN", $user_roles)) {
+          $row["10"] .= "<button type='button' onclick='if(confirm(\"Apakah Anda yakin ingin menghapus temuan ini? " . $row["0"] . "\")) { window.location.href = \"?action=t_new&del=" . $row["0"] . "\"; }' class='btn btn-sm btn-danger'>Hapus</button>";
+      }
+      $row["10"] .= "</div>";
       $data[] = $row;
     }
   } catch (Exception $ex) {

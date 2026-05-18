@@ -35,7 +35,7 @@ if ($action == "r_blue") {
         $plant = $_GET["plant"];
     }
 
-    $data["list"] = $rep->reportList($date_from, $date_to, $filter_plant, 'biru', $filter_dept);
+    $data["list"] = $rep->reportListBiru($date_from, $date_to, [$filter_plant], [$filter_plant2], 'biru', $filter_dept);
 
     if (isset($_GET["print"])) {
         $data_tag = explode(";", $_REQUEST["docno"]);
@@ -217,7 +217,7 @@ if ($action == "r_red") {
         $dept = $_GET["dept"];
     }
 
-    $data["list"] = $rep->reportList($date_from, $date_to, $filter_plant, 'merah', $filter_dept);
+    $data["list"] = $rep->reportListMerah($date_from, $date_to, [$filter_plant], [$filter_plant2], 'merah', $filter_dept);
 
     if (isset($_GET["print"])) {
         $data_tag = explode(";", $_REQUEST["docno"]);

@@ -93,9 +93,6 @@ if ($action == "api_dt_rep_blue_pub") {
 		. "a.plant, "
 		. "a.plan_dt "
 		. "FROM tag.t_abnormal a "
-		. "left join mach.m_user b on b.usrid = a.signa_by "
-		. "left join mach.m_user c on c.usrid = a.signb_by "
-		. "left join mach.m_user d on d.usrid = a.signc_by "
 		. "left join tag.m_plant e on e.plant_id = a.plant "
 		. "left join tag.t_comment f on f.docno = a.docno and f.role = 'S' "
 		. "left join tag.t_comment g on g.docno = a.docno and g.role = 'L' "
@@ -152,9 +149,9 @@ if ($action == "api_dt_rep_blue_pub") {
 			$row["5"] = "<span class='text-nowrap'>" . $row["5"] . "</span";
 			$row["6"] = "<span class='text-nowrap'>" . $row["6"] . "</span";
 			$row["7"] = "<span class='text-nowrap'>" . $row["7"] . "</span";
-			$row["8"] = "<span class='text-nowrap'>" . $ttda . "</span";
-			$row["9"] = "<span class='text-nowrap'>" . $ttdb . "</span";
-			$row["10"] = "<span class='text-nowrap'>" . $ttdc . "</span";
+			$row["8"] = "<span class='text-nowrap'>" . $ttda . "<br/>" . $row["signa_by"] . "</span";
+			$row["9"] = "<span class='text-nowrap'>" . $ttdb . "<br/>" . $row["signb_by"] . "</span";
+			$row["10"] = "<span class='text-nowrap'>" . $ttdc . "<br/>" . $row["signc_by"] . "</span";
 			$row["11"] = "<span class='text-nowrap'>" . $row["11"] . "</span";
 			$row["12"] = "<span class='text-nowrap'>" . $status . "</span";
 			$row["13"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openLdr(\"" . $row["ldr_com"] . "\")'>View Comment</button></span";

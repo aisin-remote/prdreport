@@ -865,6 +865,56 @@ class Production
     return $return;
   }
 
+  public function updateStop($param = array()) {
+    $return = array();
+    if (empty($param)) {
+      $return["status"] = false;
+      $return["message"] = "Data Empty";
+    } else {
+      $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+      $sql = "UPDATE mach.t_prd_daily_stop SET start_time = :start_time, end_time = :end_time, stop_time = :stop_time, stop_id = :stop_id, action_id = :action_id, remarks = :remarks, cat_stop_id = :cat_stop_id, remarks_m = :remarks_m "
+              . "WHERE line_id = :line_id "
+              . "AND prd_dt = :prd_dt "
+              . "AND shift = :shift "
+              . "AND prd_seq = :prd_seq "
+              . "AND stop_seq = :stop_seq ";
+      $stmt = $conn->prepare($sql);
+      $stmt->bindValue(":line_id", $param["line_id"], PDO::PARAM_STR);
+      $stmt->bindValue(":prd_dt", $param["prd_dt"], PDO::PARAM_STR);
+      $stmt->bindValue(":shift", $param["shift"], PDO::PARAM_STR);
+      $stmt->bindValue(":prd_seq", $param["prd_seq"], PDO::PARAM_STR);
+      $stmt->bindValue(":stop_seq", $param["stop_seq"], PDO::PARAM_STR);
+
+      $stmt->bindValue(":start_time", $param["start_time"], PDO::PARAM_STR);
+      $stmt->bindValue(":end_time", $param["end_time"], PDO::PARAM_STR);
+      $stmt->bindValue(":stop_time", $param["stop_time"], PDO::PARAM_STR);
+      $stmt->bindValue(":stop_id", $param["stop_id"], PDO::PARAM_STR);
+      $stmt->bindValue(":action_id", $param["action_id"], PDO::PARAM_STR);
+      $stmt->bindValue(":remarks", $param["remarks"], PDO::PARAM_STR);
+      $stmt->bindValue(":cat_stop_id", $param["cat_stop"], PDO::PARAM_STR);
+      $stmt->bindValue(":remarks_m", $param["remarks_m"], PDO::PARAM_STR);
+
+      if ($stmt->execute()) {
+        $return["status"] = true;
+        if (!empty($param["exe_empid"])) {
+          $this->deleteExeStop($param["line_id"], $param["prd_dt"], $param["shift"], $param["prd_seq"], $param["stop_seq"]);
+          $this->insertStopExe($param["line_id"], $param["prd_dt"], $param["shift"], $param["prd_seq"], $param["exe_empid"]);
+        }
+        if (!empty($param["mach_id"])) {
+          $this->deleteMesinId($param["line_id"], $param["prd_dt"], $param["shift"], $param["prd_seq"], $param["stop_seq"]);
+          $this->insertMesinId($param["line_id"], $param["prd_dt"], $param["shift"], $param["prd_seq"], $param["mach_id"]);
+        }
+      } else {
+        $error = $stmt->errorInfo();
+        $return["status"] = false;
+        $return["message"] = trim(str_replace("\n", " ", $error[2]));
+        error_log($error[2]);
+      }
+      $stmt = null;
+      $conn = null;
+    }
+    return $return;
+  }
   public function updateNG($param = array()) {
     $return = array();
     if (empty($param)) {

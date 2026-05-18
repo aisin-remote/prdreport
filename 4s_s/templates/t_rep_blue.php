@@ -305,7 +305,7 @@ and open the template in the editor.
           className: 'btn btn-pale-green btn-sm',
           text: '<i class="material-icons">download</i> Download Excel',
           action: function () {
-            window.location.href = "?action=<?= $action ?>&date_from=<?= $_GET["date_from"] ?>&date_to=<?= $_GET["date_to"] ?>&plant=<?= $_GET["plant"] ?>&excel=true"
+            window.location.href = "?action=<?= $action ?>&date_from=" + $("#date_from").val() + "&date_to=" + $("#date_to").val() + "&plant=" + $("#plant").val() + "&excel=true"
           }
         },
         {

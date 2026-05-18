@@ -273,6 +273,14 @@ if ($action == "t_new") {
     $data["data"]["mach"] = explode(" ", $data["data"]["area"])[count($data["data"]["mach_temp"]) - 1];
     require(TEMPLATE_PATH . "/t_proses_tag.php");
   } else {
+    if (isset($_GET["del"])) {
+      $del = $tag->deletePlan($_GET["del"]);
+      if ($del["status"] == true) {
+        header("Location:?action=t_new&success=Temuan berhasil dihapus!");
+      } else {
+        header("Location:?action=t_new&error=Failed to delete finding - " . $del["message"] . "");
+      }
+    }
     // $date_from = date('Ym') . "01";
     if (!empty($_GET["date_from"])) {
       $date_from = $_GET["date_from"];
@@ -620,6 +628,14 @@ if ($action == "t_plan_close") {
     $role = $user->getUserRole($_SESSION[LOGIN_SESSION]);
     require(TEMPLATE_PATH . "/t_proses_tag5.php");
   } else {
+    if (isset($_GET["del"])) {
+      $del = $tag->deletePlan($_GET["del"]);
+      if ($del["status"] == true) {
+        header("Location:?action=t_plan_close&success=Temuan berhasil dihapus!");
+      } else {
+        header("Location:?action=t_plan_close&error=Failed to delete finding - " . $del["message"] . "");
+      }
+    }
     // $date_from = date('Ym') . "01";
     if (!empty($_GET["date_from"])) {
       $date_from = $_GET["date_from"];

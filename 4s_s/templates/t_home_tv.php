@@ -127,7 +127,8 @@ and open the template in the editor.
     let dataChart = [];
     let sumTemuan = [];
     let sumFinish = [];
-    setInterval(updateDashboard, 5000);
+    const INTERVAL = 4 * 60 * 60 * 1000;
+    setInterval(updateDashboard, INTERVAL);
 
     $(document).ready(function () {
       updateDashboard();
@@ -187,7 +188,7 @@ and open the template in the editor.
                 "latitude": parseFloat(row.lat1),
                 "longitude": parseFloat(row.long1),
                 "title": row.loc_code,
-                "flag": "media/images/" + row.tag + ".gif",
+                "flag": row.plan_dt <= new Date() && row.plan_dt ? "media/images/" + row.tag + "-u.gif" : (row.type1 == "U" ? "media/images/" + row.tag + "-s.gif" : "media/images/" + row.tag + ".gif"),
                 "url": "?action=t_tag&id=<?php if (!empty($_GET["id"])) {
                   echo "" . $_GET["id"] . "";
                 } else {

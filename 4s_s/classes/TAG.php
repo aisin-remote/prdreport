@@ -152,8 +152,9 @@ class Tag
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "select docno from tag.t_abnormal where no_tag = '$tag' and status <> 'C' ";
+    $sql = "select docno from tag.t_abnormal where UPPER(TRIM(no_tag)) = UPPER(TRIM(:tag)) and status <> 'C' ";
     $stmt = $conn->prepare($sql);
+    $stmt->bindValue(':tag', $tag, PDO::PARAM_STR);
     if ($stmt->execute()) {
       while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $return = $row;
@@ -168,7 +169,7 @@ class Tag
     $loc = $param["line"] . " - " . $param["area"] . " " . $param["loc"];
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "insert into tag.t_abnormal (docno,tag,dept_id,finder,loc_code,abnormal,abnormal_dt,abnormal_by,status,lat1,long1,img,plant,no_tag,status2) values (:docno,:tag,:dept_id,:finder,:loc_code,:abnormal,:date,:abnormal_by,:status,:lat1,:long1,:img,:plant,:no_tag,:status2)";
+    $sql = "insert into tag.t_abnormal (docno,tag,dept_id,finder,loc_code,abnormal,abnormal_dt,abnormal_by,status,lat1,long1,img,plant,no_tag,status2,type1) values (:docno,:tag,:dept_id,:finder,:loc_code,:abnormal,:date,:abnormal_by,:status,:lat1,:long1,:img,:plant,:no_tag,:status2,:type1)";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(":docno", $param["docno"], PDO::PARAM_STR);
     $stmt->bindValue(":tag", $param["color"], PDO::PARAM_STR);
@@ -185,6 +186,7 @@ class Tag
     $stmt->bindValue(":plant", $param["plant"], PDO::PARAM_STR);
     $stmt->bindValue(":no_tag", $param["notag"], PDO::PARAM_STR);
     $stmt->bindValue(":status2", $param["status2"], PDO::PARAM_STR);
+    $stmt->bindValue(":type1", $param["type1"], PDO::PARAM_STR);
     if ($stmt->execute()) {
       $return["status"] = true;
     } else {

@@ -126,14 +126,24 @@ and open the template in the editor.
                           </div>
                         </div>
                         <div class="row">
-                          <div class="form-group col-6 mb-1">
+                          <div class="form-group col-4 mb-1">
                             <label class="col-form-label">No. TAG</label>
                             <div class="">
                               <input type="text" name="notag" id="notag" class="form-control form-control-md"
                                 value="<?= $data["data"]["no_tag"] ?>" readonly />
                             </div>
                           </div>
-                          <div class="form-group col-6 mb-1">
+                          <div class="col-4">
+                            <label class="col-form-label">Type</label>
+                            <div class="">
+                              <select name="type1" id="type1" class="form-control form-control-md" disabled>
+                                <option value="">Pilih Type</option>
+                                <option value="U" <?php if ($data["data"]["type1"] == "U") {echo "selected";} else {echo "";} ?>>Urgent</option>
+                                <option value="S" <?php if ($data["data"]["type1"] == "S") {echo "selected";} else {echo "";} ?>>Safety</option>
+                              </select>
+                            </div>
+                          </div>
+                          <div class="form-group col-4 mb-1">
                             <label class="col-form-label">Tanggal Temuan</label>
                             <div class="">
                               <input type="text" name="date" id="date" class="form-control form-control-md"

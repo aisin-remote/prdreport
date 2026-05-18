@@ -88,7 +88,7 @@ and open the template in the editor.
                             <th class="text-nowrap">Plant</th>
                             <th class="text-nowrap">Area Temuan</th>
                             <th class="text-nowrap">Status</th>
-                            <th class="text-nowrap">Option</th>
+                            <th class="text-nowrap"></th>
                             <!-- <th class="">Status</th> -->
                             <!-- <th class="">Edit PIC</th> -->
                           </tr>
