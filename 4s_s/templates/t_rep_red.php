@@ -65,7 +65,8 @@ and open the template in the editor.
                           <th class="text-nowrap align-middle" rowspan="2">Plant</th>
                           <th class="text-nowrap align-middle" rowspan="2">Area Temuan</th>
                           <th class="text-nowrap align-middle" rowspan="2">Ide Improvement</th>
-                          <th class="text-nowrap align-middle" colspan="7">PIC Dept</th>
+                          <th class="text-nowrap align-middle" rowspan="2">Planning Close</th>
+                          <th class="text-nowrap align-middle" colspan="5">PIC Dept</th>
                           <th class="text-nowrap align-middle" rowspan="2">PIC</th>
                           <th class="text-nowrap align-middle" colspan="3">Sign Leader</th>
                           <th class="text-nowrap align-middle" rowspan="2">Tanggal Close</th>
@@ -77,10 +78,8 @@ and open the template in the editor.
                           <th>MTE</th>
                           <th>ENG</th>
                           <th>ITD</th>
-                          <th>OMD</th>
-                          <th>WS</th>
-                          <th>SFT</th>
-                          <th>UTIL</th>
+                          <th>STY</th>
+                          <th>UTY</th>
                           <th>Grup A</th>
                           <th>Grup B</th>
                           <th>Grup C</th>
@@ -336,7 +335,7 @@ and open the template in the editor.
         stateSave: true,
         "aoColumnDefs": [{
           'bSortable': false,
-          'aTargets': [0, 8, 9, 10, 11, 12, 13, 14, 16,17,18, 21,22]
+          'aTargets': [0, 8, 9, 10, 11, 12, 13, 14, 16,17,18, 21]
         }],
         order: [[1, 'desc']],
         ajax: {

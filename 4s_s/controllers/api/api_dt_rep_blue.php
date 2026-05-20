@@ -84,7 +84,8 @@ if ($action == "api_dt_rep_blue") {
           . "e.desc1 as \"5\", "
           . "a.loc_code as \"6\", "
           . "a.improve as \"7\", "
-          . "a.pic as \"8\", "
+          . "to_char(a.plan_dt, 'DD-MM-YYYY') as \"8\", "
+          . "a.pic as \"9\", "
           . "to_char(a.close_dt, 'DD-MM-YYYY') as \"12\", "
           . "a.status, "
           . "a.signa, "
@@ -130,6 +131,7 @@ if ($action == "api_dt_rep_blue") {
 
       $date1 = new DateTime($row["plan_dt"]);
       $date2 = new DateTime("now");
+      $date1->setTime(23, 59, 59);
 
 			if ($row["status"] == "N") {
 				$status = "New";
@@ -154,13 +156,14 @@ if ($action == "api_dt_rep_blue") {
       $row["6"] = "<span class='text-nowrap'>".$row["6"]."</span";
       $row["7"] = "<span class='text-nowrap'>".$row["7"]."</span";
       $row["8"] = "<span class='text-nowrap'>".$row["8"]."</span";
-      $row["9"] = "<span class='text-nowrap'>".$ttda."<br/>".$row["signa_by"]."</span";
-      $row["10"] = "<span class='text-nowrap'>".$ttdb."<br/>".$row["signb_by"]."</span";
-      $row["11"] = "<span class='text-nowrap'>".$ttdc."<br/>".$row["signc_by"]."</span";
-      $row["12"] = "<span class='text-nowrap'>".$row["12"]."</span";
-      $row["13"] = "<span class='text-nowrap'>".$status."</span";
-      $row["14"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openLdr(\"" . $row["ldr_com"] . "\")'>View Comment</button></span";
-      $row["15"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openSpv(\"" . $row["spv_com"] . "\")'>View Comment</button></span";
+      $row["9"] = "<span class='text-nowrap'>".$row["9"]."</span";
+      $row["10"] = "<span class='text-nowrap'>".$ttda."<br/>".$row["signa_by"]."</span";
+      $row["11"] = "<span class='text-nowrap'>".$ttdb."<br/>".$row["signb_by"]."</span";
+      $row["12"] = "<span class='text-nowrap'>".$ttdc."<br/>".$row["signc_by"]."</span";
+      $row["13"] = "<span class='text-nowrap'>".$row["12"]."</span";
+      $row["14"] = "<span class='text-nowrap'>".$status."</span";
+      $row["15"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openLdr(\"" . $row["ldr_com"] . "\")'>View Comment</button></span";
+      $row["16"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openSpv(\"" . $row["spv_com"] . "\")'>View Comment</button></span";
       
       $data[] = $row;
     }

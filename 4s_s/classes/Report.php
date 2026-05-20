@@ -94,6 +94,8 @@ class Report
         }
         $sql .= " group by 1,2,3,4,5,6,7,8,9,10,e.desc1
 		order by a.docno desc";
+        // echo $sql;
+        // die();
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

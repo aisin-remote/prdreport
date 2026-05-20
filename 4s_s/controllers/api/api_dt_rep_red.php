@@ -85,8 +85,9 @@ if ($action == "api_dt_rep_red") {
     . "e.desc1 as \"5\", "
     . "a.loc_code as \"6\", "
     . "a.improve as \"7\", "
-    . "a.pic as \"15\", "
-    . "to_char(a.close_dt, 'DD-MM-YYYY') as \"19\", "
+    . "to_char(a.plan_dt, 'DD-MM-YYYY') as \"8\", "
+    . "a.pic as \"14\", "
+    . "to_char(a.close_dt, 'DD-MM-YYYY') as \"18\", "
     . "a.status, "
     . "a.signa, "
     . "a.signb, "
@@ -128,25 +129,15 @@ if ($action == "api_dt_rep_red") {
       } else {
         $itd = "-";
       }
-      if ($row["dept_id"] == "OMD") {
-        $omd = "<i class='material-icons'>check</i>";
+      if ($row["dept_id"] == "STY") {
+        $sty = "<i class='material-icons'>check</i>";
       } else {
-        $omd = "-";
+        $sty = "-";
       }
-      if ($row["dept_id"] == "WS") {
-        $ws = "<i class='material-icons'>check</i>";
+      if ($row["dept_id"] == "UTY") {
+        $uty = "<i class='material-icons'>check</i>";
       } else {
-        $ws = "-";
-      }
-      if ($row["dept_id"] == "SFT") {
-        $sft = "<i class='material-icons'>check</i>";
-      } else {
-        $sft = "-";
-      }
-      if ($row["dept_id"] == "UTIL") {
-        $util = "<i class='material-icons'>check</i>";
-      } else {
-        $util = "-";
+        $uty = "-";
       }
 
       if (!empty($row["signa"])) {
@@ -169,10 +160,11 @@ if ($action == "api_dt_rep_red") {
 
       $date1 = new DateTime($row["plan_dt"]);
       $date2 = new DateTime("now");
+      $date1->setTime(23, 59, 59);
 
       if ($row["status"] == "N") {
         $status = "New";
-      } else if ($row["status"] == "P" && ($date2 < $date1)) {
+      } else if ($row["status"] == "P" && ($date2 <= $date1 || $date2 == $date1)) {
         $status = "Progress";
       } else if ($row["status"] == "C") {
         $status = "Closed";
@@ -192,21 +184,20 @@ if ($action == "api_dt_rep_red") {
       $row["5"] = "<span class='text-nowrap'>" . $row["5"] . "</span";
       $row["6"] = "<span class='text-nowrap'>" . $row["6"] . "</span";
       $row["7"] = "<span class='text-nowrap'>" . $row["7"] . "</span";
-      $row["8"] = "<span class='text-nowrap'>" . $mte . "</span";
-      $row["9"] = "<span class='text-nowrap'>" . $eng . "</span";
-      $row["10"] = "<span class='text-nowrap'>" . $itd . "</span";
-      $row["11"] = "<span class='text-nowrap'>" . $omd . "</span";
-      $row["12"] = "<span class='text-nowrap'>" . $ws . "</span";
-      $row["13"] = "<span class='text-nowrap'>" . $sft . "</span";
-      $row["14"] = "<span class='text-nowrap'>" . $util . "</span";
-      $row["15"] = "<span class='text-nowrap'>" . $row["15"] . "</span";
-      $row["16"] = "<span class='text-nowrap'>" . $ttda . "<br/>" . $row["signa_by"] . "</span";
-      $row["17"] = "<span class='text-nowrap'>" . $ttdb . "<br/>" . $row["signb_by"] . "</span";
-      $row["18"] = "<span class='text-nowrap'>" . $ttdc . "<br/>" . $row["signc_by"] . "</span";
-      $row["19"] = "<span class='text-nowrap'>" . $row["19"] . "</span";
-      $row["20"] = "<span class='text-nowrap'>" . $status . "</span";
-      $row["21"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openLdr(\"" . $row["ldr_com"] . "\")'>View Comment</button></span>";
-      $row["22"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openSpv(\"" . $row["spv_com"] . "\")'>View Comment</button></span>";
+      $row["8"] = "<span class='text-nowrap'>" . $row["8"] . "</span";
+      $row["9"] = "<span class='text-nowrap'>" . $mte . "</span";
+      $row["10"] = "<span class='text-nowrap'>" . $eng . "</span";
+      $row["11"] = "<span class='text-nowrap'>" . $itd . "</span";
+      $row["12"] = "<span class='text-nowrap'>" . $sty . "</span";
+      $row["13"] = "<span class='text-nowrap'>" . $uty . "</span";
+      $row["14"] = "<span class='text-nowrap'>" . $row["14"] . "</span";
+      $row["15"] = "<span class='text-nowrap'>" . $ttda . "<br/>" . $row["signa_by"] . "</span";
+      $row["16"] = "<span class='text-nowrap'>" . $ttdb . "<br/>" . $row["signb_by"] . "</span";
+      $row["17"] = "<span class='text-nowrap'>" . $ttdc . "<br/>" . $row["signc_by"] . "</span";
+      $row["18"] = "<span class='text-nowrap'>" . $row["18"] . "</span";
+      $row["19"] = "<span class='text-nowrap'>" . $status . "</span";
+      $row["20"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openLdr(\"" . $row["ldr_com"] . "\")'>View Comment</button></span>";
+      $row["21"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openSpv(\"" . $row["spv_com"] . "\")'>View Comment</button></span>";
 
       $data[] = $row;
     }

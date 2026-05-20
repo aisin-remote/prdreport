@@ -207,12 +207,12 @@ if ($action == "r_red") {
         $date_to = $_GET["date_to"];
     }
 
-    $plant = "*";
+    $plant = "";
     if (!empty($_GET["plant"])) {
         $plant = $_GET["plant"];
     }
 
-    $line = "*";
+    $line = "";
     if (!empty($_GET["dept"])) {
         $dept = $_GET["dept"];
     }
@@ -240,15 +240,16 @@ if ($action == "r_red") {
         $spreadsheet->getActiveSheet()->mergeCells('E1:E2');
         $spreadsheet->getActiveSheet()->mergeCells('F1:F2');
         $spreadsheet->getActiveSheet()->mergeCells('G1:G2');
-        $spreadsheet->getActiveSheet()->mergeCells('H1:K1');
-        $spreadsheet->getActiveSheet()->mergeCells('M1:O1');
-        $spreadsheet->getActiveSheet()->mergeCells('L1:L2');
-        $spreadsheet->getActiveSheet()->mergeCells('P1:P2');
+        $spreadsheet->getActiveSheet()->mergeCells('M1:M2');
+        $spreadsheet->getActiveSheet()->mergeCells('H1:L1');
+        $spreadsheet->getActiveSheet()->mergeCells('N1:P1');
+        // $spreadsheet->getActiveSheet()->mergeCells('P1:P2');
         $spreadsheet->getActiveSheet()->mergeCells('Q1:Q2');
+        $spreadsheet->getActiveSheet()->mergeCells('R1:R2');
 
-        $spreadsheet->getActiveSheet()->getStyle('A1:Q2')->getFont()->setBold(true);
-        $spreadsheet->getActiveSheet()->getStyle('A1:Q2')->getAlignment()->setHorizontal('center');
-        $spreadsheet->getActiveSheet()->getStyle('A1:Q2')->getAlignment()->setVertical('center');
+        $spreadsheet->getActiveSheet()->getStyle('A1:R2')->getFont()->setBold(true);
+        $spreadsheet->getActiveSheet()->getStyle('A1:R2')->getAlignment()->setHorizontal('center');
+        $spreadsheet->getActiveSheet()->getStyle('A1:R2')->getAlignment()->setVertical('center');
         $spreadsheet->getActiveSheet()->getColumnDimension('A')->setAutoSize(true);
         $spreadsheet->getActiveSheet()->getColumnDimension('B')->setAutoSize(true);
         $spreadsheet->getActiveSheet()->getColumnDimension('C')->setAutoSize(true);
@@ -263,7 +264,8 @@ if ($action == "r_red") {
         $spreadsheet->getActiveSheet()->getColumnDimension('O')->setAutoSize(true);
         $spreadsheet->getActiveSheet()->getColumnDimension('P')->setAutoSize(true);
         $spreadsheet->getActiveSheet()->getColumnDimension('Q')->setAutoSize(true);
-        $spreadsheet->getActiveSheet()->getStyle('A1:Q2')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+        $spreadsheet->getActiveSheet()->getColumnDimension('R')->setAutoSize(true);
+        $spreadsheet->getActiveSheet()->getStyle('A1:R2')->getBorders()->getAllBorders()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
 
         $spreadsheet->getActiveSheet()->setCellValue('A1', 'Document No.');
         $spreadsheet->getActiveSheet()->setCellValue('B1', 'Temuan 4S');
@@ -276,22 +278,23 @@ if ($action == "r_red") {
         $spreadsheet->getActiveSheet()->setCellValue('H2', 'MTE');
         $spreadsheet->getActiveSheet()->setCellValue('I2', 'ENG');
         $spreadsheet->getActiveSheet()->setCellValue('J2', 'ITD');
-        $spreadsheet->getActiveSheet()->setCellValue('K2', 'OMD');
-        $spreadsheet->getActiveSheet()->setCellValue('L1', 'PIC');
-        $spreadsheet->getActiveSheet()->setCellValue('M1', 'Sign Leader');
-        $spreadsheet->getActiveSheet()->setCellValue('M2', 'Grup A');
-        $spreadsheet->getActiveSheet()->setCellValue('N2', 'Grup B');
-        $spreadsheet->getActiveSheet()->setCellValue('O2', 'Grup C');
-        $spreadsheet->getActiveSheet()->setCellValue('P1', 'Tanggal Close');
-        $spreadsheet->getActiveSheet()->setCellValue('Q1', 'Comment Atasan');
+        $spreadsheet->getActiveSheet()->setCellValue('K2', 'STY');
+        $spreadsheet->getActiveSheet()->setCellValue('L2', 'UTY');
+        $spreadsheet->getActiveSheet()->setCellValue('M1', 'PIC');
+        $spreadsheet->getActiveSheet()->setCellValue('N1', 'Sign Leader');
+        $spreadsheet->getActiveSheet()->setCellValue('N2', 'Grup A');
+        $spreadsheet->getActiveSheet()->setCellValue('O2', 'Grup B');
+        $spreadsheet->getActiveSheet()->setCellValue('P2', 'Grup C');
+        $spreadsheet->getActiveSheet()->setCellValue('Q1', 'Tanggal Close');
+        $spreadsheet->getActiveSheet()->setCellValue('R1', 'Comment Atasan');
 
         $i = 3;
         foreach ($data["list"] as $row) {
             $spreadsheet->getActiveSheet()->getRowDimension($i)->setRowHeight(35);
-            $spreadsheet->getActiveSheet()->getStyle('A' . $i . ':Q' . ($i + 1))->getAlignment()->setVertical('center');
+            $spreadsheet->getActiveSheet()->getStyle('A' . $i . ':R' . ($i + 1))->getAlignment()->setVertical('center');
             $spreadsheet->getActiveSheet()->getStyle('H' . $i . ':K' . ($i + 1))->getAlignment()->setHorizontal('center');
-            $spreadsheet->getActiveSheet()->getStyle('A' . $i . ':Q' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
-            $spreadsheet->getActiveSheet()->getStyle('A' . $i . ':Q' . $i)->getBorders()->getVertical()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+            $spreadsheet->getActiveSheet()->getStyle('A' . $i . ':R' . $i)->getBorders()->getOutline()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
+            $spreadsheet->getActiveSheet()->getStyle('A' . $i . ':R' . $i)->getBorders()->getVertical()->setBorderStyle(\PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN);
 
             $ttda = explode(",", $row["signa"])[1];
             $ttdb = explode(",", $row["signb"])[1];
@@ -328,10 +331,15 @@ if ($action == "r_red") {
             } else {
                 $itd = "-";
             }
-            if ($row["dept_id"] == "OMD") {
-                $omd = "V";
+            if ($row["dept_id"] == "STY") {
+                $sty = "V";
             } else {
-                $omd = "-";
+                $sty = "-";
+            }
+            if ($row["dept_id"] == "UTY") {
+                $uty = "V";
+            } else {
+                $uty = "-";
             }
 
             $spreadsheet->getActiveSheet()->setCellValue('A' . $i, $row["docno"]);
@@ -344,10 +352,11 @@ if ($action == "r_red") {
             $spreadsheet->getActiveSheet()->setCellValue('H' . $i, $mte);
             $spreadsheet->getActiveSheet()->setCellValue('I' . $i, $eng);
             $spreadsheet->getActiveSheet()->setCellValue('J' . $i, $itd);
-            $spreadsheet->getActiveSheet()->setCellValue('K' . $i, $omd);
-            $spreadsheet->getActiveSheet()->setCellValue('L' . $i, $row["pic"]);
-            $spreadsheet->getActiveSheet()->setCellValue('P' . $i, $row["date2"]);
-            $spreadsheet->getActiveSheet()->setCellValue('Q' . $i, $row["remark_spv"]);
+            $spreadsheet->getActiveSheet()->setCellValue('K' . $i, $sty);
+            $spreadsheet->getActiveSheet()->setCellValue('L' . $i, $uty);
+            $spreadsheet->getActiveSheet()->setCellValue('M' . $i, $row["pic"]);
+            $spreadsheet->getActiveSheet()->setCellValue('Q' . $i, $row["date2"]);
+            $spreadsheet->getActiveSheet()->setCellValue('R' . $i, $row["remark_spv"]);
 
             $drawing = new \PhpOffice\PhpSpreadsheet\Worksheet\Drawing();
             $drawing1 = new \PhpOffice\PhpSpreadsheet\Worksheet\Drawing();
@@ -356,21 +365,21 @@ if ($action == "r_red") {
             $drawing->setName('TTD A');
             $drawing->setDescription('TTD A');
             $drawing->setPath($patha);
-            $drawing->setCoordinates('M' . $i);
+            $drawing->setCoordinates('N' . $i);
             $drawing->setHeight(35);
             $drawing->setWorksheet($spreadsheet->getActiveSheet());
 
             $drawing1->setName('TTD B');
             $drawing1->setDescription('TTD B');
             $drawing1->setPath($pathb);
-            $drawing1->setCoordinates('N' . $i);
+            $drawing1->setCoordinates('O' . $i);
             $drawing1->setHeight(35);
             $drawing1->setWorksheet($spreadsheet->getActiveSheet());
 
             $drawing2->setName('TTD C');
             $drawing2->setDescription('TTD C');
             $drawing2->setPath($pathc);
-            $drawing2->setCoordinates('O' . $i);
+            $drawing2->setCoordinates('P' . $i);
             $drawing2->setHeight(35);
             $drawing2->setWorksheet($spreadsheet->getActiveSheet());
 
