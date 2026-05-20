@@ -14,6 +14,7 @@ if ($action == "line") {
       $param["chg_by"] = $_SESSION[LOGIN_SESSION];
 
       $save = array();
+      $param["allow_change_product"] = isset($_POST['allow_change_product']) ? $_POST['allow_change_product'] : "N";
       if ($id == "0") {
         $save = $class->insert($param);
       } else {

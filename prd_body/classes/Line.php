@@ -45,10 +45,11 @@ class Line
           $return["message"] = "Data Empty";
         } else {
           $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
-          $sql = "INSERT INTO body.m_prd_line (line_id,name1) values (:lineid,:name1) ";
+          $sql = "INSERT INTO body.m_prd_line (line_id,name1,allow_change_product) values (:lineid,:name1,:allow_change_product) ";
           $stmt = $conn->prepare($sql);
           $stmt->bindValue(":lineid", strtoupper($param["lineid"]), PDO::PARAM_STR);
           $stmt->bindValue(":name1", $param["name1"], PDO::PARAM_STR);
+          $stmt->bindValue(":allow_change_product", $param["allow_change_product"], PDO::PARAM_STR);
           if($stmt->execute()) {
             $return["status"] = true;
             if(!empty($param["matnr"])) {
@@ -98,11 +99,12 @@ class Line
           $return["message"] = "Data Empty";
         } else {
           $conn = new PDO(DB_DSN,DB_USERNAME,DB_PASSWORD);
-          $sql = "UPDATE body.m_prd_line SET name1 = :name1 "
+          $sql = "UPDATE body.m_prd_line SET name1 = :name1, allow_change_product = :allow_change_product "
                   . "WHERE line_id = :lineid ";
           $stmt = $conn->prepare($sql);
           $stmt->bindValue(":lineid", strtoupper($param["lineid"]), PDO::PARAM_STR);
           $stmt->bindValue(":name1", $param["name1"], PDO::PARAM_STR);
+          $stmt->bindValue(":allow_change_product", $param["allow_change_product"], PDO::PARAM_STR);
           if($stmt->execute()) {
             $return["status"] = true;
             $this->deleteLineMara($param["lineid"]);

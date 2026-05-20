@@ -11,16 +11,18 @@ if ($action == "api_insert_inbound") {
     foreach ($paramJson["data"] as $key => $value) {
       $checkLine = $class->checkLine($value["line_id"]);
       if (!empty($checkLine["matnr_dash"])) {
-        if ($checkLine["matnr_dash"] != $value["matnr"]) {
-          $save["status"] = false;
-          $save["message"] = "Material tidak sesuai dengan material yang sedang berjalan!";
-          $param["endpoint"] = $action;
-          $param["body"] = json_encode($paramJson);
-          $param["response"] = json_encode($save["message"]);
-          $param["status"] = "N";
-          $logger->insert($param);
-          echo json_encode($save);
-          die();
+        if ($checkLine["allow_change_product"] == "N") {
+          if ($checkLine["matnr_dash"] != $value["matnr"]) {
+            $save["status"] = false;
+            $save["message"] = "Material tidak sesuai dengan material yang sedang berjalan!";
+            $param["endpoint"] = $action;
+            $param["body"] = json_encode($paramJson);
+            $param["response"] = json_encode($save["message"]);
+            $param["status"] = "N";
+            $logger->insert($param);
+            echo json_encode($save);
+            die();
+          }
         }
       }
     }
@@ -30,16 +32,18 @@ if ($action == "api_insert_inbound") {
     foreach ($param["data"] as $key => $value) {
       $checkLine = $class->checkLine($value["line_id"]);
       if (!empty($checkLine["matnr_dash"])) {
-        if ($checkLine["matnr_dash"] != $value["matnr"]) {
-          $save["status"] = false;
-          $save["message"] = "Material tidak sesuai dengan material yang sedang berjalan!";
-          $param["endpoint"] = $action;
-          $param["body"] = json_encode($param);
-          $param["response"] = json_encode($save["message"]);
-          $param["status"] = "N";
-          $logger->insert($param);
-          echo json_encode($save);
-          die();
+        if ($checkLine["allow_change_product"] == "N") {
+          if ($checkLine["matnr_dash"] != $value["matnr"]) {
+            $save["status"] = false;
+            $save["message"] = "Material tidak sesuai dengan material yang sedang berjalan!";
+            $param["endpoint"] = $action;
+            $param["body"] = json_encode($param);
+            $param["response"] = json_encode($save["message"]);
+            $param["status"] = "N";
+            $logger->insert($param);
+            echo json_encode($save);
+            die();
+          }
         }
       }
     }
@@ -191,6 +195,7 @@ if ($action == "api_insert_inb_stop") {
     foreach ($paramJson["data"] as $key => $value) {
       $checkLine = $class->checkLine($value["line_id"]);
       if (!empty($checkLine["matnr_dash"])) {
+        if ($checkLine["allow_change_product"] == "N") {
         if ($checkLine["matnr_dash"] != $value["matnr"]) {
           $save["status"] = false;
           $save["message"] = "Material tidak sesuai dengan material yang sedang berjalan!";
@@ -201,6 +206,7 @@ if ($action == "api_insert_inb_stop") {
           $logger->insert($param);
           echo json_encode($save);
           die();
+        }
         }
       }
     }
@@ -215,6 +221,7 @@ if ($action == "api_insert_inb_stop") {
     foreach ($param["data"] as $key => $value) {
       $checkLine = $class->checkLine($value["line_id"]);
       if (!empty($checkLine["matnr_dash"])) {
+        if ($checkLine["allow_change_product"] == "N") {
         if ($checkLine["matnr_dash"] != $value["matnr"]) {
           $save["status"] = false;
           $save["message"] = "Material tidak sesuai dengan material yang sedang berjalan!";
@@ -225,6 +232,7 @@ if ($action == "api_insert_inb_stop") {
           $logger->insert($param);
           echo json_encode($save);
           die();
+        }
         }
       }
     }
@@ -260,6 +268,7 @@ if ($action == "api_insert_inb_ng") {
     foreach ($paramJson["data"] as $key => $value) {
       $checkLine = $class->checkLine($value["line_id"]);
       if (!empty($checkLine["matnr_dash"])) {
+        if ($checkLine["allow_change_product"] == "N") {
         if ($checkLine["matnr_dash"] != $value["matnr"]) {
           $save["status"] = false;
           $save["message"] = "Material tidak sesuai dengan material yang sedang berjalan!";
@@ -271,6 +280,7 @@ if ($action == "api_insert_inb_ng") {
           echo json_encode($save);
           die();
         }
+        }
       }
     }
     $save = $class->insertInbNG($paramJson);
@@ -279,6 +289,7 @@ if ($action == "api_insert_inb_ng") {
     foreach ($param["data"] as $key => $value) {
       $checkLine = $class->checkLine($value["line_id"]);
       if (!empty($checkLine["matnr_dash"])) {
+        if ($checkLine["allow_change_product"] == "N") {
         if ($checkLine["matnr_dash"] != $value["matnr"]) {
           $save["status"] = false;
           $save["message"] = "Material tidak sesuai dengan material yang sedang berjalan!";
@@ -289,6 +300,7 @@ if ($action == "api_insert_inb_ng") {
           $logger->insert($param);
           echo json_encode($save);
           die();
+        }
         }
       }
     }
