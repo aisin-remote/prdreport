@@ -13,7 +13,7 @@ if ($action == "api_update_prod_qty") {
   $log = new Log();
   $json_data = file_get_contents('php://input');
   $data = json_decode($json_data, true);
-  $log->insertInboundLog("prd_dc", ["endpoint" => "api_update_prod_qty", "payload" => $json_data]);
+  $log->insertInboundLog("public", ["endpoint" => "api_update_prod_qty", "payload" => $json_data]);
   $line_id = $data["line_id"];
   $prd_dt = $data["prd_dt"];
   $shift = $data["shift"];
