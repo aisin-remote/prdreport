@@ -65,6 +65,7 @@ and open the template in the editor.
                           <th class="text-nowrap align-middle" rowspan="2">Plant</th>
                           <th class="text-nowrap align-middle" rowspan="2">Area Temuan</th>
                           <th class="text-nowrap align-middle" rowspan="2">Ide Improvement</th>
+                          <th class="text-nowrap align-middle" rowspan="2">Planning Close</th>
                           <th class="text-nowrap align-middle" rowspan="2">PIC</th>
                           <th class="text-nowrap align-middle" colspan="3">Sign Leader</th>
                           <th class="text-nowrap align-middle" rowspan="2">Tanggal Close</th>

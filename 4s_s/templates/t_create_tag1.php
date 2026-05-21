@@ -114,11 +114,10 @@ and open the template in the editor.
                           <div class="col-4">
                             <label class="col-form-label">Type</label>
                             <div class="">
-                              <select name="type1" id="type1" class="form-control form-control-md">
-                                <option value="">Pilih Type</option>
-                                <option value="U" <?php if ($data["data"]["type1"] == "U") {echo "selected";} else {echo "";} ?>>Urgent</option>
-                                <option value="S" <?php if ($data["data"]["type1"] == "S") {echo "selected";} else {echo "";} ?>>Safety</option>
-                              </select>
+                              <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" name="type1" id="type1" value="S" <?php if ($data["data"]["type1"] == "S") echo "checked"; ?>>
+                                <label class="form-check-label" for="type1">Safety</label>
+                              </div>
                             </div>
                           </div>
                           <div class="form-group col-4 mb-1">

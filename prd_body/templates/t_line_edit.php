@@ -63,6 +63,15 @@ and open the template in the editor.
                               value="<?php echo $data["data"]["name1"]; ?>" required>
                           </div>
                         </div>
+                        <div class="form-group">
+                          <label class="col-form-label">Allow Change Product</label>
+                          <div class="">
+                            <div class="form-check form-check-inline">
+                              <input class="form-check-input" type="checkbox" name="allow_change_product" id="allow_change_product" value="Y" <?php if ($data["data"]["allow_change_product"] == "Y") echo "checked"; ?>>
+                              <label class="form-check-label" for="allow_change_product">Allow</label>
+                            </div>
+                          </div>
+                        </div>
 
                         <div class="form-group row">
                           <div class="col-lg-4 col-md-3 col-sm-12 d-sm-none d-md-block"></div>

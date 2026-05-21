@@ -100,6 +100,7 @@ if ($action == "t_tag") {
           } else {
             $dept = $param["dept"];
           }
+          $param["type1"] = isset($_POST['type1']) ? $_POST['type1'] : "U";
           $save = $tag->insert($param, $dept);
         } else {
           header("Location: ?action=" . $action . "&id=$id&error=No Tag sudah digunakan!");
