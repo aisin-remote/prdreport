@@ -62,7 +62,7 @@ if (!isset($_SESSION[LOGIN_SESSION])) {
       $badge_new = $row["cnt"];
     }
   }
-  $sql = "select count(*) as cnt from tag.t_abnormal where status IN ('R','P','F') ";
+  $sql = "select count(*) as cnt from tag.t_abnormal where status IN ('R','P','F') and tag = 'biru' ";
   if (!empty($filter_dept)) {
     $sql .= " and dept_id IN ('" . $filter_dept . "') ";
   }
@@ -74,6 +74,35 @@ if (!isset($_SESSION[LOGIN_SESSION])) {
   if ($stmt->execute()) {
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
       $badge_list = $row["cnt"];
+    }
+  }
+  $sql = "select count(*) as cnt from tag.t_abnormal a
+  left join tag.m_user_dept d on d.userid = a.abnormal_by where status IN ('R','P','F') and tag = 'merah' ";
+  if (!empty($filter_dept)) {
+    $sql .= " and d.deptid IN ('" . $filter_dept . "') ";
+  }
+  if (!empty($filter_plant2)) {
+    $sql .= " and a.plant IN ('" . $filter_plant2 . "') ";
+  }
+  $badge_list2 = 0;
+  $stmt = $conn->prepare($sql);
+  if ($stmt->execute()) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $badge_list2 = $row["cnt"];
+    }
+  }
+  $sql = "select count(*) as cnt from tag.t_abnormal where status IN ('R','P','F')  and tag = 'merah'";
+  if (!empty($filter_dept)) {
+    $sql .= " and dept_id IN ('" . $filter_dept . "') ";
+  }
+  if (!empty($filter_plant2)) {
+    $sql .= " and plant IN ('" . $filter_plant2 . "') ";
+  }
+  $badge_list3 = 0;
+  $stmt = $conn->prepare($sql);
+  if ($stmt->execute()) {
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+      $badge_list3 = $row["cnt"];
     }
   }
   $sql = "select count(a.*) as cnt from tag.t_abnormal a inner join tag.m_user_dept h on h.userid = a.abnormal_by where a.status IN ('D') ";

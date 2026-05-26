@@ -26,6 +26,10 @@
                     $badge = '<span class="badge badge-danger ml-1 align-item-end">' . $badge_new . '</span>';
                   } else if ($menu["menuid"] == "T_PLAN_CLOSE") {
                     $badge = '<span class="badge badge-danger ml-1 align-item-end">' . $badge_list . '</span>';
+                  } else if ($menu["menuid"] == "T_PLAN_CLOSE2") {
+                    $badge = '<span class="badge badge-danger ml-1 align-item-end">' . $badge_list2 . '</span>';
+                  } else if ($menu["menuid"] == "T_PLAN_CLOSE3") {
+                    $badge = '<span class="badge badge-danger ml-1 align-item-end">' . $badge_list3 . '</span>';
                   } else if ($menu["menuid"] == "T_DECLINE") {
                     $badge = '<span class="badge badge-danger ml-1 align-item-end">' . $badge_dec . '</span>';
                   }

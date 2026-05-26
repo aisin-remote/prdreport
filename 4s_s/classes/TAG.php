@@ -108,6 +108,96 @@ class Tag
     $conn = null;
     return $return;
   }
+  public function getListByStatsDept($date_from,$date_to,$status, $dept, $plant)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select a.docno,a.abnormal,a.tag,a.no_tag,a.improve,a.remarks,a.pic,a.status2,a.dept_id,a.plant,a.finder,c.desc1,a.loc_code, to_char(a.abnormal_dt, 'DD-MM-YYYY') as date1, b.desc1 as dept_name, to_char(a.plan_dt, 'DD-MM-YYYY') as date2, c.desc1, to_char(a.signa_dt, 'DD-MM-YYYY') as signadt, to_char(a.signb_dt, 'DD-MM-YYYY') as signbdt, to_char(a.signc_dt, 'DD-MM-YYYY') as signcdt, to_char(a.close_dt, 'DD-MM-YYYY') as closedt
+    from tag.t_abnormal a
+    left join tag.m_dept b on b.dept_id = a.dept_id 
+    left join tag.m_plant c on c.plant_id = a.plant
+    inner join tag.m_user_dept h on h.userid = a.abnormal_by
+    where a.status IN ('" . implode("','", $status) . "') and a.tag = 'biru' ";
+    if (!empty($date_from) && !empty($date_to)) {
+      $sql .= " AND TO_CHAR(a.abnormal_dt, 'YYYYMMDD') BETWEEN '$date_from' AND '$date_to' ";
+    }
+    if (!empty($dept)) {
+      $sql .= " and h.deptid IN ('" . $dept . "') ";
+    }
+    if (!empty($plant)) {
+      $sql .= " and a.plant IN ('" . $plant . "') ";
+    }
+    $sql .= " order by a.docno desc";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  public function getListByStatsDepttoOther($date_from,$date_to,$status, $dept, $plant)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select a.docno,a.abnormal,a.tag,a.no_tag,a.improve,a.remarks,a.pic,a.status2,a.dept_id,a.plant,a.finder,c.desc1,a.loc_code, to_char(a.abnormal_dt, 'DD-MM-YYYY') as date1, b.desc1 as dept_name, to_char(a.plan_dt, 'DD-MM-YYYY') as date2, c.desc1, to_char(a.signa_dt, 'DD-MM-YYYY') as signadt, to_char(a.signb_dt, 'DD-MM-YYYY') as signbdt, to_char(a.signc_dt, 'DD-MM-YYYY') as signcdt, to_char(a.close_dt, 'DD-MM-YYYY') as closedt
+    from tag.t_abnormal a
+    left join tag.m_dept b on b.dept_id = a.dept_id 
+    left join tag.m_plant c on c.plant_id = a.plant
+    left join tag.m_user_dept h on h.userid = a.abnormal_by
+    where a.status IN ('" . implode("','", $status) . "') and a.tag = 'merah' ";
+    if (!empty($date_from) && !empty($date_to)) {
+      $sql .= " AND TO_CHAR(a.abnormal_dt, 'YYYYMMDD') BETWEEN '$date_from' AND '$date_to' ";
+    }
+    if (!empty($dept)) {
+      $sql .= " and h.deptid IN ('" . $dept . "') ";
+    }
+    if (!empty($plant)) {
+      $sql .= " and a.plant IN ('" . $plant . "') ";
+    }
+    $sql .= " order by a.docno desc";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  public function getListByStatsOthertoDept($date_from,$date_to,$status, $dept, $plant)
+  {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    $sql = "select a.docno,a.abnormal,a.tag,a.no_tag,a.improve,a.remarks,a.pic,a.status2,a.dept_id,a.plant,a.finder,c.desc1,a.loc_code, to_char(a.abnormal_dt, 'DD-MM-YYYY') as date1, b.desc1 as dept_name, to_char(a.plan_dt, 'DD-MM-YYYY') as date2, c.desc1, to_char(a.signa_dt, 'DD-MM-YYYY') as signadt, to_char(a.signb_dt, 'DD-MM-YYYY') as signbdt, to_char(a.signc_dt, 'DD-MM-YYYY') as signcdt, to_char(a.close_dt, 'DD-MM-YYYY') as closedt
+    from tag.t_abnormal a
+    left join tag.m_dept b on b.dept_id = a.dept_id 
+    left join tag.m_plant c on c.plant_id = a.plant
+    inner join tag.m_user_dept h on h.userid = a.abnormal_by
+    where a.status IN ('" . implode("','", $status) . "') and a.tag = 'merah' ";
+    if (!empty($date_from) && !empty($date_to)) {
+      $sql .= " AND TO_CHAR(a.abnormal_dt, 'YYYYMMDD') BETWEEN '$date_from' AND '$date_to' ";
+    }
+    if (!empty($dept)) {
+      $sql .= " and a.dept_id IN ('" . $dept . "') ";
+    }
+    if (!empty($plant)) {
+      $sql .= " and a.plant IN ('" . $plant . "') ";
+    }
+    $sql .= " order by a.docno desc";
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+      while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $return[] = $row;
+      }
+    }
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
   public function getById($docno)
   {
     $return = array();
