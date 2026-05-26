@@ -10,8 +10,10 @@ if ($action == "api_update_prod_qty") {
   $cProd = new Production();
   $cDies = new Dies();
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+  $log = new Log();
   $json_data = file_get_contents('php://input');
   $data = json_decode($json_data, true);
+  $log->insertInboundLog("public", ["endpoint" => "api_update_prod_qty", "payload" => $json_data]);
   $line_id = $data["line_id"];
   $prd_dt = $data["prd_dt"];
   $shift = $data["shift"];
