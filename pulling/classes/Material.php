@@ -1,13 +1,15 @@
 <?php
 
-class Material {
+class Material
+{
 
   //put your code here
-  public function getList() {
+  public function getList()
+  {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT a.* FROM m_io_mara a "
-            . "WHERE 1=1 ";
+      . "WHERE 1=1 ";
 
     $sql .= " ORDER by matnr ASC ";
     $stmt = $conn->prepare($sql);
@@ -21,7 +23,8 @@ class Material {
     return $return;
   }
 
-  public function getById($id) {
+  public function getById($id)
+  {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT * FROM m_io_mara WHERE UPPER(matnr) = :id";
@@ -37,7 +40,8 @@ class Material {
     return $return;
   }
 
-  public function insert($param = array()) {
+  public function insert($param = array())
+  {
     $return = array();
     if (empty($param)) {
       $return["status"] = false;
@@ -45,7 +49,7 @@ class Material {
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
       $sql = "INSERT INTO m_io_mara (matnr ,matn1, name1, crt_by, crt_dt, back_no) "
-              . "values (:matnr, :matn1, :name1, :crt_by, CURRENT_TIMESTAMP) ";
+        . "values (:matnr, :matn1, :name1, :crt_by, CURRENT_TIMESTAMP, :back_no) ";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":matnr", strtoupper(trim($param["matnr"])), PDO::PARAM_STR);
       $stmt->bindValue(":matn1", strtoupper(trim($param["matn1"])), PDO::PARAM_STR);
@@ -67,7 +71,8 @@ class Material {
     return $return;
   }
 
-  public function update($param = array()) {
+  public function update($param = array())
+  {
     $return = array();
     if (empty($param)) {
       $return["status"] = false;
@@ -75,7 +80,7 @@ class Material {
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
       $sql = "UPDATE m_io_mara SET name1 = :name1, matn1 = :matn1, back_no = :back_no, chg_by = :chg_by, chg_dt = CURRENT_TIMESTAMP "
-              . "WHERE matnr = :matnr";
+        . "WHERE matnr = :matnr";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":matnr", strtoupper(trim($param["matnr"])), PDO::PARAM_STR);
       $stmt->bindValue(":matn1", strtoupper(trim($param["matn1"])), PDO::PARAM_STR);
@@ -97,7 +102,8 @@ class Material {
     return $return;
   }
 
-  public function updateCustomerPartNo($matnr, $matn1, $chg_by) {
+  public function updateCustomerPartNo($matnr, $matn1, $chg_by)
+  {
     $return = array();
     if (empty($matnr) || empty($matn1)) {
       $return["status"] = false;
@@ -105,7 +111,7 @@ class Material {
     } else {
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
       $sql = "UPDATE m_io_mara SET matn1 = :matn1, chg_by = :chg_by, chg_dt = CURRENT_TIMESTAMP "
-              . "WHERE matnr = :matnr";
+        . "WHERE matnr = :matnr";
       $stmt = $conn->prepare($sql);
       $stmt->bindValue(":matnr", strtoupper(trim($matnr)), PDO::PARAM_STR);
       $stmt->bindValue(":matn1", strtoupper(trim($matn1)), PDO::PARAM_STR);
@@ -125,7 +131,8 @@ class Material {
     return $return;
   }
 
-  public function isExist($id) {
+  public function isExist($id)
+  {
     $return = 0;
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
     $sql = "SELECT count(*) as cnt FROM m_io_mara WHERE UPPER(matnr) = :id";
@@ -141,5 +148,3 @@ class Material {
     return $return;
   }
 }
-
-?>
