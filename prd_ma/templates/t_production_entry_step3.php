@@ -342,6 +342,8 @@ and open the template in the editor.
                       <th class='text-center'>NG Position</th>
                       <th class='text-center'>Quantity</th>
                       <th class='text-center'>Remarks</th>
+                      <th class='text-center'>Part No.</th>
+                      <th class='text-center'>Lot No.</th>
                       <th>Created By</th>
                       <th class='text-center'>Action</th>
                     </tr>
@@ -362,6 +364,8 @@ and open the template in the editor.
                           . "<td class='text-center'>" . $row["ng_pos_no"] . ". " . $row["desc1"] . "</td>"
                           . "<td class='text-center'>" . $row["ng_qty"] . "</td>"
                           . "<td>" . $row["remarks"] . "</td>"
+                          . "<td>" . $row["partno"] . "</td>"
+                          . "<td>" . $row["lotno"] . "</td>"
                           . "<td>" . $row["crt_by_name"] . "</td>"
                           . "<td class='text-center'>$button_edit $button_del</td>"
                           . "</tr>";
@@ -728,6 +732,18 @@ and open the template in the editor.
                   <input type="text" class="form-control" id="remark">
                 </div>
               </div>
+              <div class="form-group row">
+                <label for="partno" class="col-sm-3 col-form-label">Part No.</label>
+                <div class="col-sm-4">
+                  <input type="text" class="form-control" id="partno">
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="lotno" class="col-sm-3 col-form-label">Lot No.</label>
+                <div class="col-sm-4">
+                  <input type="text" class="form-control" id="lotno">
+                </div>
+              </div>
             </div>
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
@@ -800,6 +816,18 @@ and open the template in the editor.
                 <label for="remark1" class="col-sm-3 col-form-label">Remarks</label>
                 <div class="col-sm-4">
                   <input type="text" class="form-control" id="remark1">
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="partno1" class="col-sm-3 col-form-label">Part No.</label>
+                <div class="col-sm-4">
+                  <input type="text" class="form-control" id="partno1">
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="lotno1" class="col-sm-3 col-form-label">Lot No.</label>
+                <div class="col-sm-4">
+                  <input type="text" class="form-control" id="lotno1">
                 </div>
               </div>
               <input type="hidden" id="ng_seq" value="">
@@ -938,6 +966,8 @@ and open the template in the editor.
           $("#ng_seq").val(ng_seq);
           $("#remark1").val(response.remarks);
           $("#ng_qty1").val(response.ng_qty);
+          $("#partno1").val(response.partno);
+          $("#lotno1").val(response.lotno);
           // 1. Set value untuk Select
           // (Pastikan 'ng_type_id' dan 'ng_pos_id' sesuai dengan key dari JSON backend Anda)
           $("#ng_type1").val(response.ng_type);
@@ -1191,6 +1221,8 @@ and open the template in the editor.
           remark: $("#remark").val(),
           loc_x: $("#loc_x").val(),
           loc_y: $("#loc_y").val(),
+          partno: $("#partno").val(),
+          lotno: $("#lotno").val(),
           crt_by: $("#crt_by").val(),
         },
         success: function(response) {
@@ -1240,6 +1272,8 @@ and open the template in the editor.
           remark: $("#remark1").val(),
           loc_x: $("#loc_x1").val(),
           loc_y: $("#loc_y1").val(),
+          partno: $("#partno1").val(),
+          lotno: $("#lotno1").val(),
           crt_by: $("#crt_by").val(),
         },
         success: function(response) {

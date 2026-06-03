@@ -23,6 +23,8 @@ if ($action == "api_update_prod_qty") {
   $ng_type = $data["ng_type"];
   $ng_loc_x = $data["ng_loc_x"];
   $ng_loc_y = $data["ng_loc_y"];
+  $partno = $data["partno"];
+  $lotno = $data["lotno"];
 
   $stmt = null;
 
@@ -70,7 +72,9 @@ if ($action == "api_update_prod_qty") {
         "ng_qty" => $scn_ng,
         "ng_type" => $ng_type,
         "loc_x" => $ng_loc_x,
-        "loc_y" => $ng_loc_y
+        "loc_y" => $ng_loc_y,
+        "partno" => $partno,
+        "lotno" => $lotno
       ];
       $ins_ng = $cProd->insertNG($param_ng);
     } else {
