@@ -244,8 +244,7 @@ if ($action == "api_dt_list_finding2") {
       } else {
         $row["3"] = "<span class='text-danger text-nowrap'>".ucfirst($row["3"])."</span>";
       }
-      $row["11"] = "<div class='text-nowrap d-flex'>
-      <a href='?action=t_plan_close&plant=" . $row["plant"] . "&proses=" . $row["1"] . "' class='btn btn-sm btn-success mr-2'><i class='fa-solid fa-timeline'></i> Proses</a>";
+      $row["11"] = "<div class='text-nowrap d-flex'>";
       if (in_array("ADMIN", $user_roles)) {
         $row["11"] .= "<button type='button' onclick='if(confirm(\"Apakah Anda yakin ingin menghapus temuan ini? " . $row["1"] . "\")) { window.location.href = \"?action=t_plan_close&del=" . $row["1"] . "\"; }' class='btn btn-sm btn-danger'>Hapus</button>";
       }
