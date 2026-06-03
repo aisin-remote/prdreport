@@ -342,8 +342,8 @@ and open the template in the editor.
                       <th class='text-center'>NG Position</th>
                       <th class='text-center'>Quantity</th>
                       <th class='text-center'>Remarks</th>
-                      <th class='text-center'>Part No.</th>
-                      <th class='text-center'>Lot No.</th>
+                      <th>Part No.</th>
+                      <th>Lot No.</th>
                       <th>Created By</th>
                       <th class='text-center'>Action</th>
                     </tr>

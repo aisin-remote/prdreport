@@ -308,6 +308,8 @@ and open the template in the editor.
                       <th>NG Type</th>
                       <th class='text-center'>NG Visualization</th>
                       <th class='text-center'>Quantity</th>
+                      <th>Part No.</th>
+                      <th>Lot No.</th>
                       <th>Created By</th>
                       <th class='text-center'>Action</th>
                     </tr>
@@ -323,6 +325,8 @@ and open the template in the editor.
                           . "<td>" . $row["ng_type_text"] . "</td>"
                           . "<td class='text-center'>" . $row["loc_x"] . "," . $row["loc_y"] . "</td>"
                           . "<td class='text-center'>" . $row["ng_qty"] . "</td>"
+                          . "<td>" . $row["partno"] . "</td>"
+                          . "<td>" . $row["lotno"] . "</td>"
                           . "<td>" . $row["crt_by_name"] . "</td>"
                           . "<td class='text-center'>$button_del</td>"
                           . "</tr>";
@@ -487,6 +491,18 @@ and open the template in the editor.
                 <label for="ng_qty" class="col-sm-3 col-form-label">Quantity</label>
                 <div class="col-sm-4">
                   <input type="number" class="form-control" id="ng_qty">
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="partno" class="col-sm-3 col-form-label">Part No.</label>
+                <div class="col-sm-4">
+                  <input type="text" class="form-control" id="partno">
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="lotno" class="col-sm-3 col-form-label">Lot No.</label>
+                <div class="col-sm-4">
+                  <input type="text" class="form-control" id="lotno">
                 </div>
               </div>
             </div>
@@ -695,6 +711,8 @@ and open the template in the editor.
           ng_qty: $("#ng_qty").val(),
           loc_x: $("#loc_x").val(),
           loc_y: $("#loc_y").val(),
+          partno: $("#partno").val(),
+          lotno: $("#lotno").val(),
           crt_by: $("#crt_by").val(),
         },
         success: function(response) {
