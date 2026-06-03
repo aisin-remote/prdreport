@@ -149,6 +149,8 @@ if ($action == "api_dt_rep_blue") {
 				$status = "Finish";
 			}
 
+      $tgl_close = $row["12"];
+
       $row["0"] = "<input name='chk_id[]' class='chkbox' type='checkbox' value='" . $row["1"] . "' style='height: 18px; width: 18px;' />";
       $row["1"] = "<span class='text-nowrap'>".$row["1"]."</span";
       $row["2"] = "<span class='text-nowrap'>".$row["2"]."</span";
@@ -162,7 +164,7 @@ if ($action == "api_dt_rep_blue") {
       $row["10"] = "<span class='text-nowrap'>".$ttda."<br/>".$row["signa_by"]."</span";
       $row["11"] = "<span class='text-nowrap'>".$ttdb."<br/>".$row["signb_by"]."</span";
       $row["12"] = "<span class='text-nowrap'>".$ttdc."<br/>".$row["signc_by"]."</span";
-      $row["13"] = "<span class='text-nowrap'>".$row["12"]."</span";
+      $row["13"] = "<span class='text-nowrap'>".$tgl_close."</span";
       $row["14"] = "<span class='text-nowrap'>".$status."</span";
       $row["15"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openLdr(\"" . $row["ldr_com"] . "\")'>View Comment</button></span";
       $row["16"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openSpv(\"" . $row["spv_com"] . "\")'>View Comment</button></span";
