@@ -131,9 +131,37 @@ and open the template in the editor.
                       <div id="chart"></div>
                       <hr>
                     </div>
-                    <div class="col-lg-12 col-md-12 col-sm-12">
-                      <div id="chartdiv1"></div>
-                    </div>
+                  </div>
+                  <div class="col-lg-8 col-md-8 col-sm-8">
+                    <div id="chartdiv1"></div>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4">
+                    <h5 id="">Legend</h5>
+                    <hr>
+                    <table>
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/biru.gif" height="25" alt=""> <img src="media/images/merah.gif" height="25" alt=""></td>
+                          <td>Tag bukan urgent dan tidak lewat dari due date.</td>
+                        </tr>
+                      </body>
+                    </table>
+                    <table class="my-4">
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/biru-s.gif" height="25" alt=""> <img src="media/images/merah-s.gif" height="25" alt=""></td>
+                          <td>Tag urgent.</td>
+                        </tr>
+                      </body>
+                    </table>
+                    <table>
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/biru-u.gif" height="25" alt=""> <img src="media/images/merah-u.gif" height="25" alt=""></td>
+                          <td>Tag lewat dari due date.</td>
+                        </tr>
+                      </body>
+                    </table>
                   </div>
                 </div>
               </div>

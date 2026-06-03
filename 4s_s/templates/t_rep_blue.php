@@ -227,6 +227,7 @@ and open the template in the editor.
             <thead>
               <tr>
                 <th>No.</th>
+                <th>Leader</th>
                 <th>Comment</th>
               </tr>
             </thead>
@@ -257,6 +258,7 @@ and open the template in the editor.
             <thead>
               <tr>
                 <th>No.</th>
+                <th>Supervisor</th>
                 <th>Comment</th>
               </tr>
             </thead>
@@ -373,9 +375,11 @@ and open the template in the editor.
       let i = 1;
       if (comment) {
         comment.map(function (val) {
+          let comment2 = val.split("-");
           html += "<tr>" +
             "<td>" + i + "</td>" +
-            "<td>" + val + "</td>"
+            "<td>" + comment2[1] + "</td>" +
+            "<td>" + comment2[0] + "</td>"
           "</tr>";
           i++;
         });
@@ -390,9 +394,11 @@ and open the template in the editor.
       let i = 1;
       if (comment) {
         comment.map(function (val) {
+          let comment2 = val.split("-");
           html += "<tr>" +
             "<td>" + i + "</td>" +
-            "<td>" + val + "</td>"
+            "<td>" + comment2[1] + "</td>" +
+            "<td>" + comment2[0] + "</td>"
           "</tr>";
           i++;
         });

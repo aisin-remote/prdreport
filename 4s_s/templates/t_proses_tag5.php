@@ -232,9 +232,9 @@ and open the template in the editor.
           <form method="post"
             action="?action=<?= $action ?>&plant=<?= $_GET["plant"] ?>&spv=<?= $_GET["spv"] ?>&comment=true">
             <textarea class="form-control form-control-md my-2" name="comment" placeholder="Tulis Komentar..." id=""
-              rows="4" <?= (in_array("SUPERVISOR", $role) || in_array("ADMIN", $role)) ? "" : "readonly" ?>
+              rows="4" <?= (in_array("SPV-PRD", $role) || in_array("ADMIN", $role)) ? "" : "readonly" ?>
               required></textarea>
-            <button type="submit" class="btn btn-sm btn-primary" <?= (in_array("SUPERVISOR", $role) || in_array("ADMIN", $role)) ? "" : "disabled" ?>>Tambah
+            <button type="submit" class="btn btn-sm btn-primary" <?= (in_array("SPV-PRD", $role) || in_array("ADMIN", $role)) ? "" : "disabled" ?>>Tambah
               Komen</button>
           </form>
           <hr>

@@ -93,6 +93,7 @@ if ($action == "t_tag") {
             $message = "Gambar harus dalam format JPEG atau PNG";
           }
         }
+        $param["notag"] = $param["notag"] . $data["plant"]["suffix1"];
         $check = $tag->getByTag($param["notag"]);
         if (empty($check)) {
           if ($param["color"] == "biru") {
@@ -1481,6 +1482,7 @@ if ($action == "t_close") {
   $user = new User();
   $com = new Comment();
   $notif = new Notif();
+  $lead = new Leader();
 
   if (isset($_GET["read"])) {
     $read = $notif->markRead($_SESSION[LOGIN_SESSION]);
@@ -1572,6 +1574,7 @@ if ($action == "t_close") {
     $data["line"] = $mach->getLine($id);
     $data["data"] = $tag->getById1($id1);
     $data["comment"] = $com->getListLdr($id1);
+    $data["leader"] = $lead->getListDtl($data["data"]["user_dept_id"]);
     $data["data"]["planval"] = date("Y-m-d", strtotime($data["data"]["date2"]));
     $data["data"]["line"] = explode(" - ", $data["data"]["loc_code"])[0];
     $data["data"]["area"] = explode(" - ", $data["data"]["loc_code"])[1];

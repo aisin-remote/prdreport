@@ -222,10 +222,11 @@ class Tag
   {
     $return = array();
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-    $sql = "select a.*, to_char(a.abnormal_dt, 'DD-MM-YYYY') as date1, b.desc1 as dept_name, to_char(a.plan_dt, 'DD-MM-YYYY') as date2, c.desc1, to_char(a.signa_dt, 'DD-MM-YYYY') as signadt, to_char(a.signb_dt, 'DD-MM-YYYY') as signbdt, to_char(a.signc_dt, 'DD-MM-YYYY') as signcdt, to_char(a.close_dt, 'DD-MM-YYYY') as closedt
+    $sql = "select a.*, d.deptid as user_dept_id, to_char(a.abnormal_dt, 'DD-MM-YYYY') as date1, b.desc1 as dept_name, to_char(a.plan_dt, 'DD-MM-YYYY') as date2, c.desc1, to_char(a.signa_dt, 'DD-MM-YYYY') as signadt, to_char(a.signb_dt, 'DD-MM-YYYY') as signbdt, to_char(a.signc_dt, 'DD-MM-YYYY') as signcdt, to_char(a.close_dt, 'DD-MM-YYYY') as closedt
     from tag.t_abnormal a
     left join tag.m_dept b on b.dept_id = a.dept_id 
     left join tag.m_plant c on c.plant_id = a.plant
+    left join tag.m_user_dept d on d.userid = a.abnormal_by
     where a.docno = :notag ";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(':notag', $docno, PDO::PARAM_STR);

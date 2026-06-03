@@ -239,35 +239,42 @@ and open the template in the editor.
               </thead>
               <tbody>
                 <tr>
-                  <td>
+                  
                     <?php
-                    if (in_array("LDR-PRD", $role) || in_array("LDR-SUPPORT", $role) || in_array("ADMIN", $role)) {
-                      $disable = "";
-                    } else {
-                      $disable = "disabled";
-                    }
-                    if (empty($data["data"]["signa"])) {
-                      ?>
-                      <button type='button' class='btn btn-sm btn-success' <?= $disable ?>
-                        onclick='openModalCek("<?= $data["data"]["docno"] ?>", "a")'><i class='fa-solid fa-signature'></i>
-                        Sign</button>
-                      <?php
-                    } else {
-                      ?>
-                      <img width='70' height='50' src='<?= $data["data"]["signa"] ?>'></img>
-                      <div class="row">
-                        <div class="col-6 text-right">
-                          <p><?= $data["data"]["signadt"] ?></p>
+                    $abjad = ["a", "b", "c"];
+                    foreach ($data["leader"] as $index => $lead) {
+                      if ((in_array("LDR-PRD", $role) || in_array("LDR-SUPPORT", $role)) && $lead["usrid"] == $_SESSION[LOGIN_SESSION] || in_array("ADMIN", $role)) {
+                        $disable = "";
+                      } else {
+                        $disable = "disabled";
+                      }
+                      if (empty($data["data"]["sign".$abjad[$index]])) {
+                        ?>
+                        <td>
+                        <button type='button' class='btn btn-sm btn-success' <?= $disable ?>
+                          onclick='openModalCek("<?= $data["data"]["docno"] ?>", "<?= $abjad[$index] ?>", "<?= $lead["name1"] ?>")'><i class='fa-solid fa-signature'></i>
+                          Sign</button>
+                          </td>
+                        <?php
+                      } else {
+                        ?>
+                        <td>
+                        <img width='70' height='50' src='<?= $data["data"]["sign" . $abjad[$index]] ?>'></img>
+                        <div class="row">
+                          <div class="col-6 text-right">
+                            <p><?= $data["data"]["sign" . $abjad[$index] . "dt"] ?></p>
+                          </div>
+                          <div class="col-6 text-left">
+                            <p><?= $data["data"]["sign" . $abjad[$index] . "_by"] ?></p>
+                          </div>
                         </div>
-                        <div class="col-6 text-left">
-                          <p><?= $data["data"]["signa_by"] ?></p>
-                        </div>
-                      </div>
-                      <?php
+                        </td>
+                        <?php
+                      }
                     }
                     ?>
-                  </td>
-                  <td>
+                  
+                  <!-- <td>
                     <?php
                     if (in_array("LDR-PRD", $role) || in_array("LDR-SUPPORT", $role) || in_array("ADMIN", $role)) {
                       $disable = "";
@@ -322,7 +329,7 @@ and open the template in the editor.
                       <?php
                     }
                     ?>
-                  </td>
+                  </td> -->
                 </tr>
               </tbody>
             </table>
@@ -385,7 +392,7 @@ and open the template in the editor.
                   <label class="col-form-label">Sign By</label>
                   <div class="">
                     <input type="text" name="signby" id="signby" class="form-control form-control-md" value=""
-                      required />
+                      readonly required />
                   </div>
                 </div>
               </div>
@@ -586,10 +593,11 @@ and open the template in the editor.
     var canvas = document.getElementById("sig-canvas");
     var sigText = document.getElementById("sig-dataUrl");
 
-    function openModalCek(id, grup) {
+    function openModalCek(id, grup, leader) {
       $("#leader").html(grup.toUpperCase());
       $("#id").val(id);
       $("#grup").val(grup);
+      $("#signby").val(leader);
       $('#modal_cek').modal("show");
     }
 
