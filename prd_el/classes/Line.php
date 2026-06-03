@@ -22,7 +22,7 @@ class Line
     {
         $return = array();
         $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-        $sql = "SELECT a.* FROM m_prd_line a WHERE a.line_ty = 'ECU' and a.line_id = $id ";
+        $sql = "SELECT a.* FROM m_prd_line a WHERE a.line_ty = 'ECU' and a.line_id = '$id' ";
 
         $stmt = $conn->prepare($sql);
         if ($stmt->execute()) {

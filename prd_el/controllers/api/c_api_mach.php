@@ -191,6 +191,8 @@ if ($action == "api_update_stats") {
   $andon_id = $_REQUEST["andon_id"];
   $isBtnOn = $_REQUEST["btn_on"];
   $line_id = $_REQUEST["line_id"];
+  $line = new Line();
+  $log = new Log();
 
   $return = array();
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
@@ -220,6 +222,31 @@ if ($action == "api_update_stats") {
   // die();
   $stmt = $conn->prepare($query);
   if ($stmt->execute()) {
+    $lines = $line->getLineById($line_id);
+    $api_status = 1;
+    if ($andon_id == 1 && $isBtnOn == 1) {
+      $api_status = 2;
+    } else if ($andon_id == 2 && $isBtnOn == 1) {
+      $api_status = 3;
+    } else if ($andon_id == 3 && $isBtnOn == 1) {
+      $api_status = 4;
+    }
+    $api_url = "https://avicenna.aiia.co.id/line/status/" . urlencode($lines[0]["name1"]) . "/" . $api_status;
+    $log->insertInboundLog("public", ["endpoint" => $api_url, "payload" => $json_data]);
+    
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, $api_url);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 10); // Timeout 10 detik agar sistem tidak hang jika API lambat
+    
+    // Opsional: Jika server Anda mengalami masalah validasi SSL/Sertifikat HTTPS, 
+    // hapus tanda komentar (//) pada baris di bawah ini:
+    // curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+    
+    $api_response = curl_exec($ch);
+    $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    
     $sum = "SELECT sum(a.btn_sts) as cnt FROM m_prd_mach_btn a WHERE a.line_id = '$line_id' ";
     $stmt = $conn->prepare($sum);
     if ($stmt->execute()) {
