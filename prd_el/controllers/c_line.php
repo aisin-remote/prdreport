@@ -12,11 +12,11 @@ if ($action == "line_status") {
     $response = $line->updateStatus($line_id, $status);
     if ($response == true) {
       $lines = $line->getLineById($line_id);
-      // if ($status == 5) {
-      //   $api_status = 1;
-      // } else {
-      //   $api_status = 0;
-      // }
+      if ($status == 5) {
+        $api_status = 1;
+      } else {
+        $api_status = 0;
+      }
       $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
       $api_url = "https://avicenna.aiia.co.id/line/status/" . urlencode($lines[0]["name1"]) . "/" . $api_status;
       
