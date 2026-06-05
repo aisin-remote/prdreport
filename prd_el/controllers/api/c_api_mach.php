@@ -232,7 +232,7 @@ if ($action == "api_update_stats") {
       $api_status = 4;
     }
     $api_url = "https://avicenna.aiia.co.id/line/status/" . urlencode($lines[0]["name1"]) . "/" . $api_status;
-    $log->insertInboundLog("public", ["endpoint" => $api_url, "payload" => $json_data]);
+    
     
     $ch = curl_init();
     curl_setopt($ch, CURLOPT_URL, $api_url);
@@ -245,6 +245,7 @@ if ($action == "api_update_stats") {
     
     $api_response = curl_exec($ch);
     $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $log->insertInboundLog("public", ["endpoint" => $api_url, "payload" => $json_data, "response" => $api_response]);
     curl_close($ch);
     
     $sum = "SELECT sum(a.btn_sts) as cnt FROM m_prd_mach_btn a WHERE a.line_id = '$line_id' ";
