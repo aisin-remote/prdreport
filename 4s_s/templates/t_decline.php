@@ -86,7 +86,7 @@ and open the template in the editor.
                             <th class="">Penemu</th>
                             <th class="">Plant</th>
                             <th class="">Area Temuan</th>
-                            <th class="">Alasan</th>
+                            <th class="">Remarks</th>
                             <th class="">Edit</th>
                             <!-- <th class="">Status</th> -->
                             <!-- <th class="">Edit PIC</th> -->

@@ -302,7 +302,7 @@ and open the template in the editor.
             <div class="row">
               <div class="col-6">
                 <button type="button" onclick="showConfirmDialog()" class="btn mt-2 w-100 btn-primary" <?php
-                if (empty($data["data"]["signadt"]) || empty($data["data"]["signbdt"]) || empty($data["data"]["signcdt"])) {
+                if (empty($data["data"]["signadt"]) || empty($data["data"]["signbdt"])) {
                   echo "disabled";
                 } else {
                   echo "";
@@ -310,7 +310,7 @@ and open the template in the editor.
                 ?>>CONFIRM OK</button>
               </div>
               <div class="col-6">
-                <button type="button" onclick="reject()" class="btn mt-2 w-100 btn-danger">BELUM BENAR</button>
+                <button type="button" onclick='openConf("<?= $data["data"]["docno"] ?>")' class="btn mt-2 w-100 btn-danger">BELUM BENAR</button>
               </div>
             </div>
             <div class="row">
@@ -345,6 +345,48 @@ and open the template in the editor.
           </div>
         </div>
       </div>
+      <div class="modal fade" id="modal_conf" data-backdrop="static" data-keyboard="false" tabindex="-1"
+        aria-labelledby="modal_conf_label" aria-hidden="true">
+        <div class="modal-dialog">
+          <form method="POST"
+            action="?action=t_close&plant=<?= $_GET["plant"] ?>&close=<?= $_GET["close"] ?>&reject=true">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h6 class="modal-title" id="modal_conf_label"><i class="fa-regular fa-circle-xmark"></i>
+                  Alasan Belum Benar</h6>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="form-group mb-1">
+                  <label class="col-form-label">Alasan</label>
+                  <div class="">
+                    <select name="alasan" id="alasan" class="form-control select2" style="width: 100%" required>
+                      <option value="">Pilih Alasan</option>
+                      <option value="TIDAK ADA BUDGET">TIDAK ADA BUDGET</option>
+                      <option value="SALAH PIC">SALAH PIC</option>
+                      <option value="dll">LAINNYA</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group mb-1">
+                  <label class="col-form-label">Alasan Lainnya</label>
+                  <div class="">
+                    <textarea type="text" name="remarks" id="remarks" class="form-control form-control-md" rows="3"
+                      value="" required></textarea>
+                  </div>
+                </div>
+                <input type="hidden" name="docno" id="docnos2" value="" required />
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline-dark" data-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-outline-primary">Tolak</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
       <?php include 'common/t_footer.php'; ?>
     </div>
   </div>
@@ -360,6 +402,7 @@ and open the template in the editor.
     }];
 
     $(document).ready(function () {
+      $("#remarks").attr("readonly","readonly");
       // $("#merah").hide();
       $("#table-x").DataTable({
         dom: "<'row'<'col-sm-12 col-md-4 text-right'f>>" +
@@ -381,6 +424,14 @@ and open the template in the editor.
 
     $("#line").change(function () {
       getLine($("#line").val())
+    })
+
+    $("#alasan").on("change", function () {
+      if (this.value == "dll") {
+        $("#remarks").removeAttr("readonly");
+      } else {
+        $("#remarks").attr("readonly","readonly");
+      }
     })
 
     function getLine(line) {

@@ -348,22 +348,62 @@ and open the template in the editor.
           <hr>
           <?php
           foreach ($data["comment"] as $com) {
-            ?>
-            <p class="font-weight-light mb-1" style="font-size: 10px">
-              <?= $com["date"] ?>
-            </p>
-            <p class="mb-1">
-              <?= $com["comment"] ?>
-            </p>
-            <p class="font-weight-light mb-1" style="font-size: 10px">
-              <?= $com["name1"] ?> (LEADER)
-            </p>
-            <hr>
-            <?php
+          ?>
+              <div class="d-flex justify-content-start align-items-center mb-1">
+                  <p class="font-weight-light mb-0 mr-3" style="font-size: 10px">
+                      <?= $com["date"] ?>
+                  </p>
+                  <?php
+                  if ($_SESSION[LOGIN_SESSION] == $com["usrid"]) {
+                  ?>
+                  <div>
+                      <button type="button" class="btn btn-sm btn-primary py-0 px-2" style="font-size: 10px;" onclick="editComment('<?= $com["id"] ?>','<?= $com["comment"] ?>')">
+                          Edit
+                      </button>
+                      <a href="?action=<?= $action ?>&plant=<?= $_GET["plant"] ?>&sign=<?= $_GET["sign"] ?>&del_comment=<?= $com["id"] ?>" class="btn btn-sm btn-danger py-0 px-2" style="font-size: 10px;" onclick="return confirm('Apakah Anda yakin ingin menghapus komentar ini?');">Hapus</a>
+                  </div>
+                  <?php
+                  }
+                  ?>
+              </div>
+              <p class="mb-1">
+                  <?= $com["comment"] ?>
+              </p>
+              <p class="font-weight-light mb-1" style="font-size: 10px">
+                  <?= $com["name1"] ?> (LEADER)
+              </p>
+              <hr>
+          <?php
           }
           ?>
         </div>
       </main>
+      <div class="modal fade" id="editModalComment" tabindex="-1" aria-labelledby="editModalLabelComment" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editModalLabelComment">Edit Komentar</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form action="?action=<?= $action ?>&plant=<?= $_GET["plant"] ?>&sign=<?= $_GET["sign"] ?>&edit_comment=true" method="POST">
+                    <div class="modal-body">
+                        <input type="hidden" name="id" id="id_komentar" value="">
+                        
+                        <div class="form-group">
+                            <label>Isi Komentar</label>
+                            <textarea class="form-control" name="comment" id="komentar_baru" rows="3" required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+      </div>
       <div class="modal fade" id="modal_cek" tabindex="-1" data-backdrop="static" data-keyboard="false"
         aria-labelledby="modal_spartLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
@@ -471,6 +511,12 @@ and open the template in the editor.
     $("#line").change(function () {
       getLine($("#line").val())
     })
+
+    function editComment(id,comment) {
+      $("#id_komentar").val(id);
+      $("#komentar_baru").val(comment);
+      $("#editModalComment").modal("show");
+    }
 
     function getLine(line) {
       $.ajax({

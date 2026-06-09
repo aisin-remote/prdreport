@@ -32,6 +32,8 @@
                     $badge = '<span class="badge badge-danger ml-1 align-item-end">' . $badge_list3 . '</span>';
                   } else if ($menu["menuid"] == "T_DECLINE") {
                     $badge = '<span class="badge badge-danger ml-1 align-item-end">' . $badge_dec . '</span>';
+                  } else if ($menu["menuid"] == "T_CLOSE") {
+                    $badge = '<span class="badge badge-danger ml-1 align-item-end">' . $badge_list4 . '</span>';
                   }
                   if ($action == strtolower($menu["menuid"])) {
                     echo '<a href="?action=' . $menu["menuid"] . '" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center active"><span class="">' . $menu["name1"] . '</span>'.$badge.'</a>';

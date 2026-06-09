@@ -1516,6 +1516,11 @@ if ($action == "t_close") {
       $param["status"] = "P";
       $param["status2"] = "Not Confirmed";
       $param["docno"] = $id1;
+      if ($_POST["alasan"] == "dll") {
+        $param["remarks"] = $_POST["remarks"];
+      } else {
+        $param["remarks"] = $_POST["alasan"];
+      }
 
       $update = $tag->updateStats($param);
       if ($update["status"] == true) {
@@ -1569,6 +1574,26 @@ if ($action == "t_close") {
       }
     }
 
+    if (isset($_GET["edit_comment"])) {
+      $param = $_POST;
+      $save = $com->editCommentLdr($param);
+      if ($save["status"] == true) {
+        header("Location: ?action=" . $action . "&plant=$id&sign=$id1&success=Edit komen berhasil!");
+      } else {
+        header("Location: ?action=" . $action . "&plant=$id&sign=$id1&error=" . $save["message"]);
+      }
+    }
+
+    if (isset($_GET["del_comment"])) {
+      $id = $_GET["del_comment"];
+      $save = $com->deleteCommentLdr($id);
+      if ($save["status"] == true) {
+        header("Location: ?action=" . $action . "&plant=$id&sign=$id1&success=Edit komen berhasil!");
+      } else {
+        header("Location: ?action=" . $action . "&plant=$id&sign=$id1&error=" . $save["message"]);
+      }
+    }
+
     $data["dept"] = $dept->getList();
     $data["plant"] = $plant->getById($id);
     $data["line"] = $mach->getLine($id);
@@ -1594,6 +1619,26 @@ if ($action == "t_close") {
       $save = $com->insertSpv($param);
       if ($save["status"] == true) {
         header("Location: ?action=" . $action . "&plant=$id&spv=$id1&success=Tambah komen berhasil!");
+      } else {
+        header("Location: ?action=" . $action . "&plant=$id&spv=$id1&error=" . $save["message"]);
+      }
+    }
+
+    if (isset($_GET["edit_comment"])) {
+      $param = $_POST;
+      $save = $com->editCommentLdr($param);
+      if ($save["status"] == true) {
+        header("Location: ?action=" . $action . "&plant=$id&spv=$id1&success=Edit komen berhasil!");
+      } else {
+        header("Location: ?action=" . $action . "&plant=$id&spv=$id1&error=" . $save["message"]);
+      }
+    }
+
+    if (isset($_GET["del_comment"])) {
+      $id = $_GET["del_comment"];
+      $save = $com->deleteCommentLdr($id);
+      if ($save["status"] == true) {
+        header("Location: ?action=" . $action . "&plant=$id&spv=$id1&success=Edit komen berhasil!");
       } else {
         header("Location: ?action=" . $action . "&plant=$id&spv=$id1&error=" . $save["message"]);
       }

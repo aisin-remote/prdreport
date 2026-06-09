@@ -138,18 +138,58 @@ and open the template in the editor.
                   <div class="col-lg-4 col-md-4 col-sm-4">
                     <h5 id="">Legend</h5>
                     <hr>
+                    <table class="my-3">
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/merah-btg.png" height="25" alt=""></td>
+                          <td>Informasi total temuan.</td>
+                        </tr>
+                      </body>
+                    </table>
                     <table>
                       <body>
                         <tr class="">
-                          <td><img src="media/images/biru.gif" height="25" alt=""> <img src="media/images/merah.gif" height="25" alt=""></td>
+                          <td><img src="media/images/biru-btg.png" height="25" alt=""></td>
+                          <td>Informasi total temuan yang sudah finish.</td>
+                        </tr>
+                      </body>
+                    </table>
+                    <table class="my-3">
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/kuning-btg.png" height="25" alt=""></td>
+                          <td>Informasi balance antara total temuan dan total finish.</td>
+                        </tr>
+                      </body>
+                    </table>
+                    <table>
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/hijau-btg.png" height="25" alt=""></td>
+                          <td>Informasi total temuan yang masih progress.</td>
+                        </tr>
+                      </body>
+                    </table>
+                    <table class="my-3">
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/ungu-btg.png" height="25" alt=""></td>
+                          <td>Informasi total temuan yang lewat dari due date.</td>
+                        </tr>
+                      </body>
+                    </table>
+                    <table>
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/biru.png" height="25" alt=""> <img src="media/images/merah.png" height="25" alt=""></td>
                           <td>Tag bukan urgent dan tidak lewat dari due date.</td>
                         </tr>
                       </body>
                     </table>
-                    <table class="my-4">
+                    <table class="my-3">
                       <body>
                         <tr class="">
-                          <td><img src="media/images/biru-s.gif" height="25" alt=""> <img src="media/images/merah-s.gif" height="25" alt=""></td>
+                          <td><img src="media/images/biru-s.png" height="25" alt=""> <img src="media/images/merah-s.png" height="25" alt=""></td>
                           <td>Tag urgent.</td>
                         </tr>
                       </body>
@@ -157,7 +197,7 @@ and open the template in the editor.
                     <table>
                       <body>
                         <tr class="">
-                          <td><img src="media/images/biru-u.gif" height="25" alt=""> <img src="media/images/merah-u.gif" height="25" alt=""></td>
+                          <td><img src="media/images/biru-u.png" height="25" alt=""> <img src="media/images/merah-u.png" height="25" alt=""></td>
                           <td>Tag lewat dari due date.</td>
                         </tr>
                       </body>

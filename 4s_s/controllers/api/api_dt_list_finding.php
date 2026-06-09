@@ -88,6 +88,7 @@ if ($action == "api_dt_list_finding") {
           . "c.desc1 as \"8\", "
           . "a.loc_code as \"9\", "
           . "a.status2 as \"10\", "
+          . "a.remarks as \"11\", "
           . "a.plant "
           . "FROM tag.t_abnormal a "
           . "left join tag.m_dept b on b.dept_id = a.dept_id " 
@@ -105,12 +106,12 @@ if ($action == "api_dt_list_finding") {
       } else {
         $row["3"] = "<span class='text-danger text-nowrap'>".ucfirst($row["3"])."</span>";
       }
-      $row["11"] = "<div class='text-nowrap d-flex'>
+      $row["12"] = "<div class='text-nowrap d-flex'>
       <a href='?action=t_plan_close&plant=" . $row["plant"] . "&proses=" . $row["1"] . "' class='btn btn-sm btn-success mr-2'><i class='fa-solid fa-timeline'></i> Proses</a>";
       if (in_array("ADMIN", $user_roles)) {
-        $row["11"] .= "<button type='button' onclick='if(confirm(\"Apakah Anda yakin ingin menghapus temuan ini? " . $row["1"] . "\")) { window.location.href = \"?action=t_plan_close&del=" . $row["1"] . "\"; }' class='btn btn-sm btn-danger'>Hapus</button>";
+        $row["12"] .= "<button type='button' onclick='if(confirm(\"Apakah Anda yakin ingin menghapus temuan ini? " . $row["1"] . "\")) { window.location.href = \"?action=t_plan_close&del=" . $row["1"] . "\"; }' class='btn btn-sm btn-danger'>Hapus</button>";
       }
-      $row["11"] .= "</div>";
+      $row["12"] .= "</div>";
       $row["0"] = "<input name='chk_id[]' class='chkbox' type='checkbox' value='" . $row["1"] . "' style='height: 18px; width: 18px;' />";
       $row["1"] = "<span class='text-nowrap'>".$row["1"]."</span>";
       $row["2"] = "<span class='text-nowrap'>".$row["2"]."</span";
@@ -121,6 +122,7 @@ if ($action == "api_dt_list_finding") {
       $row["8"] = "<span class='text-nowrap'>".$row["8"]."</span";
       $row["9"] = "<span class='text-nowrap'>".$row["9"]."</span";
       $row["10"] = "<span class='text-nowrap'>".$row["10"]."</span";
+      $row["11"] = "<span class='text-nowrap'>".$row["11"]."</span";
       
       $data[] = $row;
     }
@@ -226,6 +228,7 @@ if ($action == "api_dt_list_finding2") {
           . "c.desc1 as \"8\", "
           . "a.loc_code as \"9\", "
           . "a.status2 as \"10\", "
+          . "a.remarks as \"11\", "
           . "a.plant "
           . "FROM tag.t_abnormal a "
           . "left join tag.m_dept b on b.dept_id = a.dept_id " 
@@ -244,11 +247,11 @@ if ($action == "api_dt_list_finding2") {
       } else {
         $row["3"] = "<span class='text-danger text-nowrap'>".ucfirst($row["3"])."</span>";
       }
-      $row["11"] = "<div class='text-nowrap d-flex'>";
+      $row["12"] = "<div class='text-nowrap d-flex'>";
       if (in_array("ADMIN", $user_roles)) {
-        $row["11"] .= "<button type='button' onclick='if(confirm(\"Apakah Anda yakin ingin menghapus temuan ini? " . $row["1"] . "\")) { window.location.href = \"?action=t_plan_close&del=" . $row["1"] . "\"; }' class='btn btn-sm btn-danger'>Hapus</button>";
+        $row["12"] .= "<button type='button' onclick='if(confirm(\"Apakah Anda yakin ingin menghapus temuan ini? " . $row["1"] . "\")) { window.location.href = \"?action=t_plan_close&del=" . $row["1"] . "\"; }' class='btn btn-sm btn-danger'>Hapus</button>";
       }
-      $row["11"] .= "</div>";
+      $row["12"] .= "</div>";
       $row["0"] = "<input name='chk_id[]' class='chkbox' type='checkbox' value='" . $row["1"] . "' style='height: 18px; width: 18px;' />";
       $row["1"] = "<span class='text-nowrap'>".$row["1"]."</span>";
       $row["2"] = "<span class='text-nowrap'>".$row["2"]."</span";
@@ -259,6 +262,7 @@ if ($action == "api_dt_list_finding2") {
       $row["8"] = "<span class='text-nowrap'>".$row["8"]."</span";
       $row["9"] = "<span class='text-nowrap'>".$row["9"]."</span";
       $row["10"] = "<span class='text-nowrap'>".$row["10"]."</span";
+      $row["11"] = "<span class='text-nowrap'>".$row["11"]."</span";
       
       $data[] = $row;
     }
@@ -364,6 +368,7 @@ if ($action == "api_dt_list_finding3") {
           . "c.desc1 as \"8\", "
           . "a.loc_code as \"9\", "
           . "a.status2 as \"10\", "
+          . "a.remarks as \"10\", "
           . "a.plant "
           . "FROM tag.t_abnormal a "
           . "left join tag.m_dept b on b.dept_id = a.dept_id " 
@@ -382,12 +387,12 @@ if ($action == "api_dt_list_finding3") {
       } else {
         $row["3"] = "<span class='text-danger text-nowrap'>".ucfirst($row["3"])."</span>";
       }
-      $row["11"] = "<div class='text-nowrap d-flex'>
+      $row["12"] = "<div class='text-nowrap d-flex'>
       <a href='?action=t_plan_close&plant=" . $row["plant"] . "&proses=" . $row["1"] . "' class='btn btn-sm btn-success mr-2'><i class='fa-solid fa-timeline'></i> Proses</a>";
       if (in_array("ADMIN", $user_roles)) {
-        $row["11"] .= "<button type='button' onclick='if(confirm(\"Apakah Anda yakin ingin menghapus temuan ini? " . $row["1"] . "\")) { window.location.href = \"?action=t_plan_close&del=" . $row["1"] . "\"; }' class='btn btn-sm btn-danger'>Hapus</button>";
+        $row["12"] .= "<button type='button' onclick='if(confirm(\"Apakah Anda yakin ingin menghapus temuan ini? " . $row["1"] . "\")) { window.location.href = \"?action=t_plan_close&del=" . $row["1"] . "\"; }' class='btn btn-sm btn-danger'>Hapus</button>";
       }
-      $row["11"] .= "</div>";
+      $row["12"] .= "</div>";
       $row["0"] = "<input name='chk_id[]' class='chkbox' type='checkbox' value='" . $row["1"] . "' style='height: 18px; width: 18px;' />";
       $row["1"] = "<span class='text-nowrap'>".$row["1"]."</span>";
       $row["2"] = "<span class='text-nowrap'>".$row["2"]."</span";
@@ -398,6 +403,7 @@ if ($action == "api_dt_list_finding3") {
       $row["8"] = "<span class='text-nowrap'>".$row["8"]."</span";
       $row["9"] = "<span class='text-nowrap'>".$row["9"]."</span";
       $row["10"] = "<span class='text-nowrap'>".$row["10"]."</span";
+      $row["11"] = "<span class='text-nowrap'>".$row["11"]."</span";
       
       $data[] = $row;
     }
