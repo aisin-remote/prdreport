@@ -175,6 +175,152 @@ class Report {
     $conn = null;
     return $return;
   }
+  public function getClassMte($month) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    
+    // Mulai menyusun query
+    $sql = "
+        WITH FilteredTransaksi AS (
+            SELECT 
+                b.rclas, 
+                c.act_id, 
+                c.dt_rprf, 
+                c.dt_rprs
+            FROM emte.t_rpr_act_cls b
+            JOIN emte.t_rpr_act c ON c.act_id = b.act_id
+            JOIN emte.t_rpr_req d ON d.req_id = c.req_id
+            WHERE 1=1 "; 
+            
+    // Memasukkan filter bulan secara dinamis ke dalam data transaksi
+    if (!empty($month)) {
+        // Pastikan format string $month sesuai dengan 'MM-YYYY'
+        $sql .= " AND TO_CHAR(d.crt_dt, 'MM-YYYY') = '" . $month . "'";
+    }
+
+    // Melanjutkan sisa query untuk menghitung durasi dan LEFT JOIN
+    $sql .= "
+        ),
+        DataDurasi AS (
+            SELECT
+                a.name1,
+                a.ord,
+                COUNT(ft.act_id) AS freq,
+                EXTRACT(EPOCH FROM SUM(ft.dt_rprf - ft.dt_rprs)) AS total_detik
+            FROM emte.m_rclas a
+            LEFT JOIN FilteredTransaksi ft ON ft.rclas = a.rclas
+            WHERE a.cgrup = 'ACTUAL'
+            GROUP BY a.name1, a.ord
+        )
+        SELECT
+            name1,
+            COALESCE(ROUND(CAST(total_detik / 3600 AS NUMERIC), 2), 0) AS total_jam,
+            COALESCE(ROUND(CAST(total_detik / 60 AS NUMERIC), 0), 0) AS total_menit,
+            freq,
+            COALESCE(ROUND(CAST(
+                (total_detik / NULLIF(SUM(total_detik) OVER(), 0)) * 100 
+            AS NUMERIC), 2), 0) AS persentase
+        FROM DataDurasi
+        ORDER BY ord ASC;
+    ";
+
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $return[] = $row;
+        }
+    }
+
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
+  public function getClassMteDtl($month) {
+    $return = array();
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+    
+    // Mulai menyusun query
+    $sql = "
+        WITH FilteredTransaksi AS (
+            SELECT 
+                b.rclas, 
+                c.act_id,
+                CASE 
+                    WHEN COALESCE(SUM(c.ln_stop), 0) > 0 THEN 'Line Stop'
+                    ELSE 'Tidak Line Stop'
+                END AS status_ln_stop,
+                c.dt_rprf, 
+                c.dt_rprs
+            FROM emte.t_rpr_act_cls b
+            JOIN emte.t_rpr_act c ON c.act_id = b.act_id
+            JOIN emte.t_rpr_req d ON d.req_id = c.req_id
+            WHERE 1=1 "; 
+            
+    // Memasukkan filter bulan secara dinamis ke dalam data transaksi
+    if (!empty($month)) {
+        // Pastikan format string $month sesuai dengan 'MM-YYYY'
+        $sql .= " AND TO_CHAR(d.crt_dt, 'MM-YYYY') = '" . $month . "'";
+    }
+
+    // Melanjutkan sisa query: Menutup CTE pertama, dan menyusun CROSS JOIN
+    $sql .= "
+            GROUP BY b.rclas, c.act_id, c.dt_rprf, c.dt_rprs
+        ),
+        MasterStatus AS (
+            -- Membuat 2 baris statis untuk status Line Stop
+            SELECT 'Line Stop' AS status_ln_stop
+            UNION ALL
+            SELECT 'Tidak Line Stop'
+        ),
+        BaseGrid AS (
+            -- Menggabungkan master class dengan kedua status agar selalu muncul
+            SELECT 
+                a.rclas,
+                a.name1,
+                a.ord,
+                s.status_ln_stop
+            FROM emte.m_rclas a
+            CROSS JOIN MasterStatus s
+            WHERE a.cgrup = 'ACTUAL'
+        ),
+        DataDurasi AS (
+            -- Melakukan LEFT JOIN antara master grid dengan transaksi
+            SELECT
+                bg.name1,
+                bg.ord,
+                bg.status_ln_stop,
+                COUNT(ft.act_id) AS freq,
+                EXTRACT(EPOCH FROM SUM(ft.dt_rprf - ft.dt_rprs)) AS total_detik
+            FROM BaseGrid bg
+            LEFT JOIN FilteredTransaksi ft 
+                ON ft.rclas = bg.rclas AND ft.status_ln_stop = bg.status_ln_stop
+            GROUP BY bg.name1, bg.ord, bg.status_ln_stop
+        )
+        -- Menampilkan hasil akhir
+        SELECT
+            name1,
+            status_ln_stop AS ln_stop,
+            COALESCE(ROUND(CAST(total_detik / 3600 AS NUMERIC), 2), 0) AS total_jam,
+            COALESCE(ROUND(CAST(total_detik / 60 AS NUMERIC), 0), 0) AS total_menit,
+            freq,
+            COALESCE(ROUND(CAST(
+                (total_detik / NULLIF(SUM(total_detik) OVER(), 0)) * 100 
+            AS NUMERIC), 2), 0) AS persentase
+        FROM DataDurasi
+        ORDER BY ord ASC, ln_stop ASC;
+    ";
+
+    $stmt = $conn->prepare($sql);
+    if ($stmt->execute()) {
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $return[] = $row;
+        }
+    }
+
+    $stmt = null;
+    $conn = null;
+    return $return;
+  }
 
   public function getMasterDailyStd() {
     $return = array();

@@ -33,9 +33,9 @@
                        $badge = '<span class="badge badge-danger ml-1 align-item-end">' . $badge_jp . '</span>';
                      }
                      if ($action == strtolower($menu["menuid"])) {
-                       echo '<a href="?action=' . $menu["menuid"] . '" class="list-group-item list-group-item-action active text-nowrap d-flex justify-content-between align-items-center"><span>' . $menu["name1"] . '</span>' . $badge . '</a>';
+                       echo '<a href="?action=' . $menu["menuid"] . '" class="list-group-item list-group-item-action active text-wrap d-flex justify-content-between align-items-center"><span>' . $menu["name1"] . '</span>' . $badge . '</a>';
                      } else {
-                       echo '<a href="?action=' . $menu["menuid"] . '" class="list-group-item list-group-item-action text-nowrap d-flex justify-content-between align-items-center"><span>' . $menu["name1"] . '</span>' . $badge . '</a>';
+                       echo '<a href="?action=' . $menu["menuid"] . '" class="list-group-item list-group-item-action text-wrap d-flex justify-content-between align-items-center"><span>' . $menu["name1"] . '</span>' . $badge . '</a>';
                      }
                    }
                  }
