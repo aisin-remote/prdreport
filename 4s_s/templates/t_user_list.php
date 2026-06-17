@@ -78,7 +78,7 @@ and open the template in the editor.
                           $status = "";
                           if ($list["stats"] == "A") {
                             $status = "Active";
-                          } else {
+                          } else if ($list["stats"] == "I") {
                             $status = "Inactive";
                           }
                           echo "<tr>"
