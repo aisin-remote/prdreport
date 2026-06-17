@@ -87,7 +87,7 @@ and open the template in the editor.
                       <table class="table" id="data-table-x">
                       <thead class="bg-light text-uppercase">
                         <tr>
-                          <th>No.</th>
+                          <!-- <th>No.</th> -->
                           <th>Category</th>
                           <th>Minutes</th>
                           <th>Hours</th>
@@ -100,7 +100,7 @@ and open the template in the editor.
                         if (!empty($data["list"])) {
                           foreach ($data["list"] as $index => $list) {
                             echo "<tr>"
-                            . "<td>" . $index+1 . "</td>"
+                            // . "<td>" . $index+1 . "</td>"
                             . "<td>" . $list["name1"] . "</td>"
                             . "<td>" . $list["total_menit"] . "</td>"
                             . "<td>" . $list["total_jam"] . "</td>"
