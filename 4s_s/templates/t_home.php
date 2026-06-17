@@ -31,6 +31,10 @@ and open the template in the editor.
       width: 100%;
       height: 400px;
     }
+    #chart2 {
+      width: 100%;
+      height: 250px;
+    }
   </style>
 </head>
 
@@ -132,76 +136,85 @@ and open the template in the editor.
                       <hr>
                     </div>
                   </div>
-                  <div class="col-lg-8 col-md-8 col-sm-8">
+                  <div class="col-lg-6 col-md-6 col-sm-6">
                     <div id="chartdiv1"></div>
                   </div>
-                  <div class="col-lg-4 col-md-4 col-sm-4">
-                    <h5 id="">Legend</h5>
-                    <hr>
-                    <table class="my-3">
-                      <body>
-                        <tr class="">
-                          <td><img src="media/images/merah-btg.png" height="25" alt=""></td>
-                          <td>Informasi total temuan.</td>
-                        </tr>
-                      </body>
-                    </table>
-                    <table>
-                      <body>
-                        <tr class="">
-                          <td><img src="media/images/biru-btg.png" height="25" alt=""></td>
-                          <td>Informasi total temuan yang sudah finish.</td>
-                        </tr>
-                      </body>
-                    </table>
-                    <table class="my-3">
-                      <body>
-                        <tr class="">
-                          <td><img src="media/images/kuning-btg.png" height="25" alt=""></td>
-                          <td>Informasi balance antara total temuan dan total finish.</td>
-                        </tr>
-                      </body>
-                    </table>
-                    <table>
-                      <body>
-                        <tr class="">
-                          <td><img src="media/images/hijau-btg.png" height="25" alt=""></td>
-                          <td>Informasi total temuan yang masih progress.</td>
-                        </tr>
-                      </body>
-                    </table>
-                    <table class="my-3">
-                      <body>
-                        <tr class="">
-                          <td><img src="media/images/ungu-btg.png" height="25" alt=""></td>
-                          <td>Informasi total temuan yang lewat dari due date.</td>
-                        </tr>
-                      </body>
-                    </table>
-                    <table>
-                      <body>
-                        <tr class="">
-                          <td><img src="media/images/biru.png" height="25" alt=""> <img src="media/images/merah.png" height="25" alt=""></td>
-                          <td>Tag bukan urgent dan tidak lewat dari due date.</td>
-                        </tr>
-                      </body>
-                    </table>
-                    <table class="my-3">
-                      <body>
-                        <tr class="">
-                          <td><img src="media/images/biru-s.png" height="25" alt=""> <img src="media/images/merah-s.png" height="25" alt=""></td>
-                          <td>Tag urgent.</td>
-                        </tr>
-                      </body>
-                    </table>
-                    <table>
-                      <body>
-                        <tr class="">
-                          <td><img src="media/images/biru-u.png" height="25" alt=""> <img src="media/images/merah-u.png" height="25" alt=""></td>
-                          <td>Tag lewat dari due date.</td>
-                        </tr>
-                      </body>
-                    </table>
+                  <div class="col-lg-6 col-md-6 col-sm-6">
+                    <div id="chart2"></div>
+                    <div>
+                      <h5 id="">Legend</h5>
+                      <hr>
+                      <div class="row">
+                        <div class="col-6">
+                            <table class="my-3">
+                        <body>
+                          <tr class="">
+                            <td><img src="media/images/merah-btg.png" height="25" alt=""></td>
+                            <td>Informasi total temuan.</td>
+                          </tr>
+                        </body>
+                      </table>
+                      <table>
+                        <body>
+                          <tr class="">
+                            <td><img src="media/images/biru-btg.png" height="25" alt=""></td>
+                            <td>Informasi total temuan yang sudah finish.</td>
+                          </tr>
+                        </body>
+                      </table>
+                      <table class="my-3">
+                        <body>
+                          <tr class="">
+                            <td><img src="media/images/kuning-btg.png" height="25" alt=""></td>
+                            <td>Informasi balance antara total temuan dan total finish.</td>
+                          </tr>
+                        </body>
+                      </table>
+                      <table>
+                        <body>
+                          <tr class="">
+                            <td><img src="media/images/hijau-btg.png" height="25" alt=""></td>
+                            <td>Informasi total temuan yang masih progress.</td>
+                          </tr>
+                        </body>
+                      </table>
+                        </div>
+                        <div class="col-6">
+                          <table class="my-3">
+                        <body>
+                          <tr class="">
+                            <td><img src="media/images/ungu-btg.png" height="25" alt=""></td>
+                            <td>Informasi total temuan yang lewat dari due date.</td>
+                          </tr>
+                        </body>
+                      </table>
+                            <table>
+                        <body>
+                          <tr class="">
+                            <td><img src="media/images/biru.png" height="25" alt=""> <img src="media/images/merah.png" height="25" alt=""></td>
+                            <td>Tag bukan urgent dan tidak lewat dari due date.</td>
+                          </tr>
+                        </body>
+                      </table>
+                      <table class="my-3">
+                        <body>
+                          <tr class="">
+                            <td><img src="media/images/biru-s.png" height="25" alt=""> <img src="media/images/merah-s.png" height="25" alt=""></td>
+                            <td>Tag urgent.</td>
+                          </tr>
+                        </body>
+                      </table>
+                      <table>
+                        <body>
+                          <tr class="">
+                            <td><img src="media/images/biru-u.png" height="25" alt=""> <img src="media/images/merah-u.png" height="25" alt=""></td>
+                            <td>Tag lewat dari due date.</td>
+                          </tr>
+                        </body>
+                      </table>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -226,11 +239,16 @@ and open the template in the editor.
     let dataChart = [];
     let sumTemuan = [];
     let sumFinish = [];
+    let dataArray2 = [];
+    let dataChart2 = [];
+    let sumTemuan2 = [];
+    let sumFinish2 = [];
     const INTERVAL = 4 * 60 * 60 * 1000;
     setInterval(updateDashboard, INTERVAL);
 
     $(document).ready(function () {
       updateDashboard();
+      updateDashboardMonthly();
 
       $("#year").on("change", function() {
         let year = $(this).val();
@@ -244,6 +262,9 @@ and open the template in the editor.
       makeSeries("Delay", "delay", "purple");
       makeLineSeries("Total Temuan", "total_temuan", "red");
       makeLineSeries("Total Finish", "total_finish", "darkblue");
+
+      makeSeries2("Temuan", "temuan", "red");
+      makeSeries2("Finish", "finish", "blue");
     });
 
     function convertDateFormat(inputDate) {
@@ -374,6 +395,63 @@ and open the template in the editor.
       // 4. Animasi ulang agar terlihat perubahannya
       legend.data.setAll(chart.series.values);
       chart.appear(1000, 100);
+    }
+    function updateDashboardMonthly() {
+      dataArray2 = [];
+      dataChart2 = [];
+      sumTemuan2 = [];
+      sumFinish2 = [];
+      $.ajax({
+        type: "GET",
+        url: "?action=api_dashboard_tag_monthly",
+        dataType: "json",
+        async: false,
+        success: function (data) {
+          console.log(data);
+
+          let runningT = 0;
+          let runningF = 0;
+
+          data.charts.forEach(function (row) {
+            // Cari data yang cocok dari JSON response.charts
+
+            if (row) {
+              runningT += parseInt(row.temuan);
+              runningF += parseInt(row.finish);
+
+              dataChart2.push({
+                plant: row.desc1,
+                temuan: parseInt(row.temuan),
+                finish: parseInt(row.finish),
+                total_temuan: runningT,
+                total_finish: runningF
+              });
+            } else {
+              // Jika bulan tersebut tidak ada di database, isi dengan nol
+              dataChart2.push({
+                plant: row.desc1,
+                temuan: 0,
+                finish: 0,
+                total_temuan: runningT,
+                total_finish: runningF
+              });
+            }
+          });
+        }
+      });
+
+      // imageSeries.data = dataArray2;
+      // 1. Update data Axis (Label X)
+      xAxis2.data.setAll(dataChart2); // <-- Gunakan xAxis2
+
+      // 2. KRUSIAL: Update setiap Series (Batang & Garis) pada chart2
+      chart2.series.each(function(series) { // <-- Gunakan chart2
+        series.data.setAll(dataChart2);
+      });
+
+      // 4. Animasi ulang agar terlihat perubahannya
+      legend2.data.setAll(chart2.series.values); // <-- Gunakan legend2 dan chart2
+      chart2.appear(1000, 100);
     }
 
     console.log(sumTemuan);
@@ -591,6 +669,121 @@ and open the template in the editor.
     // Add legend
     var legend = chart.children.push(
       am5.Legend.new(root, {
+        centerX: am5.p50,
+        x: am5.p50
+      })
+    );
+
+    /**
+  * ---------------------------------------
+  * End Combined Chart
+  * ---------------------------------------
+  */
+    /**
+  * ---------------------------------------
+  * Combined Chart 2
+  * ---------------------------------------
+  */
+
+    // Create root element
+    var root2 = am5.Root.new("chart2");
+
+    // Set themes
+    root2.setThemes([am5themes_Animated.new(root2)]);
+
+    // Create chart
+    var chart2 = root2.container.children.push(
+      am5xy.XYChart.new(root2, {
+        panX: false,
+        panY: false,
+        wheelX: "panX",
+        wheelY: "zoomX",
+        paddingLeft: 0,
+        layout: root2.verticalLayout
+      })
+    );
+
+    // Create axes
+    var xRenderer2 = am5xy.AxisRendererX.new(root2, {
+      minorGridEnabled: true,
+      minGridDistance: 60
+    });
+    var xAxis2 = chart2.xAxes.push(
+      am5xy.CategoryAxis.new(root2, {
+        categoryField: "plant",
+        renderer: xRenderer2,
+        tooltip: am5.Tooltip.new(root2, {})
+      })
+    );
+    xRenderer2.grid.template.setAll({
+      location: 1
+    })
+
+    var yAxis2 = chart2.yAxes.push(
+      am5xy.ValueAxis.new(root2, {
+        min: 0,
+        extraMax: 0.1,
+        renderer: am5xy.AxisRendererY.new(root2, {
+          strokeOpacity: 0.1
+        })
+      })
+    );
+
+
+    // Add series
+    function makeSeries2(name, fieldName, color) {
+      if (color == "red") {
+        var color1 = 0xb30000
+      } else if (color == "green") {
+        var color1 = 0x50b300
+      } else if (color == "blue") {
+        var color1 = 0x0056F5
+      } else if (color == "yellow") {
+        var color1 = 0xfcba03
+      } else if (color == "purple") {
+        var color1 = 0x8600ed
+      }
+      var series2 = chart2.series.push(am5xy.ColumnSeries.new(root2, {
+        name: name,
+        xAxis: xAxis2,
+        yAxis: yAxis2,
+        valueYField: fieldName,
+        categoryXField: "plant",
+        fill: am5.color(color1),
+        stroke: am5.color(color1)
+      }));
+
+      series2.columns.template.setAll({
+        tooltipText: "{name}: {valueY}",
+        width: am5.percent(70),
+        tooltipY: 0,
+        strokeOpacity: 0
+      });
+
+      series2.data.setAll(dataChart2);
+      series2.appear();
+
+      series2.bullets.push(function () {
+        return am5.Bullet.new(root2, {
+          locationY: 0,
+          sprite: am5.Label.new(root2, {
+            text: "{valueY}",
+            fill: root2.interfaceColors.get("alternativeText"),
+            centerY: 0,
+            centerX: am5.p50,
+            populateText: true
+          })
+        });
+      });
+
+      // legend.data.push(series);
+    }
+
+    chart2.set("cursor", am5xy.XYCursor.new(root2, {}));
+
+    // Add legend
+    var legend2 = chart2.children.push(
+      am5.Legend.new(root2, {
         centerX: am5.p50,
         x: am5.p50
       })

@@ -301,13 +301,7 @@ and open the template in the editor.
             </div>
             <div class="row">
               <div class="col-6">
-                <button type="button" onclick="showConfirmDialog()" class="btn mt-2 w-100 btn-primary" <?php
-                if (empty($data["data"]["signadt"]) || empty($data["data"]["signbdt"])) {
-                  echo "disabled";
-                } else {
-                  echo "";
-                }
-                ?>>CONFIRM OK</button>
+                <button type="button" onclick="showConfirmDialog()" class="btn mt-2 w-100 btn-primary">CONFIRM OK</button>
               </div>
               <div class="col-6">
                 <button type="button" onclick='openConf("<?= $data["data"]["docno"] ?>")' class="btn mt-2 w-100 btn-danger">BELUM BENAR</button>
@@ -359,7 +353,7 @@ and open the template in the editor.
                 </button>
               </div>
               <div class="modal-body">
-                <div class="form-group mb-1">
+                <!-- <div class="form-group mb-1">
                   <label class="col-form-label">Alasan</label>
                   <div class="">
                     <select name="alasan" id="alasan" class="form-control select2" style="width: 100%" required>
@@ -369,9 +363,9 @@ and open the template in the editor.
                       <option value="dll">LAINNYA</option>
                     </select>
                   </div>
-                </div>
+                </div> -->
                 <div class="form-group mb-1">
-                  <label class="col-form-label">Alasan Lainnya</label>
+                  <label class="col-form-label">Alasan</label>
                   <div class="">
                     <textarea type="text" name="remarks" id="remarks" class="form-control form-control-md" rows="3"
                       value="" required></textarea>
@@ -402,7 +396,7 @@ and open the template in the editor.
     }];
 
     $(document).ready(function () {
-      $("#remarks").attr("readonly","readonly");
+      // $("#remarks").attr("readonly","readonly");
       // $("#merah").hide();
       $("#table-x").DataTable({
         dom: "<'row'<'col-sm-12 col-md-4 text-right'f>>" +
@@ -426,13 +420,13 @@ and open the template in the editor.
       getLine($("#line").val())
     })
 
-    $("#alasan").on("change", function () {
-      if (this.value == "dll") {
-        $("#remarks").removeAttr("readonly");
-      } else {
-        $("#remarks").attr("readonly","readonly");
-      }
-    })
+    // $("#alasan").on("change", function () {
+    //   if (this.value == "dll") {
+    //     $("#remarks").removeAttr("readonly");
+    //   } else {
+    //     $("#remarks").attr("readonly","readonly");
+    //   }
+    // })
 
     function getLine(line) {
       $.ajax({
@@ -457,6 +451,14 @@ and open the template in the editor.
       $("#modal_image").modal("show");
     }
     function showConfirmDialog() {
+      <?php
+      if (empty($data["data"]["signadt"]) || empty($data["data"]["signbdt"])) {
+        ?>
+        alert("Tanda tangan Leader belum lengkap, Pastikan Leader tanda tangan terlebih dahulu!")
+        return;
+        <?php
+      }
+      ?>
       if (confirm("Apakah anda yakin?") == true) {
         window.location.href = "?action=t_close&plant=<?= $_GET["plant"] ?>&close=<?= $_GET["close"] ?>&confirm=true";
       } else {

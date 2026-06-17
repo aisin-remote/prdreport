@@ -44,6 +44,36 @@ count(case when x.tag IN ('biru','merah') and x.plant = '$mach' and x.status IN 
 
     echo json_encode($return);
 }
+if ($action == "api_dashboard_tag_monthly") {
+    $return = array();
+    // $year = date('M');
+    $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
+
+    $sql1 = "select 
+    a.desc1,
+    count(case when x.tag IN ('merah', 'biru') and x.status IN ('R','P','F','C') then x.docno end) as temuan,
+    count(case when x.tag IN ('merah', 'biru') and x.status = 'C' then x.docno end) as finish,
+    to_char(x.abnormal_dt, 'MM-YYYY') as date
+    from tag.t_abnormal x
+    left join tag.m_plant a on a.plant_id = x.plant
+    where to_char(x.abnormal_dt, 'MM-YYYY') = to_char(current_timestamp, 'MM-YYYY')
+    group by a.desc1,to_char(x.abnormal_dt, 'MM-YYYY')
+    order by date asc";
+    $stmt1 = $conn->prepare($sql1);
+    if ($stmt1->execute()) {
+        while ($row = $stmt1->fetch(PDO::FETCH_ASSOC)) {
+            $return["charts"][] = $row;
+        }
+    }
+
+    $return["sql"] = $sql1;
+    $sql = null;
+    $sql1 = null;
+    $stmt = null;
+    $stmt1 = null;
+
+    echo json_encode($return);
+}
 if ($action == "api_dashboard_tv") {
     $plant = new Plants();
     $return = array();
