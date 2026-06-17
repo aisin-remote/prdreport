@@ -75,6 +75,12 @@ and open the template in the editor.
                       <?php
                       if (!empty($data["list"])) {
                         foreach ($data["list"] as $list) {
+                          $status = "";
+                          if ($list["stats"] == "A") {
+                            $status = "Active";
+                          } else {
+                            $status = "Inactive";
+                          }
                           echo "<tr>"
                             . "<td>" . $list["usrid"] . "</td>"
                             . "<td>" . $list["name1"] . "</td>"
@@ -83,7 +89,7 @@ and open the template in the editor.
                             . "<td>" . $list["plants"] . "</td>"
                             . "<td>" . $list["plants2"] . "</td>"
                             . "<td>" . $list["dept"] . "</td>"
-                            . "<td>" . $list["status_text"] . "</td>"
+                            . "<td>" . $status . "</td>"
                             . "<td class='text-center'><a href='?action=$action&id=" . $list["usrid"] . "' class='btn btn-outline-primary btn-sm'>edit</a></td>"
                             . "</tr>";
                         }
