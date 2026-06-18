@@ -33,7 +33,7 @@ and open the template in the editor.
     }
     #chart2 {
       width: 100%;
-      height: 250px;
+      height: 400px;
     }
   </style>
 </head>
@@ -87,8 +87,11 @@ and open the template in the editor.
                       <?php
                     }
                     ?>
+                    <a href="?action=home&summary=true" class="btn btn-sm btn-primary mr-2">
+                        Summary
+                    </a>
                   </div>
-                  <div class="row col-lg-12 col-md-8">
+                  <div class="row col-lg-12 col-md-8" id="chart-line">
                     <div class="col-lg-12 col-md-12 col-sm-12">
                       <div class="row col-lg-12 col-md-8">
                         <div class="col-lg-8">
@@ -136,87 +139,99 @@ and open the template in the editor.
                       <hr>
                     </div>
                   </div>
-                  <div class="col-lg-6 col-md-6 col-sm-6">
+                  <div class="col-lg-8 col-md-8 col-sm-8" id="maps">
                     <div id="chartdiv1"></div>
                   </div>
-                  <div class="col-lg-6 col-md-6 col-sm-6">
-                    <div id="chart2"></div>
-                    <div>
-                      <h5 id="">Legend</h5>
-                      <hr>
-                      <div class="row">
-                        <div class="col-6">
-                            <table class="my-3">
-                        <body>
-                          <tr class="">
-                            <td><img src="media/images/merah-btg.png" height="25" alt=""></td>
-                            <td>Informasi total temuan.</td>
-                          </tr>
-                        </body>
-                      </table>
-                      <table>
-                        <body>
-                          <tr class="">
-                            <td><img src="media/images/biru-btg.png" height="25" alt=""></td>
-                            <td>Informasi total temuan yang sudah finish.</td>
-                          </tr>
-                        </body>
-                      </table>
-                      <table class="my-3">
-                        <body>
-                          <tr class="">
-                            <td><img src="media/images/kuning-btg.png" height="25" alt=""></td>
-                            <td>Informasi balance antara total temuan dan total finish.</td>
-                          </tr>
-                        </body>
-                      </table>
-                      <table>
-                        <body>
-                          <tr class="">
-                            <td><img src="media/images/hijau-btg.png" height="25" alt=""></td>
-                            <td>Informasi total temuan yang masih progress.</td>
-                          </tr>
-                        </body>
-                      </table>
-                        </div>
-                        <div class="col-6">
-                          <table class="my-3">
-                        <body>
-                          <tr class="">
-                            <td><img src="media/images/ungu-btg.png" height="25" alt=""></td>
-                            <td>Informasi total temuan yang lewat dari due date.</td>
-                          </tr>
-                        </body>
-                      </table>
-                            <table>
-                        <body>
-                          <tr class="">
-                            <td><img src="media/images/biru.png" height="25" alt=""> <img src="media/images/merah.png" height="25" alt=""></td>
-                            <td>Tag bukan urgent dan tidak lewat dari due date.</td>
-                          </tr>
-                        </body>
-                      </table>
-                      <table class="my-3">
-                        <body>
-                          <tr class="">
-                            <td><img src="media/images/biru-s.png" height="25" alt=""> <img src="media/images/merah-s.png" height="25" alt=""></td>
-                            <td>Tag urgent.</td>
-                          </tr>
-                        </body>
-                      </table>
-                      <table>
-                        <body>
-                          <tr class="">
-                            <td><img src="media/images/biru-u.png" height="25" alt=""> <img src="media/images/merah-u.png" height="25" alt=""></td>
-                            <td>Tag lewat dari due date.</td>
-                          </tr>
-                        </body>
-                      </table>
-                        </div>
-                      </div>
-                    </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4" id="legend">
+                    <h5 id="">Legend</h5>
+                    <hr>
+                    <table class="my-3">
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/merah-btg.png" height="25" alt=""></td>
+                          <td>Informasi total temuan.</td>
+                        </tr>
+                      </body>
+                    </table>
+                    <table>
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/biru-btg.png" height="25" alt=""></td>
+                          <td>Informasi total temuan yang sudah finish.</td>
+                        </tr>
+                      </body>
+                    </table>
+                    <table class="my-3">
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/kuning-btg.png" height="25" alt=""></td>
+                          <td>Informasi balance antara total temuan dan total finish.</td>
+                        </tr>
+                      </body>
+                    </table>
+                    <table>
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/hijau-btg.png" height="25" alt=""></td>
+                          <td>Informasi total temuan yang masih progress.</td>
+                        </tr>
+                      </body>
+                    </table>
+                    <table class="my-3">
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/ungu-btg.png" height="25" alt=""></td>
+                          <td>Informasi total temuan yang lewat dari due date.</td>
+                        </tr>
+                      </body>
+                    </table>
+                    <table>
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/biru.png" height="25" alt=""> <img src="media/images/merah.png" height="25" alt=""></td>
+                          <td>Tag bukan urgent dan tidak lewat dari due date.</td>
+                        </tr>
+                      </body>
+                    </table>
+                    <table class="my-3">
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/biru-s.png" height="25" alt=""> <img src="media/images/merah-s.png" height="25" alt=""></td>
+                          <td>Tag urgent.</td>
+                        </tr>
+                      </body>
+                    </table>
+                    <table>
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/biru-u.png" height="25" alt=""> <img src="media/images/merah-u.png" height="25" alt=""></td>
+                          <td>Tag lewat dari due date.</td>
+                        </tr>
+                      </body>
+                    </table>
                   </div>
                 </div>
+                <div id="chart-summary">
+                    <div id="chart2"></div>
+                    <h5 id="">Legend</h5>
+                    <hr>
+                    <table class="my-3">
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/merah-btg.png" height="25" alt=""></td>
+                          <td>Informasi total temuan.</td>
+                        </tr>
+                      </body>
+                    </table>
+                    <table>
+                      <body>
+                        <tr class="">
+                          <td><img src="media/images/biru-btg.png" height="25" alt=""></td>
+                          <td>Informasi total temuan yang sudah finish.</td>
+                        </tr>
+                      </body>
+                    </table>
+                  </div>
               </div>
             </div>
           </div>
@@ -239,16 +254,11 @@ and open the template in the editor.
     let dataChart = [];
     let sumTemuan = [];
     let sumFinish = [];
-    let dataArray2 = [];
-    let dataChart2 = [];
-    let sumTemuan2 = [];
-    let sumFinish2 = [];
     const INTERVAL = 4 * 60 * 60 * 1000;
     setInterval(updateDashboard, INTERVAL);
 
     $(document).ready(function () {
       updateDashboard();
-      updateDashboardMonthly();
 
       $("#year").on("change", function() {
         let year = $(this).val();
@@ -287,171 +297,185 @@ and open the template in the editor.
     }
 
     function updateDashboard(year) {
+      <?php
+      if (isset($_GET["summary"])) {
+      ?>
+        $("#chart-line").hide();
+        $("#maps").hide();
+        $("#legend").hide();
+        $("#chart-summary").show();
+        dataArray2 = [];
+        dataChart2 = [];
+        sumTemuan2 = [];
+        sumFinish2 = [];
+        $.ajax({
+          type: "GET",
+          url: "?action=api_dashboard_tag_monthly",
+          dataType: "json",
+          async: false,
+          success: function (data) {
+            console.log(data);
 
-      if (!year) {
-        year = $("#year").val();
-      }
-      dataArray = [];
-      dataChart = [];
-      sumTemuan = [];
-      sumFinish = [];
-      sumMerah = [];
-      sumBiru = [];
-      sumBalance = [];
-      $.ajax({
-        type: "GET",
-        url: "?action=api_dashboard_tag",
-        dataType: "json",
-        async: false,
-        data: {
-          "mach": <?php if (!empty($_GET["id"])) {
-            echo '"' . $_GET["id"] . '"';
-          } else {
-            echo '"' . $data["plant"][0]["plant_id"] . '"';
-          } ?>,
-          "year": year
-        },
-        success: function (data) {
-          if (data.maps) {
-            data.maps.map(function (row) {
-              dataArray.push({
-                "latitude": parseFloat(row.lat1),
-                "longitude": parseFloat(row.long1),
-                "title": row.loc_code,
-                "flag": row.plan_dt <= new Date() && row.plan_dt ? "media/images/" + row.tag + "-u.gif" : (row.type1 == "U" ? "media/images/" + row.tag + "-s.gif" : "media/images/" + row.tag + ".gif"),
-                "url": "?action=t_tag&id=<?php if (!empty($_GET["id"])) {
-                  echo "" . $_GET["id"] . "";
-                } else {
-                  echo "mach";
-                } ?>&id1=" + row.docno + "",
-              });
+            let runningT = 0;
+            let runningF = 0;
+
+            data.charts.forEach(function (row) {
+              // Cari data yang cocok dari JSON response.charts
+
+              if (row) {
+                runningT += parseInt(row.temuan);
+                runningF += parseInt(row.finish);
+
+                dataChart2.push({
+                  plant: row.desc1,
+                  temuan: parseInt(row.temuan),
+                  finish: parseInt(row.finish),
+                  total_temuan: runningT,
+                  total_finish: runningF
+                });
+              } else {
+                // Jika bulan tersebut tidak ada di database, isi dengan nol
+                dataChart2.push({
+                  plant: row.desc1,
+                  temuan: 0,
+                  finish: 0,
+                  total_temuan: runningT,
+                  total_finish: runningF
+                });
+              }
             });
           }
-          console.log(data);
+        });
 
-          let arrBulan = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"];
-          let runningT = 0;
-          let runningF = 0;
+        // imageSeries.data = dataArray2;
+        // 1. Update data Axis (Label X)
+        xAxis2.data.setAll(dataChart2); // <-- Gunakan xAxis2
 
-          arrBulan.forEach(function (bln) {
-            // Cari data yang cocok dari JSON response.charts
-            let rowData = data.charts.find(c => c.date.split("-")[0] === bln);
+        // 2. KRUSIAL: Update setiap Series (Batang & Garis) pada chart2
+        chart2.series.each(function(series) { // <-- Gunakan chart2
+          series.data.setAll(dataChart2);
+        });
 
-            if (rowData) {
-              runningT += parseInt(rowData.temuan);
-              runningF += parseInt(rowData.finish);
-
-              sumMerah.push(parseInt(rowData.tot_merah));
-              sumBiru.push(parseInt(rowData.tot_biru));
-
-              dataChart.push({
-                year: convertDateFormat(rowData.date),
-                temuan: parseInt(rowData.temuan),
-                finish: parseInt(rowData.finish),
-                balance: parseInt(rowData.tot_balance),
-                progress: parseInt(rowData.progress),
-                delay: parseInt(rowData.delay),
-                total_temuan: runningT,
-                total_finish: runningF
-              });
-            } else {
-              // Jika bulan tersebut tidak ada di database, isi dengan nol
-              dataChart.push({
-                year: convertDateFormat(bln + "-" + year),
-                temuan: 0,
-                finish: 0,
-                balance: 0,
-                progress: 0,
-                delay: 0,
-                total_temuan: runningT,
-                total_finish: runningF
-              });
-              sumMerah.push(0);
-              sumBiru.push(0);
-            }
-          });
+        // 4. Animasi ulang agar terlihat perubahannya
+        legend2.data.setAll(chart2.series.values); // <-- Gunakan legend2 dan chart2
+        chart2.appear(1000, 100);
+      <?php
+      } else {
+      ?>
+        if (!year) {
+          year = $("#year").val();
         }
-      });
-
-      imageSeries.data = dataArray;
-      // 1. Update data Axis (Label X)
-      xAxis.data.setAll(dataChart);
-
-      // 2. KRUSIAL: Update setiap Series (Batang & Garis) agar muncul di layar
-      chart.series.each(function(series) {
-        series.data.setAll(dataChart);
-      });
-
-      // 3. Update Summary HTML
-      let sumMerah1 = 0;
-      let sumBiru1 = 0;
-      sumMerah.forEach(num => { sumMerah1 += num; });
-      sumBiru.forEach(num => { sumBiru1 += num; });
-      
-      $("#tot_merah").html(sumMerah1);
-      $("#tot_biru").html(sumBiru1);
-      $("#tot_balance").html(sumMerah1 + sumBiru1);
-
-      // 4. Animasi ulang agar terlihat perubahannya
-      legend.data.setAll(chart.series.values);
-      chart.appear(1000, 100);
-    }
-    function updateDashboardMonthly() {
-      dataArray2 = [];
-      dataChart2 = [];
-      sumTemuan2 = [];
-      sumFinish2 = [];
-      $.ajax({
-        type: "GET",
-        url: "?action=api_dashboard_tag_monthly",
-        dataType: "json",
-        async: false,
-        success: function (data) {
-          console.log(data);
-
-          let runningT = 0;
-          let runningF = 0;
-
-          data.charts.forEach(function (row) {
-            // Cari data yang cocok dari JSON response.charts
-
-            if (row) {
-              runningT += parseInt(row.temuan);
-              runningF += parseInt(row.finish);
-
-              dataChart2.push({
-                plant: row.desc1,
-                temuan: parseInt(row.temuan),
-                finish: parseInt(row.finish),
-                total_temuan: runningT,
-                total_finish: runningF
-              });
+        $("#chart-line").show();
+        $("#maps").show();
+        $("#legend").show();
+        $("#chart-summary").hide();
+        dataArray = [];
+        dataChart = [];
+        sumTemuan = [];
+        sumFinish = [];
+        sumMerah = [];
+        sumBiru = [];
+        sumBalance = [];
+        $.ajax({
+          type: "GET",
+          url: "?action=api_dashboard_tag",
+          dataType: "json",
+          async: false,
+          data: {
+            "mach": <?php if (!empty($_GET["id"])) {
+              echo '"' . $_GET["id"] . '"';
             } else {
-              // Jika bulan tersebut tidak ada di database, isi dengan nol
-              dataChart2.push({
-                plant: row.desc1,
-                temuan: 0,
-                finish: 0,
-                total_temuan: runningT,
-                total_finish: runningF
+              echo '"' . $data["plant"][0]["plant_id"] . '"';
+            } ?>,
+            "year": year
+          },
+          success: function (data) {
+            if (data.maps) {
+              data.maps.map(function (row) {
+                dataArray.push({
+                  "latitude": parseFloat(row.lat1),
+                  "longitude": parseFloat(row.long1),
+                  "title": row.loc_code,
+                  "flag": row.plan_dt <= new Date() && row.plan_dt ? "media/images/" + row.tag + "-u.gif" : (row.type1 == "U" ? "media/images/" + row.tag + "-s.gif" : "media/images/" + row.tag + ".gif"),
+                  "url": "?action=t_tag&id=<?php if (!empty($_GET["id"])) {
+                    echo "" . $_GET["id"] . "";
+                  } else {
+                    echo "mach";
+                  } ?>&id1=" + row.docno + "",
+                });
               });
             }
-          });
-        }
-      });
+            console.log(data);
 
-      // imageSeries.data = dataArray2;
-      // 1. Update data Axis (Label X)
-      xAxis2.data.setAll(dataChart2); // <-- Gunakan xAxis2
+            let arrBulan = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"];
+            let runningT = 0;
+            let runningF = 0;
 
-      // 2. KRUSIAL: Update setiap Series (Batang & Garis) pada chart2
-      chart2.series.each(function(series) { // <-- Gunakan chart2
-        series.data.setAll(dataChart2);
-      });
+            arrBulan.forEach(function (bln) {
+              // Cari data yang cocok dari JSON response.charts
+              let rowData = data.charts.find(c => c.date.split("-")[0] === bln);
 
-      // 4. Animasi ulang agar terlihat perubahannya
-      legend2.data.setAll(chart2.series.values); // <-- Gunakan legend2 dan chart2
-      chart2.appear(1000, 100);
+              if (rowData) {
+                runningT += parseInt(rowData.temuan);
+                runningF += parseInt(rowData.finish);
+
+                sumMerah.push(parseInt(rowData.tot_merah));
+                sumBiru.push(parseInt(rowData.tot_biru));
+
+                dataChart.push({
+                  year: convertDateFormat(rowData.date),
+                  temuan: parseInt(rowData.temuan),
+                  finish: parseInt(rowData.finish),
+                  balance: parseInt(rowData.tot_balance),
+                  progress: parseInt(rowData.progress),
+                  delay: parseInt(rowData.delay),
+                  total_temuan: runningT,
+                  total_finish: runningF
+                });
+              } else {
+                // Jika bulan tersebut tidak ada di database, isi dengan nol
+                dataChart.push({
+                  year: convertDateFormat(bln + "-" + year),
+                  temuan: 0,
+                  finish: 0,
+                  balance: 0,
+                  progress: 0,
+                  delay: 0,
+                  total_temuan: runningT,
+                  total_finish: runningF
+                });
+                sumMerah.push(0);
+                sumBiru.push(0);
+              }
+            });
+          }
+        });
+
+        imageSeries.data = dataArray;
+        // 1. Update data Axis (Label X)
+        xAxis.data.setAll(dataChart);
+
+        // 2. KRUSIAL: Update setiap Series (Batang & Garis) agar muncul di layar
+        chart.series.each(function(series) {
+          series.data.setAll(dataChart);
+        });
+
+        // 3. Update Summary HTML
+        let sumMerah1 = 0;
+        let sumBiru1 = 0;
+        sumMerah.forEach(num => { sumMerah1 += num; });
+        sumBiru.forEach(num => { sumBiru1 += num; });
+        
+        $("#tot_merah").html(sumMerah1);
+        $("#tot_biru").html(sumBiru1);
+        $("#tot_balance").html(sumMerah1 + sumBiru1);
+
+        // 4. Animasi ulang agar terlihat perubahannya
+        legend.data.setAll(chart.series.values);
+        chart.appear(1000, 100);
+      <?php
+      }
+      ?>
     }
 
     console.log(sumTemuan);
@@ -679,6 +703,7 @@ and open the template in the editor.
   * End Combined Chart
   * ---------------------------------------
   */
+
     /**
   * ---------------------------------------
   * Combined Chart 2
