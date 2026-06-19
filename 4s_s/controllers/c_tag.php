@@ -1516,11 +1516,11 @@ if ($action == "t_close") {
       $param["status"] = "P";
       $param["status2"] = "Not Confirmed";
       $param["docno"] = $id1;
-      if ($_POST["alasan"] == "dll") {
+      // if ($_POST["alasan"] == "dll") {
         $param["remarks"] = $_POST["remarks"];
-      } else {
-        $param["remarks"] = $_POST["alasan"];
-      }
+      // } else {
+      //   $param["remarks"] = $_POST["alasan"];
+      // }
 
       $update = $tag->updateStats($param);
       if ($update["status"] == true) {
