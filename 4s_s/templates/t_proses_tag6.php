@@ -459,6 +459,16 @@ and open the template in the editor.
         <?php
       }
       ?>
+
+      <?php
+      if (in_array("SPV-PRD", $user_roles) || in_array("SPV-SUPPORTING", $user_roles)) {
+      ?>
+        alert("Supervisor tidak bisa confirm tag!")
+        return;
+      <?php
+      }
+      ?>
+
       if (confirm("Apakah anda yakin?") == true) {
         window.location.href = "?action=t_close&plant=<?= $_GET["plant"] ?>&close=<?= $_GET["close"] ?>&confirm=true";
       } else {
