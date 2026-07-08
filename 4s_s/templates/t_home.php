@@ -10,6 +10,7 @@ and open the template in the editor.
   <?php include "common/t_css.php"; ?>
   <link href="vendors/ega/css/styles.css" rel="stylesheet" type="text/css" />
   <link href="vendors/apexchart/apexcharts.css" rel="stylesheet" type="text/css" />
+  <link href="vendors/flatpickr/plugins/monthSelect/style.css" rel="stylesheet" type="text/css" />
   <style>
     #chartdiv {
       width: 400px;
@@ -77,20 +78,24 @@ and open the template in the editor.
                       </div>
                     </div>
                   </div>
-                  <div class="pt-0 mb-2" id="tab-button">
+                  <div class="d-flex align-items-center flex-wrap pt-0 mb-2" id="tab-button">
                     <?php
                     foreach ($data["plant"] as $plant) {
-                      ?>
-                      <a href="?action=home&id=<?= $plant["plant_id"] ?>" class="btn btn-sm btn-primary mr-2">
-                        <?= $plant["desc1"] ?>
-                      </a>
-                      <?php
+                        ?>
+                        <a href="?action=home&id=<?= $plant["plant_id"] ?>" class="btn btn-sm btn-primary mr-2 mb-2">
+                            <?= $plant["desc1"] ?>
+                        </a>
+                        <?php
                     }
                     ?>
-                    <a href="?action=home&summary=true" class="btn btn-sm btn-primary mr-2">
+                    <a href="?action=home&summary=true" class="btn btn-sm btn-primary mr-2 mb-2">
                         Summary
                     </a>
-                  </div>
+                </div>
+                <div class="mb-2 ml-auto" id="filter-sum">
+                  <input type="text" name="plan_dt" id="filter-date" class="form-control form-control-md"
+                      value="<?= $data["data"]["planval"] ?>" style="min-width: 150px;" />
+                </div>
                   <div class="row col-lg-12 col-md-8" id="chart-line">
                     <div class="col-lg-12 col-md-12 col-sm-12">
                       <div class="row col-lg-12 col-md-8">
@@ -259,10 +264,27 @@ and open the template in the editor.
 
     $(document).ready(function () {
       updateDashboard();
-
+      
       $("#year").on("change", function() {
         let year = $(this).val();
         updateDashboard(year);
+      });
+
+      $("#filter-date").flatpickr({
+        defaultDate: "today",
+        altInput: true,
+        plugins: [
+          new monthSelectPlugin({
+              shorthand: true,      // Menggunakan singkatan bulan (Jan, Feb, Mar, dst)
+              dateFormat: "m-Y",    // Nilai asli yang dikirim (Contoh: 2026-07)
+              altFormat: "m-Y",     // Nilai yang dilihat user (Contoh: 07-2026)
+              theme: "light"        // Pilihan tema: "light" atau "dark"
+          })
+        ],
+        onChange: function(selectedDates, dateStr, instance) {
+            // Panggil fungsi update dashboard/grafik di sini
+            updateDashboard(); 
+        }
       });
 
       makeSeries("Temuan", "temuan", "red");
@@ -275,6 +297,7 @@ and open the template in the editor.
 
       makeSeries2("Temuan", "temuan", "red");
       makeSeries2("Finish", "finish", "blue");
+
     });
 
     function convertDateFormat(inputDate) {
@@ -303,6 +326,7 @@ and open the template in the editor.
         $("#chart-line").hide();
         $("#maps").hide();
         $("#legend").hide();
+        $("#filter-sum").show();
         $("#chart-summary").show();
         dataArray2 = [];
         dataChart2 = [];
@@ -313,6 +337,9 @@ and open the template in the editor.
           url: "?action=api_dashboard_tag_monthly",
           dataType: "json",
           async: false,
+          data: {
+            "date": $("#filter-date").val()
+          },
           success: function (data) {
             console.log(data);
 
@@ -368,6 +395,7 @@ and open the template in the editor.
         $("#chart-line").show();
         $("#maps").show();
         $("#legend").show();
+        $("#filter-sum").hide();
         $("#chart-summary").hide();
         dataArray = [];
         dataChart = [];

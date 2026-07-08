@@ -47,18 +47,26 @@ count(case when x.tag IN ('biru','merah') and x.plant = '$mach' and x.status IN 
 if ($action == "api_dashboard_tag_monthly") {
     $return = array();
     // $year = date('M');
+    $month = $_REQUEST["date"];
     $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
-
+    
     $sql1 = "SELECT 
     a.desc1,
     COUNT(CASE WHEN x.tag IN ('merah', 'biru') AND x.status IN ('R','P','F','C') THEN x.docno END) AS temuan,
     COUNT(CASE WHEN x.tag IN ('merah', 'biru') AND x.status = 'C' THEN x.docno END) AS finish,
     to_char(current_timestamp, 'MM-YYYY') AS date
     FROM tag.m_plant a
+    -- Filter tanggal dimasukkan ke dalam klausa ON dari LEFT JOIN
     LEFT JOIN tag.t_abnormal x 
-        ON a.plant_id = x.plant 
-        AND to_char(x.abnormal_dt, 'MM-YYYY') = to_char(current_timestamp, 'MM-YYYY')
-    GROUP BY 
+        ON a.plant_id = x.plant ";
+
+if (!empty($month)) {
+    $sql1 .= " AND to_char(x.abnormal_dt, 'MM-YYYY') = '".$month."' ";
+} else {
+    $sql1 .= " AND to_char(x.abnormal_dt, 'MM-YYYY') = '".date('m-Y')."' ";
+}
+
+$sql1 .= " GROUP BY 
         a.desc1
     ORDER BY 
         a.desc1 ASC;";
