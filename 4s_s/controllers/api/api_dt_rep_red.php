@@ -23,10 +23,10 @@ if ($action == "api_dt_rep_red") {
   $conn = new PDO(DB_DSN, DB_USERNAME, DB_PASSWORD);
   //get total record
   $manual_filter = "";
-  // $param["date_from"] = date('Ym') . "01";
-  // $param["date_to"] = date('Ymd');
   if (!empty($param["date_from"]) && !empty($param["date_to"])) {
     $manual_filter .= " AND TO_CHAR(a.abnormal_dt, 'YYYYMMDD') BETWEEN '" . $param["date_from"] . "' AND '" . $param["date_to"] . "' ";
+  } else {
+    $manual_filter .= " AND TO_CHAR(a.abnormal_dt, 'YYYYMMDD') BETWEEN '" . date('Ym') . "01" . "' AND '" . date('Ymd') . "' ";
   }
   // if (!empty($param["plant"])) {
   //   $manual_filter .= " AND a.plant = '" . $param["plant2"] . "' ";

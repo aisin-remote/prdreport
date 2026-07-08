@@ -344,7 +344,7 @@ if ($action == "t_new") {
 }
 if ($action == "t_plan_close") {
   $template["group"] = "Temuan";
-  $template["menu"] = "Lihat Temuan";
+  $template["menu"] = "List Temuan Tag";
   $tag = new Tag();
   $dept = new Dept();
   $user = new User();
@@ -1474,7 +1474,7 @@ if ($action == "t_sign") {
 
 if ($action == "t_close") {
   $template["group"] = "Temuan";
-  $template["menu"] = "Close Temuan";
+  $template["menu"] = "Konfirmasi Temuan Oleh LDR & SPV";
   $tag = new Tag();
   $dept = new Dept();
   $plant = new Plants();
@@ -1499,7 +1499,7 @@ if ($action == "t_close") {
     $id = $_GET["plant"];
     $id1 = $_GET["close"];
     $template["group"] = "Temuan";
-    $template["menu"] = "Close Temuan - " . $id1;
+    $template["menu"] = "Konfirmasi Temuan Oleh LDR & SPV - " . $id1;
 
     if (isset($_GET["confirm"])) {
       $param["status"] = "C";

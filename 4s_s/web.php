@@ -105,12 +105,13 @@ if (!isset($_SESSION[LOGIN_SESSION])) {
       $badge_list3 = $row["cnt"];
     }
   }
-  $sql = "select count(*) as cnt from tag.t_abnormal where status = 'F' ";
+  $sql = "SELECT count(a.*) AS cnt FROM tag.t_abnormal a left join tag.m_plant b on b.plant_id = a.plant
+  left join tag.m_user_dept h on h.userid = a.abnormal_by WHERE a.status = 'F' ";
   if (!empty($filter_dept)) {
-    $sql .= " and dept_id IN ('" . $filter_dept . "') ";
+    $sql .= " and (a.dept_id IN ('" . $filter_dept . "') or h.deptid IN ('" . $filter_dept . "')) ";
   }
   if (!empty($filter_plant2)) {
-    $sql .= " and plant IN ('" . $filter_plant2 . "') ";
+    $sql .= " and a.plant IN ('" . $filter_plant2 . "') ";
   }
   $badge_list4 = 0;
   $stmt = $conn->prepare($sql);

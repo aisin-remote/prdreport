@@ -27,6 +27,8 @@ if ($action == "api_dt_rep_blue") {
   // $param["date_to"] = date('Ymd');
   if (!empty($param["date_from"]) && !empty($param["date_to"])) {
     $manual_filter .= " AND TO_CHAR(a.abnormal_dt, 'YYYYMMDD') BETWEEN '" . $param["date_from"] . "' AND '" . $param["date_to"] . "' ";
+  } else {
+    $manual_filter .= " AND TO_CHAR(a.abnormal_dt, 'YYYYMMDD') BETWEEN '" . date('Ym') . "01" . "' AND '" . date('Ymd') . "' ";
   }
   // if (!empty($param["plant"])) {
   //   $manual_filter .= " AND a.plant = '".$param["plant"]."' ";
