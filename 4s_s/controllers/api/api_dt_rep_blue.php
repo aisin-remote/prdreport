@@ -118,19 +118,19 @@ if ($action == "api_dt_rep_blue") {
       if (!empty($row["signa"])) {
 				$ttda = "<img width='70' height='50' alt='" . $row["signa_by"] . "' src='" . $row["signa"] . "'></img>";
 			} else {
-				$ttda = "";
+				$ttda = "-";
 			}
 
 			if (!empty($row["signb"])) {
 				$ttdb = "<img width='70' height='50' alt='" . $row["signb_by"] . "' src='" . $row["signb"] . "'></img>";
 			} else {
-				$ttdb = "";
+				$ttdb = "-";
 			}
 
 			if (!empty($row["signc"])) {
 				$ttdc = "<img width='70' height='50' alt='" . $row["signc_by"] . "' src='" . $row["signc"] . "'></img>";
 			} else {
-				$ttdc = "";
+				$ttdc = "-";
 			}
 
       $date1 = new DateTime($row["plan_dt"]);
@@ -167,7 +167,7 @@ if ($action == "api_dt_rep_blue") {
       $row["11"] = "<span class='text-nowrap'>".$ttdb."<br/>".$row["signb_by"]."</span";
       $row["12"] = "<span class='text-nowrap'>".$ttdc."<br/>".$row["signc_by"]."</span";
       $row["13"] = "<span class='text-nowrap'>".$tgl_close."</span";
-      $row["14"] = "<span class='text-nowrap'>".$status."</span";
+      $row["14"] = "<span class='text-nowrap ".($status == "Delay" ? "text-danger" : "")."'>".$status."</span";
       $row["15"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openLdr(\"" . $row["ldr_com"] . "\")'>View Comment</button></span";
       $row["16"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openSpv(\"" . $row["spv_com"] . "\")'>View Comment</button></span";
       

@@ -121,7 +121,7 @@ if ($action == "api_dt_list_finding") {
       $row["7"] = "<span class='text-nowrap'>".$row["7"]."</span";
       $row["8"] = "<span class='text-nowrap'>".$row["8"]."</span";
       $row["9"] = "<span class='text-nowrap'>".$row["9"]."</span";
-      $row["10"] = "<span class='text-nowrap'>".$row["10"]."</span";
+      $row["10"] = "<span class='text-nowrap ".($row["10"] == "Delay" ? "text-danger" : "")."'>".$row["10"]."</span";
       $row["11"] = "<span class='text-nowrap'>".$row["11"]."</span";
       
       $data[] = $row;
@@ -261,7 +261,7 @@ if ($action == "api_dt_list_finding2") {
       $row["7"] = "<span class='text-nowrap'>".$row["7"]."</span";
       $row["8"] = "<span class='text-nowrap'>".$row["8"]."</span";
       $row["9"] = "<span class='text-nowrap'>".$row["9"]."</span";
-      $row["10"] = "<span class='text-nowrap'>".$row["10"]."</span";
+      $row["10"] = "<span class='text-nowrap ".($row["10"] == "Delay" ? "text-danger" : "")."'>".$row["10"]."</span";
       $row["11"] = "<span class='text-nowrap'>".$row["11"]."</span";
       
       $data[] = $row;
@@ -368,7 +368,7 @@ if ($action == "api_dt_list_finding3") {
           . "c.desc1 as \"8\", "
           . "a.loc_code as \"9\", "
           . "a.status2 as \"10\", "
-          . "a.remarks as \"10\", "
+          . "a.remarks as \"11\", "
           . "a.plant "
           . "FROM tag.t_abnormal a "
           . "left join tag.m_dept b on b.dept_id = a.dept_id " 
@@ -402,7 +402,7 @@ if ($action == "api_dt_list_finding3") {
       $row["7"] = "<span class='text-nowrap'>".$row["7"]."</span";
       $row["8"] = "<span class='text-nowrap'>".$row["8"]."</span";
       $row["9"] = "<span class='text-nowrap'>".$row["9"]."</span";
-      $row["10"] = "<span class='text-nowrap'>".$row["10"]."</span";
+      $row["10"] = "<span class='text-nowrap ".($row["10"] == "Delay" ? "text-danger" : "")."'>".$row["10"]."</span";
       $row["11"] = "<span class='text-nowrap'>".$row["11"]."</span";
       
       $data[] = $row;

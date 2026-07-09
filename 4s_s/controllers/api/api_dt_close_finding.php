@@ -121,7 +121,7 @@ if ($action == "api_dt_close_finding") {
       $row["9"] = "<span class='text-nowrap'>".$row["9"]."</span";
       $row["10"] = "<span class='text-nowrap'>".$row["10"]."</span";
       $row["11"] = "<span class='text-nowrap'>".$row["11"]."</span";
-      $row["12"] = "<span class='text-nowrap'>".$row["12"]."</span";
+      $row["12"] = "<span class='text-nowrap ".($row["12"] == "Delay" ? "text-danger" : "")."'>".$row["12"]."</span";
       
       $data[] = $row;
     }
