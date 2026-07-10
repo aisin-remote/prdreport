@@ -275,11 +275,11 @@ and open the template in the editor.
               <div class="row">
                 <div class="col-6">
                   <button type="button" onclick='openUpdate("<?= $data["data"]["docno"] ?>")' value="save"
-                    class="btn mt-2 w-100 btn-primary" <?= (($data["data"]["status"] == "F") ? "disabled" : "") ?>>Update</button>
+                    class="btn mt-2 w-100 btn-primary">Update</button>
                 </div>
                 <div class="col-6">
                   <button type="button" onclick='openFinish("<?= $data["data"]["docno"] ?>")' value="save"
-                    class="btn mt-2 w-100 btn-pale-green" <?= (($data["data"]["status"] == "F" || empty($data["data"]["img2"])) ? "disabled" : "") ?>>Finish</button>
+                    class="btn mt-2 w-100 btn-pale-green">Finish</button>
                 </div>
               </div>
               <?php
@@ -743,6 +743,14 @@ and open the template in the editor.
       $("#modal_update").modal("show");
     }
     function openFinish(docno) {
+      <?php
+      if (empty($data["data"]["img2"])) {
+        ?>
+        alert("Gambar improvement belum diupload!");
+        return;
+        <?php
+      }
+      ?>
       $("#docno4").html(docno);
       $("#docno5").val(docno);
       $("#modal_finish").modal("show");
