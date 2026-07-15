@@ -126,14 +126,23 @@ and open the template in the editor.
                           </div>
                         </div>
                         <div class="row">
-                          <div class="form-group col-6 mb-1">
+                          <div class="form-group col-4 mb-1">
                             <label class="col-form-label">No. TAG</label>
                             <div class="">
                               <input type="text" name="notag" id="notag" class="form-control form-control-md"
                                 value="<?= $data["data"]["no_tag"] ?>" readonly />
                             </div>
                           </div>
-                          <div class="form-group col-6 mb-1">
+                          <div class="form-group col-4">
+                            <label class="col-form-label">Type</label>
+                            <div class="">
+                              <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" name="type1" id="type1" value="S" <?php if ($data["data"]["type1"] == "U") echo "checked"; ?> disabled>
+                                <label class="form-check-label" for="type1" id="type1_label">Safety</label>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="form-group col-4 mb-1">
                             <label class="col-form-label">Tanggal Temuan</label>
                             <div class="">
                               <input type="text" name="date" id="date" class="form-control form-control-md"
@@ -277,6 +286,21 @@ and open the template in the editor.
       //   altFormat: "d-m-Y",
       //   dateFormat: "Y-m-d"
       // });
+      function updateType1Label() {
+        if ($("#type1").is(":checked")) {
+            $("#type1_label").text("Urgent"); // Text when checked
+        } else {
+            $("#type1_label").text("Safety"); // Text when unchecked (Change this as needed)
+        }
+      }
+
+      // 2. Call the function on page load to match the initial PHP checked state
+      updateType1Label();
+
+      // 3. Listen for changes when the user clicks the checkbox
+      $("#type1").change(function() {
+          updateType1Label();
+      });
     });
 
     $("#line").change(function () {
