@@ -116,7 +116,7 @@ and open the template in the editor.
                             <div class="">
                               <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="checkbox" name="type1" id="type1" value="S" <?php if ($data["data"]["type1"] == "S") echo "checked"; ?>>
-                                <label class="form-check-label" for="type1">Safety</label>
+                                <label class="form-check-label" for="type1" id="type1_label">Safety</label>
                               </div>
                             </div>
                           </div>
@@ -241,6 +241,23 @@ and open the template in the editor.
         <?php
       }
       ?>
+
+      // 1. Function to update the label based on checkbox state
+      function updateType1Label() {
+        if ($("#type1").is(":checked")) {
+            $("#type1_label").text("Urgent"); // Text when checked
+        } else {
+            $("#type1_label").text("Safety"); // Text when unchecked (Change this as needed)
+        }
+      }
+
+      // 2. Call the function on page load to match the initial PHP checked state
+      updateType1Label();
+
+      // 3. Listen for changes when the user clicks the checkbox
+      $("#type1").change(function() {
+          updateType1Label();
+      });
     });
 
     $("#line").change(function() {

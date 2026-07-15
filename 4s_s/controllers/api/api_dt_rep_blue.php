@@ -99,7 +99,9 @@ if ($action == "api_dt_rep_blue") {
           . "string_agg(distinct(regexp_replace(g.comment || '-' || g1.name1, E'[\\n\\r]+', ' ', 'g' )), ';') as ldr_com, "
           . "string_agg(distinct(regexp_replace(f.comment || '-' || f1.name1, E'[\\n\\r]+', ' ', 'g' )), ';') as spv_com, "
           . "a.plant, "
-          . "a.plan_dt "
+          . "a.plan_dt, "
+          . "a.remarks as \"15\", "
+          . "a.remark_delay as \"16\" "
           . "FROM tag.t_abnormal a "
           . "left join tag.m_plant e on e.plant_id = a.plant "
           . "left join tag.t_comment f on f.docno = a.docno and f.role = 'S' "
@@ -168,8 +170,10 @@ if ($action == "api_dt_rep_blue") {
       $row["12"] = "<span class='text-nowrap'>".$ttdc."<br/>".$row["signc_by"]."</span";
       $row["13"] = "<span class='text-nowrap'>".$tgl_close."</span";
       $row["14"] = "<span class='text-nowrap ".($status == "Delay" ? "text-danger" : "")."'>".$status."</span";
-      $row["15"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openLdr(\"" . $row["ldr_com"] . "\")'>View Comment</button></span";
-      $row["16"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openSpv(\"" . $row["spv_com"] . "\")'>View Comment</button></span";
+      $row["15"] = "<span class='text-nowrap'>".$row["15"]."</span";
+      $row["16"] = "<span class='text-nowrap'>".$row["16"]."</span";
+      $row["17"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openLdr(\"" . $row["ldr_com"] . "\")'>View Comment</button></span";
+      $row["18"] = "<span class='text-nowrap'><button class='btn btn-sm btn-primary' onclick='openSpv(\"" . $row["spv_com"] . "\")'>View Comment</button></span";
       
       $data[] = $row;
     }

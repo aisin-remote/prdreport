@@ -71,6 +71,8 @@ and open the template in the editor.
                           <th class="text-nowrap align-middle" colspan="3">Sign Leader</th>
                           <th class="text-nowrap align-middle" rowspan="2">Tanggal Close</th>
                           <th class="text-nowrap align-middle" rowspan="2">Status</th>
+                          <th class="text-nowrap align-middle" rowspan="2">Remarks Reject</th>
+                          <th class="text-nowrap align-middle" rowspan="2">Remarks Extend</th>
                           <th class="text-nowrap align-middle" rowspan="2">Comment Leader</th>
                           <th class="text-nowrap align-middle" rowspan="2">Comment Atasan</th>
                         </tr>
