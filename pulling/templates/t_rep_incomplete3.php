@@ -59,9 +59,13 @@ and open the template in the editor.
                   <div class="card-body">
                     <div class="container-fluid">
                       <div class="table-responsive">
+                        <form action="?action=<?php echo $action; ?>" method="POST">
+                        <button name="chg_status" type="submit" class="btn btn-template btn-sm mb-3">Delete</button>
                         <table class="table table-sm" id="data-table-x">
                           <thead>
                             <tr>
+                              <th class="align-middle pl-2"><input id='checkAll' type='checkbox'
+                                  style='height: 18px; width: 18px;' /></th>
                               <th class=''>No.</th>
                               <th class=''>Item No.</th>
                               <th class='text-nowrap'>Loading List Number</th>
@@ -84,6 +88,7 @@ and open the template in the editor.
                               foreach ($list as $row) {
                                 echo
                                 "<tr>"
+                                . "<td class='align-middle chkbox pl-2'><input name='chk_id[]' type='checkbox' value='" . $row["ldseq"] . "|" . $row["trseq"] . "|" . $row["ldnum"] . "' style='height: 18px; width: 18px;'/></td>"
                                 . "<td class='align-middle'>" . $row["trseq"] . "</td>"
                                 . "<td class='align-middle'>" . $row["ldseq"] . "</td>"
                                 . "<td class='align-middle'>" . $row["ldnum"] . "</td>"
@@ -100,6 +105,7 @@ and open the template in the editor.
                             ?>
                           </tbody>
                         </table>
+                        </form>
                       </div>
                     </div>
                   </div>

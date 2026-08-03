@@ -66,6 +66,18 @@ if ($action == "scn_incomplete") {
   if (isset($_GET["id"])) {
     if (isset($_GET["seq"])) {
       $list = $cls_rep->getList3($_GET["id"], $_GET["seq"]);
+      if (isset($_POST["chk_id"])) {
+        $chk_id = $_POST["chk_id"];
+        foreach ($chk_id as $val) {
+          $arr = explode("|", $val);
+          $ldseq = $arr[0];
+          $trseq = $arr[1];
+          $ldnum = $arr[2];
+          $cls_ldlist->deleteDetail($ldnum, $ldseq, $trseq);
+        }
+        header("Location: ?action=" . $action . "&id=" . $_GET["id"] . "&seq=" . $_GET["seq"] . "&success=Selected record(s) deleted successfully");
+      }
+
       require(TEMPLATE_PATH . "/t_rep_incomplete3.php");
     } else {
       $list = $cls_rep->getList2($_GET["id"]);
