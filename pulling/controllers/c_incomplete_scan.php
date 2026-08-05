@@ -66,6 +66,8 @@ if ($action == "scn_incomplete") {
   if (isset($_GET["id"])) {
     if (isset($_GET["seq"])) {
       $list = $cls_rep->getList3($_GET["id"], $_GET["seq"]);
+      // echo $_POST["chg_id"];
+      // die();
       if (isset($_POST["chk_id"])) {
         $chk_id = $_POST["chk_id"];
         foreach ($chk_id as $val) {

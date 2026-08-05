@@ -59,7 +59,7 @@ and open the template in the editor.
                   <div class="card-body">
                     <div class="container-fluid">
                       <div class="table-responsive">
-                        <form action="?action=<?php echo $action; ?>" method="POST">
+                        <form action="?action=<?php echo $action; ?>&id=<?= $_GET["id"] ?>&seq=<?= $_GET["seq"] ?>" method="POST">
                         <button name="chg_status" type="submit" class="btn btn-template btn-sm mb-3">Delete</button>
                         <table class="table table-sm" id="data-table-x">
                           <thead>
