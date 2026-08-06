@@ -26,7 +26,7 @@ if ($action == "api_get_ldlist") {
     foreach ($data_itm as $itm) {
       $matnr[] = trim($itm["matnr"]);
       //update customer part no
-      $c_mara->updateCustomerPartNo($itm["matnr"], $itm["matn1"], $crt_by);
+      // $c_mara->updateCustomerPartNo($itm["matnr"], $itm["matn1"], $crt_by);
     }
     $filtered_matnr = array_unique($matnr);
     $master_rfid = []; //$c_rfid->getRfidList($filtered_matnr);
@@ -42,7 +42,6 @@ if ($action == "api_get_ldlist") {
       //cek customer apakah sudah ada
       $cek_cust = $c_cust->isExist($data[0]["customer_code"]);
       if ($cek_cust > 0) {
-
       } else {
         //insert customer
         $param_cust = [];
@@ -65,7 +64,7 @@ if ($action == "api_get_ldlist") {
           $c_mara->insert($param_mat);
         } else {
           //jika sudah ada update data
-          $c_mara->update($param_mat);
+          //$c_mara->update($param_mat);
         }
       }
 
@@ -73,7 +72,7 @@ if ($action == "api_get_ldlist") {
       $param_hdr = [];
       $param_hdr["ldnum"] = trim($data[0]["ldnum"]);
       $param_hdr["lifnr"] = trim($data[0]["customer_code"]);
-      $param_hdr["lddat"] = $data[0]["shipping_date"] . " " . $data[0]["shipping_time"];
+      $param_hdr["lddat"] = $data[0]["delivery_date"] . " " . $data[0]["shipping_time"];
       $param_hdr["werks"] = trim($data[0]["plant"]);
       $param_hdr["rcvar"] = trim($data[0]["recvar"]);
       $param_hdr["crt_by"] = $crt_by;
@@ -379,19 +378,19 @@ if ($action == "api_save_ldlist_s") {
     // }
 
     //  //update loading list item wmeng
-//  $update_wmeng = $class->updateWmeng($data_kanban["ldnum"], $data_kanban["ldseq"], 1);
-//  if ($update_wmeng["status"] == true) {
-//    //lanjut
-//  } else {
-//    $return = $update_wmeng;
-//    echo json_encode($return);
-//    die();
-//  }
+    //  $update_wmeng = $class->updateWmeng($data_kanban["ldnum"], $data_kanban["ldseq"], 1);
+    //  if ($update_wmeng["status"] == true) {
+    //    //lanjut
+    //  } else {
+    //    $return = $update_wmeng;
+    //    echo json_encode($return);
+    //    die();
+    //  }
     //cek apakah qty loading list item sudah tepenuhi
-//  $data_detail = $class->getItemById($data_kanban["ldnum"], $data_kanban["ldseq"]);
-//  if (floatval($data_detail[0]["wmeng"]) >= floatval($data_detail[0]["menge"])) {
-//    $class->updateStatusItem($data_kanban["ldnum"], $data_kanban["ldseq"], "C");
-//  }
+    //  $data_detail = $class->getItemById($data_kanban["ldnum"], $data_kanban["ldseq"]);
+    //  if (floatval($data_detail[0]["wmeng"]) >= floatval($data_detail[0]["menge"])) {
+    //    $class->updateStatusItem($data_kanban["ldnum"], $data_kanban["ldseq"], "C");
+    //  }
     //cek apakah semua qty sudah terpenuhi
     $data_header = $class->getHeaderById($data_kanban["ldnum"]);
     if (floatval($data_header["wmeng"]) >= floatval($data_header["menge"])) {
@@ -428,8 +427,7 @@ if ($action == "api_check_kanban_i") {
   $data_kanban_i = $cAvc->explodeKanbanInternal($str_kanban);
 
   $kanban_i_srl = $data_kanban_i[10];
-  $matnr = ltrim($data_kanban_i[4], '0');
-  ;
+  $matnr = ltrim($data_kanban_i[4], '0');;
 
   $is_scanned = $class->isKanbanInternalScanned($ldnum, $kanban_i_srl);
   $return["is_scanned"] = $is_scanned;
@@ -465,7 +463,6 @@ if ($action == "api_check_kanban_i") {
 }
 
 if ($action == "api_ldlist_check_qty") {
-
 }
 
 if ($action == "api_check_rfid_matnr") {
@@ -659,30 +656,30 @@ if ($action == "api_rfid_set_delivered") {
               die();
             }
             //            foreach ($rfids as $lrow2) {
-//              $cnt = 0;
-//              $sql_cek = "SELECT COUNT(*) AS cnt FROM t_io_ldlist_dtl WHERE TRIM(ldnum) = TRIM('" . $lrow["ldnum"] . "') AND TRIM(kanban_e) = TRIM('" . $lrow2 . "')";
-//              try {
-//                $stmt = $conn->prepare($sql_cek);
-//                $stmt->execute();
-//                while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-//                  $cnt = intval($row["cnt"]);
-//                }
-//              } catch (Exception $ex) {
-//                echo json_encode($ex);
-//                die();
-//              }
-//              if ($cnt > 0) {
-//                $sql_update = "UPDATE t_io_ldlist_dtl SET dstat = 'D', dstat_dats = CURRENT_TIMESTAMP WHERE TRIM(ldnum) = TRIM('" . $lrow["ldnum"] . "') AND TRIM(kanban_e) = TRIM('" . $lrow2 . "')";
-//                try {
-//                  $stmt = $conn->prepare($sql_update);
-//                  $stmt->execute();
-//                  $ldnum_list[$i]["OK"] += 1;
-//                } catch (Exception $ex) {
-//                  echo json_encode($ex);
-//                  die();
-//                }
-//              }
-//            }
+            //              $cnt = 0;
+            //              $sql_cek = "SELECT COUNT(*) AS cnt FROM t_io_ldlist_dtl WHERE TRIM(ldnum) = TRIM('" . $lrow["ldnum"] . "') AND TRIM(kanban_e) = TRIM('" . $lrow2 . "')";
+            //              try {
+            //                $stmt = $conn->prepare($sql_cek);
+            //                $stmt->execute();
+            //                while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            //                  $cnt = intval($row["cnt"]);
+            //                }
+            //              } catch (Exception $ex) {
+            //                echo json_encode($ex);
+            //                die();
+            //              }
+            //              if ($cnt > 0) {
+            //                $sql_update = "UPDATE t_io_ldlist_dtl SET dstat = 'D', dstat_dats = CURRENT_TIMESTAMP WHERE TRIM(ldnum) = TRIM('" . $lrow["ldnum"] . "') AND TRIM(kanban_e) = TRIM('" . $lrow2 . "')";
+            //                try {
+            //                  $stmt = $conn->prepare($sql_update);
+            //                  $stmt->execute();
+            //                  $ldnum_list[$i]["OK"] += 1;
+            //                } catch (Exception $ex) {
+            //                  echo json_encode($ex);
+            //                  die();
+            //                }
+            //              }
+            //            }
           }
           $i++;
         }
@@ -700,4 +697,3 @@ if ($action == "api_rfid_set_delivered") {
     echo json_encode($return);
   }
 }
-?>
